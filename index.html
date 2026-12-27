@@ -2116,6 +2116,21 @@
   .sb-msg.show { display:block; }
   .sb-msg.err { border-color:#ef4444; color:#fca5a5; }
   .sb-msg.ok { border-color:#10b981; color:#6ee7b7; }
+
+  /* ---------- Native Paste / Selection Fix & Smart Circle Clock Fit ---------- */
+  input, textarea, select, [contenteditable="true"], .selectable {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+  .lw-card, .lw-cc-wrap, .lw-cc-hud-row, .lw-cc-mini, .lw-cc-wx-btn, .lw-cc-ev-pill {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+  .lw-cc-face { max-width: 100% !important; width: min(144px, 100%) !important; height: auto !important; aspect-ratio: 1 / 1 !important; margin: 0 auto !important; }
+  .lw-cc-center { max-width: 78% !important; overflow: hidden !important; }
+  .lw-cc-center .lw-cc-dig { font-size: clamp(10px, 2.5vw, 12px) !important; line-height: 1.15 !important; }
+  .lw-cc-date-pill { max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -4984,8 +4999,14 @@
 
               <div class="sb-step">Step 1: Project URL &amp; Anon Public Key</div>
               <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:4px;">
-                <input type="url" class="vs-input s-sb-url" placeholder="Project URL (e.g. https://xxxx.supabase.co)" autocomplete="off" />
-                <input type="password" class="vs-input s-sb-key" placeholder="Anon Public Key" autocomplete="off" />
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <input type="url" class="vs-input s-sb-url" placeholder="Project URL (e.g. https://xxxx.supabase.co)" autocomplete="off" style="flex:1;min-width:0;" />
+                  <button type="button" class="btn sm s-sb-paste-url" title="Paste Project URL" style="white-space:nowrap;">📋 Paste</button>
+                </div>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <input type="password" class="vs-input s-sb-key" placeholder="Anon Public Key" autocomplete="off" style="flex:1;min-width:0;" />
+                  <button type="button" class="btn sm s-sb-paste-key" title="Paste Anon Public Key" style="white-space:nowrap;">📋 Paste</button>
+                </div>
               </div>
               <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;">⚠️ Sirf <code>anon public</code> key paste karo — <code>service_role</code> secret key kade nahi!</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
@@ -5527,6 +5548,26 @@
       }
     };
     syncSbUi();
+    const bindPaste = (sel, inputEl, label) => {
+      const btn = body.querySelector(sel);
+      if (!btn || !inputEl) return;
+      btn.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('no-api');
+          const txt = (await navigator.clipboard.readText() || '').trim();
+          if (!txt) { showSbMsg(`Clipboard khali hai (${label}).`, 'err'); return; }
+          inputEl.value = txt;
+          inputEl.focus();
+          showSbMsg(`${label} paste ho gaya! Ab Save Config ya Sign In dabao.`, 'ok');
+          toast(`${label} pasted!`, 'success');
+        } catch {
+          inputEl.focus();
+          showSbMsg(`Auto-paste permission blocked — hun ${label} box vich long-press / Ctrl+V karke paste karo.`, 'err');
+        }
+      });
+    };
+    bindPaste('.s-sb-paste-url', sbUrl, 'Project URL');
+    bindPaste('.s-sb-paste-key', sbKey, 'Anon Public Key');
     const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
     if (sbSaveBtn) sbSaveBtn.addEventListener('click', () => {
       const cfg = {
@@ -14551,12 +14592,12 @@
     if (deskEl) {
       let lpT = null;
       deskEl.addEventListener('contextmenu', e => {
-        if (e.target.closest('.desktop-icon') || e.target.closest('.window') || e.target.closest('#live-widget')) return;
+        if (e.target.closest('.desktop-icon, .os-window, .window, #live-widget, .popover, input, textarea, select, [contenteditable="true"], .selectable')) return;
         e.preventDefault();
         showDcm(e.clientX, e.clientY);
       });
       deskEl.addEventListener('touchstart', e => {
-        if (e.target.closest('.desktop-icon') || e.target.closest('.window') || e.target.closest('#live-widget')) return;
+        if (e.target.closest('.desktop-icon, .os-window, .window, #live-widget, .popover, input, textarea, select, [contenteditable="true"], .selectable')) return;
         const t = e.touches[0];
         lpT = setTimeout(() => showDcm(t.clientX, t.clientY), 550);
       }, { passive: true });
