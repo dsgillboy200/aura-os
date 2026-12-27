@@ -2101,6 +2101,16 @@
   .lw-cc-ev-meta { font-size:9.5px; font-weight:700; color:var(--accent, #38bdf8); white-space:nowrap; flex-shrink:0; }
   .lw-cc-date-pill { margin-top:4px; padding:2px 8px; border-radius:99px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); font-size:10px; font-weight:600; color:var(--text-secondary, #e2e8f0); }
   .lw-cc-center .lw-cc-dig { font-size:11.5px !important; font-variant-numeric:tabular-nums; }
+
+  /* ---------- Supabase Cloud Sync Panel ---------- */
+  .sb-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:99px; border:1px solid var(--border); background:rgba(148,163,184,0.14); color:var(--text-secondary); white-space:nowrap; }
+  .sb-badge.ok { background:rgba(16,185,129,0.18); border-color:#10b981; color:#34d399; }
+  .sb-badge.warn { background:rgba(245,158,11,0.18); border-color:#f59e0b; color:#fbbf24; }
+  .sb-step { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); margin-top:4px; }
+  .sb-msg { font-size:11px; padding:5px 8px; border-radius:7px; background:rgba(15,23,42,0.45); border:1px solid var(--border); color:var(--text-secondary); display:none; word-break:break-word; }
+  .sb-msg.show { display:block; }
+  .sb-msg.err { border-color:#ef4444; color:#fca5a5; }
+  .sb-msg.ok { border-color:#10b981; color:#6ee7b7; }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -4974,6 +4984,49 @@
               <div class="set-group-title">Storage Manager (localStorage Usage)</div>
               <div class="s-store-list" style="display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;"></div>
             </div>
+            <div class="set-group" style="margin-top:12px;" id="aura-cloud-sync-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">☁️ Cloud Sync (Phone ↔ PC via Supabase)</div>
+                <span class="sb-badge s-sb-badge">Not Configured</span>
+              </div>
+              <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 6px;line-height:1.4;">
+                Apne <b>free Supabase</b> account naal notes, trades, finance, calendar te settings phone ↔ PC sync karo (bina kisi external CDN de).
+              </p>
+
+              <div class="sb-step">Step 1: Project URL &amp; Anon Public Key</div>
+              <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:4px;">
+                <input type="url" class="vs-input s-sb-url" placeholder="Project URL (e.g. https://xxxx.supabase.co)" autocomplete="off" />
+                <input type="password" class="vs-input s-sb-key" placeholder="Anon Public Key" autocomplete="off" />
+              </div>
+              <div style="font-size:10.5px;color:#fbbf24;margin-top:3px;">⚠️ Sirf <code>anon public</code> key paste karo — <code>service_role</code> secret key kade nahi!</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn sm primary s-sb-save-cfg">Save Config</button>
+                <button type="button" class="btn sm s-sb-copy-sql">📋 Copy Setup SQL</button>
+              </div>
+
+              <div class="sb-step" style="margin-top:10px;">Step 2: Email Login / Sign Up</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+                <input type="email" class="vs-input s-sb-email" placeholder="Email" autocomplete="email" />
+                <input type="password" class="vs-input s-sb-pass" placeholder="Password (6+ chars)" autocomplete="current-password" />
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn sm s-sb-signup">Sign Up</button>
+                <button type="button" class="btn sm primary s-sb-signin">Sign In</button>
+                <button type="button" class="btn sm danger s-sb-signout">Sign Out</button>
+              </div>
+
+              <div class="sb-step" style="margin-top:10px;">Step 3: Sync Controls</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px;">
+                <button type="button" class="btn sm primary s-sb-push">↑ Push to Cloud</button>
+                <button type="button" class="btn sm s-sb-pull">↓ Pull from Cloud</button>
+                <label style="font-size:11.5px;display:flex;align-items:center;gap:5px;cursor:pointer;margin-left:auto;">
+                  <input type="checkbox" class="s-sb-auto" /> Auto-Sync (60s)
+                </label>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px;">Last sync: <strong class="s-sb-last">Never</strong></div>
+              <div class="sb-msg s-sb-msg" style="margin-top:6px;"></div>
+            </div>
+
             <div class="set-group" style="margin-top:12px;">
               <div class="set-group-title">Reset Center</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -5432,6 +5485,123 @@
     if (rUi) rUi.addEventListener('click', () => {
       prefs = { ...DEFAULT_PREFS }; savePrefs(); applyPrefs(); sync(); toast('Theme & Animations reset to default!', 'success');
     });
+    // Supabase Cloud Sync UI binding
+    const sbBadge = body.querySelector('.s-sb-badge');
+    const sbUrl = body.querySelector('.s-sb-url');
+    const sbKey = body.querySelector('.s-sb-key');
+    const sbEmail = body.querySelector('.s-sb-email');
+    const sbPass = body.querySelector('.s-sb-pass');
+    const sbAuto = body.querySelector('.s-sb-auto');
+    const sbLast = body.querySelector('.s-sb-last');
+    const sbMsg = body.querySelector('.s-sb-msg');
+    const showSbMsg = (txt, kind = '') => {
+      if (!sbMsg) return;
+      sbMsg.textContent = txt;
+      sbMsg.className = 'sb-msg s-sb-msg show' + (kind ? ' ' + kind : '');
+    };
+    const syncSbUi = () => {
+      if (!window.auraCloudSync || !sbBadge) return;
+      const cfg = window.auraCloudSync.getCfg();
+      const sess = window.auraCloudSync.getSess();
+      if (sbUrl && !sbUrl.value) sbUrl.value = cfg.url || '';
+      if (sbKey && !sbKey.value) sbKey.value = cfg.key || '';
+      if (sbAuto) sbAuto.checked = !!cfg.autoSync;
+      if (sbLast) sbLast.textContent = window.auraCloudSync.getLast() || 'Never';
+      if (window.auraCloudSync.validateCfg(cfg)) {
+        sbBadge.textContent = 'Not Configured'; sbBadge.className = 'sb-badge s-sb-badge';
+      } else if (sess && sess.email) {
+        sbBadge.textContent = `Synced: ${sess.email}`; sbBadge.className = 'sb-badge s-sb-badge ok';
+      } else {
+        sbBadge.textContent = 'Signed Out'; sbBadge.className = 'sb-badge s-sb-badge warn';
+      }
+    };
+    syncSbUi();
+    const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
+    if (sbSaveBtn) sbSaveBtn.addEventListener('click', () => {
+      const cfg = {
+        url: window.auraCloudSync.cleanUrl(sbUrl.value),
+        key: sbKey.value.trim(),
+        autoSync: !!(sbAuto && sbAuto.checked)
+      };
+      const err = window.auraCloudSync.validateCfg(cfg);
+      if (err) { showSbMsg(err, 'err'); return; }
+      window.auraCloudSync.setCfg(cfg);
+      window.auraCloudSync.startAutoIfEnabled();
+      syncSbUi();
+      showSbMsg('Config locally save ho gayi!', 'ok');
+      toast('Supabase config saved!', 'success');
+    });
+    const sbCopyBtn = body.querySelector('.s-sb-copy-sql');
+    if (sbCopyBtn) sbCopyBtn.addEventListener('click', async () => {
+      const sql = window.AURA_SUPABASE_SQL || '';
+      try {
+        await navigator.clipboard.writeText(sql);
+        showSbMsg('Setup SQL clipboard te copy ho gaya — Supabase SQL Editor vich paste karke Run karo.', 'ok');
+        toast('Setup SQL copied!', 'success');
+      } catch {
+        const ta = document.createElement('textarea'); ta.value = sql; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showSbMsg('Setup SQL copied!', 'ok'); toast('Setup SQL copied!', 'success'); }
+        catch { showSbMsg('Copy failed — browser permission allow karo.', 'err'); }
+        ta.remove();
+      }
+    });
+    const sbUpBtn = body.querySelector('.s-sb-signup');
+    if (sbUpBtn) sbUpBtn.addEventListener('click', async () => {
+      if (!sbEmail.value.trim() || !sbPass.value) { showSbMsg('Email te password (6+ chars) enter karo.', 'err'); return; }
+      try {
+        const r = await window.auraCloudSync.signUp(sbEmail.value, sbPass.value);
+        syncSbUi();
+        showSbMsg(r.confirmed ? `Account ban gaya te signed in: ${r.email}` : `Sign Up ho gaya! Email (${r.email}) inbox vich confirmation link verify karke Sign In karo.`, 'ok');
+      } catch (e) { showSbMsg(`Sign Up error: ${e.message}`, 'err'); }
+    });
+    const sbInBtn = body.querySelector('.s-sb-signin');
+    if (sbInBtn) sbInBtn.addEventListener('click', async () => {
+      if (!sbEmail.value.trim() || !sbPass.value) { showSbMsg('Email te password enter karo.', 'err'); return; }
+      try {
+        const r = await window.auraCloudSync.signIn(sbEmail.value, sbPass.value);
+        window.auraCloudSync.startAutoIfEnabled();
+        syncSbUi();
+        showSbMsg(`Signed in as ${r.email}`, 'ok');
+        toast('Cloud Sync signed in!', 'success');
+      } catch (e) { showSbMsg(`Sign In error: ${e.message}`, 'err'); }
+    });
+    const sbOutBtn = body.querySelector('.s-sb-signout');
+    if (sbOutBtn) sbOutBtn.addEventListener('click', () => {
+      window.auraCloudSync.signOut();
+      syncSbUi();
+      showSbMsg('Signed out.', '');
+    });
+    const sbPushBtn = body.querySelector('.s-sb-push');
+    if (sbPushBtn) sbPushBtn.addEventListener('click', async () => {
+      if (!navigator.onLine) { showSbMsg('Offline ho — net connect karke Push karo.', 'err'); return; }
+      try {
+        showSbMsg('Pushing to Supabase...', '');
+        const r = await window.auraCloudSync.push();
+        syncSbUi();
+        showSbMsg(`↑ ${r.count} items cloud te save ho gaye (${r.at}).`, 'ok');
+        toast('Pushed to Cloud!', 'success');
+      } catch (e) { showSbMsg(`Push error: ${e.message}`, 'err'); }
+    });
+    const sbPullBtn = body.querySelector('.s-sb-pull');
+    if (sbPullBtn) sbPullBtn.addEventListener('click', async () => {
+      if (!navigator.onLine) { showSbMsg('Offline ho — net connect karke Pull karo.', 'err'); return; }
+      try {
+        showSbMsg('Pulling from Supabase...', '');
+        const r = await window.auraCloudSync.pull();
+        syncSbUi();
+        sync();
+        showSbMsg(`↓ ${r.count} items restore ho gaye (${r.at}). Reload app for full refresh.`, 'ok');
+        toast('Pulled from Cloud!', 'success');
+      } catch (e) { showSbMsg(`Pull error: ${e.message}`, 'err'); }
+    });
+    if (sbAuto) sbAuto.addEventListener('change', () => {
+      const cfg = window.auraCloudSync.getCfg();
+      cfg.autoSync = sbAuto.checked;
+      window.auraCloudSync.setCfg(cfg);
+      window.auraCloudSync.startAutoIfEnabled();
+      showSbMsg(cfg.autoSync ? 'Auto-Sync ON (every 60s when signed in & online).' : 'Auto-Sync OFF.', '');
+    });
+
     const rAll = body.querySelector('.s-reset-all');
     if (rAll) rAll.addEventListener('click', () => {
       if (!confirm('Delete ALL AuraOS local data (notes, trades, finance, settings)?')) return;
@@ -9793,6 +9963,196 @@
       }
     }
   });
+
+  /* ---------- Supabase Cloud Sync REST Client (Zero CDN, Safe Local Keys) ---------- */
+  window.AURA_SUPABASE_SQL = [
+    "create table if not exists public.auraos_sync (",
+    "  user_id uuid references auth.users on delete cascade not null,",
+    "  data_json jsonb not null default '{}'::jsonb,",
+    "  updated_at timestamptz not null default now(),",
+    "  primary key (user_id)",
+    ");",
+    "alter table public.auraos_sync enable row level security;",
+    'create policy "Users manage own AuraOS data"',
+    "  on public.auraos_sync for all",
+    "  using (auth.uid() = user_id)",
+    "  with check (auth.uid() = user_id);"
+  ].join('\n');
+
+  window.auraCloudSync = (function() {
+    const CFG_KEY = 'auraos_supabase_cfg';
+    const SESS_KEY = 'auraos_supabase_session';
+    const LAST_KEY = 'auraos_supabase_last_sync';
+    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1']);
+    let autoTimer = null;
+
+    const getCfg = () => store.get(CFG_KEY, { url: '', key: '', autoSync: false }) || { url: '', key: '', autoSync: false };
+    const setCfg = (c) => store.set(CFG_KEY, c);
+    const getSess = () => store.get(SESS_KEY, null);
+    const setSess = (s) => s ? store.set(SESS_KEY, s) : localStorage.removeItem(SESS_KEY);
+    const getLast = () => { try { return localStorage.getItem(LAST_KEY) || ''; } catch { return ''; } };
+    const setLast = (v) => { try { localStorage.setItem(LAST_KEY, v); } catch {} };
+
+    function cleanUrl(u) {
+      return String(u || '').trim().replace(/\/+$/, '');
+    }
+    function validateCfg(cfg) {
+      if (!cfg.url || !/^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(cfg.url)) {
+        return 'Valid Project URL enter karo (e.g. https://xxxx.supabase.co)';
+      }
+      if (!cfg.key || cfg.key.trim().length < 20) {
+        return 'Valid Supabase Anon Public Key paste karo.';
+      }
+      return '';
+    }
+    function collectPayload() {
+      const out = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          if (EXCLUDE_KEYS.has(k)) continue;
+          const lk = k.toLowerCase();
+          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key')) continue;
+          if (k.startsWith('aura_os_') || k.startsWith('auraos')) {
+            out[k] = localStorage.getItem(k);
+          }
+        }
+      } catch {}
+      return out;
+    }
+    function applyPayload(dataObj) {
+      if (!dataObj || typeof dataObj !== 'object') return 0;
+      let count = 0;
+      Object.entries(dataObj).forEach(([k, v]) => {
+        if (EXCLUDE_KEYS.has(k)) return;
+        const lk = k.toLowerCase();
+        if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key')) return;
+        if ((k.startsWith('aura_os_') || k.startsWith('auraos')) && typeof v === 'string') {
+          try { localStorage.setItem(k, v); count++; } catch {}
+        }
+      });
+      return count;
+    }
+    async function authFetch(path, bodyObj) {
+      const cfg = getCfg();
+      const err = validateCfg(cfg);
+      if (err) throw new Error(err);
+      const res = await fetch(`${cleanUrl(cfg.url)}${path}`, {
+        method: 'POST',
+        headers: { 'apikey': cfg.key.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = data.error_description || data.msg || data.message || data.error || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+      return data;
+    }
+    async function signUp(email, password) {
+      const data = await authFetch('/auth/v1/signup', { email: email.trim(), password });
+      if (data && data.access_token && data.user) {
+        setSess({ access_token: data.access_token, refresh_token: data.refresh_token || '', user_id: data.user.id, email: data.user.email || email.trim() });
+        return { confirmed: true, email: data.user.email || email.trim() };
+      }
+      return { confirmed: false, email: email.trim() };
+    }
+    async function signIn(email, password) {
+      const data = await authFetch('/auth/v1/token?grant_type=password', { email: email.trim(), password });
+      if (!data || !data.access_token || !data.user) throw new Error('Login response incomplete.');
+      setSess({ access_token: data.access_token, refresh_token: data.refresh_token || '', user_id: data.user.id, email: data.user.email || email.trim() });
+      return { email: data.user.email || email.trim() };
+    }
+    async function refreshSession() {
+      const cfg = getCfg(), sess = getSess();
+      if (!sess || !sess.refresh_token) return sess;
+      try {
+        const data = await authFetch('/auth/v1/token?grant_type=refresh_token', { refresh_token: sess.refresh_token });
+        if (data && data.access_token) {
+          const ns = { access_token: data.access_token, refresh_token: data.refresh_token || sess.refresh_token, user_id: data.user?.id || sess.user_id, email: data.user?.email || sess.email };
+          setSess(ns);
+          return ns;
+        }
+      } catch {}
+      return sess;
+    }
+    function signOut() {
+      setSess(null);
+      stopAuto();
+    }
+    async function push() {
+      const cfg = getCfg();
+      const err = validateCfg(cfg); if (err) throw new Error(err);
+      let sess = getSess();
+      if (!sess || !sess.access_token) throw new Error('Pehla email naal Sign In karo.');
+      const payload = collectPayload();
+      const doReq = (token) => fetch(`${cleanUrl(cfg.url)}/rest/v1/auraos_sync`, {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.key.trim(),
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({ user_id: sess.user_id, data_json: payload, updated_at: new Date().toISOString() })
+      });
+      let res = await doReq(sess.access_token);
+      if (res.status === 401) {
+        sess = await refreshSession();
+        res = await doReq(sess.access_token);
+      }
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.message || d.hint || `Push failed (HTTP ${res.status}). Check Setup SQL/RLS.`);
+      }
+      const ts = new Date().toLocaleString();
+      setLast(ts);
+      return { count: Object.keys(payload).length, at: ts };
+    }
+    async function pull() {
+      const cfg = getCfg();
+      const err = validateCfg(cfg); if (err) throw new Error(err);
+      let sess = getSess();
+      if (!sess || !sess.access_token) throw new Error('Pehla email naal Sign In karo.');
+      const doReq = (token) => fetch(`${cleanUrl(cfg.url)}/rest/v1/auraos_sync?user_id=eq.${encodeURIComponent(sess.user_id)}&select=data_json,updated_at`, {
+        headers: { 'apikey': cfg.key.trim(), 'Authorization': `Bearer ${token}` }
+      });
+      let res = await doReq(sess.access_token);
+      if (res.status === 401) {
+        sess = await refreshSession();
+        res = await doReq(sess.access_token);
+      }
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d.message || `Pull failed (HTTP ${res.status}). Check Setup SQL/RLS.`);
+      }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length || !rows[0].data_json) {
+        throw new Error('Cloud vich koi saved AuraOS backup nahi mili (pehle Push karo).');
+      }
+      const restored = applyPayload(rows[0].data_json);
+      const ts = new Date().toLocaleString();
+      setLast(ts);
+      try {
+        prefs = { ...DEFAULT_PREFS, ...store.get('aura_os_prefs_v1', {}) };
+        applyPrefs();
+      } catch {}
+      return { count: restored, at: ts };
+    }
+    function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+    function startAutoIfEnabled() {
+      stopAuto();
+      const cfg = getCfg(), sess = getSess();
+      if (cfg.autoSync && sess && sess.access_token && !validateCfg(cfg)) {
+        autoTimer = setInterval(() => {
+          if (navigator.onLine) push().catch(() => {});
+        }, 60000);
+      }
+    }
+    startAutoIfEnabled();
+    return { getCfg, setCfg, getSess, getLast, cleanUrl, validateCfg, signUp, signIn, signOut, push, pull, startAutoIfEnabled, stopAuto };
+  })();
 
   function initLiveWidget() {
     if (__lwInitDone) return;
