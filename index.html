@@ -1329,9 +1329,221 @@
 
   /* Right-Corner Live Widget Stack */
   #live-widget {
-    position: absolute; top: 14px; right: 14px; width: 238px; z-index: 5;
+    position: absolute; top: 14px; right: 14px; width: 254px; max-height: calc(100% - 28px);
+    overflow-y: auto; scrollbar-width: thin; z-index: 5; padding-right: 2px;
     display: flex; flex-direction: column; gap: 8px; pointer-events: auto;
     transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .lw-topbar {
+    background: var(--widget-bg, var(--bg-surface));
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 6px 9px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.24);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    position: sticky; top: 0; z-index: 4;
+  }
+  .lw-card {
+    position: relative;
+    background: var(--widget-bg, var(--bg-surface)) !important;
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    text-shadow: var(--low-op-shadow, none);
+  }
+  .window {
+    background: var(--win-bg, var(--bg-surface)) !important;
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    text-shadow: var(--low-op-shadow, none);
+  }
+  #taskbar {
+    background: var(--taskbar-bg, var(--bg-surface)) !important;
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    text-shadow: var(--low-op-shadow, none);
+  }
+  #start-menu, #quick-settings, .popover {
+    background: var(--popup-bg, var(--bg-surface)) !important;
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(145%) !important;
+    text-shadow: var(--low-op-shadow, none);
+  }
+  .lw-rm-one {
+    border: none; background: rgba(255,255,255,0.06); color: var(--text-muted);
+    width: 17px; height: 17px; border-radius: 5px; font-size: 12px; line-height: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; flex-shrink: 0;
+  }
+  .lw-rm-one:hover { background: rgba(239,68,68,0.22); color: #f87171; }
+  .lw-style-btn {
+    border: none; background: rgba(255,255,255,0.06); color: var(--text-muted);
+    width: 17px; height: 17px; border-radius: 5px; font-size: 10px; line-height: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; flex-shrink: 0;
+  }
+  .lw-style-btn:hover { background: rgba(99,102,241,0.24); color: #fff; }
+  .lw-card.w-sz-compact { padding: 7px 9px !important; gap: 3px !important; font-size: 0.92em; }
+  .lw-card.w-sz-large { padding: 14px 15px !important; gap: 9px !important; font-size: 1.07em; }
+  .lw-card.w-rad-sharp { border-radius: 4px !important; }
+  .lw-card.w-rad-rounded { border-radius: 13px !important; }
+  .lw-card.w-rad-pill { border-radius: 22px !important; }
+  .lw-card.w-st-minimal { background: transparent !important; border-color: rgba(255,255,255,0.12) !important; box-shadow: none !important; }
+  .lw-card.w-st-solid { background: #0f172a !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .lw-card.w-st-neon { border-width: 1.5px !important; }
+  .lw-card.w-st-gradient { border-color: rgba(255,255,255,0.18) !important; }
+  .lw-wstyle-pop {
+    margin-top: 6px; padding: 8px; border-radius: 10px;
+    background: rgba(9,13,24,0.92); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px; font-size: 10px;
+  }
+  .lw-wstyle-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .lw-sw-chip { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35); cursor: pointer; padding: 0; }
+  /* Icon Studio Global Variants */
+  .desktop-icon .icon-glyph {
+    width: var(--ico-sz, 50px) !important; height: var(--ico-sz, 50px) !important;
+    border-radius: var(--ico-rad, 14px) !important;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+  .desktop-icon .icon-glyph svg { width: calc(var(--ico-sz, 50px) * 0.48) !important; height: calc(var(--ico-sz, 50px) * 0.48) !important; }
+  .desktop-icon .icon-label {
+    display: var(--ico-lbl-disp, block) !important;
+    color: var(--ico-lbl-color, #f1f5f9) !important;
+    text-shadow: var(--ico-lbl-shadow, 0 1px 4px rgba(0,0,0,0.85)) !important;
+  }
+  .ico-st-gloss { box-shadow: inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -4px 8px rgba(0,0,0,0.35), 0 8px 20px rgba(0,0,0,0.35) !important; }
+  .ico-st-flat { box-shadow: none !important; }
+  .ico-st-minimal { background: transparent !important; border: 1.8px solid rgba(255,255,255,0.45) !important; box-shadow: none !important; backdrop-filter: blur(8px); }
+  .ico-st-neon { border: 1.5px solid rgba(255,255,255,0.65) !important; }
+  .tb-app-icon, .start-app .ico { border-radius: var(--ico-rad-sm, 9px) !important; }
+  #icon-ctx-menu {
+    position: fixed; z-index: 9999; min-width: 165px; padding: 5px;
+    border-radius: 10px; background: var(--popup-bg, rgba(15,23,42,0.95));
+    border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    backdrop-filter: blur(18px); display: none; flex-direction: column; gap: 2px;
+  }
+  #icon-ctx-menu.open { display: flex; }
+  #icon-ctx-menu button {
+    border: none; background: transparent; color: var(--text-primary);
+    text-align: left; padding: 7px 10px; border-radius: 7px; font-size: 12px;
+    font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  }
+  #icon-ctx-menu button:hover { background: var(--accent-soft, rgba(99,102,241,0.22)); }
+  /* Active Window Glow & Smooth Restore */
+  .window { transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1), box-shadow 0.2s ease; }
+  .window.focused { border-color: var(--accent) !important; box-shadow: 0 22px 58px rgba(0,0,0,0.48), 0 0 0 1px rgba(99,102,241,0.28) !important; }
+  /* Global Spotlight Search (Ctrl+K / Cmd+K) */
+  #aura-spotlight {
+    position: fixed; inset: 0; z-index: 99990; background: rgba(2,6,23,0.52);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+  }
+  #aura-spotlight.open { display: flex; }
+  .sp-box {
+    width: min(520px, 92vw); border-radius: 16px;
+    background: var(--popup-bg, rgba(15,23,42,0.94));
+    border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .sp-inp-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  #sp-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 14.5px; font-family: inherit; }
+  .sp-results { max-height: 330px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .sp-item {
+    border: none; background: transparent; color: var(--text-primary);
+    width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px;
+    display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: inherit; font-size: 12.5px;
+  }
+  .sp-item:hover, .sp-item.active { background: var(--accent-soft, rgba(99,102,241,0.22)); }
+  .sp-tag { margin-left: auto; font-size: 10px; color: var(--text-secondary); padding: 2px 6px; border-radius: 99px; background: rgba(255,255,255,0.06); }
+  /* Show Desktop thin corner strip */
+  #tb-show-desktop { width: 10px !important; min-width: 10px !important; padding: 0 !important; border-left: 1px solid var(--border) !important; border-radius: 0 !important; margin-left: 2px; opacity: 0.7; }
+  #tb-show-desktop:hover { background: var(--accent-soft) !important; opacity: 1; }
+  /* Mobile Ergonomics */
+  @media (max-width: 768px) {
+    .window { left: 4px !important; top: 4px !important; width: calc(100vw - 8px) !important; max-width: calc(100vw - 8px) !important; height: calc(100% - 8px) !important; border-radius: 12px !important; }
+    .vs-tabs, .tbp-tabs { overflow-x: auto !important; flex-wrap: nowrap !important; -webkit-overflow-scrolling: touch; }
+    .vs-tab, .btn.sm { min-height: 34px; }
+    #live-widget { width: min(260px, 86vw); max-height: calc(100% - 70px); }
+    .tb-btn { min-width: 36px; min-height: 36px; }
+  }
+  .lw-picker {
+    background: var(--popup-bg, var(--widget-bg, var(--bg-surface)));
+    backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
+    border: 1px solid var(--border); border-radius: 13px; padding: 8px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.38); display: flex; flex-direction: column; gap: 5px;
+    max-height: 390px; overflow-y: auto; scrollbar-width: thin;
+  }
+  .lw-picker-row {
+    display: flex; align-items: center; gap: 6px; padding: 6px 7px; border-radius: 9px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+  }
+  .lw-picker-row.on { border-color: var(--accent); background: rgba(99,102,241,0.09); }
+  .lw-picker-ico { font-size: 14px; flex-shrink: 0; }
+  .lw-picker-meta { flex: 1; min-width: 0; }
+  .lw-picker-name { font-size: 11px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+  .lw-picker-desc { font-size: 9.5px; color: var(--text-secondary); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lw-task-row { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-primary); padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+  .lw-task-row:last-child { border-bottom: none; }
+  .lw-task-chk { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--accent); background: transparent; color: #fff; font-size: 9px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
+  .lw-task-chk:hover { background: var(--accent); }
+  .lw-pill { display: inline-block; padding: 1px 5px; border-radius: 99px; font-size: 9px; font-weight: 700; }
+  .lw-pill.ok { background: rgba(16,185,129,0.18); color: #10b981; }
+  .lw-pill.warn { background: rgba(245,158,11,0.18); color: #f59e0b; }
+  .lw-pill.err { background: rgba(239,68,68,0.18); color: #f87171; }
+  .lw-pill.info { background: rgba(99,102,241,0.18); color: var(--accent); }
+  #aura-boot {
+    position: fixed; inset: 0; z-index: 99999; pointer-events: auto;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: pointer;
+    transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+  }
+  #aura-boot.hidden { display: none; pointer-events: none; }
+  .ab-half {
+    position: absolute; top: 0; bottom: 0; width: 50.5%;
+    background: linear-gradient(145deg, rgba(10,14,26,0.97), rgba(15,23,42,0.96));
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    transition: transform 0.72s cubic-bezier(0.76,0,0.24,1);
+    will-change: transform;
+  }
+  .ab-left { left: 0; border-right: 1px solid rgba(255,255,255,0.06); }
+  .ab-right { right: 0; border-left: 1px solid rgba(255,255,255,0.06); }
+  .ab-core {
+    position: relative; z-index: 2; display: flex; flex-direction: column;
+    align-items: center; gap: 12px; text-align: center; padding: 24px;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    will-change: opacity, transform;
+  }
+  .ab-logo {
+    width: 68px; height: 68px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--accent, #6366f1), #06b6d4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900; color: #fff;
+    box-shadow: 0 0 42px rgba(99,102,241,0.55), 0 12px 32px rgba(0,0,0,0.45);
+    animation: abPulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes abPulse { from { transform: scale(0.96); } to { transform: scale(1.04); } }
+  .ab-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #f8fafc; }
+  .ab-sub { font-size: 12.5px; color: rgba(226,232,240,0.78); }
+  .ab-bar {
+    width: 190px; height: 4px; border-radius: 99px;
+    background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 4px;
+  }
+  .ab-fill {
+    height: 100%; width: 0%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent, #6366f1), #38bdf8);
+    transition: width 1.15s cubic-bezier(0.22,1,0.36,1);
+  }
+  .ab-skip { font-size: 10.5px; color: rgba(203,213,225,0.65); margin-top: 6px; letter-spacing: 0.04em; }
+  #aura-boot.open-split .ab-left { transform: translateX(-102%); }
+  #aura-boot.open-split .ab-right { transform: translateX(102%); }
+  #aura-boot.open-split .ab-core { opacity: 0; transform: scale(0.92); }
+  #aura-boot.open-slideup { transform: translateY(-102%); }
+  #aura-boot.open-slideup .ab-core { opacity: 0; transform: translateY(-20px); }
+  #aura-boot.open-fadezoom { opacity: 0; transform: scale(1.08); }
+  #aura-boot.open-fadezoom .ab-core { opacity: 0; transform: scale(1.12); }
+  @media (prefers-reduced-motion: reduce) {
+    #aura-boot, .ab-half, .ab-core, .ab-fill, .ab-logo { animation: none !important; transition: none !important; }
   }
   #live-widget.hidden { display: none; }
   .lw-card {
@@ -1595,6 +1807,31 @@
 </style>
 </head>
 <body>
+<div id="icon-ctx-menu" role="menu">
+  <button id="icm-open">▶ Open App</button>
+  <button id="icm-custom">🎨 Customize Icon</button>
+</div>
+<div id="aura-spotlight" role="dialog" aria-label="Spotlight Search">
+  <div class="sp-box">
+    <div class="sp-inp-row">
+      <span style="font-size:15px;">🔍</span>
+      <input type="text" id="sp-input" placeholder="Search apps, widgets, files, or actions... (Esc to close)" autocomplete="off" />
+      <span style="font-size:10px;color:var(--text-secondary);border:1px solid var(--border);padding:2px 5px;border-radius:5px;">Ctrl+K</span>
+    </div>
+    <div class="sp-results" id="sp-results"></div>
+  </div>
+</div>
+<div id="aura-boot" class="hidden" role="dialog" aria-label="Welcome to AuraOS">
+  <div class="ab-half ab-left"></div>
+  <div class="ab-half ab-right"></div>
+  <div class="ab-core">
+    <div class="ab-logo">A</div>
+    <div class="ab-title">AuraOS</div>
+    <div class="ab-sub">Welcome back — preparing your desktop</div>
+    <div class="ab-bar"><div class="ab-fill" id="ab-fill"></div></div>
+    <div class="ab-skip">Tap anywhere to skip</div>
+  </div>
+</div>
 
 <div id="brightness-layer"></div>
 
@@ -1616,6 +1853,9 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
       </span>
       <span class="tb-label" style="font-size:12.5px;font-weight:600;">Start</span>
+    </button>
+    <button class="tb-btn" id="tb-spotlight-btn" title="Spotlight Search (Ctrl+K)" aria-label="Quick Search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     </button>
     <button class="tb-btn" id="switcher-btn" title="Switch Windows (Alt+Tab)" aria-label="Switch open windows">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="12" height="10" rx="2"/><path d="M9 19h10a2 2 0 0 0 2-2V9"/></svg>
@@ -1639,6 +1879,7 @@
       <div class="date" id="clock-date">---</div>
     </div>
   </div>
+  <button class="tb-btn" id="tb-show-desktop" title="Show Desktop (minimize/restore all)" aria-label="Show Desktop"></button>
 </nav>
 
 <!-- Start Menu -->
@@ -1715,6 +1956,7 @@
     },
     set(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      if (typeof window.__auraNotifyDataChange === 'function') window.__auraNotifyDataChange(key);
     },
     remove(key) {
       try { localStorage.removeItem(key); } catch {}
@@ -1784,7 +2026,20 @@
     customWpData: '',
     wpFit: 'cover',
     wpBlur: 0,
-    wpDim: 12
+    wpDim: 12,
+    widgetTint: '',
+    surfaceTint: '',
+    textOverride: '',
+    autoContrast: true,
+    surfaceOpacity: 78,
+    glassBlur: 20,
+    borderClarity: 14,
+    masterOpacity: 78,
+    winOpacity: 88,
+    widgetOpacity: 78,
+    taskbarOpacity: 80,
+    popupOpacity: 86,
+    bootAnim: 'split' // 'split' | 'slideup' | 'fadezoom' | 'off'
   };
   let prefs = { ...DEFAULT_PREFS, ...store.get('aura_os_prefs_v1', {}) };
 
@@ -1797,6 +2052,45 @@
     document.documentElement.style.setProperty('--accent', prefs.accent);
     document.documentElement.style.setProperty('--accent-hover', prefs.accent);
     document.documentElement.style.setProperty('--accent-soft', hexToRgba(prefs.accent, 0.2));
+    const rootStyle = document.documentElement.style;
+    const defBase = prefs.theme === 'light' ? '#f8fafc' : '#0f172a';
+    const winHex = prefs.surfaceTint || defBase;
+    const widHex = prefs.widgetTint || prefs.surfaceTint || defBase;
+    const blurPx = Math.max(0, Math.min(32, Number(prefs.glassBlur ?? 20)));
+    const bClarity = Math.max(0, Math.min(0.6, (Number(prefs.borderClarity ?? 14)) / 100));
+    const winOp = Math.max(0, Math.min(1, Number(prefs.winOpacity ?? 88) / 100));
+    const widOp = Math.max(0, Math.min(1, Number(prefs.widgetOpacity ?? 78) / 100));
+    const tbOp = Math.max(0, Math.min(1, Number(prefs.taskbarOpacity ?? 80) / 100));
+    const popOp = Math.max(0, Math.min(1, Number(prefs.popupOpacity ?? 86) / 100));
+    rootStyle.setProperty('--glass-blur', blurPx + 'px');
+    rootStyle.setProperty('--win-bg', hexToRgba(winHex, winOp));
+    rootStyle.setProperty('--widget-bg', hexToRgba(widHex, widOp));
+    rootStyle.setProperty('--taskbar-bg', hexToRgba(winHex, tbOp));
+    rootStyle.setProperty('--popup-bg', hexToRgba(winHex, popOp));
+    const minOp = Math.min(winOp, widOp, tbOp, popOp);
+    if (minOp < 0.45) {
+      rootStyle.setProperty('--low-op-shadow', prefs.theme === 'light' ? '0 1px 2px rgba(255,255,255,0.75)' : '0 1px 3px rgba(0,0,0,0.85)');
+      const bRgb = prefs.theme === 'light' ? '15,23,42' : '255,255,255';
+      rootStyle.setProperty('--border', `rgba(${bRgb},${Math.max(0.24, bClarity).toFixed(2)})`);
+    } else {
+      rootStyle.removeProperty('--low-op-shadow');
+      if (prefs.borderClarity !== undefined && prefs.borderClarity !== 14) {
+        const bRgb = prefs.theme === 'light' ? '15,23,42' : '255,255,255';
+        rootStyle.setProperty('--border', `rgba(${bRgb},${bClarity.toFixed(2)})`);
+      } else {
+        rootStyle.removeProperty('--border');
+      }
+    }
+    if (prefs.textOverride) {
+      rootStyle.setProperty('--text-primary', prefs.textOverride);
+    } else if (prefs.autoContrast && (prefs.surfaceTint || prefs.widgetTint)) {
+      const h = (prefs.surfaceTint || prefs.widgetTint || '#0f172a').replace('#','');
+      const r = parseInt(h.slice(0,2),16)||0, g = parseInt(h.slice(2,4),16)||0, b = parseInt(h.slice(4,6),16)||0;
+      const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+      rootStyle.setProperty('--text-primary', lum > 0.58 ? '#0f172a' : '#f1f5f9');
+    } else {
+      rootStyle.removeProperty('--text-primary');
+    }
 
     const wp = WALLPAPERS.find(w => w.id === prefs.wallpaper) || WALLPAPERS[0];
     document.getElementById('desktop').style.background = wp.bg;
@@ -2204,24 +2498,113 @@
   };
 
   /* ---------- Desktop & Taskbar ---------- */
+  /* ---------- Icon Studio State & Helpers ---------- */
+  const DEFAULT_ICON_CFG = {
+    global: { size: 50, shape: 'squircle', style: 'glass', showLabels: true, labelColor: '', labelShadow: true },
+    perIcon: {}
+  };
+  let iconCfg = store.get('aura_os_icon_cfg_v1', null);
+  if (!iconCfg || !iconCfg.global) iconCfg = { global: { ...DEFAULT_ICON_CFG.global }, perIcon: {} };
+  else { iconCfg.global = { ...DEFAULT_ICON_CFG.global, ...iconCfg.global }; iconCfg.perIcon = iconCfg.perIcon || {}; }
+
+  const ICON_RAD_MAP = { squircle: '14px', circle: '50%', rounded: '10px', sharp: '3px' };
+  const ICON_RAD_SM_MAP = { squircle: '9px', circle: '50%', rounded: '6px', sharp: '2px' };
+
+  function saveIconCfg() {
+    store.set('aura_os_icon_cfg_v1', iconCfg);
+    applyIconGlobalVars();
+    renderDesktopIcons();
+    renderTaskbar();
+    const smSearch = document.getElementById('start-search');
+    renderStartApps(smSearch ? smSearch.value : '');
+  }
+  function applyIconGlobalVars() {
+    const g = iconCfg.global;
+    const rs = document.documentElement.style;
+    rs.setProperty('--ico-sz', Math.max(44, Math.min(84, Number(g.size || 50))) + 'px');
+    rs.setProperty('--ico-rad', ICON_RAD_MAP[g.shape] || '14px');
+    rs.setProperty('--ico-rad-sm', ICON_RAD_SM_MAP[g.shape] || '9px');
+    rs.setProperty('--ico-lbl-disp', g.showLabels === false ? 'none' : 'block');
+    if (g.labelColor) rs.setProperty('--ico-lbl-color', g.labelColor);
+    else rs.removeProperty('--ico-lbl-color');
+    rs.setProperty('--ico-lbl-shadow', g.labelShadow === false ? 'none' : '0 1px 4px rgba(0,0,0,0.85)');
+  }
+  function getIconRenderProps(app, szPx) {
+    const ov = (iconCfg.perIcon && iconCfg.perIcon[app.id]) || {};
+    const g = iconCfg.global;
+    const bg = ov.bg || app.color;
+    const symCol = ov.glyphColor || '#ffffff';
+    const label = ov.label && ov.label.trim() ? ov.label.trim() : app.name;
+    let stCls = '';
+    let extraStyle = '';
+    if (g.style === 'gloss') stCls = 'ico-st-gloss';
+    else if (g.style === 'flat') stCls = 'ico-st-flat';
+    else if (g.style === 'minimal') { stCls = 'ico-st-minimal'; extraStyle += `border-color:${ov.glyphColor || 'rgba(255,255,255,0.45)'};`; }
+    else if (g.style === 'neon') { stCls = 'ico-st-neon'; extraStyle += `box-shadow:0 0 14px ${ov.glyphColor || prefs.accent || '#6366f1'}, inset 0 0 8px rgba(255,255,255,0.22);`; }
+    let inner = '';
+    if (ov.glyph && ov.glyph.trim()) {
+      inner = `<span style="font-size:${Math.round(szPx * 0.92)}px;line-height:1;color:${symCol};">${escapeHtml(ov.glyph.trim())}</span>`;
+    } else {
+      inner = (ICONS[app.id] || '').replace(/width="22" height="22"/g, `width="${szPx}" height="${szPx}"`);
+      if (ov.glyphColor) inner = `<span style="color:${symCol};display:inline-flex;filter:drop-shadow(0 0 5px ${symCol});">${inner}</span>`;
+    }
+    return { bg: g.style === 'minimal' ? 'transparent' : bg, stCls, extraStyle, inner, label };
+  }
+  applyIconGlobalVars();
+
+  const ctxMenu = document.getElementById('icon-ctx-menu');
+  let ctxTargetApp = null;
+  function showIconCtx(x, y, appId) {
+    if (!ctxMenu) return;
+    ctxTargetApp = appId;
+    ctxMenu.style.left = Math.min(window.innerWidth - 180, Math.max(8, x)) + 'px';
+    ctxMenu.style.top = Math.min(window.innerHeight - 96, Math.max(8, y)) + 'px';
+    ctxMenu.classList.add('open');
+  }
+  function hideIconCtx() { if (ctxMenu) ctxMenu.classList.remove('open'); }
+  document.addEventListener('click', hideIconCtx);
+  document.getElementById('icm-open')?.addEventListener('click', () => {
+    if (ctxTargetApp) wm.open(ctxTargetApp);
+    hideIconCtx();
+  });
+  document.getElementById('icm-custom')?.addEventListener('click', () => {
+    if (ctxTargetApp) {
+      const target = ctxTargetApp;
+      wm.open('settings', { sec: 'icons', focusApp: target, onReuse: w => { if (w.api && w.api.openIconEditor) w.api.openIconEditor(target); } });
+    }
+    hideIconCtx();
+  });
+
   function renderDesktopIcons() {
     const container = document.getElementById('desktop-icons');
-    container.innerHTML = APPS.map(app => `
-      <div class="desktop-icon" role="listitem" tabindex="0" data-app="${app.id}">
-        <div class="icon-glyph" style="background:${app.color}">${ICONS[app.id]}</div>
-        <span class="icon-label">${app.name}</span>
-      </div>
-    `).join('');
+    container.innerHTML = APPS.map(app => {
+      const p = getIconRenderProps(app, 22);
+      return `<div class="desktop-icon" role="listitem" tabindex="0" data-app="${app.id}">
+        <div class="icon-glyph ${p.stCls}" style="background:${p.bg};${p.extraStyle}">${p.inner}</div>
+        <span class="icon-label">${escapeHtml(p.label)}</span>
+      </div>`;
+    }).join('');
 
     container.querySelectorAll('.desktop-icon').forEach(el => {
+      let lpTimer = null;
       el.addEventListener('click', e => {
         e.stopPropagation();
+        hideIconCtx();
         container.querySelectorAll('.desktop-icon').forEach(x => x.classList.remove('selected'));
         el.classList.add('selected');
         if (window.matchMedia('(pointer: coarse)').matches) wm.open(el.dataset.app);
       });
       el.addEventListener('dblclick', () => wm.open(el.dataset.app));
       el.addEventListener('keydown', e => { if (e.key === 'Enter') wm.open(el.dataset.app); });
+      el.addEventListener('contextmenu', e => {
+        e.preventDefault(); e.stopPropagation();
+        showIconCtx(e.clientX, e.clientY, el.dataset.app);
+      });
+      el.addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        lpTimer = setTimeout(() => showIconCtx(t.clientX, t.clientY, el.dataset.app), 550);
+      }, { passive: true });
+      ['touchend','touchmove','touchcancel'].forEach(ev => el.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true }));
     });
   }
   document.getElementById('desktop').addEventListener('click', () => {
@@ -2240,8 +2623,9 @@
       const cls = ['tb-btn'];
       if (win) cls.push('running');
       if (win && win.id === focusedWinId && !win.minimized) cls.push('active');
-      return `<button class="${cls.join(' ')}" data-app="${app.id}" title="${app.name}" aria-label="${app.name}">
-        <span class="tb-app-icon" style="background:${app.color}">${ICONS[app.id].replace(/width="22" height="22"/g,'width="15" height="15"')}</span>
+      const p = getIconRenderProps(app, 15);
+      return `<button class="${cls.join(' ')}" data-app="${app.id}" title="${escapeHtml(p.label)}" aria-label="${escapeHtml(p.label)}">
+        <span class="tb-app-icon ${p.stCls}" style="background:${p.bg};${p.extraStyle}">${p.inner}</span>
       </button>`;
     }).join('');
 
@@ -2291,12 +2675,13 @@
     const grid = document.getElementById('start-apps-grid');
     const filtered = APPS.filter(a => !q || a.name.toLowerCase().includes(q));
     document.getElementById('start-section-label').textContent = q ? 'Matching Apps' : 'Pinned Apps';
-    grid.innerHTML = filtered.length ? filtered.map(app => `
-      <button class="start-app" data-app="${app.id}">
-        <span class="ico" style="background:${app.color}">${ICONS[app.id].replace(/width="22" height="22"/g,'width="18" height="18"')}</span>
-        <span>${app.name}</span>
-      </button>
-    `).join('') : `<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);padding:8px;">No matching apps.</div>`;
+    grid.innerHTML = filtered.length ? filtered.map(app => {
+      const p = getIconRenderProps(app, 18);
+      return `<button class="start-app" data-app="${app.id}">
+        <span class="ico ${p.stCls}" style="background:${p.bg};${p.extraStyle}">${p.inner}</span>
+        <span>${escapeHtml(p.label)}</span>
+      </button>`;
+    }).join('') : `<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);padding:8px;">No matching apps.</div>`;
     grid.querySelectorAll('.start-app').forEach(b => b.addEventListener('click', () => { wm.open(b.dataset.app); closePopovers(); }));
 
     const fileBox = document.getElementById('start-file-results');
@@ -3448,16 +3833,44 @@
   /* 7. SETTINGS */
   /* ---------- Widget Registry & Shared Config ---------- */
   const DEFAULT_WIDGETS = [
-    { id: 'clock', name: 'Live Clock & Date', enabled: true },
-    { id: 'weather', name: 'Live Weather (Open-Meteo)', enabled: true },
-    { id: 'system', name: 'System, Battery & Speed', enabled: true },
-    { id: 'crypto', name: 'Live Crypto Tracker', enabled: true },
-    { id: 'stocks', name: 'Live Stocks Tracker', enabled: true },
-    { id: 'worldclock', name: 'World Clock', enabled: true },
-    { id: 'pomo', name: 'Focus Timer', enabled: true },
-    { id: 'sticky', name: 'Quick Sticky Note', enabled: false },
-    { id: 'quick', name: 'Quick Launch', enabled: true }
+    { id: 'clock', name: 'Live Clock & Date', icon: '🕒', desc: 'Current local time with seconds & date', enabled: true },
+    { id: 'weather', name: 'Live Weather (Open-Meteo)', icon: '⛅', desc: 'Live temperature & editable city lookup', enabled: true },
+    { id: 'system', name: 'System, Battery & Speed', icon: '⚡', desc: 'Battery, simulated CPU/RAM & net speed', enabled: true },
+    { id: 'tradebot_sum', name: 'TradeBot Summary', icon: '📈', desc: 'Paper balance, PnL, positions & bot status', enabled: true },
+    { id: 'kanban_sum', name: 'Kanban / My Tasks', icon: '✅', desc: 'To-Do & Doing counts + quick complete', enabled: true },
+    { id: 'finance_sum', name: 'Profit & Expense', icon: '💰', desc: 'Live income, expense, net & ratio bar', enabled: true },
+    { id: 'posts_sum', name: 'Upcoming Posts', icon: '📅', desc: 'Next 3 Creator Studio scheduled posts', enabled: true },
+    { id: 'notes_sum', name: 'Recent Notes', icon: '📝', desc: 'Latest 3 Notes with 1-click open & new', enabled: true },
+    { id: 'storage_sum', name: 'Storage & Backup Health', icon: '💾', desc: 'Files count, storage meter & JSON backup', enabled: true },
+    { id: 'crypto', name: 'Live Crypto Tracker', icon: '₿', desc: 'CoinGecko live prices & 24h change', enabled: false },
+    { id: 'stocks', name: 'Live Stocks Tracker', icon: '📊', desc: 'Live quotes & Yahoo Finance links', enabled: false },
+    { id: 'worldclock', name: 'World Clock', icon: '🌍', desc: 'Multiple time zones at a glance', enabled: false },
+    { id: 'pomo', name: 'Focus Timer', icon: '⏱️', desc: '25-min Pomodoro start/pause/reset', enabled: false },
+    { id: 'sticky', name: 'Quick Sticky Note', icon: '📌', desc: 'Inline scratchpad saved in localStorage', enabled: false },
+    { id: 'quick', name: 'Quick Launch', icon: '🚀', desc: '1-tap launchers for top AuraOS apps', enabled: true }
   ];
+  const WIDGET_META = Object.fromEntries(DEFAULT_WIDGETS.map(w => [w.id, w]));
+
+  window.__auraExportBackup = function() {
+    const payload = {
+      app: 'AuraOS', version: 2, exportedAt: new Date().toISOString(),
+      prefs, vfs, calcHistory: store.get('aura_os_calc_hist_v1', []),
+      widgets: widgetCfg,
+      tradebot: store.get('aura_os_tradebot_v1', null),
+      tradebotAlerts: store.get('aura_os_tbp_alerts_v1', []),
+      kanban: store.get('aura_os_kanban_v1', []),
+      finance: store.get('aura_os_finance_v1', []),
+      creatorCal: store.get('aura_os_creator_cal_v1', []),
+      sticky: store.get('aura_os_sticky_v1', '')
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `auraos-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+    toast('Full AuraOS backup exported as JSON!', 'success');
+  };
   let widgetCfg = store.get('aura_os_widgets_cfg_v1', null);
   if (!Array.isArray(widgetCfg) || !widgetCfg.length) widgetCfg = structuredClone(DEFAULT_WIDGETS);
   else {
@@ -3483,6 +3896,7 @@
       <div class="set-wrap">
         <aside class="set-nav">
           <button class="fe-side-item" data-sec="appearance">🎨 Appearance</button>
+          <button class="fe-side-item" data-sec="icons">✨ Icons</button>
           <button class="fe-side-item" data-sec="widgets">🧩 Widgets</button>
           <button class="fe-side-item" data-sec="taskbar">🧭 Taskbar</button>
           <button class="fe-side-item" data-sec="system">⚙️ System</button>
@@ -3528,9 +3942,122 @@
                   <input type="range" class="s-wp-blur" min="0" max="20" value="${prefs.wpBlur||0}" style="margin-top:6px;" />
                 </label>
                 <label style="font-size:11.5px;color:var(--text-secondary);">Dim (<span class="s-dim-v">${prefs.wpDim||12}</span>%)
-                  <input type="range" class="s-wp-dim" min="0" max="70" value="${prefs.wpDim||12}" style="margin-top:6px;" />
+                  <input type="range" class="s-wp-dim" min="0" max="80" value="${prefs.wpDim||12}" style="margin-top:6px;" />
                 </label>
               </div>
+            </div>
+
+            <div class="set-group" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">Custom Colors, Darkness & Glass Clarity</div>
+                <button class="btn sm s-reset-colors">Reset Colors</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:6px;">
+                <label style="font-size:11.5px;color:var(--text-secondary);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);padding:5px 8px;border-radius:8px;border:1px solid var(--border);">
+                  <span>Widget Tint</span>
+                  <input type="color" class="s-col-widget" value="${prefs.widgetTint || '#0f172a'}" style="width:28px;height:22px;border:none;background:none;cursor:pointer;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);padding:5px 8px;border-radius:8px;border:1px solid var(--border);">
+                  <span>Window/Bar</span>
+                  <input type="color" class="s-col-surface" value="${prefs.surfaceTint || '#0f172a'}" style="width:28px;height:22px;border:none;background:none;cursor:pointer;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.03);padding:5px 8px;border-radius:8px;border:1px solid var(--border);">
+                  <span>Text Color</span>
+                  <input type="color" class="s-col-text" value="${prefs.textOverride || '#f1f5f9'}" style="width:28px;height:22px;border:none;background:none;cursor:pointer;" />
+                </label>
+              </div>
+              <label style="font-size:11.5px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;">
+                <input type="checkbox" class="s-auto-contrast" ${prefs.autoContrast !== false ? 'checked' : ''} /> Auto-Contrast text when using custom tint colors
+              </label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px;">
+                <label style="font-size:11.5px;color:var(--text-secondary);">Glass Blur (<span class="s-gblur-v">${prefs.glassBlur ?? 20}</span>px)
+                  <input type="range" class="s-glass-blur" min="0" max="32" value="${prefs.glassBlur ?? 20}" style="margin-top:4px;width:100%;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Border Clarity (<span class="s-bcl-v">${prefs.borderClarity ?? 14}</span>%)
+                  <input type="range" class="s-border-cl" min="0" max="60" value="${prefs.borderClarity ?? 14}" style="margin-top:4px;width:100%;" />
+                </label>
+              </div>
+            </div>
+
+            <div class="set-group" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">Per-Element Transparency (0% Clear — 100% Solid)</div>
+                <button class="btn sm s-reset-trans">Reset Transparency</button>
+              </div>
+              <label style="font-size:11.5px;color:var(--text-primary);font-weight:600;margin-top:6px;display:block;">Master Transparency — Everything (<span class="s-mop-v">${prefs.masterOpacity ?? 78}</span>%)
+                <input type="range" class="s-master-op" min="0" max="100" value="${prefs.masterOpacity ?? 78}" style="margin-top:4px;width:100%;" />
+              </label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:6px;">
+                <label style="font-size:11.5px;color:var(--text-secondary);">Windows (<span class="s-winop-v">${prefs.winOpacity ?? 88}</span>%)
+                  <input type="range" class="s-win-op" min="0" max="100" value="${prefs.winOpacity ?? 88}" style="margin-top:4px;width:100%;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Widgets (<span class="s-wop-v">${prefs.widgetOpacity ?? 78}</span>%)
+                  <input type="range" class="s-wid-op" min="0" max="100" value="${prefs.widgetOpacity ?? 78}" style="margin-top:4px;width:100%;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Taskbar / Dock (<span class="s-tbop-v">${prefs.taskbarOpacity ?? 80}</span>%)
+                  <input type="range" class="s-tb-op" min="0" max="100" value="${prefs.taskbarOpacity ?? 80}" style="margin-top:4px;width:100%;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Start & Popups (<span class="s-popop-v">${prefs.popupOpacity ?? 86}</span>%)
+                  <input type="range" class="s-pop-op" min="0" max="100" value="${prefs.popupOpacity ?? 86}" style="margin-top:4px;width:100%;" />
+                </label>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-secondary);margin-top:4px;">Below 45% opacity, subtle text shadow & crisp borders auto-enable for readability.</div>
+            </div>
+
+            <div class="set-group" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">Opening Slide Animation</div>
+                <button class="btn sm primary s-replay-boot">Replay Opening</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <select class="vs-select s-boot-style" style="flex:1;min-width:160px;">
+                  <option value="split" ${(prefs.bootAnim||'split')==='split'?'selected':''}>Split Slide (Curtain)</option>
+                  <option value="slideup" ${prefs.bootAnim==='slideup'?'selected':''}>Slide Up</option>
+                  <option value="fadezoom" ${prefs.bootAnim==='fadezoom'?'selected':''}>Fade & Zoom</option>
+                  <option value="off" ${prefs.bootAnim==='off'?'selected':''}>Off (Instant Open)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-sec" data-sec="icons" style="display:none;">
+            <div class="set-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">Icon Studio — Global Style</div>
+                <button class="btn sm danger s-ico-reset-all">Reset All Icons</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:6px;">
+                <label style="font-size:11.5px;color:var(--text-secondary);">Icon Size (<span class="s-ico-sz-v">${iconCfg.global.size}</span>px)
+                  <input type="range" class="s-ico-size" min="44" max="84" value="${iconCfg.global.size}" style="margin-top:4px;width:100%;" />
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Shape
+                  <select class="vs-select s-ico-shape" style="margin-top:3px;">
+                    <option value="squircle" ${iconCfg.global.shape==='squircle'?'selected':''}>Squircle</option>
+                    <option value="circle" ${iconCfg.global.shape==='circle'?'selected':''}>Circle</option>
+                    <option value="rounded" ${iconCfg.global.shape==='rounded'?'selected':''}>Rounded Square</option>
+                    <option value="sharp" ${iconCfg.global.shape==='sharp'?'selected':''}>Sharp Square</option>
+                  </select>
+                </label>
+                <label style="font-size:11.5px;color:var(--text-secondary);">Style
+                  <select class="vs-select s-ico-style" style="margin-top:3px;">
+                    <option value="glass" ${iconCfg.global.style==='glass'?'selected':''}>Glass Tile</option>
+                    <option value="neon" ${iconCfg.global.style==='neon'?'selected':''}>Neon Glow</option>
+                    <option value="gloss" ${iconCfg.global.style==='gloss'?'selected':''}>3D Gloss</option>
+                    <option value="flat" ${iconCfg.global.style==='flat'?'selected':''}>Flat Solid</option>
+                    <option value="minimal" ${iconCfg.global.style==='minimal'?'selected':''}>Minimal Outline</option>
+                  </select>
+                </label>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--text-secondary);">
+                <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="s-ico-show-lbl" ${iconCfg.global.showLabels!==false?'checked':''} /> Show Labels</label>
+                <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" class="s-ico-lbl-sh" ${iconCfg.global.labelShadow!==false?'checked':''} /> Label Shadow</label>
+                <label style="display:flex;align-items:center;gap:5px;">Text <input type="color" class="s-ico-lbl-col" value="${iconCfg.global.labelColor||'#f1f5f9'}" style="width:24px;height:20px;border:none;background:none;cursor:pointer;" /></label>
+              </div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title">Per-Icon Customizer (Click any app — or Right-Click / Long-Press on Desktop)</div>
+              <div class="s-ico-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;"></div>
+              <div class="s-ico-editor" style="margin-top:10px;"></div>
             </div>
           </div>
 
@@ -3688,6 +4215,161 @@
       body.querySelector('.s-dim-v').textContent = String(prefs.wpDim);
       savePrefs(); applyPrefs();
     });
+    const colWid = body.querySelector('.s-col-widget');
+    const colSurf = body.querySelector('.s-col-surface');
+    const colTxt = body.querySelector('.s-col-text');
+    const autoC = body.querySelector('.s-auto-contrast');
+    if (colWid) colWid.addEventListener('input', e => { prefs.widgetTint = e.target.value; savePrefs(); applyPrefs(); });
+    if (colSurf) colSurf.addEventListener('input', e => { prefs.surfaceTint = e.target.value; savePrefs(); applyPrefs(); });
+    if (colTxt) colTxt.addEventListener('input', e => { prefs.textOverride = e.target.value; prefs.autoContrast = false; if (autoC) autoC.checked = false; savePrefs(); applyPrefs(); });
+    if (autoC) autoC.addEventListener('change', e => { prefs.autoContrast = e.target.checked; if (e.target.checked) prefs.textOverride = ''; savePrefs(); applyPrefs(); });
+    const gBlurEl = body.querySelector('.s-glass-blur');
+    if (gBlurEl) gBlurEl.addEventListener('input', e => { prefs.glassBlur = Number(e.target.value); body.querySelector('.s-gblur-v').textContent = String(prefs.glassBlur); savePrefs(); applyPrefs(); });
+    const bClEl = body.querySelector('.s-border-cl');
+    if (bClEl) bClEl.addEventListener('input', e => { prefs.borderClarity = Number(e.target.value); body.querySelector('.s-bcl-v').textContent = String(prefs.borderClarity); savePrefs(); applyPrefs(); });
+
+    const mOpEl = body.querySelector('.s-master-op');
+    const winOpEl = body.querySelector('.s-win-op');
+    const widOpEl = body.querySelector('.s-wid-op');
+    const tbOpEl = body.querySelector('.s-tb-op');
+    const popOpEl = body.querySelector('.s-pop-op');
+    function syncTransLabels() {
+      if (mOpEl) mOpEl.value = String(prefs.masterOpacity ?? 78);
+      if (winOpEl) winOpEl.value = String(prefs.winOpacity ?? 88);
+      if (widOpEl) widOpEl.value = String(prefs.widgetOpacity ?? 78);
+      if (tbOpEl) tbOpEl.value = String(prefs.taskbarOpacity ?? 80);
+      if (popOpEl) popOpEl.value = String(prefs.popupOpacity ?? 86);
+      body.querySelector('.s-mop-v').textContent = String(prefs.masterOpacity ?? 78);
+      body.querySelector('.s-winop-v').textContent = String(prefs.winOpacity ?? 88);
+      body.querySelector('.s-wop-v').textContent = String(prefs.widgetOpacity ?? 78);
+      body.querySelector('.s-tbop-v').textContent = String(prefs.taskbarOpacity ?? 80);
+      body.querySelector('.s-popop-v').textContent = String(prefs.popupOpacity ?? 86);
+    }
+    if (mOpEl) mOpEl.addEventListener('input', e => {
+      const v = Number(e.target.value);
+      prefs.masterOpacity = v; prefs.winOpacity = v; prefs.widgetOpacity = v; prefs.taskbarOpacity = v; prefs.popupOpacity = v;
+      syncTransLabels(); savePrefs(); applyPrefs();
+    });
+    if (winOpEl) winOpEl.addEventListener('input', e => { prefs.winOpacity = Number(e.target.value); body.querySelector('.s-winop-v').textContent = String(prefs.winOpacity); savePrefs(); applyPrefs(); });
+    if (widOpEl) widOpEl.addEventListener('input', e => { prefs.widgetOpacity = Number(e.target.value); body.querySelector('.s-wop-v').textContent = String(prefs.widgetOpacity); savePrefs(); applyPrefs(); });
+    if (tbOpEl) tbOpEl.addEventListener('input', e => { prefs.taskbarOpacity = Number(e.target.value); body.querySelector('.s-tbop-v').textContent = String(prefs.taskbarOpacity); savePrefs(); applyPrefs(); });
+    if (popOpEl) popOpEl.addEventListener('input', e => { prefs.popupOpacity = Number(e.target.value); body.querySelector('.s-popop-v').textContent = String(prefs.popupOpacity); savePrefs(); applyPrefs(); });
+
+    const rstCol = body.querySelector('.s-reset-colors');
+    if (rstCol) rstCol.addEventListener('click', () => {
+      prefs.widgetTint = ''; prefs.surfaceTint = ''; prefs.textOverride = '';
+      prefs.autoContrast = true; prefs.glassBlur = 20; prefs.borderClarity = 14;
+      if (gBlurEl) gBlurEl.value = '20';
+      if (bClEl) bClEl.value = '14';
+      if (autoC) autoC.checked = true;
+      body.querySelector('.s-gblur-v').textContent = '20';
+      body.querySelector('.s-bcl-v').textContent = '14';
+      savePrefs(); applyPrefs();
+      toast('Colors & glass reset to theme default', 'info');
+    });
+    const rstTrans = body.querySelector('.s-reset-trans');
+    if (rstTrans) rstTrans.addEventListener('click', () => {
+      prefs.masterOpacity = 78; prefs.winOpacity = 88; prefs.widgetOpacity = 78;
+      prefs.taskbarOpacity = 80; prefs.popupOpacity = 86;
+      syncTransLabels(); savePrefs(); applyPrefs();
+      toast('Transparency reset to defaults', 'info');
+    });
+    const bootSel = body.querySelector('.s-boot-style');
+    if (bootSel) bootSel.addEventListener('change', e => { prefs.bootAnim = e.target.value; savePrefs(); toast(`Opening animation: ${e.target.options[e.target.selectedIndex].text}`, 'info'); });
+    const bootRep = body.querySelector('.s-replay-boot');
+    if (bootRep) bootRep.addEventListener('click', () => {
+      if (typeof window.__auraPlayBoot === 'function') window.__auraPlayBoot(true);
+    });
+
+    /* Icon Studio wiring */
+    let selectedIconId = opts.focusApp || APPS[0].id;
+    const icoGrid = body.querySelector('.s-ico-grid');
+    const icoEditor = body.querySelector('.s-ico-editor');
+    const ICO_GRADS = [
+      'linear-gradient(135deg,#6366f1,#06b6d4)',
+      'linear-gradient(135deg,#10b981,#059669)',
+      'linear-gradient(135deg,#f59e0b,#ef4444)',
+      'linear-gradient(135deg,#ec4899,#8b5cf6)',
+      'linear-gradient(135deg,#334155,#0f172a)'
+    ];
+    function renderIconStudio() {
+      if (!icoGrid || !icoEditor) return;
+      icoGrid.innerHTML = APPS.map(app => {
+        const p = getIconRenderProps(app, 18);
+        const sel = app.id === selectedIconId;
+        return `<button class="btn sm s-ico-pick" data-id="${app.id}" style="flex-direction:column;gap:4px;padding:7px 4px;border-color:${sel?'var(--accent)':'var(--border)'};background:${sel?'rgba(99,102,241,0.14)':'transparent'};">
+          <span class="tb-app-icon ${p.stCls}" style="width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:${p.bg};${p.extraStyle}">${p.inner}</span>
+          <span style="font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px;">${escapeHtml(p.label)}</span>
+        </button>`;
+      }).join('');
+      icoGrid.querySelectorAll('.s-ico-pick').forEach(b => b.addEventListener('click', () => {
+        selectedIconId = b.dataset.id; renderIconStudio();
+      }));
+      const app = APPS.find(a => a.id === selectedIconId) || APPS[0];
+      const ov = iconCfg.perIcon[app.id] || {};
+      icoEditor.innerHTML = `<div style="padding:10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:12px;">Editing: ${escapeHtml(app.name)}</strong>
+          <button class="btn sm danger s-ico-reset-one">Reset Icon</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+          <label style="font-size:11px;color:var(--text-secondary);">Custom Label
+            <input type="text" class="vs-input s-ie-lbl" value="${escapeHtml(ov.label||'')}" placeholder="${escapeHtml(app.name)}" style="margin-top:3px;" />
+          </label>
+          <label style="font-size:11px;color:var(--text-secondary);">Custom Emoji / Glyph
+            <input type="text" class="vs-input s-ie-glyph" value="${escapeHtml(ov.glyph||'')}" placeholder="e.g. 🚀 or ★" maxlength="4" style="margin-top:3px;" />
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--text-secondary);">
+          <label style="display:flex;align-items:center;gap:4px;">BG <input type="color" class="s-ie-bg" value="${(ov.bg && ov.bg.startsWith('#'))?ov.bg:'#6366f1'}" style="width:24px;height:20px;border:none;background:none;cursor:pointer;" /></label>
+          <label style="display:flex;align-items:center;gap:4px;">Symbol/Glow <input type="color" class="s-ie-sym" value="${ov.glyphColor||'#ffffff'}" style="width:24px;height:20px;border:none;background:none;cursor:pointer;" /></label>
+          <div style="display:flex;gap:4px;align-items:center;">
+            ${ICO_GRADS.map(g => `<button class="lw-sw-chip s-ie-grad" data-g="${g}" style="background:${g};width:18px;height:18px;" title="Apply gradient"></button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+      const ensure = () => { if (!iconCfg.perIcon[app.id]) iconCfg.perIcon[app.id] = {}; return iconCfg.perIcon[app.id]; };
+      icoEditor.querySelector('.s-ie-lbl').addEventListener('input', e => { ensure().label = e.target.value; saveIconCfg(); });
+      icoEditor.querySelector('.s-ie-glyph').addEventListener('input', e => { ensure().glyph = e.target.value; saveIconCfg(); });
+      icoEditor.querySelector('.s-ie-bg').addEventListener('input', e => { ensure().bg = e.target.value; saveIconCfg(); renderIconStudio(); });
+      icoEditor.querySelector('.s-ie-sym').addEventListener('input', e => { ensure().glyphColor = e.target.value; saveIconCfg(); renderIconStudio(); });
+      icoEditor.querySelectorAll('.s-ie-grad').forEach(b => b.addEventListener('click', () => { ensure().bg = b.dataset.g; saveIconCfg(); renderIconStudio(); }));
+      icoEditor.querySelector('.s-ico-reset-one').addEventListener('click', () => {
+        delete iconCfg.perIcon[app.id]; saveIconCfg(); renderIconStudio(); toast(`Reset ${app.name} icon`, 'info');
+      });
+    }
+    const icoSzEl = body.querySelector('.s-ico-size');
+    if (icoSzEl) icoSzEl.addEventListener('input', e => { iconCfg.global.size = Number(e.target.value); body.querySelector('.s-ico-sz-v').textContent = String(iconCfg.global.size); saveIconCfg(); });
+    const icoShEl = body.querySelector('.s-ico-shape');
+    if (icoShEl) icoShEl.addEventListener('change', e => { iconCfg.global.shape = e.target.value; saveIconCfg(); });
+    const icoStEl = body.querySelector('.s-ico-style');
+    if (icoStEl) icoStEl.addEventListener('change', e => { iconCfg.global.style = e.target.value; saveIconCfg(); renderIconStudio(); });
+    const icoShowLbl = body.querySelector('.s-ico-show-lbl');
+    if (icoShowLbl) icoShowLbl.addEventListener('change', e => { iconCfg.global.showLabels = e.target.checked; saveIconCfg(); });
+    const icoLblSh = body.querySelector('.s-ico-lbl-sh');
+    if (icoLblSh) icoLblSh.addEventListener('change', e => { iconCfg.global.labelShadow = e.target.checked; saveIconCfg(); });
+    const icoLblCol = body.querySelector('.s-ico-lbl-col');
+    if (icoLblCol) icoLblCol.addEventListener('input', e => { iconCfg.global.labelColor = e.target.value; saveIconCfg(); });
+    const icoRstAll = body.querySelector('.s-ico-reset-all');
+    if (icoRstAll) icoRstAll.addEventListener('click', () => {
+      iconCfg = { global: { ...DEFAULT_ICON_CFG.global }, perIcon: {} };
+      if (icoSzEl) icoSzEl.value = '50';
+      body.querySelector('.s-ico-sz-v').textContent = '50';
+      if (icoShEl) icoShEl.value = 'squircle';
+      if (icoStEl) icoStEl.value = 'glass';
+      if (icoShowLbl) icoShowLbl.checked = true;
+      if (icoLblSh) icoLblSh.checked = true;
+      saveIconCfg(); renderIconStudio();
+      toast('All icons reset to default', 'info');
+    });
+    renderIconStudio();
+    if (winObj.api) {
+      winObj.api.openIconEditor = (appId) => {
+        selectedIconId = appId;
+        if (typeof winObj.api.setSec === 'function') winObj.api.setSec('icons');
+        renderIconStudio();
+      };
+    }
     body.querySelector('.s-wp-url-apply').addEventListener('click', () => {
       const url = body.querySelector('.s-wp-url').value.trim();
       if (!url) { wpErr.style.display = 'block'; wpErr.textContent = 'Please paste a valid image URL.'; return; }
@@ -3749,18 +4431,7 @@
     body.querySelectorAll('.s-pos').forEach(b => b.addEventListener('click', () => { prefs.taskbarPos = b.dataset.pos; savePrefs(); applyPrefs(); sync(); }));
     body.querySelectorAll('.s-sz').forEach(b => b.addEventListener('click', () => { prefs.taskbarSize = b.dataset.sz; savePrefs(); applyPrefs(); sync(); }));
     body.querySelector('.s-export-backup').addEventListener('click', () => {
-      const payload = {
-        app: 'AuraOS', version: 1, exportedAt: new Date().toISOString(),
-        prefs, vfs, calcHistory: store.get('aura_os_calc_hist_v1', []),
-        widgets: widgetCfg
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `auraos-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast('Backup exported as JSON', 'success');
+      if (typeof window.__auraExportBackup === 'function') window.__auraExportBackup();
     });
     const importInput = body.querySelector('.s-import-file');
     body.querySelector('.s-import-backup').addEventListener('click', () => importInput.click());
@@ -3826,7 +4497,12 @@
       vivid: { label: 'Vivid', brightness: 105, contrast: 115, saturation: 138, exposure: 4, blur: 0, vignette: 10 },
       sunset: { label: 'Warm Sunset', brightness: 104, contrast: 108, saturation: 122, exposure: 5, blur: 0, vignette: 20 },
       cool: { label: 'Cool Night', brightness: 92, contrast: 118, saturation: 82, exposure: -6, blur: 0, vignette: 30 },
-      bw: { label: 'B&W', brightness: 102, contrast: 128, saturation: 0, exposure: 0, blur: 0, vignette: 28 }
+      bw: { label: 'B&W', brightness: 102, contrast: 128, saturation: 0, exposure: 0, blur: 0, vignette: 28 },
+      tealorange: { label: 'Teal & Orange', brightness: 100, contrast: 124, saturation: 128, exposure: 2, blur: 0, vignette: 22, temp: 18, fade: 4, grain: 8 },
+      golden: { label: 'Golden Hour', brightness: 106, contrast: 112, saturation: 132, exposure: 6, blur: 0, vignette: 18, temp: 32, fade: 6, grain: 6 },
+      cyberpunk: { label: 'Cyberpunk', brightness: 96, contrast: 132, saturation: 148, exposure: -2, blur: 0, vignette: 32, temp: -28, fade: 0, grain: 10 },
+      moody: { label: 'Moody Dark', brightness: 86, contrast: 128, saturation: 76, exposure: -8, blur: 0, vignette: 48, temp: -10, fade: 14, grain: 14 },
+      vintage: { label: 'Vintage Film', brightness: 102, contrast: 96, saturation: 80, exposure: 4, blur: 0, vignette: 36, temp: 24, fade: 22, grain: 26 }
     };
     const HOOK_TEMPLATES = [
       { id: 'bold', name: 'Bold Hook', title: 'WAIT FOR THE END!', color: '#fde047', size: 54, bgPill: true, outline: true, y: 18 },
@@ -3863,6 +4539,25 @@
       captions: [],     // { id, start, end, text }
       burnCaptions: true,
       aiCandidates: [],
+      transition: 'crossfade', // 'cut' | 'crossfade' | 'flash' | 'dip' | 'slide'
+      flipH: false,
+      flipV: false,
+      rotate: 0,               // 0 | 90 | 180 | 270
+      temp: 0,                 // -50..50
+      fade: 0,                 // 0..50
+      grain: 0,                // 0..50
+      voiceEq: 'normal',       // 'normal' | 'podcast' | 'bass' | 'bright'
+      volBoost: 100,           // 0..200%
+      fadeInSec: 1.0,
+      fadeOutSec: 1.5,
+      thumbCandidates: [],     // { t, score, dataUrl }
+      thumbSelected: null,
+      thumbRatio: '16:9',      // '16:9' | '9:16'
+      thumbTemplate: 'bold',   // 'bold' | 'neon' | 'minimal' | 'split'
+      thumbBadge: '4K',
+      thumbTitle: 'WAIT FOR THIS!',
+      reelLen: 30,
+      reelPreset: 'viral',
       exportRes: '1080',    // '720' | '1080' | '1440' | '2160'
       exportFps: 30,        // 24 | 30 | 60
       exportQuality: 'high',// 'standard' | 'high' | 'ultra'
@@ -3930,6 +4625,10 @@
             <span class="vs-badge" title="All video processing happens locally in your browser">On-Device Smart AI</span>
           </div>
           <div class="vs-topbar-group">
+            <button class="btn sm vs-undo-btn" title="Undo">↩</button>
+            <button class="btn sm vs-redo-btn" title="Redo">↪</button>
+            <button class="btn sm vs-save-proj" title="Save Edit Project">Save</button>
+            <button class="btn sm vs-load-proj" title="Load Saved Project">Load</button>
             <button class="btn sm vs-snap-btn" title="Download current frame as PNG">Frame PNG</button>
             <button class="btn sm vs-srt-dl-btn" title="Export captions as SRT">SRT</button>
             <button class="btn sm primary vs-export-btn">Export .webm</button>
@@ -3991,7 +4690,9 @@
               <button class="vs-tab" data-t="text">Text</button>
               <button class="vs-tab" data-t="caps">Caps</button>
               <button class="vs-tab" data-t="fx">FX & PiP</button>
-              <button class="vs-tab" data-t="ai">AI</button>
+              <button class="vs-tab" data-t="reel">Reel AI</button>
+              <button class="vs-tab" data-t="thumb">Thumb AI</button>
+              <button class="vs-tab" data-t="ai">Smart AI</button>
               <button class="vs-tab" data-t="export">Export</button>
             </div>
             <div class="vs-panel"></div>
@@ -4055,8 +4756,15 @@
       const b = Math.max(10, f.brightness + f.exposure);
       let str = `brightness(${b}%) contrast(${f.contrast}%) saturate(${f.saturation}%)`;
       if (f.blur > 0) str += ` blur(${f.blur}px)`;
+      const temp = Number(state.temp || f.temp || 0);
+      const fade = Number(state.fade || f.fade || 0);
+      if (temp > 0) str += ` sepia(${Math.min(60, Math.round(temp * 0.7))}%)`;
+      else if (temp < 0) str += ` hue-rotate(${Math.max(-35, Math.round(temp * 0.6))}deg)`;
+      if (fade > 0) str += ` contrast(${Math.max(60, 100 - Math.round(fade * 0.45))}%) brightness(${100 + Math.round(fade * 0.25)}%)`;
       if (state.activeLut === 'sunset') str += ' sepia(22%)';
       if (state.activeLut === 'cool') str += ' hue-rotate(12deg)';
+      if (state.activeLut === 'cyberpunk') str += ' hue-rotate(-14deg)';
+      if (state.activeLut === 'vintage') str += ' sepia(28%)';
       return str;
     }
 
@@ -4101,6 +4809,14 @@
       ctx.fillRect(0, 0, cw, ch);
 
       const filterStr = buildFilterString();
+      const hasTx = state.flipH || state.flipV || (state.rotate && state.rotate !== 0);
+      if (hasTx) {
+        ctx.save();
+        ctx.translate(cw / 2, ch / 2);
+        if (state.rotate) ctx.rotate((state.rotate * Math.PI) / 180);
+        ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+        ctx.translate(-cw / 2, -ch / 2);
+      }
       if (state.hasVideo && videoEl.readyState >= 2) {
         if (state.fillMode === 'blur') {
           ctx.save();
@@ -4122,6 +4838,45 @@
         g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#0e7490');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, cw, ch);
+      }
+
+      if (hasTx) ctx.restore();
+
+      // Clip Transition FX near segment boundaries
+      if (state.hasVideo && state.transition !== 'cut' && state.segments.length > 1) {
+        const curT = videoEl.currentTime;
+        const nearCut = state.segments.some((s, i) => i > 0 && s.enabled && Math.abs(curT - s.start) < 0.28);
+        if (nearCut) {
+          const seg = state.segments.find((s, i) => i > 0 && s.enabled && Math.abs(curT - s.start) < 0.28);
+          const dist = seg ? Math.abs(curT - seg.start) / 0.28 : 1;
+          const strength = Math.max(0, 1 - dist);
+          if (state.transition === 'flash') {
+            ctx.fillStyle = `rgba(255,255,255,${(strength * 0.88).toFixed(2)})`;
+            ctx.fillRect(0, 0, cw, ch);
+          } else if (state.transition === 'dip' || state.transition === 'crossfade') {
+            ctx.fillStyle = `rgba(0,0,0,${(strength * (state.transition === 'dip' ? 0.92 : 0.45)).toFixed(2)})`;
+            ctx.fillRect(0, 0, cw, ch);
+          } else if (state.transition === 'slide') {
+            ctx.fillStyle = `rgba(15,23,42,${(strength * 0.72).toFixed(2)})`;
+            ctx.fillRect(0, 0, cw * strength, ch);
+          }
+        }
+      }
+
+      // Film Grain FX
+      const grainAmt = Number(state.grain || state.filters.grain || 0);
+      if (grainAmt > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.28, grainAmt / 160);
+        const step = Math.max(12, Math.round(cw / 60));
+        for (let gx = 0; gx < cw; gx += step * 2) {
+          for (let gy = 0; gy < ch; gy += step * 2) {
+            const v = ((gx * 37 + gy * 17 + Math.floor((state.hasVideo ? videoEl.currentTime : 0) * 24) * 53) & 255);
+            ctx.fillStyle = v > 128 ? '#fff' : '#000';
+            ctx.fillRect(gx, gy, 3, 3);
+          }
+        }
+        ctx.restore();
       }
 
       // Vignette
@@ -4822,6 +5577,193 @@
       playBtn.textContent = 'Pause';
     }
 
+    const undoStack = [], redoStack = [];
+    function snapProjState() {
+      return JSON.stringify({
+        ratio: state.ratio, fillMode: state.fillMode, transition: state.transition,
+        flipH: state.flipH, flipV: state.flipV, rotate: state.rotate,
+        temp: state.temp, fade: state.fade, grain: state.grain,
+        activeLut: state.activeLut, filters: state.filters,
+        overlays: state.overlays, captions: state.captions,
+        segments: state.segments, captionStyle: state.captionStyle,
+        zoomPreset: state.zoomPreset, speedPreset: state.speedPreset,
+        voiceEq: state.voiceEq, volBoost: state.volBoost,
+        fadeInSec: state.fadeInSec, fadeOutSec: state.fadeOutSec
+      });
+    }
+    function applyProjSnapshot(jsonStr) {
+      try {
+        const d = JSON.parse(jsonStr);
+        Object.assign(state, d);
+        if (d.filters) state.filters = { ...state.filters, ...d.filters };
+        applyCanvasSize(); renderSegs(); renderInspector();
+      } catch {}
+    }
+    function pushUndo() {
+      const s = snapProjState();
+      if (undoStack[undoStack.length - 1] !== s) {
+        undoStack.push(s);
+        if (undoStack.length > 25) undoStack.shift();
+        redoStack.length = 0;
+      }
+    }
+
+    function scoreCanvasSharpness(c) {
+      const w = c.width, h = c.height;
+      const g = c.getContext('2d');
+      const data = g.getImageData(0, 0, w, h).data;
+      let sum = 0, sumSq = 0, edgeSum = 0, n = 0;
+      for (let y = 1; y < h - 1; y += 2) {
+        for (let x = 1; x < w - 1; x += 2) {
+          const i = (y * w + x) * 4;
+          const lum = 0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2];
+          const iR = (y * w + (x + 1)) * 4;
+          const lumR = 0.299 * data[iR] + 0.587 * data[iR+1] + 0.114 * data[iR+2];
+          sum += lum; sumSq += lum * lum;
+          edgeSum += Math.abs(lum - lumR);
+          n++;
+        }
+      }
+      const mean = sum / Math.max(1, n);
+      const contrast = Math.sqrt(Math.max(0, sumSq / Math.max(1, n) - mean * mean));
+      const edge = edgeSum / Math.max(1, n);
+      const brightScore = Math.max(0, 100 - Math.abs(mean - 130) * 0.9);
+      return Math.round(brightScore * 0.35 + contrast * 0.75 + edge * 2.1);
+    }
+
+    async function scanSharpThumbnailFrames() {
+      if (!state.hasVideo || !state.duration) { toast('Import a video first', 'warn'); return; }
+      toast('Scanning video frames for sharpest thumbnails...', 'info');
+      const prevT = videoEl.currentTime;
+      const wasPlaying = state.playing;
+      if (wasPlaying) { videoEl.pause(); state.playing = false; }
+      const samples = 10;
+      const tmp = document.createElement('canvas');
+      tmp.width = 160; tmp.height = 90;
+      const tctx = tmp.getContext('2d');
+      const cands = [];
+      for (let i = 0; i < samples; i++) {
+        const t = Math.min(state.duration - 0.1, (state.duration / (samples + 1)) * (i + 1));
+        await new Promise(res => {
+          const onSeek = () => { videoEl.removeEventListener('seeked', onSeek); res(); };
+          videoEl.addEventListener('seeked', onSeek);
+          videoEl.currentTime = t;
+          setTimeout(onSeek, 350);
+        });
+        try {
+          tctx.drawImage(videoEl, 0, 0, tmp.width, tmp.height);
+          const score = scoreCanvasSharpness(tmp);
+          cands.push({ t, score, dataUrl: tmp.toDataURL('image/jpeg', 0.78) });
+        } catch {}
+      }
+      cands.sort((a, b) => b.score - a.score);
+      state.thumbCandidates = cands.slice(0, 6);
+      state.thumbSelected = state.thumbCandidates[0] || null;
+      videoEl.currentTime = prevT;
+      renderInspector();
+      toast(`Found ${state.thumbCandidates.length} sharpest frames!`, 'success');
+    }
+
+    function drawStyledThumbnail(targetCanvas) {
+      const [tw, th] = state.thumbRatio === '9:16' ? [1080, 1920] : [1280, 720];
+      targetCanvas.width = tw; targetCanvas.height = th;
+      const tc = targetCanvas.getContext('2d');
+      tc.fillStyle = '#0f172a'; tc.fillRect(0, 0, tw, th);
+      const drawBg = (img) => {
+        tc.save();
+        tc.filter = state.thumbTemplate === 'minimal' ? 'contrast(112%) saturate(112%)' : 'contrast(124%) saturate(134%) brightness(96%)';
+        const mw = img.videoWidth || img.naturalWidth || tw;
+        const mh = img.videoHeight || img.naturalHeight || th;
+        const sc = Math.max(tw / mw, th / mh);
+        tc.drawImage(img, (tw - mw * sc) / 2, (th - mh * sc) / 2, mw * sc, mh * sc);
+        tc.restore();
+      };
+      if (state.hasVideo && videoEl.readyState >= 2) drawBg(videoEl);
+      else {
+        const g = tc.createLinearGradient(0, 0, tw, th);
+        g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#0891b2');
+        tc.fillStyle = g; tc.fillRect(0, 0, tw, th);
+      }
+      // Template overlay
+      if (state.thumbTemplate === 'split') {
+        tc.fillStyle = 'rgba(15,23,42,0.82)';
+        tc.fillRect(0, th * 0.56, tw, th * 0.44);
+      } else {
+        const vig = tc.createRadialGradient(tw/2, th/2, Math.min(tw,th)*0.22, tw/2, th/2, Math.max(tw,th)*0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+        tc.fillStyle = vig; tc.fillRect(0, 0, tw, th);
+      }
+      // Badge pill
+      if (state.thumbBadge && state.thumbBadge.trim()) {
+        tc.save();
+        const bText = state.thumbBadge.trim().toUpperCase();
+        const bSize = Math.round(tw * 0.038);
+        tc.font = `900 ${bSize}px "Inter", sans-serif`;
+        const bw = tc.measureText(bText).width + 44;
+        const bh = bSize * 1.55;
+        tc.fillStyle = state.thumbTemplate === 'neon' ? '#06b6d4' : '#ef4444';
+        tc.beginPath();
+        if (tc.roundRect) tc.roundRect(54, 54, bw, bh, 999); else tc.rect(54, 54, bw, bh);
+        tc.fill();
+        tc.fillStyle = '#ffffff'; tc.textAlign = 'left'; tc.textBaseline = 'middle';
+        tc.fillText(bText, 76, 54 + bh / 2);
+        tc.restore();
+      }
+      // Headline
+      const hText = (state.thumbTitle || '').trim();
+      if (hText) {
+        tc.save();
+        const fSz = Math.round(state.thumbRatio === '9:16' ? tw * 0.115 : tw * 0.088);
+        tc.font = `900 ${fSz}px "Inter", Impact, sans-serif`;
+        tc.textAlign = 'center'; tc.textBaseline = 'middle';
+        const hy = state.thumbTemplate === 'split' ? th * 0.78 : th * 0.76;
+        if (state.thumbTemplate === 'neon') { tc.shadowColor = '#38bdf8'; tc.shadowBlur = 32; }
+        tc.lineWidth = Math.round(fSz * 0.14);
+        tc.strokeStyle = 'rgba(0,0,0,0.92)';
+        tc.strokeText(hText, tw / 2, hy, tw - 96);
+        tc.fillStyle = state.thumbTemplate === 'bold' ? '#fde047' : '#ffffff';
+        tc.fillText(hText, tw / 2, hy, tw - 96);
+        tc.restore();
+      }
+    }
+
+    function autoBuildReel() {
+      if (!state.hasVideo || !state.duration) { toast('Import a video first to Auto-Build Reel', 'warn'); return; }
+      pushUndo();
+      const target = Math.min(state.duration, Number(state.reelLen || 30));
+      const clipLen = state.reelPreset === 'viral' ? 2.8 : (state.reelPreset === 'clean' ? 5.0 : 3.4);
+      const count = Math.max(2, Math.min(10, Math.round(target / clipLen)));
+      const segs = [];
+      const stride = state.duration / count;
+      for (let i = 0; i < count; i++) {
+        const start = Number((i * stride).toFixed(2));
+        const end = Number(Math.min(state.duration, start + Math.min(stride - 0.05, clipLen)).toFixed(2));
+        if (end > start + 0.3) segs.push({ id: Date.now() + i, start, end, enabled: true });
+      }
+      state.segments = segs;
+      state.ratio = '9:16';
+      state.fillMode = 'crop';
+      state.zoomPreset = 'punch';
+      state.transition = state.reelPreset === 'viral' ? 'flash' : 'crossfade';
+      state.captionStyle = 'karaoke';
+      state.burnCaptions = true;
+      state.activeLut = 'vivid';
+      state.filters = { ...LUTS.vivid };
+      if (!state.captions.length) {
+        state.captions = segs.slice(0, 3).map((s, idx) => ({
+          id: Date.now() + 200 + idx, start: s.start, end: s.end,
+          text: idx === 0 ? 'STOP SCROLLING — WATCH THIS' : (idx === 1 ? 'HERE IS THE KEY PART' : 'FOLLOW FOR MORE TIPS')
+        }));
+      }
+      state.overlays = [{
+        id: Date.now() + 999, kind: 'text', text: state.reelPreset === 'viral' ? 'WAIT FOR THE END!' : 'PRO TIP',
+        x: 50, y: 17, size: 52, color: '#fde047', font: 'display', bgPill: true, outline: true, start: 0, end: Math.min(4, state.duration)
+      }];
+      applyCanvasSize(); renderSegs(); renderInspector();
+      toast(`Auto-Built ${target}s 9:16 Reel (${segs.length} cuts, Punch-In & Karaoke)!`, 'success');
+    }
+
     function renderInspector() {
       body.querySelectorAll('.vs-tab').forEach(b => b.classList.toggle('active', b.dataset.t === activeTab));
 
@@ -4847,6 +5789,44 @@
             <label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;">
               <input type="checkbox" class="vs-mfade" ${state.musicFade?'checked':''} /> Fade-in / Fade-out music
             </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+              <label style="font-size:10.5px;color:var(--text-secondary);">Fade In (${state.fadeInSec}s)<input type="range" class="vs-fi-s" min="0" max="5" step="0.5" value="${state.fadeInSec}" /></label>
+              <label style="font-size:10.5px;color:var(--text-secondary);">Fade Out (${state.fadeOutSec}s)<input type="range" class="vs-fo-s" min="0" max="5" step="0.5" value="${state.fadeOutSec}" /></label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+              <label style="font-size:10.5px;color:var(--text-secondary);">Voice EQ
+                <select class="vs-select vs-eq-sel" style="margin-top:2px;">
+                  <option value="normal" ${state.voiceEq==='normal'?'selected':''}>Normal</option>
+                  <option value="podcast" ${state.voiceEq==='podcast'?'selected':''}>Podcast Crisp</option>
+                  <option value="bass" ${state.voiceEq==='bass'?'selected':''}>Deep Bass</option>
+                  <option value="bright" ${state.voiceEq==='bright'?'selected':''}>Studio Bright</option>
+                </select>
+              </label>
+              <label style="font-size:10.5px;color:var(--text-secondary);">Vol Boost (${state.volBoost}%)
+                <input type="range" class="vs-vol-boost" min="0" max="200" step="10" value="${state.volBoost}" style="margin-top:6px;" />
+              </label>
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Clip Transitions & Transform</div>
+            <select class="vs-select vs-trans-sel">
+              <option value="cut" ${state.transition==='cut'?'selected':''}>Cut (Instant)</option>
+              <option value="crossfade" ${state.transition==='crossfade'?'selected':''}>Crossfade</option>
+              <option value="flash" ${state.transition==='flash'?'selected':''}>Flash White</option>
+              <option value="dip" ${state.transition==='dip'?'selected':''}>Dip Black</option>
+              <option value="slide" ${state.transition==='slide'?'selected':''}>Slide Wipe</option>
+            </select>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px;">
+              <button class="btn sm vs-fliph ${state.flipH?'active':''}">Flip H</button>
+              <button class="btn sm vs-flipv ${state.flipV?'active':''}">Flip V</button>
+              <button class="btn sm vs-rot90">Rotate ${state.rotate}°</button>
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Animated CTA Stickers</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:5px;">
+              ${['SUBSCRIBE','FOLLOW','LIKE','SHARE'].map(lbl => `<button class="btn sm vs-cta-add" data-lbl="${lbl}">+ ${lbl}</button>`).join('')}
+            </div>
           </div>
           <div class="vs-card">
             <div class="vs-card-title">Clip Export Info</div>
@@ -4864,6 +5844,20 @@
           renderInspector();
         });
         panelEl.querySelector('.vs-mfade').addEventListener('change', e => { state.musicFade = e.target.checked; });
+        panelEl.querySelector('.vs-fi-s').addEventListener('input', e => { state.fadeInSec = Number(e.target.value); });
+        panelEl.querySelector('.vs-fo-s').addEventListener('input', e => { state.fadeOutSec = Number(e.target.value); });
+        panelEl.querySelector('.vs-eq-sel').addEventListener('change', e => { state.voiceEq = e.target.value; toast(`Voice EQ: ${e.target.value}`, 'info'); });
+        panelEl.querySelector('.vs-vol-boost').addEventListener('input', e => { state.volBoost = Number(e.target.value); if (state.videoGain) state.videoGain.gain.value = state.volBoost / 100; });
+        panelEl.querySelector('.vs-trans-sel').addEventListener('change', e => { pushUndo(); state.transition = e.target.value; });
+        panelEl.querySelector('.vs-fliph').addEventListener('click', () => { pushUndo(); state.flipH = !state.flipH; renderFrame(); renderInspector(); });
+        panelEl.querySelector('.vs-flipv').addEventListener('click', () => { pushUndo(); state.flipV = !state.flipV; renderFrame(); renderInspector(); });
+        panelEl.querySelector('.vs-rot90').addEventListener('click', () => { pushUndo(); state.rotate = (state.rotate + 90) % 360; renderFrame(); renderInspector(); });
+        panelEl.querySelectorAll('.vs-cta-add').forEach(b => b.addEventListener('click', () => {
+          pushUndo();
+          const colMap = { SUBSCRIBE: '#ef4444', FOLLOW: '#38bdf8', LIKE: '#10b981', SHARE: '#f59e0b' };
+          state.overlays.push({ id: Date.now(), kind: 'text', text: b.dataset.lbl, x: 50, y: 72, size: 44, color: colMap[b.dataset.lbl] || '#ffffff', font: 'display', bgPill: true, outline: true, start: 0, end: Math.max(5, state.duration || 10) });
+          renderFrame(); toast(`Added ${b.dataset.lbl} CTA sticker!`, 'success');
+        }));
       }
       else if (activeTab === 'color') {
         panelEl.innerHTML = `
@@ -5318,6 +6312,95 @@
         }));
       }
 
+      else if (activeTab === 'reel') {
+        panelEl.innerHTML = `
+          <div class="vs-card">
+            <div class="vs-card-title">1-Click AI Auto-Cut Reel Builder</div>
+            <div style="font-size:11px;color:var(--text-secondary);line-height:1.4;">
+              Runs locally on-device: cuts timeline segments, switches to <strong>9:16</strong>, enables Dynamic Punch-In, Vivid color, Karaoke captions & Hook Title.
+            </div>
+            <div class="vs-slider-row">
+              <div class="vs-slider-head"><span>Target Length</span><span>${state.reelLen}s</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+                ${[15,30,60].map(sec => `<button class="btn sm vs-rl-len ${state.reelLen===sec?'active':''}" data-s="${sec}">${sec}s</button>`).join('')}
+              </div>
+            </div>
+            <label style="font-size:11px;color:var(--text-secondary);">Style Preset
+              <select class="vs-select vs-rl-pre" style="margin-top:3px;">
+                <option value="viral" ${state.reelPreset==='viral'?'selected':''}>Viral Fast Cut (2.8s + Flash)</option>
+                <option value="clean" ${state.reelPreset==='clean'?'selected':''}>Talking-Head Clean (5s + Crossfade)</option>
+                <option value="energy" ${state.reelPreset==='energy'?'selected':''}>High-Energy Highlights (3.4s)</option>
+              </select>
+            </label>
+            <button class="btn primary vs-auto-reel-btn" style="width:100%;padding:9px;font-weight:700;margin-top:4px;">⚡ Auto-Build Reel</button>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Quick Color & Film FX</div>
+            <div class="vs-slider-row"><div class="vs-slider-head"><span>Temperature</span><span>${state.temp}</span></div><input type="range" class="vs-fx-temp" min="-50" max="50" value="${state.temp}" /></div>
+            <div class="vs-slider-row"><div class="vs-slider-head"><span>Fade</span><span>${state.fade}</span></div><input type="range" class="vs-fx-fade" min="0" max="50" value="${state.fade}" /></div>
+            <div class="vs-slider-row"><div class="vs-slider-head"><span>Film Grain</span><span>${state.grain}</span></div><input type="range" class="vs-fx-grain" min="0" max="50" value="${state.grain}" /></div>
+          </div>
+        `;
+        panelEl.querySelectorAll('.vs-rl-len').forEach(b => b.addEventListener('click', () => { state.reelLen = Number(b.dataset.s); renderInspector(); }));
+        panelEl.querySelector('.vs-rl-pre').addEventListener('change', e => { state.reelPreset = e.target.value; });
+        panelEl.querySelector('.vs-auto-reel-btn').addEventListener('click', autoBuildReel);
+        panelEl.querySelector('.vs-fx-temp').addEventListener('input', e => { state.temp = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-fx-fade').addEventListener('input', e => { state.fade = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-fx-grain').addEventListener('input', e => { state.grain = Number(e.target.value); renderFrame(); });
+      }
+      else if (activeTab === 'thumb') {
+        panelEl.innerHTML = `
+          <div class="vs-card">
+            <div class="vs-card-title">Smart Frame Picker (On-Device)</div>
+            <button class="btn sm primary vs-scan-frames" style="width:100%;">Scan Top Sharpest Frames</button>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px;">
+              ${state.thumbCandidates.map((c, idx) => `<button class="vs-th-cand" data-idx="${idx}" style="padding:0;border:2px solid ${state.thumbSelected && state.thumbSelected.t===c.t?'var(--accent)':'transparent'};border-radius:6px;overflow:hidden;cursor:pointer;position:relative;background:#000;">
+                <img src="${c.dataUrl}" style="width:100%;display:block;" alt="Frame" />
+                <span style="position:absolute;bottom:2px;right:2px;background:rgba(0,0,0,0.75);color:#fff;font-size:8.5px;padding:1px 3px;border-radius:3px;">${c.t.toFixed(1)}s</span>
+              </button>`).join('') || `<div style="grid-column:1/-1;font-size:10.5px;color:var(--text-secondary);">Import a video and tap Scan to find the sharpest frames.</div>`}
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Auto-Style Thumbnail Canvas</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <button class="btn sm vs-th-r ${state.thumbRatio==='16:9'?'active':''}" data-r="16:9">16:9 (1280×720)</button>
+              <button class="btn sm vs-th-r ${state.thumbRatio==='9:16'?'active':''}" data-r="9:16">9:16 (1080×1920)</button>
+            </div>
+            <select class="vs-select vs-th-tpl" style="margin-top:5px;">
+              <option value="bold" ${state.thumbTemplate==='bold'?'selected':''}>Bold Impact</option>
+              <option value="neon" ${state.thumbTemplate==='neon'?'selected':''}>Neon Glow</option>
+              <option value="minimal" ${state.thumbTemplate==='minimal'?'selected':''}>Clean Minimal</option>
+              <option value="split" ${state.thumbTemplate==='split'?'selected':''}>Split Hook</option>
+            </select>
+            <div style="display:flex;gap:5px;margin-top:5px;">
+              <input type="text" class="vs-input vs-th-badge" value="${escapeHtml(state.thumbBadge)}" placeholder="Badge (TOP/NEW/4K)" style="width:78px;" />
+              <input type="text" class="vs-input vs-th-title" value="${escapeHtml(state.thumbTitle)}" placeholder="Headline text..." style="flex:1;" />
+            </div>
+            <canvas class="vs-thumb-preview" width="320" height="180" style="width:100%;border-radius:8px;border:1px solid var(--border);margin-top:6px;display:block;"></canvas>
+            <button class="btn primary vs-th-dl" style="width:100%;margin-top:6px;">Download Thumbnail PNG</button>
+          </div>
+        `;
+        const tPrev = panelEl.querySelector('.vs-thumb-preview');
+        if (tPrev) drawStyledThumbnail(tPrev);
+        panelEl.querySelector('.vs-scan-frames').addEventListener('click', scanSharpThumbnailFrames);
+        panelEl.querySelectorAll('.vs-th-cand').forEach(b => b.addEventListener('click', () => {
+          const c = state.thumbCandidates[Number(b.dataset.idx)];
+          if (c) { state.thumbSelected = c; videoEl.currentTime = c.t; setTimeout(() => { if (tPrev) drawStyledThumbnail(tPrev); }, 180); renderInspector(); }
+        }));
+        panelEl.querySelectorAll('.vs-th-r').forEach(b => b.addEventListener('click', () => { state.thumbRatio = b.dataset.r; renderInspector(); }));
+        panelEl.querySelector('.vs-th-tpl').addEventListener('change', e => { state.thumbTemplate = e.target.value; if (tPrev) drawStyledThumbnail(tPrev); });
+        panelEl.querySelector('.vs-th-badge').addEventListener('input', e => { state.thumbBadge = e.target.value; if (tPrev) drawStyledThumbnail(tPrev); });
+        panelEl.querySelector('.vs-th-title').addEventListener('input', e => { state.thumbTitle = e.target.value; if (tPrev) drawStyledThumbnail(tPrev); });
+        panelEl.querySelector('.vs-th-dl').addEventListener('click', () => {
+          const out = document.createElement('canvas');
+          drawStyledThumbnail(out);
+          const a = document.createElement('a');
+          a.href = out.toDataURL('image/png');
+          a.download = `thumbnail-${state.thumbRatio.replace(':','x')}.png`;
+          a.click();
+          toast('Downloaded AI-styled thumbnail PNG!', 'success');
+        });
+      }
       else if (activeTab === 'export') {
         const [ew, eh] = getExportDims();
         const bps = getExportBitrate();
@@ -5477,6 +6560,29 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       toast('Exported captions.srt', 'success');
+    });
+    body.querySelector('.vs-undo-btn').addEventListener('click', () => {
+      if (!undoStack.length) { toast('Nothing to undo', 'info'); return; }
+      redoStack.push(snapProjState());
+      applyProjSnapshot(undoStack.pop());
+      toast('Undone', 'info');
+    });
+    body.querySelector('.vs-redo-btn').addEventListener('click', () => {
+      if (!redoStack.length) { toast('Nothing to redo', 'info'); return; }
+      undoStack.push(snapProjState());
+      applyProjSnapshot(redoStack.pop());
+      toast('Redone', 'info');
+    });
+    body.querySelector('.vs-save-proj').addEventListener('click', () => {
+      store.set('aura_os_vs_proj_v1', JSON.parse(snapProjState()));
+      toast('Video Studio project saved locally!', 'success');
+    });
+    body.querySelector('.vs-load-proj').addEventListener('click', () => {
+      const p = store.get('aura_os_vs_proj_v1', null);
+      if (!p) { toast('No saved project found', 'warn'); return; }
+      pushUndo();
+      applyProjSnapshot(JSON.stringify(p));
+      toast('Saved project loaded!', 'success');
     });
     body.querySelector('.vs-export-btn').addEventListener('click', startExport);
     body.querySelector('.vs-export-stop').addEventListener('click', () => {
@@ -6493,30 +7599,320 @@
       renderAllWidgets();
     }
 
+    let pickerOpen = false;
+    let openStyleWid = null;
+    let widgetStyles = store.get('aura_os_widget_styles_v1', {}) || {};
+    function getWStyle(id) {
+      return widgetStyles[id] || { bg: '', border: '', size: 'normal', style: 'glass', radius: 'rounded' };
+    }
+    function saveWStyles() {
+      store.set('aura_os_widget_styles_v1', widgetStyles);
+    }
+    function rmBtn(id) {
+      return `<button class="lw-style-btn" data-st="${id}" title="Style this widget">🎨</button><button class="lw-rm-one" data-rm="${id}" title="Remove widget">×</button>`;
+    }
+    function renderWStylePop(id) {
+      if (openStyleWid !== id) return '';
+      const st = getWStyle(id);
+      const swatches = ['#6366f1','#06b6d4','#10b981','#f59e0b','#f43f5e','#0f172a'];
+      return `<div class="lw-wstyle-pop" data-pop="${id}">
+        <div class="lw-wstyle-row">
+          <span style="font-weight:700;">Widget Style</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn sm lw-ws-reset" data-id="${id}" style="padding:1px 5px;font-size:9px;">Reset</button>
+            <button class="btn sm lw-ws-close" style="padding:1px 5px;font-size:9px;">Done</button>
+          </div>
+        </div>
+        <div class="lw-wstyle-row">
+          <span>Tint</span><input type="color" class="lw-ws-bg" data-id="${id}" value="${st.bg||'#0f172a'}" style="width:24px;height:18px;border:none;background:none;cursor:pointer;" />
+          <span>Border</span><input type="color" class="lw-ws-bd" data-id="${id}" value="${st.border||'#6366f1'}" style="width:24px;height:18px;border:none;background:none;cursor:pointer;" />
+          ${swatches.map(c => `<button class="lw-sw-chip lw-ws-sw" data-id="${id}" data-c="${c}" style="background:${c};" title="${c}"></button>`).join('')}
+        </div>
+        <div class="lw-wstyle-row">
+          <span>Size</span>
+          <div style="display:flex;gap:3px;">
+            ${['compact','normal','large'].map(z => `<button class="btn sm lw-ws-sz ${st.size===z?'active':''}" data-id="${id}" data-z="${z}" style="padding:1px 5px;font-size:9px;text-transform:capitalize;">${z}</button>`).join('')}
+          </div>
+        </div>
+        <div class="lw-wstyle-row">
+          <span>Look</span>
+          <select class="vs-select lw-ws-st" data-id="${id}" style="padding:2px 4px;font-size:9.5px;width:auto;">
+            <option value="glass" ${st.style==='glass'?'selected':''}>Glass</option>
+            <option value="neon" ${st.style==='neon'?'selected':''}>Neon Glow</option>
+            <option value="minimal" ${st.style==='minimal'?'selected':''}>Minimal</option>
+            <option value="gradient" ${st.style==='gradient'?'selected':''}>Gradient Card</option>
+            <option value="solid" ${st.style==='solid'?'selected':''}>Solid Dark</option>
+          </select>
+          <select class="vs-select lw-ws-rad" data-id="${id}" style="padding:2px 4px;font-size:9.5px;width:auto;">
+            <option value="sharp" ${st.radius==='sharp'?'selected':''}>Sharp</option>
+            <option value="rounded" ${st.radius==='rounded'?'selected':''}>Rounded</option>
+            <option value="pill" ${st.radius==='pill'?'selected':''}>Pill</option>
+          </select>
+        </div>
+      </div>`;
+    }
+    function applyWStyleToCard(html, id) {
+      if (!html || !html.includes('lw-card')) return html;
+      const st = getWStyle(id);
+      const cls = `lw-card w-sz-${st.size||'normal'} w-rad-${st.radius||'rounded'} w-st-${st.style||'glass'}`;
+      let inline = '';
+      if (st.bg && st.style !== 'minimal') {
+        if (st.style === 'gradient') inline += `background:linear-gradient(145deg,${hexToRgba(st.bg,0.85)},rgba(15,23,42,0.88)) !important;`;
+        else inline += `background:${hexToRgba(st.bg, st.style==='solid'?0.98:0.78)} !important;`;
+      }
+      if (st.border) {
+        inline += `border-color:${st.border} !important;`;
+        if (st.style === 'neon') inline += `box-shadow:0 0 18px ${hexToRgba(st.border,0.55)}, 0 8px 22px rgba(0,0,0,0.28) !important;`;
+      } else if (st.style === 'neon') {
+        inline += `border-color:var(--accent) !important;box-shadow:0 0 16px var(--accent-soft), 0 8px 22px rgba(0,0,0,0.28) !important;`;
+      }
+      let out = html.replace('class="lw-card"', `class="${cls}" style="${inline}"`);
+      if (openStyleWid === id) {
+        const lastClose = out.lastIndexOf('</div>');
+        if (lastClose !== -1) out = out.slice(0, lastClose) + renderWStylePop(id) + out.slice(lastClose);
+      }
+      return out;
+    }
     function openWidgetSettings() {
       wm.open('settings', { sec: 'widgets', onReuse: w => w.api && w.api.setSec && w.api.setSec('widgets') });
     }
+    function countVfsItems(node) {
+      let files = 0, notes = 0, noteList = [];
+      function walk(n, pathPrefix) {
+        if (!n) return;
+        if (n.type === 'file') {
+          files++;
+          const lower = (n.name || '').toLowerCase();
+          if (/\.(txt|md|note|log)$/.test(lower) || (!lower.includes('.'))) {
+            notes++;
+            noteList.push({ name: n.name, path: pathPrefix, updatedAt: n.updatedAt || n.mtime || 0 });
+          }
+        } else if (n.children) {
+          Object.values(n.children).forEach(ch => walk(ch, (pathPrefix === '/' ? '' : pathPrefix) + '/' + ch.name));
+        }
+      }
+      walk(node, '');
+      noteList.sort((a, b) => b.updatedAt - a.updatedAt);
+      return { files, notes, recentNotes: noteList.slice(0, 3) };
+    }
+    function getLocalStorageKB() {
+      try {
+        let bytes = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+        return bytes / 1024;
+      } catch { return 0; }
+    }
+    function renderPickerHtml() {
+      if (!pickerOpen) return '';
+      return `<div class="lw-picker">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px;">
+          <span style="font-size:11px;font-weight:700;">Widget Picker</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn sm lw-gear" style="padding:1px 6px;font-size:10px;">⚙ All</button>
+            <button class="btn sm lw-picker-close" style="padding:1px 6px;font-size:10px;">Done</button>
+          </div>
+        </div>
+        <div style="padding:6px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;color:var(--text-secondary);">
+            <span>Tint, Opacity & Glass Blur</span>
+            <button class="btn sm lw-open-app" style="padding:1px 5px;font-size:9px;">Full 🎨</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="color" class="lw-q-tint" value="${prefs.widgetTint || '#0f172a'}" title="Widget Tint" style="width:24px;height:20px;border:none;background:none;cursor:pointer;" />
+            <input type="range" class="lw-q-op" min="0" max="100" value="${prefs.widgetOpacity ?? 78}" title="Widget Opacity" style="flex:1;" />
+            <input type="range" class="lw-q-blur" min="0" max="32" value="${prefs.glassBlur ?? 20}" title="Glass Blur" style="flex:1;" />
+          </div>
+        </div>
+        ${widgetCfg.map((w, idx) => {
+          const meta = WIDGET_META[w.id] || { icon: '🧩', desc: '' };
+          return `<div class="lw-picker-row ${w.enabled ? 'on' : ''}">
+            <span class="lw-picker-ico">${meta.icon}</span>
+            <div class="lw-picker-meta">
+              <div class="lw-picker-name">${escapeHtml(w.name)}</div>
+              <div class="lw-picker-desc">${escapeHtml(meta.desc)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <button class="btn sm lw-pk-up" data-idx="${idx}" ${idx===0?'disabled':''} style="padding:0 4px;font-size:8.5px;line-height:1.2;">↑</button>
+              <button class="btn sm lw-pk-dn" data-idx="${idx}" ${idx===widgetCfg.length-1?'disabled':''} style="padding:0 4px;font-size:8.5px;line-height:1.2;">↓</button>
+            </div>
+            <button class="btn sm ${w.enabled ? 'danger' : 'primary'} lw-pk-tog" data-id="${w.id}" style="padding:3px 7px;font-size:10px;min-width:54px;">${w.enabled ? 'Remove' : 'Add'}</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
 
     function renderCard(id) {
+      if (collapsed) return '';
       if (id === 'clock') {
         const now = new Date();
         return `<div class="lw-card">
           <div class="lw-head">
-            <span>Live Status</span>
-            <div style="display:flex;gap:3px;">
-              <button class="btn sm lw-gear" title="Manage Widgets" style="padding:1px 5px;font-size:10px;">⚙</button>
-              <button class="btn sm lw-col" title="Collapse" style="padding:1px 5px;font-size:10px;">${collapsed?'+':'−'}</button>
-              <button class="btn sm lw-hide" title="Hide" style="padding:1px 5px;font-size:10px;">×</button>
-            </div>
+            <span>🕒 Clock & Date</span>
+            <div style="display:flex;gap:3px;align-items:center;">${rmBtn(id)}</div>
           </div>
           <div class="lw-clock-big" id="lw-time">${now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', second:'2-digit' })}</div>
           <div class="lw-date-sub" id="lw-date">${now.toLocaleDateString([], { weekday:'short', month:'short', day:'numeric', year:'numeric' })}</div>
         </div>`;
       }
+      if (id === 'tradebot_sum') {
+        const tb = store.get('aura_os_tradebot_v1', null) || {};
+        const alerts = store.get('aura_os_tbp_alerts_v1', []) || [];
+        const cash = typeof tb.cash === 'number' ? tb.cash : 10000;
+        const startBal = typeof tb.startBal === 'number' ? tb.startBal : 10000;
+        const hist = Array.isArray(tb.history) ? tb.history : [];
+        const realized = hist.reduce((s, h) => s + (Number(h.pnl) || 0), 0);
+        const unrealized = Number(tb.unrealizedPnl) || 0;
+        const totalPnl = realized + unrealized;
+        const posCount = Array.isArray(tb.positions) ? tb.positions.length : 0;
+        const activeAlerts = alerts.filter(a => !a.triggered).length;
+        const running = !!tb.botRunning;
+        const pnlColor = totalPnl >= 0 ? '#10b981' : '#f87171';
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>📈 TradeBot Summary</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span class="lw-pill ${running?'ok':'warn'}">${running?'Running':'Paused'}</span>
+              ${rmBtn(id)}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:16px;font-weight:800;font-family:var(--font-mono);">$${cash.toLocaleString(undefined,{maximumFractionDigits:2})}</span>
+            <span style="font-size:11px;font-weight:700;color:${pnlColor};font-family:var(--font-mono);">${totalPnl>=0?'+':''}$${totalPnl.toFixed(2)} PnL</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);">
+            <span>Open Pos: <strong>${posCount}</strong></span>
+            <span>Alerts: <strong>${activeAlerts}</strong></span>
+            <span>Start: $${(startBal/1000).toFixed(1)}k</span>
+          </div>
+          <button class="btn sm primary" data-launch="tradebot" style="width:100%;font-size:10.5px;padding:4px;">Open TradeBot Pro</button>
+        </div>`;
+      }
+      if (id === 'kanban_sum') {
+        const tasks = store.get('aura_os_kanban_v1', [
+          { id: 1, text: 'Test Video Studio 9:16 export', col: 'todo', prio: 'High' },
+          { id: 2, text: 'Backtest EMA strategy in TradeBot', col: 'doing', prio: 'Med' },
+          { id: 3, text: 'Backup AuraOS data as JSON', col: 'done', prio: 'Low' }
+        ]);
+        const todo = tasks.filter(t => t.col === 'todo').length;
+        const doing = tasks.filter(t => t.col === 'doing').length;
+        const pending = tasks.filter(t => t.col !== 'done').slice(0, 3);
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>✅ My Tasks</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn sm" data-launch="kanban" style="padding:1px 5px;font-size:9.5px;">Open</button>
+              ${rmBtn(id)}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;font-size:10px;">
+            <span class="lw-pill info">To-Do: ${todo}</span>
+            <span class="lw-pill warn">Doing: ${doing}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;">
+            ${pending.length ? pending.map(t => `<div class="lw-task-row">
+              <button class="lw-task-chk" data-done-id="${t.id}" title="Mark Done">✓</button>
+              <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(t.text)}</span>
+            </div>`).join('') : `<div style="font-size:10.5px;color:var(--text-secondary);">All caught up!</div>`}
+          </div>
+        </div>`;
+      }
+      if (id === 'finance_sum') {
+        const entries = store.get('aura_os_finance_v1', [
+          { id: 1, type: 'income', amount: 450, cat: 'Freelance', date: '2026-12-26', note: 'Video edit' },
+          { id: 2, type: 'expense', amount: 65, cat: 'Software', date: '2026-12-26', note: 'Tools' }
+        ]);
+        const inc = entries.filter(e => e.type === 'income').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const exp = entries.filter(e => e.type === 'expense').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const net = inc - exp;
+        const tot = Math.max(1, inc + exp);
+        const incPct = Math.round((inc / tot) * 100);
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>💰 Profit & Expense</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn sm" data-launch="finance" style="padding:1px 5px;font-size:9.5px;">Open</button>
+              ${rmBtn(id)}
+            </div>
+          </div>
+          <div style="font-size:16px;font-weight:800;font-family:var(--font-mono);color:${net>=0?'#10b981':'#f87171'};">${net>=0?'+':''}$${net.toFixed(0)} <span style="font-size:10px;font-weight:600;color:var(--text-secondary);">Net</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);">
+            <span>In: <strong style="color:#10b981;">$${inc.toFixed(0)}</strong></span>
+            <span>Out: <strong style="color:#f87171;">$${exp.toFixed(0)}</strong></span>
+          </div>
+          <div style="height:6px;border-radius:99px;background:rgba(239,68,68,0.45);overflow:hidden;">
+            <div style="height:100%;width:${incPct}%;background:#10b981;"></div>
+          </div>
+        </div>`;
+      }
+      if (id === 'posts_sum') {
+        const items = store.get('aura_os_creator_cal_v1', [
+          { id: 1, title: 'AuraOS Desktop Tour Short', platform: 'YouTube', date: '2026-12-28', status: 'Idea' }
+        ]);
+        const next = [...items].sort((a, b) => String(a.date||'').localeCompare(String(b.date||''))).slice(0, 3);
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>📅 Upcoming Posts</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn sm" data-launch="creator" style="padding:1px 5px;font-size:9.5px;">Open</button>
+              ${rmBtn(id)}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            ${next.length ? next.map(p => `<div style="display:flex;flex-direction:column;gap:1px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,0.06);">
+              <div style="font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--text-secondary);">
+                <span>${escapeHtml(p.platform)} • ${escapeHtml(p.date || '')}</span>
+                <span class="lw-pill ${p.status==='Posted'?'ok':p.status==='Edited'?'info':'warn'}">${escapeHtml(p.status||'Idea')}</span>
+              </div>
+            </div>`).join('') : `<div style="font-size:10.5px;color:var(--text-secondary);">No scheduled posts</div>`}
+          </div>
+        </div>`;
+      }
+      if (id === 'notes_sum') {
+        const { recentNotes } = countVfsItems(vfs);
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>📝 Recent Notes</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn sm primary lw-new-note" style="padding:1px 5px;font-size:9.5px;">+ Note</button>
+              ${rmBtn(id)}
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            ${recentNotes.length ? recentNotes.map(n => `<button class="btn sm lw-open-note" data-path="${escapeHtml(n.path)}" style="justify-content:flex-start;text-align:left;font-size:10.5px;padding:4px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${escapeHtml(n.name)}</button>`).join('') : `<div style="font-size:10.5px;color:var(--text-secondary);">No notes yet</div>`}
+          </div>
+        </div>`;
+      }
+      if (id === 'storage_sum') {
+        const { files, notes } = countVfsItems(vfs);
+        const kb = getLocalStorageKB();
+        const pct = Math.min(100, Math.max(2, Math.round((kb / 5120) * 100)));
+        const mediaCnt = window.__auraSessionMediaCount || 0;
+        return `<div class="lw-card">
+          <div class="lw-head">
+            <span>💾 Storage & Backup</span>
+            <div style="display:flex;gap:4px;align-items:center;">${rmBtn(id)}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);">
+            <span>Files: <strong>${files}</strong></span>
+            <span>Notes: <strong>${notes}</strong></span>
+            <span>Media: <strong>${mediaCnt}</strong></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);">
+            <span>localStorage</span>
+            <span style="font-family:var(--font-mono);color:var(--text-primary);">${kb.toFixed(1)} KB / ~5 MB</span>
+          </div>
+          <div class="lw-bar-track"><div class="lw-bar-fill" style="width:${pct}%;background:${pct>80?'#f87171':'var(--accent)'};"></div></div>
+          <button class="btn sm primary lw-backup-now" style="width:100%;font-size:10.5px;padding:4px;">Backup JSON</button>
+        </div>`;
+      }
       if (collapsed) return '';
       if (id === 'weather') {
         return `<div class="lw-card">
-          <div class="lw-head"><span>Weather (Open-Meteo)</span><button class="btn sm lw-w-ref" style="padding:1px 5px;font-size:10px;">↻</button></div>
+          <div class="lw-head"><span>⛅ Weather</span><div style="display:flex;gap:3px;align-items:center;"><button class="btn sm lw-w-ref" style="padding:1px 5px;font-size:10px;">↻</button>${rmBtn('weather')}</div></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;">
             <span class="lw-temp" id="lw-temp">${weatherInfo.temp}</span>
             <span style="font-size:11px;color:var(--text-secondary);text-align:right;" id="lw-w-desc">${escapeHtml(weatherInfo.desc)}</span>
@@ -6529,7 +7925,7 @@
       }
       if (id === 'system') {
         return `<div class="lw-card">
-          <div class="lw-head"><span>System & Battery</span><span id="lw-bat-lbl" style="color:var(--success);">${batText}</span></div>
+          <div class="lw-head"><span>⚡ System & Net</span><div style="display:flex;gap:4px;align-items:center;"><span id="lw-bat-lbl" style="color:var(--success);">${batText}</span>${rmBtn('system')}</div></div>
           <div style="font-size:10px;color:var(--text-secondary);display:flex;justify-content:space-between;"><span>Sim CPU</span><span id="lw-cpu-lbl">${simCpu}%</span></div>
           <div class="lw-bar-track"><div class="lw-bar-fill" id="lw-cpu-bar" style="width:${simCpu}%;background:#06b6d4;"></div></div>
           <div style="font-size:10px;color:var(--text-secondary);display:flex;justify-content:space-between;"><span>Sim RAM</span><span id="lw-ram-lbl">${simRam}%</span></div>
@@ -6566,7 +7962,7 @@
               <span class="lw-pill ${cryptoStatus==='Live'?'':'warn'}">${cryptoStatus}</span>
               <button class="btn sm lw-cry-pick" style="padding:1px 5px;font-size:9.5px;">Coins</button>
               <button class="btn sm lw-cry-ref" style="padding:1px 5px;font-size:10px;">↻</button>
-            </div>
+            ${rmBtn("crypto")}</div>
           </div>
           <div style="display:flex;gap:4px;">
             ${['aud','usd','inr'].map(c => `<button class="chip-toggle lw-cry-cur ${cryptoCfg.currency===c?'active':''}" data-c="${c}">${c.toUpperCase()}</button>`).join('')}
@@ -6597,7 +7993,7 @@
               <span class="lw-pill ${stockStatus.startsWith('Live')?'':'warn'}">${stockStatus}</span>
               <button class="btn sm lw-stk-pick" style="padding:1px 5px;font-size:9.5px;">Edit</button>
               <button class="btn sm lw-stk-ref" style="padding:1px 5px;font-size:10px;">↻</button>
-            </div>
+            ${rmBtn("stocks")}</div>
           </div>
           ${stockPickerOpen ? `<div style="display:flex;flex-wrap:wrap;gap:4px;padding:4px 0;">
             ${POP_STOCKS.map(tk => `<button class="chip-toggle lw-stk-chip ${stockCfg.tickers.includes(tk)?'active':''}" data-tk="${tk}">${tk}</button>`).join('')}
@@ -6620,13 +8016,13 @@
           try { tStr = now.toLocaleTimeString([], { timeZone: z.tz, hour:'2-digit', minute:'2-digit' }); } catch {}
           return `<div class="lw-row-item"><span>${z.label}</span><strong class="lw-wc-t" data-tz="${z.tz}" style="font-variant-numeric:tabular-nums;">${tStr}</strong></div>`;
         }).join('');
-        return `<div class="lw-card"><div class="lw-head"><span>World Clock</span></div><div>${rows}</div></div>`;
+        return `<div class="lw-card"><div class="lw-head"><span>World Clock</span>${rmBtn("worldclock")}</div><div>${rows}</div></div>`;
       }
       if (id === 'pomo') {
         const m = String(Math.floor(pomoLeft / 60)).padStart(2,'0');
         const sec = String(pomoLeft % 60).padStart(2,'0');
         return `<div class="lw-card">
-          <div class="lw-head"><span>Focus Timer</span><span>${pomoRunning?'Focusing':'Ready'}</span></div>
+          <div class="lw-head"><span>Focus Timer</span><span>${pomoRunning?'Focusing':'Ready'}</span>${rmBtn("pomo")}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
             <span id="lw-pomo-time" style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;">${m}:${sec}</span>
             <div style="display:flex;gap:4px;">
@@ -6641,13 +8037,13 @@
       }
       if (id === 'sticky') {
         return `<div class="lw-card">
-          <div class="lw-head"><span>Quick Note</span><span style="font-size:9.5px;">Autosaved</span></div>
+          <div class="lw-head"><span>Quick Note</span><span style="font-size:9.5px;">Autosaved</span>${rmBtn("sticky")}</div>
           <textarea class="lw-sticky-ta" id="lw-sticky-ta">${escapeHtml(stickyText)}</textarea>
         </div>`;
       }
       if (id === 'quick') {
         return `<div class="lw-card">
-          <div class="lw-head"><span>Quick Launch</span><button class="btn sm lw-gear" title="Customize Widgets" style="padding:1px 5px;font-size:10px;">+ Widgets</button></div>
+          <div class="lw-head"><span>Quick Launch</span><button class="btn sm lw-gear" title="Customize Widgets" style="padding:1px 5px;font-size:10px;">+ Widgets</button>${rmBtn("quick")}</div>
           <div class="lw-quick-row" style="grid-template-columns:repeat(2,1fr);">
             <button class="lw-qbtn" data-launch="videostudio">Video</button>
             <button class="lw-qbtn" data-launch="browser">Browser</button>
@@ -6661,8 +8057,104 @@
 
     function renderAllWidgets() {
       const enabled = widgetCfg.filter(w => w.enabled);
-      widget.innerHTML = enabled.map(w => renderCard(w.id)).join('') ||
-        `<div class="lw-card"><div class="lw-head"><span>Widgets</span><button class="btn sm lw-gear">+ Add Widgets</button></div></div>`;
+      const topbar = `<div class="lw-topbar">
+        <button class="btn sm primary lw-picker-btn" style="padding:3px 8px;font-size:10.5px;font-weight:700;">${pickerOpen ? '− Close Picker' : '+ Add Widget'}</button>
+        <div style="display:flex;gap:3px;align-items:center;">
+          <button class="btn sm lw-gear" title="Widget Settings" style="padding:2px 5px;font-size:10px;">⚙</button>
+          <button class="btn sm lw-col" title="${collapsed?'Expand':'Collapse'}" style="padding:2px 6px;font-size:10px;">${collapsed?'+':'−'}</button>
+          <button class="btn sm lw-hide" title="Hide stack" style="padding:2px 6px;font-size:10px;">×</button>
+        </div>
+      </div>`;
+      const cardsHtml = collapsed ? '' : (enabled.map(w => applyWStyleToCard(renderCard(w.id), w.id)).join('') ||
+        `<div class="lw-card" style="font-size:11px;color:var(--text-secondary);text-align:center;">No widgets active — tap <strong>+ Add Widget</strong> above.</div>`);
+      widget.innerHTML = topbar + renderPickerHtml() + cardsHtml;
+
+      const pkBtn = widget.querySelector('.lw-picker-btn');
+      if (pkBtn) pkBtn.addEventListener('click', () => { pickerOpen = !pickerOpen; renderAllWidgets(); });
+      const pkClose = widget.querySelector('.lw-picker-close');
+      if (pkClose) pkClose.addEventListener('click', () => { pickerOpen = false; renderAllWidgets(); });
+      const qOpenApp = widget.querySelector('.lw-open-app');
+      if (qOpenApp) qOpenApp.addEventListener('click', () => wm.open('settings', { sec: 'appearance', onReuse: w => w.api && w.api.setSec && w.api.setSec('appearance') }));
+      const qTint = widget.querySelector('.lw-q-tint');
+      if (qTint) qTint.addEventListener('input', e => { prefs.widgetTint = e.target.value; savePrefs(); applyPrefs(); });
+      const qOp = widget.querySelector('.lw-q-op');
+      if (qOp) qOp.addEventListener('input', e => { prefs.widgetOpacity = Number(e.target.value); savePrefs(); applyPrefs(); });
+      const qBlur = widget.querySelector('.lw-q-blur');
+      if (qBlur) qBlur.addEventListener('input', e => { prefs.glassBlur = Number(e.target.value); savePrefs(); applyPrefs(); });
+
+      widget.querySelectorAll('.lw-pk-tog').forEach(b => b.addEventListener('click', () => {
+        const w = widgetCfg.find(x => x.id === b.dataset.id);
+        if (!w) return;
+        w.enabled = !w.enabled;
+        saveWidgetCfg();
+        toast(w.enabled ? `${w.name} added!` : 'Widget removed — tap + anytime to restore', 'info');
+      }));
+      widget.querySelectorAll('.lw-pk-up').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.idx);
+        if (i > 0) { [widgetCfg[i-1], widgetCfg[i]] = [widgetCfg[i], widgetCfg[i-1]]; saveWidgetCfg(); }
+      }));
+      widget.querySelectorAll('.lw-pk-dn').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.idx);
+        if (i < widgetCfg.length - 1) { [widgetCfg[i], widgetCfg[i+1]] = [widgetCfg[i+1], widgetCfg[i]]; saveWidgetCfg(); }
+      }));
+      widget.querySelectorAll('.lw-style-btn').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        openStyleWid = openStyleWid === b.dataset.st ? null : b.dataset.st;
+        renderAllWidgets();
+      }));
+      const wsClose = widget.querySelector('.lw-ws-close');
+      if (wsClose) wsClose.addEventListener('click', () => { openStyleWid = null; renderAllWidgets(); });
+      const ensureWs = id => { if (!widgetStyles[id]) widgetStyles[id] = { bg:'', border:'', size:'normal', style:'glass', radius:'rounded' }; return widgetStyles[id]; };
+      widget.querySelectorAll('.lw-ws-bg').forEach(inp => inp.addEventListener('input', () => { ensureWs(inp.dataset.id).bg = inp.value; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-bd').forEach(inp => inp.addEventListener('input', () => { ensureWs(inp.dataset.id).border = inp.value; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-sw').forEach(b => b.addEventListener('click', () => { const s = ensureWs(b.dataset.id); s.bg = b.dataset.c; s.border = b.dataset.c; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-sz').forEach(b => b.addEventListener('click', () => { ensureWs(b.dataset.id).size = b.dataset.z; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-st').forEach(sel => sel.addEventListener('change', () => { ensureWs(sel.dataset.id).style = sel.value; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-rad').forEach(sel => sel.addEventListener('change', () => { ensureWs(sel.dataset.id).radius = sel.value; saveWStyles(); renderAllWidgets(); }));
+      widget.querySelectorAll('.lw-ws-reset').forEach(b => b.addEventListener('click', () => { delete widgetStyles[b.dataset.id]; saveWStyles(); renderAllWidgets(); toast('Widget style reset', 'info'); }));
+      widget.querySelectorAll('.lw-rm-one').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const w = widgetCfg.find(x => x.id === b.dataset.rm);
+        if (!w) return;
+        w.enabled = false;
+        saveWidgetCfg();
+        toast('Widget removed — tap + anytime to restore', 'info');
+      }));
+
+      // Data-synced widget actions
+      widget.querySelectorAll('.lw-task-chk').forEach(b => b.addEventListener('click', () => {
+        const tid = Number(b.dataset.doneId);
+        const tasks = store.get('aura_os_kanban_v1', []);
+        const t = tasks.find(x => x.id === tid);
+        if (t) {
+          t.col = 'done';
+          store.set('aura_os_kanban_v1', tasks);
+          toast('Task marked Done!', 'success');
+        }
+      }));
+      widget.querySelectorAll('.lw-open-note').forEach(b => b.addEventListener('click', () => {
+        if (typeof openInNotes === 'function') openInNotes(b.dataset.path);
+        else wm.open('notes');
+      }));
+      const newNoteBtn = widget.querySelector('.lw-new-note');
+      if (newNoteBtn) newNoteBtn.addEventListener('click', () => {
+        const fname = `Note-${new Date().toISOString().slice(11,19).replace(/:/g,'')}.md`;
+        const docs = vfs.children && (vfs.children.Documents || vfs.children.Desktop);
+        if (docs && docs.children) {
+          docs.children[fname] = { type: 'file', name: fname, content: '# New Note\n\n', updatedAt: Date.now() };
+          saveVfs();
+          const p = (vfs.children.Documents ? '/Documents/' : '/Desktop/') + fname;
+          if (typeof openInNotes === 'function') openInNotes(p);
+          else wm.open('notes');
+          toast(`Created ${fname}`, 'success');
+        } else {
+          wm.open('notes');
+        }
+      });
+      const bkBtn = widget.querySelector('.lw-backup-now');
+      if (bkBtn) bkBtn.addEventListener('click', () => {
+        if (typeof window.__auraExportBackup === 'function') window.__auraExportBackup();
+      });
 
       widget.querySelectorAll('.lw-gear').forEach(b => b.addEventListener('click', openWidgetSettings));
       widget.querySelectorAll('.lw-hide').forEach(b => b.addEventListener('click', () => setHidden(true)));
@@ -6761,6 +8253,20 @@
     }
 
     window.__auraRenderWidgets = renderAllWidgets;
+    let __syncTimer = null;
+    const SYNC_KEYS = new Set([
+      'aura_os_tradebot_v1', 'aura_os_tbp_alerts_v1', 'aura_os_kanban_v1',
+      'aura_os_finance_v1', 'aura_os_creator_cal_v1', 'aura_os_vfs_v1'
+    ]);
+    window.__auraNotifyDataChange = (key) => {
+      if (!SYNC_KEYS.has(key)) return;
+      clearTimeout(__syncTimer);
+      __syncTimer = setTimeout(() => {
+        if (document.activeElement && widget.contains(document.activeElement) &&
+            ['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+        renderAllWidgets();
+      }, 80);
+    };
     renderAllWidgets();
     fetchWeather(savedCity);
     fetchCrypto();
@@ -6839,7 +8345,12 @@
         orderMode: state.orderMode, orderSize: state.orderSize,
         tpPct: state.tpPct, slPct: state.slPct, trailPct: state.trailPct,
         maxPos: state.maxPos, cooldownSec: state.cooldownSec,
-        positions: state.positions, history: state.history.slice(0, 200)
+        positions: state.positions, history: state.history.slice(0, 200),
+        botRunning: !!state.botRunning,
+        unrealizedPnl: state.positions.reduce((sum, p) => {
+          const px = (state.tickers[p.symbol] && state.tickers[p.symbol].price) || p.entry;
+          return sum + (px - p.entry) * p.qty;
+        }, 0)
       });
     }
 
@@ -8012,6 +9523,126 @@
   wm.open('notes', { filePath: '/Desktop/QuickStart.md' });
   setTimeout(() => toast('Welcome to AuraOS! Double-click icons or press Alt+Tab.', 'success'), 350);
 })();
+  /* ---------- Global Spotlight Search (Ctrl+K / Cmd+K) & Show Desktop ---------- */
+  (function initSpotlightAndPolish() {
+    const sp = document.getElementById('aura-spotlight');
+    const spInp = document.getElementById('sp-input');
+    const spRes = document.getElementById('sp-results');
+    const spBtn = document.getElementById('tb-spotlight-btn');
+    const sdBtn = document.getElementById('tb-show-desktop');
+    let lastDesktopMin = false;
+
+    function buildItems(q) {
+      const ql = (q || '').trim().toLowerCase();
+      const items = [];
+      APPS.forEach(a => items.push({ label: a.name, icon: '🚀', tag: 'App', run: () => wm.open(a.id) }));
+      const actions = [
+        { label: 'Toggle Dark / Light Theme', icon: '🌗', tag: 'Action', run: () => { prefs.theme = prefs.theme === 'light' ? 'dark' : 'light'; savePrefs(); applyPrefs(); toast(`Theme: ${prefs.theme}`, 'info'); } },
+        { label: 'New Quick Note', icon: '📝', tag: 'Action', run: () => { const fn = `Note-${new Date().toISOString().slice(11,19).replace(/:/g,'')}.md`; const d = vfs.children && (vfs.children.Documents || vfs.children.Desktop); if (d && d.children) { d.children[fn] = { type:'file', name:fn, content:'# New Note\n\n', updatedAt:Date.now() }; saveVfs(); if (typeof openInNotes === 'function') openInNotes((vfs.children.Documents?'/Documents/':'/Desktop/')+fn); else wm.open('notes'); } else wm.open('notes'); } },
+        { label: 'Backup All Data (JSON)', icon: '💾', tag: 'Action', run: () => { if (typeof window.__auraExportBackup === 'function') window.__auraExportBackup(); } },
+        { label: 'Replay Opening Slide Animation', icon: '✨', tag: 'Action', run: () => { if (typeof window.__auraPlayBoot === 'function') window.__auraPlayBoot(true); } },
+        { label: 'Open Icon Studio', icon: '🎨', tag: 'Action', run: () => wm.open('settings', { sec: 'icons', onReuse: w => w.api && w.api.setSec && w.api.setSec('icons') }) },
+        { label: 'Toggle Right-Corner Widgets', icon: '🧩', tag: 'Action', run: () => document.getElementById('tb-widget-btn')?.click() },
+        { label: 'Show Desktop (Minimize All)', icon: '🖥️', tag: 'Action', run: () => sdBtn?.click() }
+      ];
+      items.push(...actions);
+      widgetCfg.forEach(w => items.push({ label: `${w.enabled ? 'Hide' : 'Show'} ${w.name}`, icon: (WIDGET_META[w.id] && WIDGET_META[w.id].icon) || '🧩', tag: 'Widget', run: () => { w.enabled = !w.enabled; saveWidgetCfg(); toast(`${w.name} ${w.enabled?'shown':'hidden'}`, 'info'); } }));
+      return ql ? items.filter(it => it.label.toLowerCase().includes(ql) || it.tag.toLowerCase().includes(ql)).slice(0, 14) : items.slice(0, 12);
+    }
+
+    function renderSp(q) {
+      if (!spRes) return;
+      const list = buildItems(q);
+      spRes.innerHTML = list.length ? list.map((it, idx) => `<button class="sp-item ${idx===0?'active':''}" data-idx="${idx}"><span>${it.icon}</span><span>${escapeHtml(it.label)}</span><span class="sp-tag">${it.tag}</span></button>`).join('') : `<div style="padding:14px;text-align:center;font-size:12px;color:var(--text-secondary);">No matching apps, widgets, or actions</div>`;
+      spRes.querySelectorAll('.sp-item').forEach((b, idx) => b.addEventListener('click', () => { closeSp(); list[idx].run(); }));
+    }
+
+    function openSp() {
+      if (!sp) return;
+      sp.classList.add('open');
+      if (spInp) { spInp.value = ''; renderSp(''); setTimeout(() => spInp.focus(), 20); }
+    }
+    function closeSp() { if (sp) sp.classList.remove('open'); }
+
+    if (spBtn) spBtn.addEventListener('click', openSp);
+    if (sp) sp.addEventListener('click', e => { if (e.target === sp) closeSp(); });
+    if (spInp) {
+      spInp.addEventListener('input', () => renderSp(spInp.value));
+      spInp.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeSp();
+        else if (e.key === 'Enter') { const first = spRes && spRes.querySelector('.sp-item'); if (first) first.click(); }
+      });
+    }
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (sp && sp.classList.contains('open')) closeSp(); else openSp();
+      }
+    });
+    if (sdBtn) sdBtn.addEventListener('click', () => {
+      const wins = [...windows.values()];
+      if (!wins.length) return;
+      if (!lastDesktopMin) {
+        wins.forEach(w => { if (!w.minimized) wm.minimize(w.id); });
+        lastDesktopMin = true;
+        toast('Showing Desktop — tap strip again to restore', 'info');
+      } else {
+        wins.forEach(w => { if (w.minimized) wm.restore(w.id); });
+        lastDesktopMin = false;
+      }
+    });
+  })();
+
+  /* ---------- Opening Slide Boot / Welcome Animation ---------- */
+  (function initAuraBoot() {
+    const el = document.getElementById('aura-boot');
+    const fill = document.getElementById('ab-fill');
+    if (!el || !fill) return;
+    let bootTimer = null, hideTimer = null, dismissed = false;
+
+    function finishBoot(style) {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(bootTimer);
+      clearTimeout(hideTimer);
+      const cls = style === 'slideup' ? 'open-slideup' : style === 'fadezoom' ? 'open-fadezoom' : 'open-split';
+      el.classList.add(cls);
+      hideTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('open-split', 'open-slideup', 'open-fadezoom');
+      }, 740);
+    }
+
+    window.__auraPlayBoot = function(forceReplay) {
+      const style = prefs.bootAnim || 'split';
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ((style === 'off' && !forceReplay) || reduced) {
+        el.classList.add('hidden');
+        return;
+      }
+      const useStyle = style === 'off' ? 'split' : style;
+      dismissed = false;
+      clearTimeout(bootTimer);
+      clearTimeout(hideTimer);
+      el.classList.remove('hidden', 'open-split', 'open-slideup', 'open-fadezoom');
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      requestAnimationFrame(() => {
+        fill.style.transition = 'width 1.15s cubic-bezier(0.22,1,0.36,1)';
+        fill.style.width = '100%';
+      });
+      el.onclick = () => finishBoot(useStyle);
+      bootTimer = setTimeout(() => finishBoot(useStyle), 1300);
+    };
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !el.classList.contains('hidden')) {
+        finishBoot(prefs.bootAnim || 'split');
+      }
+    });
+
+    window.__auraPlayBoot(false);
+  })();
 </script>
 </body>
 </html>
