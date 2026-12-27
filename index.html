@@ -1209,13 +1209,18 @@
     .vs-preview-wrap { min-height: 220px; max-height: 46vh; }
     .vs-inspector { width: 100%; border-left: none; border-top: 1px solid var(--border); flex: none; min-height: 280px; }
   }
-  @media (max-width: 640px) {
-    .set-wrap { flex-direction: column; }
+  @media (max-width: 768px) {
+    .set-wrap { flex-direction: column !important; }
     .set-nav {
-      display: flex !important; width: 100%; flex-direction: row; overflow-x: auto;
-      border-right: none; border-bottom: 1px solid var(--border); padding: 6px 8px;
+      display: flex !important; width: 100% !important; flex-direction: row !important;
+      flex-wrap: wrap !important; gap: 5px !important; flex-shrink: 0 !important;
+      border-right: none !important; border-bottom: 1px solid var(--border) !important;
+      padding: 8px !important; max-height: none !important; overflow: visible !important;
     }
-    .set-nav .fe-side-item { white-space: nowrap; }
+    .set-nav .fe-side-item {
+      white-space: nowrap; padding: 6px 10px !important; font-size: 11.5px !important;
+      flex: 0 0 auto; width: auto !important;
+    }
   }
 
   /* App 9: Live Browser & Social Hub */
@@ -1954,7 +1959,7 @@
 
   /* Responsive Adjustments */
   @media (max-width: 640px) {
-    .fe-sidebar, .calc-history, .set-nav { display: none; }
+    .fe-sidebar, .calc-history { display: none; }
     .os-window { border-radius: 8px; }
     #desktop-icons {
       flex-direction: row;
@@ -2233,6 +2238,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <span style="font-size:13.5px;font-weight:600;">Quick Settings</span>
     <div style="display:flex;gap:5px;">
+      <button class="btn sm primary" id="qs-cloud-btn" title="Open Supabase Cloud Sync">☁️ Cloud</button>
       <button class="btn sm" id="qs-split-btn" title="Snap top 2 open windows side by side">Split L/R</button>
       <button class="btn sm" id="qs-style-toggle" title="Cycle OS Design Style">Style</button>
       <button class="btn sm" id="qs-theme-toggle">Theme</button>
@@ -4642,6 +4648,7 @@
       <div class="set-wrap">
         <aside class="set-nav">
           <button class="fe-side-item" data-sec="appearance">🎨 Appearance</button>
+          <button class="fe-side-item" data-sec="cloud">☁️ Cloud Sync</button>
           <button class="fe-side-item" data-sec="icons">✨ Icons</button>
           <button class="fe-side-item" data-sec="widgets">🧩 Widgets</button>
           <button class="fe-side-item" data-sec="taskbar">🧭 Taskbar</button>
@@ -4964,27 +4971,9 @@
             </div>
           </div>
 
-          <div class="set-sec" data-sec="system" style="display:none;">
-            <div class="set-group">
-              <div class="set-group-title">Backup & Restore (JSON)</div>
-              <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
-                Save a backup file of your virtual files, notes, preferences, and calculator history so you can restore them anytime on your phone or browser.
-              </p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn primary s-export-backup">Export Desktop Data (.json)</button>
-                <button class="btn s-import-backup">Import Desktop Data</button>
-                <input type="file" class="s-import-file" accept=".json,application/json" style="display:none;" />
-              </div>
-            </div>
-            <div class="set-group" style="margin-top:12px;">
-              <div class="set-group-title">Live System Diagnostics</div>
-              <div class="s-sys-info" style="font-size:11.5px;color:var(--text-secondary);display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
-            </div>
-            <div class="set-group" style="margin-top:12px;">
-              <div class="set-group-title">Storage Manager (localStorage Usage)</div>
-              <div class="s-store-list" style="display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;"></div>
-            </div>
-            <div class="set-group" style="margin-top:12px;" id="aura-cloud-sync-box">
+          <div class="set-sec" data-sec="cloud" style="display:none;">
+
+            <div class="set-group" id="aura-cloud-sync-box">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
                 <div class="set-group-title" style="margin:0;">☁️ Cloud Sync (Phone ↔ PC via Supabase)</div>
                 <span class="sb-badge s-sb-badge">Not Configured</span>
@@ -5025,6 +5014,28 @@
               </div>
               <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px;">Last sync: <strong class="s-sb-last">Never</strong></div>
               <div class="sb-msg s-sb-msg" style="margin-top:6px;"></div>
+            </div>
+          </div>
+
+          <div class="set-sec" data-sec="system" style="display:none;">
+            <div class="set-group">
+              <div class="set-group-title">Backup & Restore (JSON)</div>
+              <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
+                Save a backup file of your virtual files, notes, preferences, and calculator history so you can restore them anytime on your phone or browser.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn primary s-export-backup">Export Desktop Data (.json)</button>
+                <button class="btn s-import-backup">Import Desktop Data</button>
+                <input type="file" class="s-import-file" accept=".json,application/json" style="display:none;" />
+              </div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title">Live System Diagnostics</div>
+              <div class="s-sys-info" style="font-size:11.5px;color:var(--text-secondary);display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title">Storage Manager (localStorage Usage)</div>
+              <div class="s-store-list" style="display:flex;flex-direction:column;gap:5px;max-height:190px;overflow-y:auto;"></div>
             </div>
 
             <div class="set-group" style="margin-top:12px;">
@@ -5069,7 +5080,7 @@
     function setSec(sec) {
       activeSec = sec;
       body.querySelectorAll('.set-nav button').forEach(x => x.classList.toggle('active', x.dataset.sec === sec));
-      body.querySelectorAll('.set-sec').forEach(el => { el.style.display = el.dataset.sec === sec ? 'block' : 'none'; });
+      body.querySelectorAll('.set-sec').forEach(el => { el.style.display = (el.dataset.sec === sec) ? 'flex' : 'none'; el.style.flexDirection = 'column'; el.style.gap = '12px'; });
     }
 
     function renderWidgetsManager() {
@@ -5545,8 +5556,21 @@
         ta.remove();
       }
     });
+    const ensureCfgFromInputs = () => {
+      if (!sbUrl || !sbKey) return '';
+      const rawUrl = window.auraCloudSync.cleanUrl(sbUrl.value);
+      const rawKey = sbKey.value.trim();
+      if (!rawUrl && !rawKey) return '';
+      const nextCfg = { url: rawUrl, key: rawKey, autoSync: !!(sbAuto && sbAuto.checked) };
+      const vErr = window.auraCloudSync.validateCfg(nextCfg);
+      if (vErr) return vErr;
+      window.auraCloudSync.setCfg(nextCfg);
+      window.auraCloudSync.startAutoIfEnabled();
+      return '';
+    };
     const sbUpBtn = body.querySelector('.s-sb-signup');
     if (sbUpBtn) sbUpBtn.addEventListener('click', async () => {
+      const ce = ensureCfgFromInputs(); if (ce) { showSbMsg(ce, 'err'); return; }
       if (!sbEmail.value.trim() || !sbPass.value) { showSbMsg('Email te password (6+ chars) enter karo.', 'err'); return; }
       try {
         const r = await window.auraCloudSync.signUp(sbEmail.value, sbPass.value);
@@ -5556,6 +5580,7 @@
     });
     const sbInBtn = body.querySelector('.s-sb-signin');
     if (sbInBtn) sbInBtn.addEventListener('click', async () => {
+      const ce = ensureCfgFromInputs(); if (ce) { showSbMsg(ce, 'err'); return; }
       if (!sbEmail.value.trim() || !sbPass.value) { showSbMsg('Email te password enter karo.', 'err'); return; }
       try {
         const r = await window.auraCloudSync.signIn(sbEmail.value, sbPass.value);
@@ -9997,12 +10022,24 @@
       return String(u || '').trim().replace(/\/+$/, '');
     }
     function validateCfg(cfg) {
-      if (!cfg.url || !/^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(cfg.url)) {
+      const u = cleanUrl(cfg && cfg.url);
+      const k = String((cfg && cfg.key) || '').trim();
+      if (!u || !/^https:\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(u)) {
         return 'Valid Project URL enter karo (e.g. https://xxxx.supabase.co)';
       }
-      if (!cfg.key || cfg.key.trim().length < 20) {
+      if (!k || k.length < 20) {
         return 'Valid Supabase Anon Public Key paste karo.';
       }
+      // Guard against accidentally pasting a secret service_role JWT
+      try {
+        const parts = k.split('.');
+        if (parts.length === 3) {
+          const payload = JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/')));
+          if (payload && payload.role === 'service_role') {
+            return 'Blocked! Eh service_role secret key hai — sirf anon public key paste karo.';
+          }
+        }
+      } catch {}
       return '';
     }
     function collectPayload() {
@@ -14259,6 +14296,15 @@
   renderDesktopIcons();
   renderTaskbar();
   window.wm = wm;
+  const _qsCloudBtn = document.getElementById('qs-cloud-btn');
+  if (_qsCloudBtn) _qsCloudBtn.addEventListener('click', () => {
+    const qsEl = document.getElementById('quick-settings');
+    if (qsEl) qsEl.classList.remove('open');
+    wm.open('settings', { sec: 'cloud', onReuse: (w) => {
+      const btn = w.body.querySelector('.set-nav button[data-sec="cloud"]');
+      if (btn) btn.click();
+    }});
+  });
   window.launchAuraWorkspace = (mode) => {
     [...windows.keys()].forEach(id => wm.close(id));
     if (mode === 'clear') { toast('Desktop cleared'); return; }
