@@ -1471,6 +1471,112 @@
   }
   .chip-toggle.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text-primary); font-weight: 600; }
 
+  /* App 11: TradeBot Pro */
+  .tbp-root { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #0a0f1c; color: #e2e8f0; }
+  .tbp-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.92);
+  }
+  .tbp-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .tbp-badge.paper { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.4); }
+  .tbp-badge.live { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+  .tbp-badge.rest { background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.4); }
+  .tbp-badge.off { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+  .tbp-main { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+  .tbp-watch {
+    width: 170px; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.09);
+    display: flex; flex-direction: column; overflow-y: auto; background: rgba(12,18,32,0.9);
+  }
+  .tbp-pair-row {
+    padding: 7px 9px; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; font-size: 11.5px;
+    transition: background 0.12s;
+  }
+  .tbp-pair-row:hover { background: rgba(255,255,255,0.06); }
+  .tbp-pair-row.active { background: rgba(99,102,241,0.22); border-left: 3px solid #6366f1; }
+  .tbp-center { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+  .tbp-stats-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 6px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; font-variant-numeric: tabular-nums;
+    background: rgba(15,23,42,0.6);
+  }
+  .tbp-chart-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .tbp-chart-wrap { position: relative; flex: 1; min-height: 210px; background: #070b14; overflow: hidden; }
+  .tbp-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .tbp-tooltip {
+    position: absolute; top: 8px; left: 10px; pointer-events: none;
+    background: rgba(15,23,42,0.86); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 7px; padding: 4px 8px; font-size: 10.5px; font-family: var(--font-mono);
+    color: #cbd5e1; display: none;
+  }
+  .tbp-bottom-tabs {
+    display: flex; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(15,23,42,0.85); overflow-x: auto; scrollbar-width: none;
+  }
+  .tbp-btab {
+    padding: 6px 11px; border: none; background: transparent; color: #94a3b8;
+    font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .tbp-btab.active { color: #38bdf8; border-bottom-color: #38bdf8; background: rgba(56,189,248,0.1); }
+  .tbp-bottom-body { height: 148px; overflow-y: auto; padding: 8px 10px; font-size: 11.5px; background: #0b101d; }
+  .tbp-right {
+    width: 262px; flex-shrink: 0; border-left: 1px solid rgba(255,255,255,0.09);
+    display: flex; flex-direction: column; overflow-y: auto; padding: 10px; gap: 9px;
+    background: rgba(12,18,32,0.92);
+  }
+  .tbp-card {
+    background: rgba(30,41,59,0.55); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .tbp-card-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+  .tbp-tbl { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .tbp-tbl th { text-align: left; padding: 4px 6px; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .tbp-tbl td { padding: 5px 6px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .tbp-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; }
+  .tbp-kpi { background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 6px 8px; }
+  .tbp-kpi small { display: block; font-size: 10px; color: #94a3b8; }
+  .tbp-kpi strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tbp-risk-note {
+    font-size: 10.5px; line-height: 1.4; padding: 6px 8px; border-radius: 8px;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d;
+  }
+  @media (max-width: 860px) {
+    .tbp-main { flex-direction: column; overflow-y: auto; }
+    .tbp-watch { width: 100%; max-height: 110px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.09); flex-direction: row; overflow-x: auto; }
+    .tbp-pair-row { flex-direction: column; align-items: flex-start; min-width: 104px; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.06); }
+    .tbp-right { width: 100%; border-left: none; border-top: 1px solid rgba(255,255,255,0.09); }
+    .tbp-chart-wrap { min-height: 220px; }
+  }
+
+  /* New Suite Apps: Creator, Recorder, Kanban, Finance */
+  .kb-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; min-height: 0; overflow-y: auto; padding: 10px; }
+  .kb-col { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 11px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-height: 180px; }
+  .kb-col-head { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
+  .kb-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; cursor: grab; }
+  .kb-prio { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 99px; }
+  .kb-prio.High { background: rgba(239,68,68,0.2); color: #f87171; }
+  .kb-prio.Med { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .kb-prio.Low { background: rgba(16,185,129,0.2); color: #34d399; }
+  .fin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .fin-kpi { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+  .fin-kpi small { font-size: 10.5px; color: var(--text-secondary); display: block; }
+  .fin-kpi strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .cs-layout { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+  .cs-side { width: 255px; flex-shrink: 0; border-left: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: rgba(0,0,0,0.06); }
+  .rec-wave { width: 100%; height: 76px; background: #0a0f1c; border-radius: 10px; border: 1px solid var(--border); display: block; }
+  @media (max-width: 720px) {
+    .kb-board { grid-template-columns: 1fr; }
+    .cs-layout { flex-direction: column; overflow-y: auto; }
+    .cs-side { width: 100%; border-left: none; border-top: 1px solid var(--border); }
+  }
+
   /* Responsive Adjustments */
   @media (max-width: 640px) {
     .fe-sidebar, .calc-history, .set-nav { display: none; }
@@ -1623,6 +1729,11 @@
     calculator: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="19"/></svg>`,
     paint: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 0 20c1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.2-.6-1.6-.4-.4-.6-.9-.6-1.5 0-1.3 1.1-2.4 2.4-2.4H18a4 4 0 0 0 4-4c0-4.4-4.5-8-10-8z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/></svg>`,
     taskmgr: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+    creator: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
+    recorder: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+    kanban: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>`,
+    finance: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+    tradebot: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
     gemini: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg>`,
     browser: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     videostudio: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="16" rx="2"/><polygon points="17 9 22 6 22 18 17 15 17 9"/><polygon points="8 9 13 12 8 15 8 9" fill="currentColor"/></svg>`,
@@ -1641,6 +1752,11 @@
     { id: 'videostudio', name: 'Video Studio', color: 'linear-gradient(135deg,#f43f5e,#9333ea)', w: 940, h: 610 },
     { id: 'browser', name: 'Browser Hub', color: 'linear-gradient(135deg,#0284c7,#2563eb)', w: 940, h: 610 },
     { id: 'gemini', name: 'Gemini Helper', color: 'linear-gradient(135deg,#4285f4,#8b5cf6)', w: 460, h: 560 },
+    { id: 'tradebot', name: 'TradeBot Pro', color: 'linear-gradient(135deg,#10b981,#0284c7)', w: 1020, h: 650 },
+    { id: 'creator', name: 'Creator Studio', color: 'linear-gradient(135deg,#f97316,#ec4899)', w: 860, h: 560 },
+    { id: 'recorder', name: 'Recorder Studio', color: 'linear-gradient(135deg,#ef4444,#b91c1c)', w: 560, h: 480 },
+    { id: 'kanban', name: 'Kanban Board', color: 'linear-gradient(135deg,#6366f1,#06b6d4)', w: 780, h: 490 },
+    { id: 'finance', name: 'Finance Tracker', color: 'linear-gradient(135deg,#10b981,#14b8a6)', w: 740, h: 520 },
     { id: 'taskmgr', name: 'Task Manager', color: 'linear-gradient(135deg,#06b6d4,#0284c7)', w: 580, h: 430 },
     { id: 'settings', name: 'Settings', color: 'linear-gradient(135deg,#6366f1,#4f46e5)', w: 600, h: 430 }
   ];
@@ -2115,7 +2231,7 @@
 
   function renderTaskbar() {
     const bar = document.getElementById('taskbar-apps');
-    const pinned = APPS.slice(0, 7);
+    const pinned = APPS.slice(0, 8);
     const openExtras = [...windows.values()].filter(w => !pinned.some(p => p.id === w.appId)).map(w => APPS.find(a => a.id === w.appId)).filter(Boolean);
     const list = [...pinned, ...openExtras];
 
@@ -3457,6 +3573,21 @@
               </div>
             </div>
             <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title">Install App (PWA) & Share Hub</div>
+              <p style="font-size:12px;color:var(--text-secondary);line-height:1.45;">
+                Host AuraOS on HTTPS (like GitHub Pages) to install it as a phone home-screen app. Local <code>file://</code> previews cannot register service workers.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn sm primary s-pwa-install">Install AuraOS</button>
+                <button class="btn sm s-share-btn">Share / Open on Phone</button>
+                <button class="btn sm s-copy-url">Copy Current URL</button>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);line-height:1.45;">
+                <strong>Android Chrome:</strong> Menu (⋮) → Add to Home screen / Install app.<br/>
+                <strong>iPhone Safari:</strong> Share button (□↑) → Add to Home Screen.
+              </div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
               <div class="set-group-title">Local Storage & Reset</div>
               <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
                 All data stays locally in your browser's <code>localStorage</code>. No external backend is used.
@@ -3648,6 +3779,24 @@
         sync(); toast('Desktop backup restored!', 'success');
       } catch { toast('Failed to read JSON backup', 'error'); }
     });
+    body.querySelector('.s-pwa-install').addEventListener('click', async () => {
+      if (window.__auraDeferredPrompt) {
+        window.__auraDeferredPrompt.prompt();
+        const choice = await window.__auraDeferredPrompt.userChoice;
+        window.__auraDeferredPrompt = null;
+        toast(choice && choice.outcome === 'accepted' ? 'AuraOS installed!' : 'Install dismissed', 'info');
+      } else {
+        toast('Use browser menu → Add to Home Screen (HTTPS/GitHub Pages required).', 'info');
+      }
+    });
+    body.querySelector('.s-share-btn').addEventListener('click', async () => {
+      const url = location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'AuraOS — Interactive Desktop', url }); return; } catch {}
+      }
+      copyTextSafe(url, 'URL copied — open on your phone!');
+    });
+    body.querySelector('.s-copy-url').addEventListener('click', () => copyTextSafe(location.href, 'AuraOS URL copied!'));
     body.querySelector('.s-reset').addEventListener('click', async () => {
       const ok = await openModal({ title: 'Reset Desktop Data?', msg: 'Clear all localStorage files, notes, widgets, and preferences?', confirmText: 'Reset Everything', danger: true });
       if (!ok) return;
@@ -3714,6 +3863,9 @@
       captions: [],     // { id, start, end, text }
       burnCaptions: true,
       aiCandidates: [],
+      exportRes: '1080',    // '720' | '1080' | '1440' | '2160'
+      exportFps: 30,        // 24 | 30 | 60
+      exportQuality: 'high',// 'standard' | 'high' | 'ultra'
       exporting: false,
       recorder: null,
       exportCancelled: false,
@@ -3725,7 +3877,29 @@
       musicGain: null,
       destNode: null,
       speechRec: null,
-      dictating: false
+      dictating: false,
+      captionStyle: 'karaoke', // 'standard' | 'karaoke'
+      autoDuck: false,
+      duckLevel: 0.25,
+      speedRamp: 'constant', // 'constant' | 'slow_center' | 'fast_hook' | 'beat_pulse'
+      zoomPreset: 'none', // 'none' | 'ken_burns' | 'punch_3s' | 'drift'
+      zoomStart: 1.0,
+      zoomEnd: 1.16,
+      focusX: 50, // 0..100
+      autoSway: false,
+      silenceDb: 0.035,
+      silenceMinDur: 0.6,
+      beatTimes: [],
+      pipUrl: null,
+      pipKind: null, // 'image' | 'video'
+      pipName: '',
+      pipCorner: 'br', // 'tl' | 'tr' | 'bl' | 'br'
+      pipSize: 28,
+      pipRadius: 12,
+      pipOpacity: 1,
+      chromaOn: false,
+      chromaColor: '#00ff00',
+      chromaTol: 65
     };
 
     const videoEl = document.createElement('video');
@@ -3739,6 +3913,11 @@
 
     const bgCanvas = document.createElement('canvas');
     const bgCtx = bgCanvas.getContext('2d');
+    const pipImg = new Image();
+    const pipVid = document.createElement('video');
+    pipVid.muted = true; pipVid.loop = true; pipVid.playsInline = true;
+    const chromaCanvas = document.createElement('canvas');
+    const chromaCtx = chromaCanvas.getContext('2d', { willReadFrequently: true });
 
     winObj.body.innerHTML = `
       <div class="vs-root">
@@ -3811,7 +3990,9 @@
               <button class="vs-tab" data-t="color">Color</button>
               <button class="vs-tab" data-t="text">Text</button>
               <button class="vs-tab" data-t="caps">Caps</button>
-              <button class="vs-tab" data-t="ai">Smart AI</button>
+              <button class="vs-tab" data-t="fx">FX & PiP</button>
+              <button class="vs-tab" data-t="ai">AI</button>
+              <button class="vs-tab" data-t="export">Export</button>
             </div>
             <div class="vs-panel"></div>
           </aside>
@@ -3879,12 +4060,29 @@
       return str;
     }
 
+    function computeDynamicZoom(t) {
+      const dur = Math.max(0.5, state.trimEnd - state.trimStart);
+      const p = Math.max(0, Math.min(1, (t - state.trimStart) / dur));
+      if (state.zoomPreset === 'ken_burns') return state.zoomStart + (state.zoomEnd - state.zoomStart) * p;
+      if (state.zoomPreset === 'punch_3s') return (Math.floor(t / 3) % 2 === 1) ? 1.16 : 1.0;
+      if (state.zoomPreset === 'drift') return 1.05 + Math.sin(t * 1.1) * 0.04;
+      return 1.0;
+    }
+    function hexToRgb(hex) {
+      const h = (hex || '#00ff00').replace('#','');
+      return [parseInt(h.slice(0,2),16)||0, parseInt(h.slice(2,4),16)||255, parseInt(h.slice(4,6),16)||0];
+    }
     function drawCover(targetCtx, media, cw, ch) {
+      const t = state.hasVideo ? videoEl.currentTime : 0;
+      const zoom = computeDynamicZoom(t);
       const mw = media.videoWidth || cw;
       const mh = media.videoHeight || ch;
-      const scale = Math.max(cw / mw, ch / mh);
+      const scale = Math.max(cw / mw, ch / mh) * zoom;
       const dw = mw * scale, dh = mh * scale;
-      targetCtx.drawImage(media, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      const fx = state.autoSway ? (50 + Math.sin(t * 0.7) * 28) : state.focusX;
+      const ox = (cw - dw) * (fx / 100);
+      const oy = (ch - dh) / 2;
+      targetCtx.drawImage(media, ox, oy, dw, dh);
     }
 
     function drawContain(targetCtx, media, cw, ch) {
@@ -3941,6 +4139,8 @@
       // Text Overlays
       state.overlays.forEach(ov => {
         if (state.hasVideo && (t < ov.start || t > ov.end)) return;
+        const ovScale = cw / ((RATIOS[state.ratio] || RATIOS['9:16'])[0]);
+        const scaledSize = ov.size * ovScale;
         const x = (ov.x / 100) * cw;
         const y = (ov.y / 100) * ch;
         const fontFamily = ov.font === 'serif' ? 'Georgia, serif'
@@ -3948,22 +4148,22 @@
           : ov.font === 'display' ? '"Inter", Impact, sans-serif'
           : '"Inter", sans-serif';
         ctx.save();
-        ctx.font = `${ov.font === 'display' ? '900' : '700'} ${ov.size}px ${fontFamily}`;
+        ctx.font = `${ov.font === 'display' ? '900' : '700'} ${scaledSize}px ${fontFamily}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const metrics = ctx.measureText(ov.text || '');
         const tw = metrics.width;
-        const th = ov.size * 1.25;
+        const th = scaledSize * 1.25;
         if (ov.bgPill) {
           ctx.fillStyle = 'rgba(0,0,0,0.62)';
-          const px = 22, py = 10, rx = x - tw/2 - px, ry = y - th/2 - py, rw = tw + px*2, rh = th + py*2;
+          const px = 22 * ovScale, py = 10 * ovScale, rx = x - tw/2 - px, ry = y - th/2 - py, rw = tw + px*2, rh = th + py*2;
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 14);
+          if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 14 * ovScale);
           else ctx.rect(rx, ry, rw, rh);
           ctx.fill();
         }
         if (ov.outline) {
-          ctx.lineWidth = Math.max(3, ov.size * 0.11);
+          ctx.lineWidth = Math.max(3 * ovScale, scaledSize * 0.11);
           ctx.strokeStyle = 'rgba(0,0,0,0.88)';
           ctx.strokeText(ov.text || '', x, y);
         }
@@ -3978,7 +4178,44 @@
         ctx.restore();
       });
 
-      // Burned-in Captions
+      // Picture-in-Picture (PiP) Overlay + Optional Pixel-Level Chroma Key
+      if (state.pipUrl && ((state.pipKind === 'image' && pipImg.complete) || (state.pipKind === 'video' && pipVid.readyState >= 2))) {
+        const src = state.pipKind === 'image' ? pipImg : pipVid;
+        const pw = Math.round(cw * (state.pipSize / 100));
+        const asp = (src.videoHeight || src.naturalHeight || 9) / Math.max(1, (src.videoWidth || src.naturalWidth || 16));
+        const ph = Math.round(pw * asp);
+        const pad = 24;
+        const px = state.pipCorner.includes('l') ? pad : cw - pw - pad;
+        const py = state.pipCorner.includes('t') ? pad : ch - ph - pad;
+
+        ctx.save();
+        ctx.globalAlpha = state.pipOpacity;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, state.pipRadius);
+        else ctx.rect(px, py, pw, ph);
+        ctx.clip();
+
+        if (state.chromaOn) {
+          chromaCanvas.width = Math.max(32, Math.min(320, pw));
+          chromaCanvas.height = Math.max(32, Math.min(320, ph));
+          chromaCtx.drawImage(src, 0, 0, chromaCanvas.width, chromaCanvas.height);
+          const id = chromaCtx.getImageData(0, 0, chromaCanvas.width, chromaCanvas.height);
+          const d = id.data;
+          const [tr, tg, tb] = hexToRgb(state.chromaColor);
+          const tolSq = (state.chromaTol * 1.8) ** 2;
+          for (let i = 0; i < d.length; i += 4) {
+            const distSq = (d[i]-tr)**2 + (d[i+1]-tg)**2 + (d[i+2]-tb)**2;
+            if (distSq < tolSq) d[i+3] = 0;
+          }
+          chromaCtx.putImageData(id, 0, 0);
+          ctx.drawImage(chromaCanvas, px, py, pw, ph);
+        } else {
+          ctx.drawImage(src, px, py, pw, ph);
+        }
+        ctx.restore();
+      }
+
+      // Burned-in Captions (Standard OR Viral Word-by-Word Karaoke)
       if (state.burnCaptions && state.captions.length) {
         const activeCue = state.captions.find(c => t >= c.start && t <= c.end);
         if (activeCue && activeCue.text.trim()) {
@@ -3989,17 +4226,43 @@
           ctx.textBaseline = 'middle';
           const cy = ch * 0.84;
           const lines = activeCue.text.split('\n');
-          lines.forEach((line, idx) => {
-            const ly = cy + (idx - (lines.length - 1)/2) * (fontSize * 1.25);
-            const w = ctx.measureText(line).width;
-            ctx.fillStyle = 'rgba(0,0,0,0.68)';
-            ctx.fillRect(cw/2 - w/2 - 16, ly - fontSize*0.65, w + 32, fontSize*1.3);
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = '#000';
-            ctx.strokeText(line, cw/2, ly);
-            ctx.fillStyle = '#fde047';
-            ctx.fillText(line, cw/2, ly);
-          });
+          if (state.captionStyle === 'karaoke') {
+            const words = activeCue.text.replace(/\n/g, ' ').split(/\s+/).filter(Boolean);
+            const cueDur = Math.max(0.2, activeCue.end - activeCue.start);
+            const prog = Math.max(0, Math.min(0.999, (t - activeCue.start) / cueDur));
+            const activeIdx = Math.floor(prog * words.length);
+            const spaceW = ctx.measureText(' ').width;
+            const totalW = words.reduce((a, wd) => a + ctx.measureText(wd).width, 0) + spaceW * Math.max(0, words.length - 1);
+            let curX = cw / 2 - totalW / 2;
+            words.forEach((wd, wi) => {
+              const ww = ctx.measureText(wd).width;
+              const isAct = wi === activeIdx;
+              if (isAct) {
+                ctx.fillStyle = prefs.accent || '#6366f1';
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(curX - 8, cy - fontSize * 0.68, ww + 16, fontSize * 1.36, 10);
+                else ctx.rect(curX - 8, cy - fontSize * 0.68, ww + 16, fontSize * 1.36);
+                ctx.fill();
+              }
+              ctx.lineWidth = 4; ctx.strokeStyle = '#000';
+              ctx.strokeText(wd, curX + ww / 2, cy);
+              ctx.fillStyle = isAct ? '#fde047' : '#ffffff';
+              ctx.fillText(wd, curX + ww / 2, cy);
+              curX += ww + spaceW;
+            });
+          } else {
+            lines.forEach((line, idx) => {
+              const ly = cy + (idx - (lines.length - 1)/2) * (fontSize * 1.25);
+              const w = ctx.measureText(line).width;
+              ctx.fillStyle = 'rgba(0,0,0,0.68)';
+              ctx.fillRect(cw/2 - w/2 - 16, ly - fontSize*0.65, w + 32, fontSize*1.3);
+              ctx.lineWidth = 4;
+              ctx.strokeStyle = '#000';
+              ctx.strokeText(line, cw/2, ly);
+              ctx.fillStyle = '#fde047';
+              ctx.fillText(line, cw/2, ly);
+            });
+          }
           ctx.restore();
         }
       }
@@ -4142,7 +4405,23 @@
       if (state.hasVideo && state.playing) {
         const cur = videoEl.currentTime;
         // Handle music fade-in/fade-out
-        if (state.musicUrl && state.musicFade && !state.exporting) {
+        // Dynamic Speed Ramping
+        if (state.speedRamp !== 'constant' && state.hasVideo) {
+          const segDur = Math.max(0.5, state.trimEnd - state.trimStart);
+          const p = Math.max(0, Math.min(1, (cur - state.trimStart) / segDur));
+          let targetRate = state.speed;
+          if (state.speedRamp === 'slow_center') targetRate = (p > 0.3 && p < 0.7) ? 0.55 : 1.15;
+          else if (state.speedRamp === 'fast_hook') targetRate = p < 0.2 ? 1.65 : 1.0;
+          else if (state.speedRamp === 'beat_pulse') targetRate = 1.0 + Math.sin(cur * 6.0) * 0.22;
+          videoEl.playbackRate = Math.max(0.35, Math.min(2.5, targetRate));
+        }
+        // Auto-Ducking music when main video plays (simple local level modulation)
+        if (state.musicUrl && state.autoDuck) {
+          const duckTarget = state.muted ? state.musicVol : Math.min(state.musicVol, state.duckLevel);
+          musicEl.volume = duckTarget;
+          if (state.musicGain) state.musicGain.gain.value = duckTarget;
+        }
+        if (state.musicUrl && state.musicFade && !state.autoDuck && !state.exporting) {
           const segDur = Math.max(0.5, state.trimEnd - state.trimStart);
           const rel = cur - state.trimStart;
           const fade = Math.min(1.5, segDur * 0.25);
@@ -4165,7 +4444,7 @@
             }
           }
           const pct = Math.min(99, Math.round(((cur - state.trimStart) / Math.max(0.1, state.trimEnd - state.trimStart)) * 100));
-          exportLabel.textContent = `Exporting ${Math.max(0, pct)}%`;
+          exportLabel.textContent = `Exporting ${canvas.width}×${canvas.height} — ${Math.max(0, pct)}%`;
           exportFill.style.width = `${Math.max(0, pct)}%`;
         } else if (cur >= state.trimEnd - 0.04) {
           if (state.loop) {
@@ -4410,6 +4689,57 @@
       }
     }
 
+    const EXPORT_DIMS = {
+      '16:9': { '720': [1280, 720], '1080': [1920, 1080], '1440': [2560, 1440], '2160': [3840, 2160] },
+      '9:16': { '720': [720, 1280], '1080': [1080, 1920], '1440': [1440, 2560], '2160': [2160, 3840] },
+      '1:1':  { '720': [720, 720],  '1080': [1080, 1080], '1440': [1440, 1440], '2160': [2160, 2160] },
+      '4:5':  { '720': [720, 900],  '1080': [1080, 1350], '1440': [1440, 1800], '2160': [2160, 2700] }
+    };
+    const RES_LABELS = { '720': '720p HD', '1080': '1080p Full HD', '1440': '1440p 2K', '2160': '2160p 4K UHD' };
+    const BITRATE_BASE = {
+      '720':  { standard: 3500000,  high: 6000000,  ultra: 10000000 },
+      '1080': { standard: 6000000,  high: 10000000, ultra: 16000000 },
+      '1440': { standard: 10000000, high: 18000000, ultra: 28000000 },
+      '2160': { standard: 20000000, high: 35000000, ultra: 50000000 }
+    };
+
+    function getExportDims() {
+      const byRatio = EXPORT_DIMS[state.ratio] || EXPORT_DIMS['9:16'];
+      return byRatio[state.exportRes] || byRatio['1080'];
+    }
+    function getExportBitrate() {
+      const row = BITRATE_BASE[state.exportRes] || BITRATE_BASE['1080'];
+      const base = row[state.exportQuality] || row.high;
+      const fpsMult = state.exportFps >= 60 ? 1.3 : (state.exportFps <= 24 ? 0.9 : 1.0);
+      return Math.round((base * fpsMult) / 100000) * 100000;
+    }
+    function detectBestExportFormat() {
+      if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) {
+        return { mimeType: '', ext: 'webm', label: 'WebM (fallback)' };
+      }
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+        { mime: 'video/mp4;codecs=h264,aac', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+        { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
+        { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM (VP9 + Opus)' },
+        { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM (VP8 + Opus)' },
+        { mime: 'video/webm', ext: 'webm', label: 'WebM' }
+      ];
+      for (const c of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported(c.mime)) return { mimeType: c.mime, ext: c.ext, label: c.label };
+        } catch {}
+      }
+      return { mimeType: '', ext: 'webm', label: 'WebM (default)' };
+    }
+    function updateExportBtnLabel() {
+      const btn = body.querySelector('.vs-export-btn');
+      if (!btn) return;
+      const fmt = detectBestExportFormat();
+      const shortRes = state.exportRes === '2160' ? '4K' : state.exportRes === '1440' ? '2K' : `${state.exportRes}p`;
+      btn.textContent = `Export ${shortRes} .${fmt.ext}`;
+    }
+
     function finishExport() {
       if (state.recorder && state.recorder.state !== 'inactive') {
         state.recorder.stop();
@@ -4420,7 +4750,7 @@
       state.exporting = false;
       playBtn.textContent = 'Play';
       exportBanner.classList.remove('open');
-      renderFrame();
+      applyCanvasSize();
     }
 
     function startExport() {
@@ -4429,7 +4759,16 @@
         toast('MediaRecorder export is not supported in this browser', 'error');
         return;
       }
-      const stream = canvas.captureStream(30);
+      const [ew, eh] = getExportDims();
+      const bps = getExportBitrate();
+      const fps = state.exportFps || 30;
+      const fmt = detectBestExportFormat();
+
+      canvas.width = ew;
+      canvas.height = eh;
+      renderFrame();
+
+      const stream = canvas.captureStream(fps);
       if (ensureAudioGraph() && state.destNode) {
         if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
         state.videoGain.gain.value = state.muted ? 0 : state.vol;
@@ -4437,28 +4776,32 @@
         state.destNode.stream.getAudioTracks().forEach(t => stream.addTrack(t));
       }
 
-      const mimes = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-      const mimeType = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
       const chunks = [];
       let rec;
+      const opts = fmt.mimeType ? { mimeType: fmt.mimeType, videoBitsPerSecond: bps } : { videoBitsPerSecond: bps };
       try {
-        rec = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4500000 }) : new MediaRecorder(stream);
+        rec = new MediaRecorder(stream, opts);
       } catch {
-        rec = new MediaRecorder(stream);
+        try {
+          rec = fmt.mimeType ? new MediaRecorder(stream, { mimeType: fmt.mimeType }) : new MediaRecorder(stream);
+        } catch {
+          rec = new MediaRecorder(stream);
+        }
       }
       state.recorder = rec;
       state.exportCancelled = false;
       rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       rec.onstop = () => {
         if (!state.exportCancelled && chunks.length) {
-          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const blob = new Blob(chunks, { type: fmt.mimeType || `video/${fmt.ext}` });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           const base = (state.videoName || 'aura-short').replace(/\.[^.]+$/, '');
-          a.download = `${base}-edited.webm`;
+          const tag = state.exportRes === '2160' ? '4K' : state.exportRes === '1440' ? '2K' : `${state.exportRes}p`;
+          a.download = `${base}-${tag}-${fps}fps.${fmt.ext}`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-          toast('Exported .webm video!', 'success');
+          toast(`Exported ${tag} ${fps}fps .${fmt.ext} (${fmt.label})!`, 'success');
         }
       };
 
@@ -4470,7 +4813,7 @@
       if (state.musicUrl) { musicEl.currentTime = 0; musicEl.play().catch(() => {}); }
 
       state.exporting = true;
-      exportLabel.textContent = 'Exporting 0%';
+      exportLabel.textContent = `Exporting ${ew}×${eh} @ ${fps}fps — 0%`;
       exportFill.style.width = '0%';
       exportBanner.classList.add('open');
       rec.start(250);
@@ -4670,6 +5013,10 @@
               <input type="checkbox" class="vs-burn-caps" ${state.burnCaptions?'checked':''}/> Burn captions onto preview & export
             </label>
             <div class="vs-grid-2">
+              <button class="btn sm vs-cap-style ${state.captionStyle==='standard'?'active':''}" data-st="standard">Standard</button>
+              <button class="btn sm vs-cap-style ${state.captionStyle==='karaoke'?'active':''}" data-st="karaoke">Karaoke Pop</button>
+            </div>
+            <div class="vs-grid-2">
               <button class="btn sm primary vs-add-cap">+ Add Cue</button>
               <button class="btn sm vs-imp-srt">Import .srt</button>
               <input type="file" class="vs-srt-file" accept=".srt,.txt" style="display:none;" />
@@ -4694,6 +5041,7 @@
           </div>
         `;
         panelEl.querySelector('.vs-burn-caps').addEventListener('change', e => { state.burnCaptions = e.target.checked; renderFrame(); });
+        panelEl.querySelectorAll('.vs-cap-style').forEach(b => b.addEventListener('click', () => { state.captionStyle = b.dataset.st; renderFrame(); renderInspector(); }));
         panelEl.querySelector('.vs-add-cap').addEventListener('click', () => {
           const cur = state.hasVideo ? videoEl.currentTime : 0;
           state.captions.push({ id: 'cap_' + Date.now(), start: Number(cur.toFixed(1)), end: Number((cur + 2.5).toFixed(1)), text: 'New caption text' });
@@ -4734,6 +5082,101 @@
           state.captions.splice(Number(el.dataset.i), 1); renderFrame(); renderInspector();
         }));
       }
+      else if (activeTab === 'fx') {
+        panelEl.innerHTML = `
+          <div class="vs-card">
+            <div class="vs-card-title">Smart Reframe (Focus Framing)</div>
+            <p style="font-size:10.5px;color:var(--text-muted);">Manual focus pan for 16:9 → 9:16 Shorts (no bundled neural face-tracker).</p>
+            <div class="vs-grid-4">
+              <button class="btn sm vs-fx-p" data-fx="50">Center</button>
+              <button class="btn sm vs-fx-p" data-fx="18">Left</button>
+              <button class="btn sm vs-fx-p" data-fx="82">Right</button>
+              <button class="btn sm vs-fx-sway ${state.autoSway?'active':''}">Sway</button>
+            </div>
+            <div class="vs-slider-row">
+              <div class="vs-slider-head"><span>Focus X Pan</span><span>${state.focusX}%</span></div>
+              <input type="range" class="vs-focus-x" min="0" max="100" value="${state.focusX}" />
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Dynamic Zoom Keyframes</div>
+            <select class="vs-select vs-zoom-sel">
+              <option value="none" ${state.zoomPreset==='none'?'selected':''}>None</option>
+              <option value="ken_burns" ${state.zoomPreset==='ken_burns'?'selected':''}>Smooth Ken Burns</option>
+              <option value="punch_3s" ${state.zoomPreset==='punch_3s'?'selected':''}>Viral Punch-In (every 3s)</option>
+              <option value="drift" ${state.zoomPreset==='drift'?'selected':''}>Subtle Drift</option>
+            </select>
+            <div class="vs-grid-2">
+              <label style="font-size:10.5px;color:var(--text-secondary);">Start Zoom<input type="range" class="vs-z-st" min="1" max="1.6" step="0.02" value="${state.zoomStart}" /></label>
+              <label style="font-size:10.5px;color:var(--text-secondary);">End Zoom<input type="range" class="vs-z-en" min="1" max="1.6" step="0.02" value="${state.zoomEnd}" /></label>
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Speed Ramp Curve</div>
+            <select class="vs-select vs-ramp-sel">
+              <option value="constant" ${state.speedRamp==='constant'?'selected':''}>Constant Speed</option>
+              <option value="slow_center" ${state.speedRamp==='slow_center'?'selected':''}>Slow-Mo Center</option>
+              <option value="fast_hook" ${state.speedRamp==='fast_hook'?'selected':''}>Fast Hook → Normal</option>
+              <option value="beat_pulse" ${state.speedRamp==='beat_pulse'?'selected':''}>Beat Pulse</option>
+            </select>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Picture-in-Picture (PiP) & Chroma Key</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn sm primary vs-pip-up">Load PiP Video/Img</button>
+              <input type="file" class="vs-pip-file" accept="image/*,video/*" style="display:none;" />
+              ${state.pipUrl ? '<button class="btn sm danger vs-pip-rm">Remove</button>' : ''}
+            </div>
+            <div class="vs-grid-4">
+              ${[['tl','TL'],['tr','TR'],['bl','BL'],['br','BR']].map(([k,l])=>`<button class="btn sm vs-pip-c ${state.pipCorner===k?'active':''}" data-c="${k}">${l}</button>`).join('')}
+            </div>
+            <div class="vs-grid-2">
+              <label style="font-size:10.5px;">Size %<input type="range" class="vs-pip-sz" min="15" max="60" value="${state.pipSize}" /></label>
+              <label style="font-size:10.5px;">Opacity<input type="range" class="vs-pip-op" min="0.2" max="1" step="0.05" value="${state.pipOpacity}" /></label>
+            </div>
+            <label style="font-size:11.5px;display:flex;align-items:center;gap:6px;"><input type="checkbox" class="vs-chr-on" ${state.chromaOn?'checked':''}/> Green Screen (Chroma Key)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="color" class="vs-chr-col" value="${state.chromaColor}" style="width:28px;height:24px;border:none;background:none;" />
+              <input type="range" class="vs-chr-tol" min="15" max="150" value="${state.chromaTol}" style="flex:1;" />
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Music Auto-Ducking</div>
+            <label style="font-size:11.5px;display:flex;align-items:center;gap:6px;"><input type="checkbox" class="vs-duck-on" ${state.autoDuck?'checked':''}/> Auto-Duck Music Under Voice</label>
+            <div class="vs-slider-row">
+              <div class="vs-slider-head"><span>Duck Level</span><span>${Math.round(state.duckLevel*100)}%</span></div>
+              <input type="range" class="vs-duck-lvl" min="0.05" max="0.8" step="0.05" value="${state.duckLevel}" />
+            </div>
+          </div>
+        `;
+        panelEl.querySelectorAll('.vs-fx-p').forEach(b => b.addEventListener('click', () => { state.autoSway = false; state.focusX = Number(b.dataset.fx); renderFrame(); renderInspector(); }));
+        panelEl.querySelector('.vs-fx-sway').addEventListener('click', () => { state.autoSway = !state.autoSway; renderInspector(); });
+        panelEl.querySelector('.vs-focus-x').addEventListener('input', e => { state.autoSway = false; state.focusX = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-zoom-sel').addEventListener('change', e => { state.zoomPreset = e.target.value; renderFrame(); });
+        panelEl.querySelector('.vs-z-st').addEventListener('input', e => { state.zoomStart = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-z-en').addEventListener('input', e => { state.zoomEnd = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-ramp-sel').addEventListener('change', e => { state.speedRamp = e.target.value; toast(`Speed ramp: ${e.target.value}`); });
+        const pipInp = panelEl.querySelector('.vs-pip-file');
+        panelEl.querySelector('.vs-pip-up').addEventListener('click', () => pipInp.click());
+        pipInp.addEventListener('change', e => {
+          const f = e.target.files[0]; if (!f) return;
+          if (state.pipUrl) URL.revokeObjectURL(state.pipUrl);
+          state.pipUrl = URL.createObjectURL(f); state.pipName = f.name;
+          if (f.type.startsWith('video/')) { state.pipKind = 'video'; pipVid.src = state.pipUrl; pipVid.play().catch(()=>{}); }
+          else { state.pipKind = 'image'; pipImg.src = state.pipUrl; pipImg.onload = renderFrame; }
+          renderInspector(); toast(`PiP added: ${f.name}`, 'success');
+        });
+        const pipRm = panelEl.querySelector('.vs-pip-rm');
+        if (pipRm) pipRm.addEventListener('click', () => { if (state.pipUrl) URL.revokeObjectURL(state.pipUrl); state.pipUrl = null; state.pipKind = null; renderFrame(); renderInspector(); });
+        panelEl.querySelectorAll('.vs-pip-c').forEach(b => b.addEventListener('click', () => { state.pipCorner = b.dataset.c; renderFrame(); renderInspector(); }));
+        panelEl.querySelector('.vs-pip-sz').addEventListener('input', e => { state.pipSize = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-pip-op').addEventListener('input', e => { state.pipOpacity = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-chr-on').addEventListener('change', e => { state.chromaOn = e.target.checked; renderFrame(); });
+        panelEl.querySelector('.vs-chr-col').addEventListener('input', e => { state.chromaColor = e.target.value; renderFrame(); });
+        panelEl.querySelector('.vs-chr-tol').addEventListener('input', e => { state.chromaTol = Number(e.target.value); renderFrame(); });
+        panelEl.querySelector('.vs-duck-on').addEventListener('change', e => { state.autoDuck = e.target.checked; });
+        panelEl.querySelector('.vs-duck-lvl').addEventListener('input', e => { state.duckLevel = Number(e.target.value); renderInspector(); });
+      }
       else if (activeTab === 'ai') {
         panelEl.innerHTML = `
           <div class="vs-card">
@@ -4757,6 +5200,19 @@
             `).join('') : ''}
           </div>
           <div class="vs-card">
+            <div class="vs-card-title">Auto Silence Remover (RMS)</div>
+            <p style="font-size:11px;color:var(--text-secondary);">Scans loaded video audio locally to skip quiet pauses and build trimmed segments.</p>
+            <button class="btn sm primary vs-ai-sil">Scan & Remove Silence</button>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Beat Markers (Music Sync)</div>
+            <p style="font-size:11px;color:var(--text-secondary);">Detects energy peaks in loaded background music (${state.beatTimes.length} beats found).</p>
+            <div class="vs-grid-2">
+              <button class="btn sm vs-ai-beats">Scan Beats</button>
+              <button class="btn sm vs-ai-split-beats">Split on Beats</button>
+            </div>
+          </div>
+          <div class="vs-card">
             <div class="vs-card-title">Auto-Enhance Frame</div>
             <p style="font-size:11px;color:var(--text-secondary);">Samples frame luminance & saturation histogram to balance brightness/contrast.</p>
             <button class="btn sm primary vs-ai-enh">1-Click Auto-Enhance</button>
@@ -4778,6 +5234,62 @@
           syncTrimBounds(); renderSegments(); renderFrame(); updateTimeUI();
           toast(`Clip set: ${state.trimStart}s – ${state.trimEnd}s`, 'success');
         }));
+        panelEl.querySelector('.vs-ai-sil').addEventListener('click', async () => {
+          if (!state.hasVideo) { toast('Import a video first', 'warn'); return; }
+          toast('Scanning audio for silences...');
+          try {
+            const buf = await (await fetch(state.videoUrl)).arrayBuffer();
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            const decoded = await ac.decodeAudioData(buf);
+            const ch = decoded.getChannelData(0), sr = decoded.sampleRate;
+            const win = Math.floor(sr * 0.15), segs = [];
+            let inVoice = false, startT = 0;
+            for (let i = 0; i < ch.length; i += win) {
+              let sum = 0; for (let j = i; j < Math.min(ch.length, i + win); j += 8) sum += ch[j]*ch[j];
+              const rms = Math.sqrt(sum / Math.max(1, win/8));
+              const t = i / sr;
+              if (rms >= state.silenceDb && !inVoice) { inVoice = true; startT = t; }
+              else if (rms < state.silenceDb && inVoice) {
+                if (t - startT >= 0.4) segs.push({ id: 'sil_'+segs.length, start: Number(startT.toFixed(1)), end: Number(t.toFixed(1)), enabled: true });
+                inVoice = false;
+              }
+            }
+            if (inVoice) segs.push({ id: 'sil_'+segs.length, start: Number(startT.toFixed(1)), end: Number(state.duration.toFixed(1)), enabled: true });
+            ac.close().catch(()=>{});
+            if (segs.length) { state.segments = segs; state.activeSegIdx = 0; renderSegments(); toast(`Removed silences — ${segs.length} voice clips created!`, 'success'); }
+            else toast('No clear silence pauses detected', 'info');
+          } catch { toast('Could not decode audio track locally', 'warn'); }
+        });
+        panelEl.querySelector('.vs-ai-beats').addEventListener('click', async () => {
+          if (!state.musicUrl) { toast('Add a background music track first', 'warn'); return; }
+          try {
+            const buf = await (await fetch(state.musicUrl)).arrayBuffer();
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            const decoded = await ac.decodeAudioData(buf);
+            const ch = decoded.getChannelData(0), sr = decoded.sampleRate;
+            const hop = Math.floor(sr * 0.25), beats = [];
+            let prev = 0;
+            for (let i = 0; i < ch.length; i += hop) {
+              let e = 0; for (let j = i; j < Math.min(ch.length, i + hop); j += 16) e += Math.abs(ch[j]);
+              e /= Math.max(1, hop/16);
+              if (e > prev * 1.38 && e > 0.08 && (!beats.length || (i/sr) - beats[beats.length-1] > 0.45)) beats.push(Number((i/sr).toFixed(2)));
+              prev = e;
+            }
+            ac.close().catch(()=>{});
+            state.beatTimes = beats.slice(0, 60);
+            renderInspector();
+            toast(`Detected ${state.beatTimes.length} beats!`, 'success');
+          } catch { toast('Beat scan unavailable for this audio', 'warn'); }
+        });
+        panelEl.querySelector('.vs-ai-split-beats').addEventListener('click', () => {
+          if (!state.hasVideo || !state.beatTimes.length) { toast('Load video + scan music beats first', 'warn'); return; }
+          const valid = state.beatTimes.filter(b => b > 0.5 && b < state.duration - 0.5).slice(0, 12);
+          if (!valid.length) return;
+          const pts = [0, ...valid, state.duration];
+          state.segments = pts.slice(0, -1).map((st, idx) => ({ id: 'bt_'+idx, start: Number(st.toFixed(1)), end: Number(pts[idx+1].toFixed(1)), enabled: true }));
+          renderSegments();
+          toast(`Split timeline into ${state.segments.length} beat-synced clips!`, 'success');
+        });
         panelEl.querySelector('.vs-ai-enh').addEventListener('click', runAutoEnhance);
         panelEl.querySelectorAll('.vs-hook-tpl').forEach(b => b.addEventListener('click', () => {
           const tpl = HOOK_TEMPLATES.find(h => h.id === b.dataset.id);
@@ -4805,6 +5317,77 @@
           toast(`Applied "${tpl.name}" template`, 'success');
         }));
       }
+
+      else if (activeTab === 'export') {
+        const [ew, eh] = getExportDims();
+        const bps = getExportBitrate();
+        const mbps = (bps / 1e6).toFixed(1);
+        const estMb30 = ((bps * 30 / 8) / (1024 * 1024) + 0.5).toFixed(1);
+        const fmt = detectBestExportFormat();
+        panelEl.innerHTML = `
+          <div class="vs-card">
+            <div class="vs-card-title">Resolution Preset</div>
+            <div class="vs-grid-2">
+              ${['720','1080','1440','2160'].map(r => `<button class="btn sm vs-exp-res ${state.exportRes===r?'active':''}" data-res="${r}">${RES_LABELS[r]}</button>`).join('')}
+            </div>
+            <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px;font-family:var(--font-mono);">
+              Output: <strong style="color:var(--text-primary);">${ew} × ${eh}</strong> (${state.ratio})
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Frame Rate (FPS)</div>
+            <div class="vs-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              ${[24,30,60].map(f => `<button class="btn sm vs-exp-fps ${state.exportFps===f?'active':''}" data-fps="${f}">${f} fps</button>`).join('')}
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Bitrate / Quality</div>
+            <div class="vs-grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button class="btn sm vs-exp-q ${state.exportQuality==='standard'?'active':''}" data-q="standard">Standard</button>
+              <button class="btn sm vs-exp-q ${state.exportQuality==='high'?'active':''}" data-q="high">High</button>
+              <button class="btn sm vs-exp-q ${state.exportQuality==='ultra'?'active':''}" data-q="ultra">Ultra (4K)</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);margin-top:6px;">
+              <span>Bitrate: <strong style="color:var(--text-primary);">${mbps} Mbps</strong></span>
+              <span>Est. 30s: <strong style="color:var(--text-primary);">~${estMb30} MB</strong></span>
+            </div>
+          </div>
+          <div class="vs-card">
+            <div class="vs-card-title">Codec Auto-Detect</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="vs-badge" style="font-size:11px;padding:3px 8px;">Active: ${fmt.label}</span>
+              <span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">.${fmt.ext}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;line-height:1.4;">
+              Automatically picks the highest-quality codec your browser supports via <code>MediaRecorder.isTypeSupported()</code>.
+            </div>
+          </div>
+          <div class="vs-card" style="background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.28);">
+            <div class="vs-card-title" style="color:#f59e0b;">Honest 4K Performance Tip</div>
+            <div style="font-size:11.2px;color:var(--text-secondary);line-height:1.45;">
+              4K canvas export uses more RAM and battery on phones — it runs smoothest on desktop browsers or flagship phones. Upscaling a 720p source to 4K increases pixel dimensions without inventing native missing detail.
+            </div>
+          </div>
+          <button class="btn primary vs-panel-export-btn" style="width:100%;padding:10px;font-weight:700;">
+            Export ${state.exportRes === '2160' ? '4K UHD' : state.exportRes === '1440' ? '2K' : state.exportRes + 'p'} (${ew}×${eh}, ${state.exportFps}fps) .${fmt.ext}
+          </button>
+        `;
+        panelEl.querySelectorAll('.vs-exp-res').forEach(b => b.addEventListener('click', () => {
+          state.exportRes = b.dataset.res;
+          updateExportBtnLabel();
+          renderInspector();
+        }));
+        panelEl.querySelectorAll('.vs-exp-fps').forEach(b => b.addEventListener('click', () => {
+          state.exportFps = Number(b.dataset.fps);
+          renderInspector();
+        }));
+        panelEl.querySelectorAll('.vs-exp-q').forEach(b => b.addEventListener('click', () => {
+          state.exportQuality = b.dataset.q;
+          renderInspector();
+        }));
+        panelEl.querySelector('.vs-panel-export-btn').addEventListener('click', startExport);
+      }
+      updateExportBtnLabel();
     }
 
     /* Wire Main Toolbar & Controls */
@@ -6065,9 +6648,10 @@
       if (id === 'quick') {
         return `<div class="lw-card">
           <div class="lw-head"><span>Quick Launch</span><button class="btn sm lw-gear" title="Customize Widgets" style="padding:1px 5px;font-size:10px;">+ Widgets</button></div>
-          <div class="lw-quick-row">
+          <div class="lw-quick-row" style="grid-template-columns:repeat(2,1fr);">
             <button class="lw-qbtn" data-launch="videostudio">Video</button>
             <button class="lw-qbtn" data-launch="browser">Browser</button>
+            <button class="lw-qbtn" data-launch="tradebot" style="border-color:rgba(16,185,129,0.45);">TradeBot</button>
             <button class="lw-qbtn" data-launch="gemini" style="border-color:rgba(138,180,248,0.45);">Gemini ✦</button>
           </div>
         </div>`;
@@ -6198,6 +6782,1226 @@
       if (rl) rl.textContent = simRam + '%'; if (rb) rb.style.width = simRam + '%';
     }, 1500);
   }
+
+  /* 11. TRADEBOT PRO (Live Market Prices + Paper Trading Bot Engine) */
+  APP_MOUNTERS.tradebot = (winObj) => {
+    const DEFAULT_PAIRS = ['BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','BNBUSDT','DOGEUSDT','ADAUSDT'];
+    const TIMEFRAMES = ['1m','5m','15m','1h','4h','1d'];
+    const BASE_PRICES = { BTCUSDT: 94200, ETHUSDT: 3380, SOLUSDT: 198, XRPUSDT: 2.42, BNBUSDT: 685, DOGEUSDT: 0.34, ADAUSDT: 0.96 };
+    const CG_MAP = { BTCUSDT:'bitcoin', ETHUSDT:'ethereum', SOLUSDT:'solana', XRPUSDT:'ripple', BNBUSDT:'binancecoin', DOGEUSDT:'dogecoin', ADAUSDT:'cardano' };
+
+    const saved = store.get('aura_os_tradebot_v1', null) || {};
+    const state = {
+      pairs: Array.isArray(saved.pairs) && saved.pairs.length ? saved.pairs : [...DEFAULT_PAIRS],
+      symbol: saved.symbol || 'BTCUSDT',
+      tf: saved.tf || '15m',
+      chartType: 'candle', // 'candle' | 'line'
+      showEma: true,
+      showBb: false,
+      showRsi: true,
+      connStatus: 'CONNECTING', // 'LIVE WS' | 'REST POLL' | 'OFFLINE DEMO'
+      candles: [], // { t, o, h, l, c, v }
+      tickers: {}, // sym -> { price, chg, high, low, vol }
+      signals: [], // { t, price, type: 'BUY'|'SELL', reason }
+      botRunning: false,
+      strategy: saved.strategy || 'ema_cross', // 'ema_cross' | 'rsi_rev' | 'combo' | 'manual'
+      emaFast: Number(saved.emaFast) || 9,
+      emaSlow: Number(saved.emaSlow) || 21,
+      rsiBuy: Number(saved.rsiBuy) || 30,
+      rsiSell: Number(saved.rsiSell) || 70,
+      startBal: Number(saved.startBal) || 10000,
+      cash: typeof saved.cash === 'number' ? saved.cash : 10000,
+      orderMode: saved.orderMode || 'usd', // 'usd' | 'pct'
+      orderSize: Number(saved.orderSize) || 1000,
+      tpPct: Number(saved.tpPct) || 2.5,
+      slPct: Number(saved.slPct) || 1.2,
+      trailPct: Number(saved.trailPct) || 0,
+      maxPos: Number(saved.maxPos) || 2,
+      cooldownSec: Number(saved.cooldownSec) || 15,
+      lastTradeAt: 0,
+      positions: Array.isArray(saved.positions) ? saved.positions : [],
+      history: Array.isArray(saved.history) ? saved.history : [],
+      logs: [],
+      bottomTab: 'positions', // 'positions' | 'history' | 'logs' | 'backtest' | 'guide'
+      backtestRes: null,
+      hoverIdx: -1,
+      ws: null,
+      pollTimer: null,
+      simTimer: null
+    };
+
+    function persist() {
+      store.set('aura_os_tradebot_v1', {
+        pairs: state.pairs, symbol: state.symbol, tf: state.tf,
+        strategy: state.strategy, emaFast: state.emaFast, emaSlow: state.emaSlow,
+        rsiBuy: state.rsiBuy, rsiSell: state.rsiSell,
+        startBal: state.startBal, cash: state.cash,
+        orderMode: state.orderMode, orderSize: state.orderSize,
+        tpPct: state.tpPct, slPct: state.slPct, trailPct: state.trailPct,
+        maxPos: state.maxPos, cooldownSec: state.cooldownSec,
+        positions: state.positions, history: state.history.slice(0, 200)
+      });
+    }
+
+    function addLog(msg, kind = 'info') {
+      state.logs.unshift({ at: new Date().toLocaleTimeString(), msg, kind });
+      if (state.logs.length > 80) state.logs.pop();
+      if (state.bottomTab === 'logs') renderBottom();
+    }
+
+    function fmtPrice(p) {
+      const n = Number(p) || 0;
+      if (n >= 1000) return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (n >= 1) return n.toFixed(3);
+      return n.toFixed(5);
+    }
+
+    function calcEMA(vals, period) {
+      const k = 2 / (period + 1);
+      const out = new Array(vals.length).fill(null);
+      let prev = null;
+      for (let i = 0; i < vals.length; i++) {
+        if (prev === null) prev = vals[i];
+        else prev = vals[i] * k + prev * (1 - k);
+        if (i >= period - 1) out[i] = prev;
+      }
+      return out;
+    }
+
+    function calcBB(vals, period = 20, mult = 2) {
+      const up = new Array(vals.length).fill(null);
+      const dn = new Array(vals.length).fill(null);
+      for (let i = period - 1; i < vals.length; i++) {
+        let sum = 0;
+        for (let j = i - period + 1; j <= i; j++) sum += vals[j];
+        const mean = sum / period;
+        let sq = 0;
+        for (let j = i - period + 1; j <= i; j++) sq += (vals[j] - mean) ** 2;
+        const std = Math.sqrt(sq / period);
+        up[i] = mean + mult * std;
+        dn[i] = mean - mult * std;
+      }
+      return { up, dn };
+    }
+
+    function calcRSI(vals, period = 14) {
+      const out = new Array(vals.length).fill(null);
+      if (vals.length <= period) return out;
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
+        const d = vals[i] - vals[i - 1];
+        if (d >= 0) gains += d; else losses -= d;
+      }
+      let avgG = gains / period, avgL = losses / period;
+      out[period] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      for (let i = period + 1; i < vals.length; i++) {
+        const d = vals[i] - vals[i - 1];
+        avgG = (avgG * (period - 1) + (d > 0 ? d : 0)) / period;
+        avgL = (avgL * (period - 1) + (d < 0 ? -d : 0)) / period;
+        out[i] = avgL === 0 ? 100 : 100 - 100 / (1 + avgG / avgL);
+      }
+      return out;
+    }
+
+    function getEquity() {
+      let unreal = 0;
+      state.positions.forEach(pos => {
+        const cur = state.tickers[pos.symbol]?.price || pos.entry;
+        unreal += (cur - pos.entry) * pos.qty;
+      });
+      return state.cash + state.positions.reduce((acc, pos) => acc + pos.entry * pos.qty, 0) + unreal;
+    }
+
+    function openPaperBuy(sym, reason, customUsd = null) {
+      if (state.positions.length >= state.maxPos) { addLog(`Skipped BUY ${sym}: max positions (${state.maxPos}) reached`, 'warn'); return false; }
+      const price = state.tickers[sym]?.price;
+      if (!price || price <= 0) { addLog(`Cannot BUY ${sym}: no price loaded`, 'err'); return false; }
+      const eq = getEquity();
+      const targetUsd = customUsd !== null ? customUsd : (state.orderMode === 'pct' ? eq * (state.orderSize / 100) : state.orderSize);
+      const usd = Math.min(state.cash, Math.max(10, targetUsd));
+      if (state.cash < 10) { addLog(`Insufficient paper cash ($${state.cash.toFixed(2)})`, 'err'); return false; }
+      const qty = usd / price;
+      state.cash -= usd;
+      state.positions.push({
+        id: 'pos_' + Date.now() + '_' + Math.random().toString(36).slice(2,5),
+        symbol: sym, entry: price, qty, peak: price, openedAt: new Date().toLocaleTimeString(), reason
+      });
+      state.lastTradeAt = Date.now();
+      const cLast = state.candles[state.candles.length - 1];
+      if (sym === state.symbol && cLast) state.signals.push({ t: cLast.t, price, type: 'BUY', reason });
+      addLog(`BUY ${sym} @ $${fmtPrice(price)} ($${usd.toFixed(2)}) — ${reason}`, 'buy');
+      toast(`Paper BUY ${sym} @ $${fmtPrice(price)}`, 'success');
+      persist(); renderAll();
+      return true;
+    }
+
+    function closePosition(posId, reason = 'Manual close') {
+      const idx = state.positions.findIndex(x => x.id === posId);
+      if (idx < 0) return;
+      const pos = state.positions[idx];
+      const cur = state.tickers[pos.symbol]?.price || pos.entry;
+      const proceeds = cur * pos.qty;
+      const pnl = (cur - pos.entry) * pos.qty;
+      const pct = ((cur - pos.entry) / pos.entry) * 100;
+      state.cash += proceeds;
+      state.positions.splice(idx, 1);
+      state.history.unshift({
+        symbol: pos.symbol, entry: pos.entry, exit: cur, qty: pos.qty,
+        pnl, pct, reason, at: new Date().toLocaleTimeString()
+      });
+      const cLast = state.candles[state.candles.length - 1];
+      if (pos.symbol === state.symbol && cLast) state.signals.push({ t: cLast.t, price: cur, type: 'SELL', reason });
+      addLog(`SELL ${pos.symbol} @ $${fmtPrice(cur)} | PnL ${pnl>=0?'+':''}$${pnl.toFixed(2)} (${pct.toFixed(2)}%) — ${reason}`, pnl >= 0 ? 'buy' : 'err');
+      toast(`Closed ${pos.symbol} (${pnl>=0?'+':''}$${pnl.toFixed(2)})`, pnl >= 0 ? 'success' : 'warn');
+      persist(); renderAll();
+    }
+
+    function closeAllPositions(reason = 'Emergency Stop') {
+      [...state.positions].forEach(p => closePosition(p.id, reason));
+    }
+
+    let tbpAlerts = store.get('aura_os_tbp_alerts_v1', []);
+    let boardSort = 'chg';
+    function playChime() {
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.08, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.35);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.35);
+      } catch {}
+    }
+    function checkPriceAlerts() {
+      let changed = false;
+      tbpAlerts.forEach(a => {
+        if (a.triggered) return;
+        const p = state.tickers[a.symbol]?.price;
+        if (!p) return;
+        if ((a.dir === 'above' && p >= a.target) || (a.dir === 'below' && p <= a.target)) {
+          a.triggered = true; changed = true;
+          playChime();
+          toast(`ALERT: ${a.symbol} ${a.dir} $${fmtPrice(a.target)} (now $${fmtPrice(p)})`, 'warn');
+          addLog(`Price Alert triggered: ${a.symbol} ${a.dir} $${fmtPrice(a.target)}`, 'warn');
+        }
+      });
+      if (changed) store.set('aura_os_tbp_alerts_v1', tbpAlerts);
+    }
+    function evalStratOnCandles(strat) {
+      const closes = state.candles.map(c => c.c);
+      if (closes.length < 30) return { strat, netPnl: 0, winRate: 0, maxDD: 0, trades: 0 };
+      const fast = calcEMA(closes, state.emaFast), slow = calcEMA(closes, state.emaSlow), rsi = calcRSI(closes, 14);
+      let cash = state.startBal, pos = null, wins = 0, losses = 0, peakEq = cash, maxDD = 0;
+      for (let i = Math.max(state.emaSlow, 20); i < closes.length; i++) {
+        const p = closes[i];
+        if (pos) {
+          const pct = ((p - pos.entry) / pos.entry) * 100;
+          let ex = (state.tpPct > 0 && pct >= state.tpPct) || (state.slPct > 0 && pct <= -state.slPct);
+          if (strat === 'ema_cross' && fast[i-1] >= slow[i-1] && fast[i] < slow[i]) ex = true;
+          if (strat === 'rsi_rev' && rsi[i] >= state.rsiSell) ex = true;
+          if (strat === 'combo' && (fast[i] < slow[i] || rsi[i] >= state.rsiSell)) ex = true;
+          if (ex) { const pnl = (p - pos.entry) * pos.qty; cash += p * pos.qty; if (pnl >= 0) wins++; else losses++; pos = null; }
+        } else {
+          let en = false;
+          if (strat === 'ema_cross' && fast[i-1] <= slow[i-1] && fast[i] > slow[i]) en = true;
+          if (strat === 'rsi_rev' && rsi[i] <= state.rsiBuy) en = true;
+          if (strat === 'combo' && fast[i] > slow[i] && rsi[i] <= state.rsiBuy + 10) en = true;
+          if (en) { const usd = Math.min(cash, state.orderSize); if (usd >= 10) { cash -= usd; pos = { entry: p, qty: usd / p }; } }
+        }
+        const eq = cash + (pos ? pos.qty * p : 0);
+        if (eq > peakEq) peakEq = eq;
+        maxDD = Math.max(maxDD, peakEq > 0 ? ((peakEq - eq) / peakEq) * 100 : 0);
+      }
+      const endEq = cash + (pos ? pos.qty * closes[closes.length - 1] : 0);
+      const tot = wins + losses;
+      return { strat, netPnl: endEq - state.startBal, winRate: tot ? (wins / tot) * 100 : 0, maxDD, trades: tot };
+    }
+    function checkRiskAndStrategy() {
+      checkPriceAlerts();
+      // Risk management (TP / SL / Trailing Stop)
+      [...state.positions].forEach(pos => {
+        const cur = state.tickers[pos.symbol]?.price;
+        if (!cur) return;
+        if (cur > pos.peak) pos.peak = cur;
+        const pct = ((cur - pos.entry) / pos.entry) * 100;
+        const dropFromPeak = ((pos.peak - cur) / pos.peak) * 100;
+        if (state.tpPct > 0 && pct >= state.tpPct) closePosition(pos.id, `Take Profit +${state.tpPct}%`);
+        else if (state.slPct > 0 && pct <= -state.slPct) closePosition(pos.id, `Stop Loss -${state.slPct}%`);
+        else if (state.trailPct > 0 && pct > 0.2 && dropFromPeak >= state.trailPct) closePosition(pos.id, `Trailing Stop -${state.trailPct}%`);
+      });
+
+      if (!state.botRunning || state.strategy === 'manual') return;
+      if ((Date.now() - state.lastTradeAt) / 1000 < state.cooldownSec) return;
+      if (state.candles.length < Math.max(state.emaSlow + 3, 25)) return;
+
+      const closes = state.candles.map(c => c.c);
+      const fast = calcEMA(closes, state.emaFast);
+      const slow = calcEMA(closes, state.emaSlow);
+      const rsi = calcRSI(closes, 14);
+      const i = closes.length - 1;
+      const fCur = fast[i], fPrev = fast[i - 1], sCur = slow[i], sPrev = slow[i - 1], rCur = rsi[i];
+      const hasPos = state.positions.find(p => p.symbol === state.symbol);
+
+      if (state.strategy === 'ema_cross') {
+        if (fPrev !== null && sPrev !== null && fPrev <= sPrev && fCur > sCur && !hasPos) {
+          openPaperBuy(state.symbol, `EMA ${state.emaFast}/${state.emaSlow} Golden Cross`);
+        } else if (fPrev !== null && sPrev !== null && fPrev >= sPrev && fCur < sCur && hasPos) {
+          closePosition(hasPos.id, `EMA ${state.emaFast}/${state.emaSlow} Death Cross`);
+        }
+      } else if (state.strategy === 'rsi_rev') {
+        if (rCur !== null && rCur <= state.rsiBuy && !hasPos) openPaperBuy(state.symbol, `RSI Oversold (${rCur.toFixed(1)})`);
+        else if (rCur !== null && rCur >= state.rsiSell && hasPos) closePosition(hasPos.id, `RSI Overbought (${rCur.toFixed(1)})`);
+      } else if (state.strategy === 'combo') {
+        if (rCur !== null && fCur > sCur && rCur <= state.rsiBuy + 10 && !hasPos) {
+          openPaperBuy(state.symbol, `Combo Trend+RSI (${rCur.toFixed(1)})`);
+        } else if (hasPos && (fCur < sCur || (rCur !== null && rCur >= state.rsiSell))) {
+          closePosition(hasPos.id, `Combo Exit (RSI ${rCur ? rCur.toFixed(1) : '-'})`);
+        }
+      }
+    }
+
+    function runBacktest() {
+      if (state.candles.length < 30) { toast('Need at least 30 candles for backtest', 'warn'); return; }
+      const closes = state.candles.map(c => c.c);
+      const fast = calcEMA(closes, state.emaFast);
+      const slow = calcEMA(closes, state.emaSlow);
+      const rsi = calcRSI(closes, 14);
+      let cash = state.startBal, pos = null, wins = 0, losses = 0, grossWin = 0, grossLoss = 0, peakEq = cash, maxDD = 0;
+
+      for (let i = Math.max(state.emaSlow, 20); i < closes.length; i++) {
+        const p = closes[i];
+        if (pos) {
+          const pct = ((p - pos.entry) / pos.entry) * 100;
+          let exit = false;
+          if (state.tpPct > 0 && pct >= state.tpPct) exit = true;
+          else if (state.slPct > 0 && pct <= -state.slPct) exit = true;
+          else if (state.strategy === 'ema_cross' && fast[i-1] >= slow[i-1] && fast[i] < slow[i]) exit = true;
+          else if (state.strategy === 'rsi_rev' && rsi[i] >= state.rsiSell) exit = true;
+          else if (state.strategy === 'combo' && (fast[i] < slow[i] || rsi[i] >= state.rsiSell)) exit = true;
+          if (exit) {
+            const pnl = (p - pos.entry) * pos.qty;
+            cash += p * pos.qty;
+            if (pnl >= 0) { wins++; grossWin += pnl; } else { losses++; grossLoss += Math.abs(pnl); }
+            pos = null;
+          }
+        } else {
+          let enter = false;
+          if (state.strategy === 'ema_cross' && fast[i-1] <= slow[i-1] && fast[i] > slow[i]) enter = true;
+          else if (state.strategy === 'rsi_rev' && rsi[i] <= state.rsiBuy) enter = true;
+          else if (state.strategy === 'combo' && fast[i] > slow[i] && rsi[i] <= state.rsiBuy + 10) enter = true;
+          if (enter) {
+            const usd = Math.min(cash, state.orderMode === 'pct' ? cash * (state.orderSize / 100) : state.orderSize);
+            if (usd >= 10) { cash -= usd; pos = { entry: p, qty: usd / p }; }
+          }
+        }
+        const eq = cash + (pos ? pos.qty * p : 0);
+        if (eq > peakEq) peakEq = eq;
+        const dd = peakEq > 0 ? ((peakEq - eq) / peakEq) * 100 : 0;
+        if (dd > maxDD) maxDD = dd;
+      }
+      const endEq = cash + (pos ? pos.qty * closes[closes.length - 1] : 0);
+      const totalTrades = wins + losses;
+      state.backtestRes = {
+        candles: closes.length,
+        netPnl: endEq - state.startBal,
+        netPct: ((endEq - state.startBal) / state.startBal) * 100,
+        trades: totalTrades,
+        winRate: totalTrades ? (wins / totalTrades) * 100 : 0,
+        pf: grossLoss > 0 ? grossWin / grossLoss : (grossWin > 0 ? 9.99 : 0),
+        maxDD
+      };
+      state.bottomTab = 'backtest';
+      renderBottom();
+      toast(`Backtest complete: ${totalTrades} trades`, 'success');
+    }
+
+    function generateDemoCandles(sym, count = 120) {
+      let price = BASE_PRICES[sym] || 100;
+      const now = Date.now();
+      const stepMs = 60000 * (state.tf === '1m' ? 1 : state.tf === '5m' ? 5 : state.tf === '15m' ? 15 : state.tf === '1h' ? 60 : state.tf === '4h' ? 240 : 1440);
+      const arr = [];
+      for (let i = count; i > 0; i--) {
+        const o = price;
+        const drift = (Math.random() - 0.495) * price * 0.014;
+        const c = Math.max(0.0001, o + drift);
+        const h = Math.max(o, c) * (1 + Math.random() * 0.006);
+        const l = Math.min(o, c) * (1 - Math.random() * 0.006);
+        arr.push({ t: now - i * stepMs, o, h, l, c, v: Math.random() * 500 + 20 });
+        price = c;
+      }
+      state.candles = arr;
+      state.tickers[sym] = { price, chg: ((price - arr[0].o) / arr[0].o) * 100, high: Math.max(...arr.map(x=>x.h)), low: Math.min(...arr.map(x=>x.l)), vol: arr.reduce((a,b)=>a+b.v,0) };
+    }
+
+    function cleanupStreams() {
+      if (state.ws) { try { state.ws.close(); } catch {} state.ws = null; }
+      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+      if (state.simTimer) { clearInterval(state.simTimer); state.simTimer = null; }
+    }
+
+    async function connectMarket() {
+      cleanupStreams();
+      state.connStatus = 'CONNECTING';
+      state.signals = [];
+      renderTop();
+
+      try {
+        const [kRes, tRes] = await Promise.all([
+          fetch(`https://api.binance.com/api/v3/klines?symbol=${state.symbol}&interval=${state.tf}&limit=120`),
+          fetch(`https://api.binance.com/api/v3/ticker/24hr`)
+        ]);
+        if (!kRes.ok) throw new Error('REST failed');
+        const kData = await kRes.json();
+        state.candles = kData.map(k => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }));
+        if (tRes.ok) {
+          const allT = await tRes.json();
+          allT.forEach(t => {
+            if (state.pairs.includes(t.symbol)) {
+              state.tickers[t.symbol] = { price: +t.lastPrice, chg: +t.priceChangePercent, high: +t.highPrice, low: +t.lowPrice, vol: +t.quoteVolume };
+            }
+          });
+        }
+        state.connStatus = 'REST POLL';
+        renderAll();
+        // Real-time Binance REST polling every 4s (Canvas-safe HTTPS fetch)
+        state.pollTimer = setInterval(async () => {
+          try {
+            const pk = await fetch(`https://api.binance.com/api/v3/klines?symbol=${state.symbol}&interval=${state.tf}&limit=2`);
+            if (!pk.ok) return;
+            const kd = await pk.json();
+            kd.forEach(k => {
+              const candle = { t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] };
+              const last = state.candles[state.candles.length - 1];
+              if (last && last.t === candle.t) state.candles[state.candles.length - 1] = candle;
+              else if (!last || candle.t > last.t) { state.candles.push(candle); if (state.candles.length > 180) state.candles.shift(); }
+              if (!state.tickers[state.symbol]) state.tickers[state.symbol] = { price: candle.c, chg: 0, high: candle.h, low: candle.l, vol: candle.v };
+              else state.tickers[state.symbol].price = candle.c;
+            });
+            checkRiskAndStrategy();
+            drawChart();
+            renderStatsBar();
+            renderWatchlist();
+            if (state.bottomTab === 'positions') renderBottom();
+          } catch {}
+        }, 4000);
+        return;
+      } catch {
+        // Fallback: CoinGecko REST price check, else Offline Demo ticks
+        try {
+          const cgId = CG_MAP[state.symbol] || 'bitcoin';
+          const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${cgId}&vs_currencies=usd&include_24hr_change=true`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d[cgId]?.usd) {
+              BASE_PRICES[state.symbol] = d[cgId].usd;
+              generateDemoCandles(state.symbol, 120);
+              state.tickers[state.symbol].price = d[cgId].usd;
+              state.tickers[state.symbol].chg = d[cgId].usd_24h_change || 0;
+              state.connStatus = 'REST POLL';
+              addLog(`Using CoinGecko price fallback for ${state.symbol}`, 'warn');
+              renderAll();
+              return;
+            }
+          }
+        } catch {}
+
+        generateDemoCandles(state.symbol, 120);
+        state.pairs.forEach(sym => { if (!state.tickers[sym]) state.tickers[sym] = { price: BASE_PRICES[sym] || 100, chg: (Math.random()*6-3), high: 0, low: 0, vol: 0 }; });
+        state.connStatus = 'OFFLINE DEMO';
+        addLog('Live Binance WS/REST blocked in preview — running offline demo candles.', 'warn');
+        state.simTimer = setInterval(() => {
+          const last = state.candles[state.candles.length - 1];
+          if (!last) return;
+          const nextP = Math.max(0.0001, last.c * (1 + (Math.random() - 0.495) * 0.005));
+          last.c = nextP; last.h = Math.max(last.h, nextP); last.l = Math.min(last.l, nextP);
+          if (state.tickers[state.symbol]) state.tickers[state.symbol].price = nextP;
+          checkRiskAndStrategy();
+          drawChart(); renderStatsBar(); renderWatchlist();
+          if (state.bottomTab === 'positions') renderBottom();
+        }, 1600);
+        renderAll();
+      }
+    }
+
+    /* Build Shell */
+    winObj.body.innerHTML = `
+      <div class="tbp-root">
+        <div class="tbp-top">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <strong style="font-size:13.5px;">TradeBot Pro</strong>
+            <span class="tbp-badge paper">PAPER TRADING (Live Prices)</span>
+            <span class="tbp-badge off" id="tbp-conn-badge">CONNECTING</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;color:#94a3b8;">Equity: <strong id="tbp-eq" style="color:#f8fafc;">$10,000.00</strong></span>
+            <button class="btn sm primary" id="tbp-bot-tog">Start Bot</button>
+            <button class="btn sm danger" id="tbp-stop-all">Stop & Close All</button>
+          </div>
+        </div>
+        <div class="tbp-main">
+          <aside class="tbp-watch">
+            <div style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;gap:4px;">
+              <input type="text" class="vs-input" id="tbp-add-sym" placeholder="Add pair" style="padding:3px 6px;font-size:10.5px;" />
+              <button class="btn sm" id="tbp-add-btn" style="padding:2px 6px;">+</button>
+            </div>
+            <div id="tbp-wl"></div>
+          </aside>
+          <div class="tbp-center">
+            <div class="tbp-stats-bar" id="tbp-stats"></div>
+            <div class="tbp-chart-bar">
+              ${TIMEFRAMES.map(tf => `<button class="chip-toggle tbp-tf ${tf===state.tf?'active':''}" data-tf="${tf}">${tf}</button>`).join('')}
+              <button class="chip-toggle" id="tbp-ctype">Candles</button>
+              <button class="chip-toggle active" id="tbp-ind-ema">EMA 9/21</button>
+              <button class="chip-toggle" id="tbp-ind-bb">BB</button>
+              <button class="chip-toggle active" id="tbp-ind-rsi">RSI 14</button>
+            </div>
+            <div class="tbp-chart-wrap">
+              <canvas class="tbp-canvas" id="tbp-canvas"></canvas>
+              <div class="tbp-tooltip" id="tbp-tooltip"></div>
+            </div>
+            <div class="tbp-bottom-tabs">
+              <button class="tbp-btab active" data-bt="positions">Positions</button>
+              <button class="tbp-btab" data-bt="history">Journal & Stats</button>
+              <button class="tbp-btab" data-bt="lab">Strategy Lab</button>
+              <button class="tbp-btab" data-bt="alerts">Alerts</button>
+              <button class="tbp-btab" data-bt="board">Leaderboard</button>
+              <button class="tbp-btab" data-bt="logs">Log</button>
+              <button class="tbp-btab" data-bt="backtest">Backtest</button>
+              <button class="tbp-btab" data-bt="guide">Live Guide</button>
+            </div>
+            <div class="tbp-bottom-body" id="tbp-bottom"></div>
+          </div>
+          <aside class="tbp-right">
+            <div class="tbp-risk-note"><strong>Risk Note:</strong> Paper demo only. Automated trading carries real financial risk — never risk money you cannot afford to lose.</div>
+            <div class="tbp-card">
+              <div class="tbp-card-title">Quick Order / Command</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button class="btn sm" id="tbp-buy-btn" style="background:#10b981;border-color:#10b981;color:#fff;justify-content:center;">BUY</button>
+                <button class="btn sm" id="tbp-sell-btn" style="background:#ef4444;border-color:#ef4444;color:#fff;justify-content:center;">SELL</button>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <input type="text" class="vs-input" id="tbp-cmd-inp" placeholder="e.g. buy BTC 500, status" style="padding:4px 7px;font-size:11px;" />
+                <button class="btn sm" id="tbp-cmd-go" style="padding:3px 7px;">Run</button>
+              </div>
+            </div>
+            <div class="tbp-card">
+              <div class="tbp-card-title">Bot Strategy</div>
+              <select class="vs-select" id="tbp-strat">
+                <option value="ema_cross">EMA Crossover</option>
+                <option value="rsi_rev">RSI Mean Reversion</option>
+                <option value="combo">Combo Trend + RSI</option>
+                <option value="manual">Manual / Command</option>
+              </select>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                <label style="font-size:10px;color:#94a3b8;">EMA Fast<input type="number" class="vs-input" id="tbp-ef" value="${state.emaFast}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">EMA Slow<input type="number" class="vs-input" id="tbp-es" value="${state.emaSlow}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">RSI Buy<input type="number" class="vs-input" id="tbp-rb" value="${state.rsiBuy}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">RSI Sell<input type="number" class="vs-input" id="tbp-rs" value="${state.rsiSell}" style="padding:3px 5px;" /></label>
+              </div>
+              <button class="btn sm primary" id="tbp-bt-run" style="justify-content:center;">Quick Backtest</button>
+            </div>
+            <div class="tbp-card">
+              <div class="tbp-card-title">Risk Management</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                <label style="font-size:10px;color:#94a3b8;">Order Size ($)<input type="number" class="vs-input" id="tbp-osz" value="${state.orderSize}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">Max Pos<input type="number" class="vs-input" id="tbp-mp" value="${state.maxPos}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">TP %<input type="number" step="0.1" class="vs-input" id="tbp-tp" value="${state.tpPct}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">SL %<input type="number" step="0.1" class="vs-input" id="tbp-sl" value="${state.slPct}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">Trail %<input type="number" step="0.1" class="vs-input" id="tbp-tr" value="${state.trailPct}" style="padding:3px 5px;" /></label>
+                <label style="font-size:10px;color:#94a3b8;">Cooldown (s)<input type="number" class="vs-input" id="tbp-cd" value="${state.cooldownSec}" style="padding:3px 5px;" /></label>
+              </div>
+              <button class="btn sm" id="tbp-export-cfg" style="justify-content:center;">Export Strategy JSON</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const body = winObj.body;
+    const canvas = body.querySelector('#tbp-canvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = body.querySelector('#tbp-tooltip');
+
+    function renderTop() {
+      const b = body.querySelector('#tbp-conn-badge');
+      b.textContent = state.connStatus;
+      b.className = 'tbp-badge ' + (state.connStatus === 'LIVE WS' ? 'live' : state.connStatus === 'REST POLL' ? 'rest' : 'off');
+      body.querySelector('#tbp-eq').textContent = '$' + getEquity().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const bt = body.querySelector('#tbp-bot-tog');
+      bt.textContent = state.botRunning ? 'Pause Bot' : 'Start Bot';
+      bt.className = 'btn sm ' + (state.botRunning ? 'danger' : 'primary');
+    }
+
+    function renderWatchlist() {
+      body.querySelector('#tbp-wl').innerHTML = state.pairs.map(sym => {
+        const tk = state.tickers[sym] || { price: 0, chg: 0 };
+        const up = tk.chg >= 0;
+        return `<div class="tbp-pair-row ${sym===state.symbol?'active':''}" data-sym="${sym}">
+          <div><strong>${sym.replace('USDT','')}</strong><small style="color:#64748b;">/USDT</small></div>
+          <div style="text-align:right;font-variant-numeric:tabular-nums;">
+            <div>${tk.price ? fmtPrice(tk.price) : '--'}</div>
+            <small style="color:${up?'#34d399':'#f87171'};">${up?'+':''}${(tk.chg||0).toFixed(2)}%</small>
+          </div>
+        </div>`;
+      }).join('');
+      body.querySelectorAll('.tbp-pair-row').forEach(el => el.addEventListener('click', () => {
+        state.symbol = el.dataset.sym; persist(); connectMarket();
+      }));
+    }
+
+    function renderStatsBar() {
+      const tk = state.tickers[state.symbol] || { price: 0, chg: 0, high: 0, low: 0, vol: 0 };
+      body.querySelector('#tbp-stats').innerHTML = `
+        <strong style="font-size:13px;">${state.symbol}</strong>
+        <span style="font-size:14px;font-weight:700;color:${tk.chg>=0?'#34d399':'#f87171'};">$${fmtPrice(tk.price)}</span>
+        <span style="color:${tk.chg>=0?'#34d399':'#f87171'};">${tk.chg>=0?'+':''}${(tk.chg||0).toFixed(2)}%</span>
+        <span style="color:#94a3b8;">H: $${fmtPrice(tk.high)}</span>
+        <span style="color:#94a3b8;">L: $${fmtPrice(tk.low)}</span>
+        <span style="color:#94a3b8;">Cash: $${state.cash.toFixed(0)}</span>
+      `;
+    }
+
+    function drawChart() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(180, Math.floor(rect.height));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      ctx.clearRect(0, 0, w, h);
+      const candles = state.candles;
+      if (!candles.length) return;
+
+      const rsiH = state.showRsi ? 56 : 0;
+      const mainH = h - rsiH - 18;
+      const padR = 54;
+      const plotW = w - padR;
+
+      const closes = candles.map(c => c.c);
+      const hi = Math.max(...candles.map(c => c.h));
+      const lo = Math.min(...candles.map(c => c.l));
+      const range = Math.max(0.00001, hi - lo);
+      const yOf = p => 8 + (1 - (p - lo) / range) * (mainH - 12);
+      const step = plotW / candles.length;
+
+      // Grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = 8 + (g / 4) * (mainH - 12);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(plotW, y); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = '10px monospace';
+        ctx.fillText(fmtPrice(hi - (g / 4) * range), plotW + 4, y + 3);
+      }
+
+      // Bollinger Bands
+      if (state.showBb) {
+        const bb = calcBB(closes, 20, 2);
+        ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+        ctx.beginPath();
+        bb.up.forEach((v, i) => { if (v !== null) { const x = i * step + step / 2; if (i === 19) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v)); } });
+        ctx.stroke();
+        ctx.beginPath();
+        bb.dn.forEach((v, i) => { if (v !== null) { const x = i * step + step / 2; if (i === 19) ctx.moveTo(x, yOf(v)); else ctx.lineTo(x, yOf(v)); } });
+        ctx.stroke();
+      }
+
+      // Candles or Line
+      if (state.chartType === 'candle') {
+        const cw = Math.max(2, step * 0.62);
+        candles.forEach((c, i) => {
+          const x = i * step + step / 2;
+          const bull = c.c >= c.o;
+          ctx.strokeStyle = bull ? '#10b981' : '#ef4444';
+          ctx.fillStyle = bull ? '#10b981' : '#ef4444';
+          ctx.beginPath(); ctx.moveTo(x, yOf(c.h)); ctx.lineTo(x, yOf(c.l)); ctx.stroke();
+          const top = yOf(Math.max(c.o, c.c));
+          const bot = yOf(Math.min(c.o, c.c));
+          ctx.fillRect(x - cw / 2, top, cw, Math.max(1.5, bot - top));
+        });
+      } else {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        candles.forEach((c, i) => {
+          const x = i * step + step / 2;
+          if (i === 0) ctx.moveTo(x, yOf(c.c)); else ctx.lineTo(x, yOf(c.c));
+        });
+        ctx.stroke();
+      }
+
+      // EMA 9 / 21
+      if (state.showEma) {
+        const ef = calcEMA(closes, state.emaFast);
+        const es = calcEMA(closes, state.emaSlow);
+        [[ef, '#facc15'], [es, '#a855f7']].forEach(([arr, col]) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.beginPath();
+          let started = false;
+          arr.forEach((v, i) => {
+            if (v === null) return;
+            const x = i * step + step / 2;
+            if (!started) { ctx.moveTo(x, yOf(v)); started = true; } else ctx.lineTo(x, yOf(v));
+          });
+          ctx.stroke();
+        });
+      }
+
+      // Signal markers
+      state.signals.forEach(sig => {
+        const idx = candles.findIndex(c => c.t === sig.t);
+        if (idx < 0) return;
+        const x = idx * step + step / 2;
+        const y = yOf(sig.price);
+        ctx.fillStyle = sig.type === 'BUY' ? '#34d399' : '#f87171';
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // RSI Sub-Chart
+      if (state.showRsi) {
+        const rsi = calcRSI(closes, 14);
+        const ryTop = mainH + 8;
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath(); ctx.moveTo(0, ryTop); ctx.lineTo(plotW, ryTop); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = '9px monospace'; ctx.fillText('RSI 14', 4, ryTop + 10);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.beginPath();
+        let st = false;
+        rsi.forEach((v, i) => {
+          if (v === null) return;
+          const x = i * step + step / 2;
+          const y = ryTop + (1 - v / 100) * (rsiH - 4);
+          if (!st) { ctx.moveTo(x, y); st = true; } else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      // Hover Crosshair
+      if (state.hoverIdx >= 0 && state.hoverIdx < candles.length) {
+        const x = state.hoverIdx * step + step / 2;
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        ctx.setLineDash([]);
+        const c = candles[state.hoverIdx];
+        tooltip.style.display = 'block';
+        tooltip.textContent = `O:${fmtPrice(c.o)} H:${fmtPrice(c.h)} L:${fmtPrice(c.l)} C:${fmtPrice(c.c)}`;
+      } else {
+        tooltip.style.display = 'none';
+      }
+    }
+
+    function renderBottom() {
+      body.querySelectorAll('.tbp-btab').forEach(b => b.classList.toggle('active', b.dataset.bt === state.bottomTab));
+      const box = body.querySelector('#tbp-bottom');
+      if (state.bottomTab === 'positions') {
+        if (!state.positions.length) { box.innerHTML = `<div style="color:#64748b;padding:12px;">No open paper positions. Click BUY or Start Bot to begin testing.</div>`; return; }
+        box.innerHTML = `<table class="tbp-tbl"><thead><tr><th>Pair</th><th>Entry</th><th>Live</th><th>PnL</th><th></th></tr></thead><tbody>
+          ${state.positions.map(pos => {
+            const cur = state.tickers[pos.symbol]?.price || pos.entry;
+            const pnl = (cur - pos.entry) * pos.qty;
+            const pct = ((cur - pos.entry) / pos.entry) * 100;
+            return `<tr><td><strong>${pos.symbol}</strong></td><td>$${fmtPrice(pos.entry)}</td><td>$${fmtPrice(cur)}</td><td style="color:${pnl>=0?'#34d399':'#f87171'};">${pnl>=0?'+':''}$${pnl.toFixed(2)} (${pct.toFixed(2)}%)</td><td><button class="btn sm danger tbp-close-pos" data-id="${pos.id}" style="padding:1px 6px;">Close</button></td></tr>`;
+          }).join('')}
+        </tbody></table>`;
+        box.querySelectorAll('.tbp-close-pos').forEach(b => b.addEventListener('click', () => closePosition(b.dataset.id, 'Manual close')));
+      } else if (state.bottomTab === 'history') {
+        const wins = state.history.filter(h => h.pnl >= 0).length;
+        const tot = state.history.length;
+        const realPnl = state.history.reduce((a, b) => a + b.pnl, 0);
+        const wr = tot ? (wins / tot) * 100 : 0;
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <span>Trades: <strong>${tot}</strong> • Win Rate: <strong>${wr.toFixed(1)}%</strong> • Realized: <strong style="color:${realPnl>=0?'#34d399':'#f87171'};">${realPnl>=0?'+':''}$${realPnl.toFixed(2)}</strong></span>
+            <button class="btn sm" id="tbp-csv-btn">Export CSV</button>
+          </div>
+          <table class="tbp-tbl"><thead><tr><th>Time</th><th>Pair</th><th>PnL</th><th>Reason</th></tr></thead><tbody>
+            ${state.history.slice(0,25).map((h,idx) => `<tr><td>${h.at}</td><td>${h.symbol}</td><td style="color:${h.pnl>=0?'#34d399':'#f87171'};">${h.pnl>=0?'+':''}$${h.pnl.toFixed(2)}</td><td><select class="vs-select tbp-jtag" data-i="${idx}" style="padding:1px 4px;font-size:10px;width:auto;">${['','Trend','Breakout','FOMO','Mistake','Reversal'].map(tg=>`<option ${h.tag===tg?'selected':''}>${tg||'Tag'}</option>`).join('')}</select> <input type="text" class="vs-input tbp-jnote" data-i="${idx}" value="${escapeHtml(h.note||'')}" placeholder="Note..." style="padding:1px 4px;font-size:10px;width:90px;"/></td></tr>`).join('')}
+          </tbody></table>`;
+        const csvBtn = box.querySelector('#tbp-csv-btn');
+        if (csvBtn) csvBtn.addEventListener('click', () => {
+          const csv = 'Time,Pair,Entry,Exit,PnL,Pct,Reason,Tag,Note\n' + state.history.map(h => `${h.at},${h.symbol},${h.entry},${h.exit},${h.pnl.toFixed(2)},${h.pct.toFixed(2)},"${h.reason}","${h.tag||''}","${(h.note||'').replace(/"/g,"'")}"`).join('\n');
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' })); a.download = 'tradebot-history.csv'; a.click();
+          toast('Exported tradebot-history.csv', 'success');
+        });
+        box.querySelectorAll('.tbp-jtag').forEach(el => el.addEventListener('change', () => { state.history[Number(el.dataset.i)].tag = el.value === 'Tag' ? '' : el.value; persist(); }));
+        box.querySelectorAll('.tbp-jnote').forEach(el => el.addEventListener('change', () => { state.history[Number(el.dataset.i)].note = el.value; persist(); }));
+      } else if (state.bottomTab === 'lab') {
+        const res = ['ema_cross','rsi_rev','combo'].map(evalStratOnCandles);
+        const best = [...res].sort((a,b) => b.netPnl - a.netPnl)[0];
+        box.innerHTML = `<table class="tbp-tbl"><thead><tr><th>Strategy</th><th>Net PnL</th><th>Win Rate</th><th>Max DD</th><th>Trades</th><th></th></tr></thead><tbody>
+          ${res.map(r => `<tr><td><strong>${r.strat==='ema_cross'?'EMA Cross':r.strat==='rsi_rev'?'RSI Reversion':'Combo Trend+RSI'}</strong>${r.strat===best.strat?' 🏆':''}</td>
+            <td style="color:${r.netPnl>=0?'#34d399':'#f87171'};">${r.netPnl>=0?'+':''}$${r.netPnl.toFixed(2)}</td>
+            <td>${r.winRate.toFixed(1)}%</td><td>-${r.maxDD.toFixed(1)}%</td><td>${r.trades}</td>
+            <td><button class="btn sm primary tbp-lab-use" data-s="${r.strat}" style="padding:1px 6px;font-size:10px;">Activate</button></td></tr>`).join('')}
+        </tbody></table>`;
+        box.querySelectorAll('.tbp-lab-use').forEach(b => b.addEventListener('click', () => {
+          state.strategy = b.dataset.s; body.querySelector('#tbp-strat').value = state.strategy; persist();
+          toast(`Activated ${b.dataset.s}`, 'success');
+        }));
+      } else if (state.bottomTab === 'alerts') {
+        box.innerHTML = `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;align-items:center;">
+          <select class="vs-select" id="tbp-al-sym" style="width:auto;padding:2px 6px;font-size:11px;">${state.pairs.map(p=>`<option ${p===state.symbol?'selected':''}>${p}</option>`).join('')}</select>
+          <select class="vs-select" id="tbp-al-dir" style="width:auto;padding:2px 6px;font-size:11px;"><option value="above">Above</option><option value="below">Below</option></select>
+          <input type="number" step="any" class="vs-input" id="tbp-al-val" placeholder="Target $" style="width:90px;padding:3px 6px;font-size:11px;" />
+          <button class="btn sm primary" id="tbp-al-add">+ Alert</button>
+        </div>
+        ${tbpAlerts.length ? tbpAlerts.map((a,i)=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span><strong>${a.symbol}</strong> ${a.dir} $${fmtPrice(a.target)} ${a.triggered?'<span style="color:#fbbf24;">(Triggered)</span>':''}</span><button class="btn sm danger tbp-al-del" data-i="${i}" style="padding:1px 5px;font-size:10px;">×</button></div>`).join('') : '<div style="color:#64748b;">No price alerts set.</div>'}`;
+        box.querySelector('#tbp-al-add').addEventListener('click', () => {
+          const sym = box.querySelector('#tbp-al-sym').value;
+          const dir = box.querySelector('#tbp-al-dir').value;
+          const target = Number(box.querySelector('#tbp-al-val').value);
+          if (!target || target <= 0) return;
+          tbpAlerts.push({ symbol: sym, dir, target, triggered: false });
+          store.set('aura_os_tbp_alerts_v1', tbpAlerts); renderBottom(); toast('Price alert added!', 'success');
+        });
+        box.querySelectorAll('.tbp-al-del').forEach(b => b.addEventListener('click', () => {
+          tbpAlerts.splice(Number(b.dataset.i), 1); store.set('aura_os_tbp_alerts_v1', tbpAlerts); renderBottom();
+        }));
+      } else if (state.bottomTab === 'board') {
+        const rows = state.pairs.map(sym => ({ sym, ...(state.tickers[sym] || { price: 0, chg: 0 }) }));
+        rows.sort((a,b) => boardSort === 'price' ? b.price - a.price : b.chg - a.chg);
+        box.innerHTML = `<div style="display:flex;gap:5px;margin-bottom:5px;">
+          <button class="btn sm tbp-bsort ${boardSort==='chg'?'active':''}" data-s="chg">Sort 24h %</button>
+          <button class="btn sm tbp-bsort ${boardSort==='price'?'active':''}" data-s="price">Sort Price</button>
+        </div>
+        <table class="tbp-tbl"><thead><tr><th>Pair</th><th>Price</th><th>24h %</th><th></th></tr></thead><tbody>
+          ${rows.map(r => `<tr><td><strong>${r.sym}</strong></td><td>$${fmtPrice(r.price)}</td><td style="color:${r.chg>=0?'#34d399':'#f87171'};">${r.chg>=0?'+':''}${(r.chg||0).toFixed(2)}%</td><td><button class="btn sm tbp-bgo" data-sym="${r.sym}" style="padding:1px 6px;font-size:10px;">Chart</button></td></tr>`).join('')}
+        </tbody></table>`;
+        box.querySelectorAll('.tbp-bsort').forEach(b => b.addEventListener('click', () => { boardSort = b.dataset.s; renderBottom(); }));
+        box.querySelectorAll('.tbp-bgo').forEach(b => b.addEventListener('click', () => { state.symbol = b.dataset.sym; connectMarket(); }));
+      } else if (state.bottomTab === 'logs') {
+        box.innerHTML = state.logs.map(l => `<div style="padding:2px 0;color:${l.kind==='buy'?'#34d399':l.kind==='err'?'#f87171':l.kind==='warn'?'#fbbf24':'#cbd5e1'};">[${l.at}] ${escapeHtml(l.msg)}</div>`).join('') || '<div style="color:#64748b;">No bot logs yet.</div>';
+      } else if (state.bottomTab === 'backtest') {
+        if (!state.backtestRes) { box.innerHTML = `<div style="color:#64748b;padding:12px;">Click <strong>Quick Backtest</strong> on the right panel to test your strategy on loaded candles.</div>`; return; }
+        const r = state.backtestRes;
+        box.innerHTML = `<div class="tbp-kpi-grid">
+          <div class="tbp-kpi"><small>Candles</small><strong>${r.candles}</strong></div>
+          <div class="tbp-kpi"><small>Net PnL</small><strong style="color:${r.netPnl>=0?'#34d399':'#f87171'};">${r.netPnl>=0?'+':''}$${r.netPnl.toFixed(2)}</strong></div>
+          <div class="tbp-kpi"><small>Win Rate</small><strong>${r.winRate.toFixed(1)}%</strong></div>
+          <div class="tbp-kpi"><small>Trades</small><strong>${r.trades}</strong></div>
+          <div class="tbp-kpi"><small>Profit Factor</small><strong>${r.pf.toFixed(2)}</strong></div>
+          <div class="tbp-kpi"><small>Max Drawdown</small><strong style="color:#f87171;">-${r.maxDD.toFixed(1)}%</strong></div>
+        </div>`;
+      } else if (state.bottomTab === 'guide') {
+        box.innerHTML = `<div style="line-height:1.5;color:#cbd5e1;font-size:11.5px;">
+          <strong>Real-Money Exchange Bridge Guide (Honest Architecture):</strong><br/>
+          Static browser apps cannot safely hold private exchange API secret keys or place real-money orders directly due to security and CORS. To trade real funds on Binance / Bybit / Coinbase:<br/>
+          1. Run a private Node.js or Python backend server using CCXT or official SDK.<br/>
+          2. Create an <strong>IP-whitelisted, trade-only</strong> API key (never enable withdrawals).<br/>
+          3. Export your AuraOS rules via <strong>Export Strategy JSON</strong> and load them into your backend bot after thorough paper testing.
+        </div>`;
+      }
+    }
+
+    function renderAll() { renderTop(); renderWatchlist(); renderStatsBar(); drawChart(); renderBottom(); }
+
+    /* Wire Events */
+    body.querySelector('#tbp-bot-tog').addEventListener('click', () => {
+      state.botRunning = !state.botRunning;
+      addLog(state.botRunning ? `Bot STARTED (${state.strategy} on ${state.symbol})` : 'Bot PAUSED', state.botRunning ? 'buy' : 'warn');
+      renderTop();
+    });
+    body.querySelector('#tbp-stop-all').addEventListener('click', () => {
+      state.botRunning = false; closeAllPositions('Emergency Stop'); renderTop();
+    });
+    body.querySelector('#tbp-buy-btn').addEventListener('click', () => openPaperBuy(state.symbol, 'Manual BUY button'));
+    body.querySelector('#tbp-sell-btn').addEventListener('click', () => {
+      const p = state.positions.find(x => x.symbol === state.symbol);
+      if (p) closePosition(p.id, 'Manual SELL button'); else toast(`No open ${state.symbol} position`, 'warn');
+    });
+    const runCmd = () => {
+      const raw = body.querySelector('#tbp-cmd-inp').value.trim().toLowerCase();
+      body.querySelector('#tbp-cmd-inp').value = '';
+      if (!raw) return;
+      if (raw.startsWith('buy')) {
+        const amt = parseFloat(raw.replace(/[^0-9.]/g,'')) || null;
+        openPaperBuy(state.symbol, `Command: ${raw}`, amt);
+      } else if (raw.startsWith('sell') || raw === 'close all') closeAllPositions(`Command: ${raw}`);
+      else if (raw === 'stop bot') { state.botRunning = false; renderTop(); addLog('Bot stopped via command', 'warn'); }
+      else if (raw === 'start bot') { state.botRunning = true; renderTop(); addLog('Bot started via command', 'buy'); }
+      else if (raw === 'backtest') runBacktest();
+      else if (raw === 'status') toast(`Bot: ${state.botRunning?'ON':'OFF'} | Equity: $${getEquity().toFixed(2)} | Pos: ${state.positions.length}`);
+      else toast('Try: buy 500, sell, close all, status, backtest', 'info');
+    };
+    body.querySelector('#tbp-cmd-go').addEventListener('click', runCmd);
+    body.querySelector('#tbp-cmd-inp').addEventListener('keydown', e => { if (e.key === 'Enter') runCmd(); });
+
+    body.querySelector('#tbp-add-btn').addEventListener('click', () => {
+      let v = body.querySelector('#tbp-add-sym').value.trim().toUpperCase();
+      if (!v) return;
+      if (!v.endsWith('USDT')) v += 'USDT';
+      if (!state.pairs.includes(v)) state.pairs.push(v);
+      body.querySelector('#tbp-add-sym').value = '';
+      state.symbol = v; persist(); connectMarket();
+    });
+    body.querySelectorAll('.tbp-tf').forEach(b => b.addEventListener('click', () => {
+      state.tf = b.dataset.tf;
+      body.querySelectorAll('.tbp-tf').forEach(x => x.classList.toggle('active', x === b));
+      persist(); connectMarket();
+    }));
+    body.querySelector('#tbp-ctype').addEventListener('click', e => {
+      state.chartType = state.chartType === 'candle' ? 'line' : 'candle';
+      e.target.textContent = state.chartType === 'candle' ? 'Candles' : 'Line';
+      drawChart();
+    });
+    body.querySelector('#tbp-ind-ema').addEventListener('click', e => { state.showEma = !state.showEma; e.target.classList.toggle('active', state.showEma); drawChart(); });
+    body.querySelector('#tbp-ind-bb').addEventListener('click', e => { state.showBb = !state.showBb; e.target.classList.toggle('active', state.showBb); drawChart(); });
+    body.querySelector('#tbp-ind-rsi').addEventListener('click', e => { state.showRsi = !state.showRsi; e.target.classList.toggle('active', state.showRsi); drawChart(); });
+
+    body.querySelectorAll('.tbp-btab').forEach(b => b.addEventListener('click', () => { state.bottomTab = b.dataset.bt; renderBottom(); }));
+
+    const stratSel = body.querySelector('#tbp-strat');
+    stratSel.value = state.strategy;
+    stratSel.addEventListener('change', e => { state.strategy = e.target.value; persist(); });
+    [['#tbp-ef','emaFast'],['#tbp-es','emaSlow'],['#tbp-rb','rsiBuy'],['#tbp-rs','rsiSell'],['#tbp-osz','orderSize'],['#tbp-mp','maxPos'],['#tbp-tp','tpPct'],['#tbp-sl','slPct'],['#tbp-tr','trailPct'],['#tbp-cd','cooldownSec']].forEach(([sel, k]) => {
+      body.querySelector(sel).addEventListener('change', e => { state[k] = Number(e.target.value) || 0; persist(); });
+    });
+    body.querySelector('#tbp-bt-run').addEventListener('click', runBacktest);
+    body.querySelector('#tbp-export-cfg').addEventListener('click', () => {
+      const cfg = { symbol: state.symbol, timeframe: state.tf, strategy: state.strategy, emaFast: state.emaFast, emaSlow: state.emaSlow, rsiBuy: state.rsiBuy, rsiSell: state.rsiSell, orderSizeUsd: state.orderSize, takeProfitPct: state.tpPct, stopLossPct: state.slPct, trailingStopPct: state.trailPct, maxPositions: state.maxPos, cooldownSec: state.cooldownSec };
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 2)], { type:'application/json' })); a.download = 'tradebot-strategy.json'; a.click();
+      toast('Exported tradebot-strategy.json', 'success');
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!state.candles.length) return;
+      const r = canvas.getBoundingClientRect();
+      const plotW = r.width - 54;
+      const idx = Math.floor(((e.clientX - r.left) / Math.max(1, plotW)) * state.candles.length);
+      state.hoverIdx = Math.max(0, Math.min(state.candles.length - 1, idx));
+      drawChart();
+    });
+    canvas.addEventListener('pointerleave', () => { state.hoverIdx = -1; drawChart(); });
+
+    winObj.api = { onResize: drawChart };
+    winObj.cleanup = cleanupStreams;
+    connectMarket();
+  };
+
+  /* 12. CREATOR STUDIO (Thumbnail Maker + Hooks + Post Calendar) */
+  APP_MOUNTERS.creator = (winObj) => {
+    let tab = 'thumb'; // 'thumb' | 'hooks' | 'cal'
+    let ratio = '16:9';
+    let headline = 'WATCH THIS!';
+    let badge = 'NEW';
+    let textColor = '#fde047';
+    let fontSize = 86;
+    let tx = 50, ty = 48;
+    let bgGrad = 'linear-gradient(135deg,#0f172a,#4f46e5,#ec4899)';
+    let bgImg = null;
+    let calItems = store.get('aura_os_creator_cal_v1', [
+      { id: 1, title: 'AuraOS Desktop Tour Short', platform: 'YouTube', date: '2026-12-28', status: 'Idea' }
+    ]);
+
+    const HOOKS = {
+      Tech: { titles: ['This Tool Changes Everything!', 'Stop Doing This Manually'], hooks: ['Most people miss this hidden feature...', 'In 30 seconds you will save 2 hours.'], tags: '#Tech #Tips #Productivity #Shorts' },
+      Trading: { titles: ['EMA Cross Explained Simply', 'My Paper Bot Test Results'], hooks: ['Stop chasing green candles — try this rule.', 'Here is what 100 backtest trades showed.'], tags: '#Trading #Crypto #RiskManagement #Shorts' },
+      Vlog: { titles: ['Day in My Life (Sydney)', 'Behind the Scenes'], hooks: ['Come with me to test this new setup...', 'You will not believe what happened today.'], tags: '#Vlog #Sydney #DailyLife #Reels' },
+      Comedy: { titles: ['When Code Works First Try', 'Expectation vs Reality'], hooks: ['Nobody: ... Literally me at 2am:', 'Wait for the twist at the end!'], tags: '#Comedy #Funny #Relatable #Shorts' },
+      Gaming: { titles: ['Insane Clutch Moment!', 'Top 5 Secret Tricks'], hooks: ['99% of players forget this move...', 'Watch this comeback!'], tags: '#Gaming #Clutch #Highlights #Shorts' },
+      Motivation: { titles: ['Start Before You Feel Ready', '1% Better Every Day'], hooks: ['If you are putting this off, watch this.', 'Consistency always beats intensity.'], tags: '#Motivation #Discipline #Mindset #Reels' }
+    };
+    let niche = 'Tech';
+
+    winObj.body.innerHTML = `
+      <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="vs-tabs">
+          <button class="vs-tab active" data-t="thumb">Thumbnail Maker</button>
+          <button class="vs-tab" data-t="hooks">Hooks & Hashtags</button>
+          <button class="vs-tab" data-t="cal">Post Calendar</button>
+        </div>
+        <div class="cs-body" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;"></div>
+      </div>
+    `;
+    const body = winObj.body;
+    const box = body.querySelector('.cs-body');
+
+    function render() {
+      body.querySelectorAll('.vs-tab').forEach(b => b.classList.toggle('active', b.dataset.t === tab));
+      if (tab === 'thumb') {
+        box.innerHTML = `<div class="cs-layout">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:12px;background:#090d16;overflow:hidden;">
+            <canvas class="cs-cv" style="max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.5);cursor:grab;"></canvas>
+          </div>
+          <aside class="cs-side">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <button class="btn sm cs-rat ${ratio==='16:9'?'active':''}" data-r="16:9">16:9 YT</button>
+              <button class="btn sm cs-rat ${ratio==='9:16'?'active':''}" data-r="9:16">9:16 Short</button>
+            </div>
+            <label style="font-size:11px;color:var(--text-secondary);">Headline<input type="text" class="vs-input cs-hl" value="${escapeHtml(headline)}" /></label>
+            <div style="display:flex;gap:5px;">
+              <input type="color" class="cs-col" value="${textColor}" style="width:32px;height:28px;border:none;background:none;" />
+              <input type="range" class="cs-sz" min="36" max="150" value="${fontSize}" style="flex:1;" />
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              ${['','LIVE','NEW','TOP 5','VIRAL'].map(b=>`<button class="chip-toggle cs-bdg ${badge===b?'active':''}" data-b="${b}">${b||'No Badge'}</button>`).join('')}
+            </div>
+            <button class="btn sm cs-up-btn">Upload Background Image</button>
+            <input type="file" class="cs-up-inp" accept="image/*" style="display:none;" />
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              ${[['#0f172a','#4f46e5','#ec4899'],['#052e16','#10b981','#0ea5e9'],['#2e1065','#be123c','#f97316'],['#020617','#1e293b','#38bdf8']].map(([a,b,c])=>`<button class="swatch" data-g="linear-gradient(135deg,${a},${b},${c})" style="background:linear-gradient(135deg,${a},${b},${c})"></button>`).join('')}
+            </div>
+            <button class="btn sm primary cs-dl" style="justify-content:center;margin-top:auto;">Download PNG</button>
+          </aside>
+        </div>`;
+        const cv = box.querySelector('.cs-cv'), ctx = cv.getContext('2d');
+        const draw = () => {
+          cv.width = ratio === '16:9' ? 1280 : 1080;
+          cv.height = ratio === '16:9' ? 720 : 1920;
+          if (bgImg) {
+            const sc = Math.max(cv.width / bgImg.width, cv.height / bgImg.height);
+            const dw = bgImg.width * sc, dh = bgImg.height * sc;
+            ctx.drawImage(bgImg, (cv.width - dw)/2, (cv.height - dh)/2, dw, dh);
+            ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(0, 0, cv.width, cv.height);
+          } else {
+            const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+            const cols = bgGrad.match(/#[0-9a-f]{6}/gi) || ['#0f172a','#4f46e5','#ec4899'];
+            g.addColorStop(0, cols[0]); g.addColorStop(0.5, cols[1]||cols[0]); g.addColorStop(1, cols[2]||cols[0]);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+          }
+          if (badge) {
+            ctx.fillStyle = '#ef4444'; ctx.fillRect(54, 54, 190, 68);
+            ctx.fillStyle = '#fff'; ctx.font = '900 38px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(badge, 149, 89);
+          }
+          ctx.font = `900 ${fontSize}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const x = (tx/100)*cv.width, y = (ty/100)*cv.height;
+          ctx.lineWidth = Math.max(8, fontSize*0.14); ctx.strokeStyle = '#000'; ctx.strokeText(headline, x, y);
+          ctx.fillStyle = textColor; ctx.fillText(headline, x, y);
+        };
+        draw();
+        let drag = false;
+        cv.addEventListener('pointerdown', () => { drag = true; });
+        cv.addEventListener('pointermove', e => { if (!drag) return; const r = cv.getBoundingClientRect(); tx = Math.max(10, Math.min(90, ((e.clientX-r.left)/r.width)*100)); ty = Math.max(10, Math.min(90, ((e.clientY-r.top)/r.height)*100)); draw(); });
+        window.addEventListener('pointerup', () => { drag = false; });
+        box.querySelectorAll('.cs-rat').forEach(b => b.addEventListener('click', () => { ratio = b.dataset.r; render(); }));
+        box.querySelector('.cs-hl').addEventListener('input', e => { headline = e.target.value; draw(); });
+        box.querySelector('.cs-col').addEventListener('input', e => { textColor = e.target.value; draw(); });
+        box.querySelector('.cs-sz').addEventListener('input', e => { fontSize = Number(e.target.value); draw(); });
+        box.querySelectorAll('.cs-bdg').forEach(b => b.addEventListener('click', () => { badge = b.dataset.b; render(); }));
+        box.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => { bgImg = null; bgGrad = b.dataset.g; draw(); }));
+        const inp = box.querySelector('.cs-up-inp');
+        box.querySelector('.cs-up-btn').addEventListener('click', () => inp.click());
+        inp.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.onload = () => { bgImg = im; draw(); }; im.src = URL.createObjectURL(f); });
+        box.querySelector('.cs-dl').addEventListener('click', () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `thumbnail-${ratio.replace(':','x')}.png`; a.click(); toast('Thumbnail PNG downloaded!', 'success'); });
+      } else if (tab === 'hooks') {
+        const d = HOOKS[niche];
+        box.innerHTML = `<div style="padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">${Object.keys(HOOKS).map(k=>`<button class="chip-toggle cs-niche ${k===niche?'active':''}" data-n="${k}">${k}</button>`).join('')}</div>
+          <div class="tbp-card" style="background:var(--bg-panel);"><div class="tbp-card-title">Titles</div>${d.titles.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span>${escapeHtml(t)}</span><button class="btn sm cs-cp" data-txt="${escapeHtml(t)}">Copy</button></div>`).join('')}</div>
+          <div class="tbp-card" style="background:var(--bg-panel);"><div class="tbp-card-title">Viral Hooks</div>${d.hooks.map(t=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span>${escapeHtml(t)}</span><button class="btn sm cs-cp" data-txt="${escapeHtml(t)}">Copy</button></div>`).join('')}</div>
+          <div class="tbp-card" style="background:var(--bg-panel);"><div class="tbp-card-title">Hashtags</div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span>${d.tags}</span><button class="btn sm cs-cp" data-txt="${d.tags}">Copy</button></div></div>
+        </div>`;
+        box.querySelectorAll('.cs-niche').forEach(b => b.addEventListener('click', () => { niche = b.dataset.n; render(); }));
+        box.querySelectorAll('.cs-cp').forEach(b => b.addEventListener('click', () => copyTextSafe(b.dataset.txt, 'Copied!')));
+      } else {
+        box.innerHTML = `<div style="padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <input type="text" class="vs-input" id="cs-cal-t" placeholder="Post title" style="flex:1;min-width:140px;" />
+            <select class="vs-select" id="cs-cal-p" style="width:auto;"><option>YouTube</option><option>Instagram</option><option>TikTok</option></select>
+            <input type="date" class="vs-input" id="cs-cal-d" style="width:auto;" />
+            <button class="btn sm primary" id="cs-cal-add">+ Add</button>
+          </div>
+          ${calItems.map((it,i)=>`<div class="wm-row"><div><strong>${escapeHtml(it.title)}</strong> <small style="color:var(--text-secondary);">• ${it.platform} • ${it.date||'TBD'}</small></div><div style="display:flex;gap:4px;"><button class="btn sm cs-cal-st" data-i="${i}">${it.status}</button><button class="btn sm danger cs-cal-del" data-i="${i}">×</button></div></div>`).join('')}
+        </div>`;
+        box.querySelector('#cs-cal-add').addEventListener('click', () => {
+          const title = box.querySelector('#cs-cal-t').value.trim(); if (!title) return;
+          calItems.push({ id: Date.now(), title, platform: box.querySelector('#cs-cal-p').value, date: box.querySelector('#cs-cal-d').value, status: 'Idea' });
+          store.set('aura_os_creator_cal_v1', calItems); render();
+        });
+        box.querySelectorAll('.cs-cal-st').forEach(b => b.addEventListener('click', () => {
+          const order = ['Idea','Edited','Posted']; const it = calItems[Number(b.dataset.i)];
+          it.status = order[(order.indexOf(it.status)+1)%3]; store.set('aura_os_creator_cal_v1', calItems); render();
+        }));
+        box.querySelectorAll('.cs-cal-del').forEach(b => b.addEventListener('click', () => {
+          calItems.splice(Number(b.dataset.i), 1); store.set('aura_os_creator_cal_v1', calItems); render();
+        }));
+      }
+    }
+    body.querySelectorAll('.vs-tab').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; render(); }));
+    render();
+  };
+
+  /* 13. RECORDER STUDIO (Voice Memo + Screen Recorder) */
+  APP_MOUNTERS.recorder = (winObj) => {
+    let mediaRec = null, stream = null, chunks = [], timerId = null, secs = 0, rafId = null;
+    const recordings = [];
+    winObj.body.innerHTML = `<div style="padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;">
+      <canvas class="rec-wave" width="480" height="76"></canvas>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <strong id="rec-timer" style="font-size:22px;font-variant-numeric:tabular-nums;">00:00</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm primary" id="rec-mic">Record Voice</button>
+          <button class="btn sm" id="rec-scr">Record Screen</button>
+          <button class="btn sm danger" id="rec-stop" disabled>Stop</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-secondary);">Screen recording uses <code>getDisplayMedia</code> (not supported on some mobile browsers). Voice memos use your microphone locally.</div>
+      <div id="rec-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>`;
+    const body = winObj.body, cv = body.querySelector('.rec-wave'), ctx = cv.getContext('2d');
+    const tEl = body.querySelector('#rec-timer'), stopBtn = body.querySelector('#rec-stop'), listEl = body.querySelector('#rec-list');
+
+    function renderList() {
+      listEl.innerHTML = recordings.map(r => `<div class="wm-row" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${r.name}</strong><a class="btn sm primary" href="${r.url}" download="${r.name}" style="text-decoration:none;">Download</a></div>
+        ${r.kind==='video' ? `<video src="${r.url}" controls style="width:100%;max-height:160px;border-radius:8px;background:#000;"></video>` : `<audio src="${r.url}" controls style="width:100%;"></audio>`}
+      </div>`).join('') || '<div style="font-size:12px;color:var(--text-muted);">No recordings yet.</div>';
+    }
+    function stopAll() {
+      if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      clearInterval(timerId); cancelAnimationFrame(rafId); stopBtn.disabled = true;
+    }
+    function startRec(sObj, kind) {
+      stream = sObj; chunks = []; secs = 0; tEl.textContent = '00:00'; stopBtn.disabled = false;
+      mediaRec = new MediaRecorder(sObj);
+      mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      mediaRec.onstop = () => {
+        const mime = kind === 'video' ? 'video/webm' : 'audio/webm';
+        const url = URL.createObjectURL(new Blob(chunks, { type: mime }));
+        recordings.unshift({ name: `${kind}-${recordings.length+1}.webm`, url, kind });
+        renderList(); toast('Recording ready!', 'success');
+      };
+      mediaRec.start();
+      timerId = setInterval(() => { secs++; tEl.textContent = `${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`; }, 1000);
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const an = ac.createAnalyser(); an.fftSize = 64;
+        ac.createMediaStreamSource(sObj).connect(an);
+        const buf = new Uint8Array(an.frequencyBinCount);
+        const draw = () => {
+          an.getByteFrequencyData(buf); ctx.clearRect(0,0,cv.width,cv.height);
+          buf.forEach((v, i) => { const bh = (v/255)*cv.height; ctx.fillStyle = '#38bdf8'; ctx.fillRect(i*(cv.width/buf.length), cv.height-bh, (cv.width/buf.length)-2, bh); });
+          rafId = requestAnimationFrame(draw);
+        };
+        draw();
+      } catch {}
+    }
+    body.querySelector('#rec-mic').addEventListener('click', async () => {
+      if (!navigator.mediaDevices?.getUserMedia) { toast('Mic API unavailable', 'error'); return; }
+      try { startRec(await navigator.mediaDevices.getUserMedia({ audio: true }), 'audio'); } catch { toast('Microphone permission denied', 'error'); }
+    });
+    body.querySelector('#rec-scr').addEventListener('click', async () => {
+      if (!navigator.mediaDevices?.getDisplayMedia) { toast('Screen recording not supported on this browser/phone', 'warn'); return; }
+      try { startRec(await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }), 'video'); } catch { toast('Screen share cancelled', 'warn'); }
+    });
+    stopBtn.addEventListener('click', stopAll);
+    winObj.cleanup = () => { stopAll(); recordings.forEach(r => URL.revokeObjectURL(r.url)); };
+    renderList();
+  };
+
+  /* 14. KANBAN TASK BOARD */
+  APP_MOUNTERS.kanban = (winObj) => {
+    let tasks = store.get('aura_os_kanban_v1', [
+      { id: 1, text: 'Test Video Studio 9:16 export', col: 'todo', prio: 'High' },
+      { id: 2, text: 'Backtest EMA strategy in TradeBot', col: 'doing', prio: 'Med' },
+      { id: 3, text: 'Backup AuraOS data as JSON', col: 'done', prio: 'Low' }
+    ]);
+    const save = () => store.set('aura_os_kanban_v1', tasks);
+    winObj.body.innerHTML = `<div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <div style="display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+        <input type="text" class="vs-input" id="kb-inp" placeholder="Add new task..." style="flex:1;min-width:140px;" />
+        <select class="vs-select" id="kb-prio" style="width:auto;"><option>High</option><option selected>Med</option><option>Low</option></select>
+        <button class="btn sm primary" id="kb-add">+ Add</button>
+      </div>
+      <div class="kb-board"></div>
+    </div>`;
+    const board = winObj.body.querySelector('.kb-board');
+    function render() {
+      const cols = [['todo','To-Do'],['doing','Doing'],['done','Done']];
+      board.innerHTML = cols.map(([cid, label]) => {
+        const list = tasks.filter(t => t.col === cid);
+        return `<div class="kb-col" data-col="${cid}">
+          <div class="kb-col-head"><span>${label}</span><span>${list.length}</span></div>
+          ${list.map(t => `<div class="kb-card" draggable="true" data-id="${t.id}">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kb-prio ${t.prio}">${t.prio}</span><button class="btn sm danger kb-del" data-id="${t.id}" style="padding:0 5px;font-size:10px;">×</button></div>
+            <div>${escapeHtml(t.text)}</div>
+            <div style="display:flex;gap:4px;">
+              ${cid!=='todo'?`<button class="btn sm kb-mv" data-id="${t.id}" data-to="${cid==='done'?'doing':'todo'}" style="padding:1px 6px;font-size:10px;">←</button>`:''}
+              ${cid!=='done'?`<button class="btn sm kb-mv" data-id="${t.id}" data-to="${cid==='todo'?'doing':'done'}" style="padding:1px 6px;font-size:10px;">→</button>`:''}
+            </div>
+          </div>`).join('')}
+        </div>`;
+      }).join('');
+      board.querySelectorAll('.kb-del').forEach(b => b.addEventListener('click', () => { tasks = tasks.filter(t => String(t.id)!==b.dataset.id); save(); render(); }));
+      board.querySelectorAll('.kb-mv').forEach(b => b.addEventListener('click', () => { const t = tasks.find(x => String(x.id)===b.dataset.id); if (t) { t.col = b.dataset.to; save(); render(); } }));
+      board.querySelectorAll('.kb-card').forEach(c => c.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', c.dataset.id)));
+      board.querySelectorAll('.kb-col').forEach(col => {
+        col.addEventListener('dragover', e => e.preventDefault());
+        col.addEventListener('drop', e => { e.preventDefault(); const t = tasks.find(x => String(x.id)===e.dataTransfer.getData('text/plain')); if (t) { t.col = col.dataset.col; save(); render(); } });
+      });
+    }
+    winObj.body.querySelector('#kb-add').addEventListener('click', () => {
+      const inp = winObj.body.querySelector('#kb-inp'); if (!inp.value.trim()) return;
+      tasks.push({ id: Date.now(), text: inp.value.trim(), col: 'todo', prio: winObj.body.querySelector('#kb-prio').value });
+      inp.value = ''; save(); render();
+    });
+    render();
+  };
+
+  /* 15. EXPENSE & PROFIT TRACKER */
+  APP_MOUNTERS.finance = (winObj) => {
+    let entries = store.get('aura_os_finance_v1', [
+      { id: 1, type: 'income', amount: 450, cat: 'Freelance', date: '2026-12-26', note: 'Video edit' },
+      { id: 2, type: 'expense', amount: 65, cat: 'Software', date: '2026-12-26', note: 'Tools' }
+    ]);
+    const save = () => store.set('aura_os_finance_v1', entries);
+    winObj.body.innerHTML = `<div style="padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;">
+      <div class="fin-kpis" id="fin-kpis"></div>
+      <canvas id="fin-cv" width="520" height="120" style="width:100%;height:120px;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;display:block;"></canvas>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <select class="vs-select" id="fin-type" style="width:auto;"><option value="income">Income</option><option value="expense">Expense</option></select>
+        <input type="number" step="0.01" class="vs-input" id="fin-amt" placeholder="Amount $" style="width:92px;" />
+        <input type="text" class="vs-input" id="fin-cat" placeholder="Category" style="width:110px;" />
+        <input type="text" class="vs-input" id="fin-note" placeholder="Note" style="flex:1;min-width:100px;" />
+        <button class="btn sm primary" id="fin-add">+ Add</button>
+        <button class="btn sm" id="fin-csv">CSV</button>
+      </div>
+      <div id="fin-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+    </div>`;
+    const body = winObj.body;
+    function render() {
+      const inc = entries.filter(e=>e.type==='income').reduce((a,b)=>a+b.amount,0);
+      const exp = entries.filter(e=>e.type==='expense').reduce((a,b)=>a+b.amount,0);
+      const net = inc - exp;
+      body.querySelector('#fin-kpis').innerHTML = `
+        <div class="fin-kpi"><small>Total Income</small><strong style="color:#34d399;">$${inc.toFixed(2)}</strong></div>
+        <div class="fin-kpi"><small>Total Expense</small><strong style="color:#f87171;">$${exp.toFixed(2)}</strong></div>
+        <div class="fin-kpi"><small>Net Profit</small><strong style="color:${net>=0?'#38bdf8':'#f87171'};">${net>=0?'+':''}$${net.toFixed(2)}</strong></div>
+      `;
+      const cv = body.querySelector('#fin-cv'), ctx = cv.getContext('2d');
+      ctx.clearRect(0,0,cv.width,cv.height);
+      const mx = Math.max(10, inc, exp);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(60, 22, (inc/mx)*380, 28);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(60, 66, (exp/mx)*380, 28);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.fillText('IN', 24, 41); ctx.fillText('OUT', 18, 85);
+
+      body.querySelector('#fin-list').innerHTML = entries.map((e,i)=>`<div class="wm-row">
+        <div><strong style="color:${e.type==='income'?'#34d399':'#f87171'};">${e.type==='income'?'+':'-'}$${e.amount.toFixed(2)}</strong> • ${escapeHtml(e.cat)} <small style="color:var(--text-secondary);">${escapeHtml(e.note)}</small></div>
+        <button class="btn sm danger fin-del" data-i="${i}" style="padding:1px 6px;">×</button>
+      </div>`).join('');
+      body.querySelectorAll('.fin-del').forEach(b => b.addEventListener('click', () => { entries.splice(Number(b.dataset.i), 1); save(); render(); }));
+    }
+    body.querySelector('#fin-add').addEventListener('click', () => {
+      const amount = Number(body.querySelector('#fin-amt').value); if (!amount || amount <= 0) return;
+      entries.unshift({ id: Date.now(), type: body.querySelector('#fin-type').value, amount, cat: body.querySelector('#fin-cat').value.trim()||'General', date: new Date().toISOString().slice(0,10), note: body.querySelector('#fin-note').value.trim() });
+      body.querySelector('#fin-amt').value = ''; body.querySelector('#fin-note').value = ''; save(); render();
+    });
+    body.querySelector('#fin-csv').addEventListener('click', () => {
+      const csv = 'Date,Type,Category,Amount,Note\n' + entries.map(e=>`${e.date},${e.type},"${e.cat}",${e.amount},"${e.note}"`).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'aura-finance.csv'; a.click();
+      toast('Exported aura-finance.csv', 'success');
+    });
+    render();
+  };
+
+  /* PWA Manifest & beforeinstallprompt (HTTPS / GitHub Pages ready) */
+  try {
+    const manifest = { name: 'AuraOS — Interactive Desktop', short_name: 'AuraOS', start_url: '.', display: 'standalone', background_color: '#0b1020', theme_color: '#6366f1' };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+  } catch {}
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__auraDeferredPrompt = e; });
 
   /* ---------- Init ---------- */
   applyPrefs();
