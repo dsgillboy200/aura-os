@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b1020" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AuraOS Desktop" />
 <title>AuraOS — Interactive Desktop</title>
 <style>
   :root {
@@ -2139,6 +2144,62 @@
   .yt-link-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
   .yt-link-row a { font-size:11px; color:#38bdf8; text-decoration:underline; word-break:break-all; }
   .yt-up-item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; border:1px solid var(--border); border-radius:7px; font-size:11px; background:rgba(15,23,42,0.35); flex-wrap:wrap; }
+
+  /* ===== SAMSUNG DeX / PC DESKTOP MODE & WIDE MONITOR POLISH ===== */
+  .win-titlebar { user-select: none; -webkit-user-select: none; touch-action: none; }
+  .resize-handle, .win-resize { touch-action: none; }
+  #tb-fs-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px; border: none;
+    background: transparent; color: var(--text-primary); cursor: pointer;
+    font-size: 14px; transition: background .15s ease, transform .12s ease;
+  }
+  #tb-fs-btn:hover { background: rgba(255,255,255,.12); }
+  #tb-fs-btn.active { background: rgba(99,102,241,.28); color: #a5b4fc; }
+  html[data-dex-effective="desktop"], html[data-dex-effective="desktop"] body {
+    overflow: hidden !important;
+    max-width: 100vw;
+  }
+  html[data-dex-effective="desktop"] #desktop {
+    overflow: hidden !important;
+  }
+  html[data-dex-effective="desktop"] .desktop-icons {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 88px);
+    gap: 8px 6px;
+    padding: 14px 12px;
+    align-content: start;
+    justify-content: start;
+    max-height: calc(100vh - 64px);
+    width: auto;
+  }
+  html[data-dex-effective="desktop"] #widgets-rail,
+  html[data-dex-effective="desktop"] .widgets-rail {
+    width: clamp(270px, 23vw, 330px) !important;
+    max-width: 330px !important;
+    right: 12px !important;
+  }
+  html[data-dex-effective="desktop"] .os-window {
+    position: absolute !important;
+    min-width: 320px;
+    min-height: 220px;
+  }
+  html[data-dex-effective="desktop"] .set-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  html[data-dex-effective="mobile"] .os-window:not(.minimized) {
+    left: 4px !important;
+    right: 4px !important;
+    width: calc(100vw - 8px) !important;
+    max-width: calc(100vw - 8px) !important;
+  }
+  .dex-mode-group { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .dex-mode-btn.active { background: var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
+  .dex-kbd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:5px; margin-top:8px; font-size:11px; color:var(--text-secondary); }
+  .dex-kbd-grid kbd { background:rgba(255,255,255,.1); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-family:inherit; font-size:10.5px; color:var(--text-primary); }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2229,6 +2290,7 @@
     <button class="tb-btn" id="qs-btn" title="Quick Settings" aria-label="Quick Settings">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
     </button>
+    <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -2261,6 +2323,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <span style="font-size:13.5px;font-weight:600;">Quick Settings</span>
     <div style="display:flex;gap:5px;">
+      <button class="btn sm" id="qs-dex-btn" title="Cycle Display Mode (Auto / PC DeX / Mobile)">🖥️</button>
       <button class="btn sm primary" id="qs-cloud-btn" title="Open Supabase Cloud Sync">☁️ Cloud</button>
       <button class="btn sm" id="qs-split-btn" title="Snap top 2 open windows side by side">Split L/R</button>
       <button class="btn sm" id="qs-style-toggle" title="Cycle OS Design Style">Style</button>
@@ -5139,7 +5202,30 @@
           </div>
 
           <div class="set-sec" data-sec="system" style="display:none;">
-            <div class="set-group">
+            <div class="set-group" id="aura-dex-mode-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">🖥️ Samsung DeX / PC Display Mode</div>
+                <button type="button" class="btn sm s-dex-fs-btn">⛶ Fullscreen (F11)</button>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-secondary);margin:6px 0 4px;line-height:1.45;">
+                External monitor + mouse/keyboard (<b>Samsung DeX</b>) layi <b>Force PC / DeX</b> chuno — browser di viewport chhoti hove taan vi poora PC desktop layout active rahega.
+              </p>
+              <div class="dex-mode-group">
+                <button type="button" class="btn sm dex-mode-btn" data-dex-m="auto">Auto Detect</button>
+                <button type="button" class="btn sm dex-mode-btn" data-dex-m="desktop">Force PC / DeX</button>
+                <button type="button" class="btn sm dex-mode-btn" data-dex-m="mobile">Mobile</button>
+              </div>
+              <div class="s-dex-status" style="font-size:10.5px;color:var(--text-muted);margin-top:6px;"></div>
+              <div class="dex-kbd-grid">
+                <div><kbd>Ctrl</kbd>+<kbd>K</kbd> Spotlight Search</div>
+                <div><kbd>F11</kbd> / <kbd>Alt</kbd>+<kbd>Enter</kbd> Fullscreen</div>
+                <div><kbd>Alt</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Q</kbd> Cycle Windows</div>
+                <div><kbd>Ctrl</kbd>+<kbd>Space</kbd> / <kbd>Alt</kbd>+<kbd>S</kbd> Start Menu</div>
+                <div><kbd>Alt</kbd>+<kbd>M</kbd> Minimize Active</div>
+                <div><kbd>Esc</kbd> Close Menus</div>
+              </div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
               <div class="set-group-title">Backup & Restore (JSON)</div>
               <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">
                 Save a backup file of your virtual files, notes, preferences, and calculator history so you can restore them anytime on your phone or browser.
@@ -5817,6 +5903,26 @@
       toast('🩺 Health Check complete — saare guards active!', 2600);
     });
     renderHealth(false);
+
+    // Samsung DeX / PC Mode settings bindings
+    const dexBtns = body.querySelectorAll('.dex-mode-btn');
+    const dexStatusEl = body.querySelector('.s-dex-status');
+    const syncDexUi = () => {
+      if (!window.auraDexMode) return;
+      const m = window.auraDexMode.getMode();
+      const eff = window.auraDexMode.getEffective();
+      dexBtns.forEach(b => b.classList.toggle('active', b.dataset.dexM === m));
+      if (dexStatusEl) dexStatusEl.innerHTML = `Mode: <b>${m}</b> • Active Layout: <b style="color:#34d399;">${eff.toUpperCase()}</b> • Screen: ${window.innerWidth}×${window.innerHeight}`;
+    };
+    dexBtns.forEach(b => b.addEventListener('click', () => {
+      if (window.auraDexMode) window.auraDexMode.setMode(b.dataset.dexM);
+      syncDexUi();
+    }));
+    const dexFsBtn = body.querySelector('.s-dex-fs-btn');
+    if (dexFsBtn) dexFsBtn.addEventListener('click', () => {
+      if (typeof window.toggleAuraFullscreen === 'function') window.toggleAuraFullscreen();
+    });
+    syncDexUi();
     const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
     if (sbSaveBtn) sbSaveBtn.addEventListener('click', () => {
       const cfg = {
@@ -15644,6 +15750,168 @@
     window.__auraPlayBoot(false);
   })();
 })();
+
+  /* =========================================================================
+     SAMSUNG DeX / PC DESKTOP MODE, PWA MANIFEST, FULLSCREEN & PC SHORTCUTS
+     ========================================================================= */
+  (() => {
+    // 1. Dynamic standalone PWA Manifest (zero external files)
+    try {
+      const manifest = {
+        name: 'AuraOS Desktop',
+        short_name: 'AuraOS',
+        display: 'standalone',
+        orientation: 'any',
+        background_color: '#0b1020',
+        theme_color: '#0b1020',
+        start_url: './'
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    } catch {}
+
+    // 2. Fullscreen helper (F11 / Taskbar button / Alt+Enter)
+    window.toggleAuraFullscreen = function() {
+      const fsBtn = document.getElementById('tb-fs-btn');
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const el = document.documentElement;
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (fn) {
+          Promise.resolve(fn.call(el)).catch(() => {
+            if (typeof toast === 'function') toast('Fullscreen blocked by browser — tap F11 or Add to Home Screen.', 2800);
+          });
+        }
+      } else {
+        const fn = document.exitFullscreen || document.webkitExitFullscreen;
+        if (fn) Promise.resolve(fn.call(document)).catch(() => {});
+      }
+      setTimeout(() => {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (fsBtn) { fsBtn.classList.toggle('active', isFs); fsBtn.textContent = isFs ? '✕' : '⛶'; fsBtn.title = isFs ? 'Exit Fullscreen (F11)' : 'Toggle Fullscreen (F11)'; }
+      }, 150);
+    };
+    const tbFsBtn = document.getElementById('tb-fs-btn');
+    if (tbFsBtn) tbFsBtn.addEventListener('click', () => window.toggleAuraFullscreen());
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = !!document.fullscreenElement;
+      if (tbFsBtn) { tbFsBtn.classList.toggle('active', isFs); tbFsBtn.textContent = isFs ? '✕' : '⛶'; }
+    });
+
+    // 3. DeX / PC Mode engine
+    const MODE_KEY = 'auraos_desktop_mode';
+    const getMode = () => {
+      try { const v = localStorage.getItem(MODE_KEY) || 'auto'; return (v === 'desktop' || v === 'mobile') ? v : 'auto'; } catch { return 'auto'; }
+    };
+    const calcEffective = (mode) => {
+      if (mode === 'desktop' || mode === 'mobile') return mode;
+      const w = window.innerWidth || 0;
+      const h = window.innerHeight || 0;
+      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (w >= 900 && w >= h && (fineHover || w >= 1024)) return 'desktop';
+      return 'mobile';
+    };
+    const apply = (showToast) => {
+      const m = getMode();
+      const eff = calcEffective(m);
+      document.documentElement.setAttribute('data-dex-mode', m);
+      document.documentElement.setAttribute('data-dex-effective', eff);
+      const qBtn = document.getElementById('qs-dex-btn');
+      if (qBtn) {
+        qBtn.textContent = m === 'desktop' ? '🖥️ PC' : (m === 'mobile' ? '📱 Mob' : '🖥️ Auto');
+        qBtn.classList.toggle('primary', eff === 'desktop');
+      }
+      if (showToast && typeof toast === 'function') {
+        toast(`Display Mode: ${m === 'desktop' ? 'Force PC / DeX' : m === 'mobile' ? 'Mobile' : 'Auto (' + eff + ')'}`, 2200);
+      }
+    };
+    const setMode = (m) => {
+      const val = (m === 'desktop' || m === 'mobile') ? m : 'auto';
+      try { localStorage.setItem(MODE_KEY, val); } catch {}
+      apply(true);
+    };
+    const cycleMode = () => {
+      const cur = getMode();
+      const next = cur === 'auto' ? 'desktop' : (cur === 'desktop' ? 'mobile' : 'auto');
+      setMode(next);
+    };
+    window.auraDexMode = { getMode, setMode, cycleMode, getEffective: () => calcEffective(getMode()), apply };
+
+    const qsDexBtn = document.getElementById('qs-dex-btn');
+    if (qsDexBtn) qsDexBtn.addEventListener('click', () => cycleMode());
+    window.addEventListener('resize', () => apply(false));
+    window.addEventListener('orientationchange', () => setTimeout(() => apply(false), 120));
+    apply(false);
+
+    // 4. PC / DeX Keyboard Shortcuts (ignored while typing)
+    const isTyping = (el) => !!(el && (el.closest('input, textarea, select, [contenteditable="true"]')));
+    let _cycleIdx = 0;
+    document.addEventListener('keydown', (e) => {
+      const key = (e.key || '').toLowerCase();
+      // Escape always closes popovers/menus safely
+      if (e.key === 'Escape') {
+        document.getElementById('start-menu')?.classList.remove('open');
+        document.getElementById('quick-settings')?.classList.remove('open');
+        document.getElementById('search-overlay')?.classList.remove('open');
+        document.getElementById('ctx-menu')?.classList.remove('open');
+        document.querySelectorAll('.ctx-menu.open, .popover.open').forEach(x => x.classList.remove('open'));
+        return;
+      }
+      // F11 fullscreen toggle
+      if (e.key === 'F11' || (e.altKey && e.key === 'Enter')) {
+        e.preventDefault();
+        window.toggleAuraFullscreen();
+        return;
+      }
+      if (isTyping(e.target)) return;
+
+      // Ctrl+K / Cmd+K: Spotlight Search
+      if ((e.ctrlKey || e.metaKey) && key === 'k') {
+        e.preventDefault();
+        const so = document.getElementById('search-overlay') || document.getElementById('tb-search-btn');
+        if (so && so.id === 'search-overlay') {
+          so.classList.toggle('open');
+          const inp = so.querySelector('input');
+          if (so.classList.contains('open') && inp) setTimeout(() => inp.focus(), 40);
+        } else if (so) so.click();
+        return;
+      }
+      // Ctrl+Space or Alt+S: Start Menu
+      if ((e.ctrlKey && e.code === 'Space') || (e.altKey && key === 's')) {
+        e.preventDefault();
+        const sb = document.getElementById('start-btn');
+        if (sb) sb.click();
+        else document.getElementById('start-menu')?.classList.toggle('open');
+        return;
+      }
+      // Alt+Tab or Ctrl+Q: Cycle open windows
+      if ((e.altKey && e.key === 'Tab') || (e.ctrlKey && key === 'q')) {
+        if (typeof wm !== 'undefined' && wm && wm.windows) {
+          const list = Array.from(wm.windows.values ? wm.windows.values() : Object.values(wm.windows));
+          if (list.length > 0) {
+            e.preventDefault();
+            _cycleIdx = (_cycleIdx + 1) % list.length;
+            const target = list[_cycleIdx];
+            if (target && target.id && wm.focus) {
+              if (target.el && target.el.classList.contains('minimized') && wm.restore) wm.restore(target.id);
+              target.el?.classList.remove('minimized');
+              wm.focus(target.id);
+            }
+          }
+        }
+        return;
+      }
+      // Alt+M: Minimize active window
+      if (e.altKey && key === 'm') {
+        if (typeof wm !== 'undefined' && wm && wm.activeId && wm.minimize) {
+          e.preventDefault();
+          wm.minimize(wm.activeId);
+        }
+      }
+    });
+  })();
+
 </script>
   <div id="aura-lockscreen" aria-label="AuraOS Lock Screen">
     <div class="lk-clock" id="lk-clock">09:00</div>
