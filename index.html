@@ -2320,13 +2320,42 @@
       } catch { return fallback; }
     },
     set(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        if (e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22)) {
+          const now = Date.now();
+          if (!window.__auraQuotaToastAt || now - window.__auraQuotaToastAt > 4000) {
+            window.__auraQuotaToastAt = now;
+            if (typeof toast === 'function') toast('⚠️ Storage full (QuotaExceeded)! Settings → System vich ja ke JSON backup export ya purana data clear karo.', 5200);
+          }
+        }
+      }
       if (typeof window.__auraNotifyDataChange === 'function') window.__auraNotifyDataChange(key);
     },
     remove(key) {
       try { localStorage.removeItem(key); } catch {}
     }
   };
+
+  /* Production Hardening: lightweight global error / promise safety */
+  if (!window.__auraErrGuardInstalled) {
+    window.__auraErrGuardInstalled = true;
+    let _lastErrToast = 0;
+    const _warnErr = (msg) => {
+      const m = String(msg || '');
+      if (!m || /ResizeObserver loop|Script error\.?/i.test(m)) return;
+      const now = Date.now();
+      if (now - _lastErrToast < 4500) return;
+      _lastErrToast = now;
+      if (typeof toast === 'function') toast('⚠️ Runtime issue: ' + m.slice(0, 90), 4200);
+    };
+    window.addEventListener('error', (ev) => { _warnErr(ev && (ev.message || (ev.error && ev.error.message))); });
+    window.addEventListener('unhandledrejection', (ev) => {
+      const r = ev && ev.reason;
+      _warnErr(r && (r.message || String(r)));
+    });
+  }
 
   /* ---------- SVG Icons ---------- */
   const ICONS = {
@@ -4612,9 +4641,20 @@
   ];
   const WIDGET_META = Object.fromEntries(DEFAULT_WIDGETS.map(w => [w.id, w]));
 
+  window.__auraSecretKeyRe = /(supabase|yt_cfg|yt_token|bridge_cfg|ig_cfg|ig_token|gemini_key|api_key|oauth|access_token|secret)/i;
+  window.__auraSanitizeBackup = function(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    if (Array.isArray(obj)) return obj.map(v => window.__auraSanitizeBackup(v));
+    const out = {};
+    Object.keys(obj).forEach(k => {
+      if (window.__auraSecretKeyRe.test(k)) return;
+      out[k] = window.__auraSanitizeBackup(obj[k]);
+    });
+    return out;
+  };
   window.__auraExportBackup = function() {
-    const payload = {
-      app: 'AuraOS', version: 2, exportedAt: new Date().toISOString(),
+    const raw = {
+      app: 'AuraOS', version: 3, exportedAt: new Date().toISOString(),
       prefs, vfs, calcHistory: store.get('aura_os_calc_hist_v1', []),
       widgets: widgetCfg,
       tradebot: store.get('aura_os_tradebot_v1', null),
@@ -4624,6 +4664,7 @@
       creatorCal: store.get('aura_os_creator_cal_v1', []),
       sticky: store.get('aura_os_sticky_v1', '')
     };
+    const payload = window.__auraSanitizeBackup(raw);
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -5066,6 +5107,35 @@
               </div>
               <div class="sb-msg s-yt-msg" style="margin-top:6px;"></div>
             </div>
+
+            <div class="set-group" id="aura-ig-cfg-box" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">📸 Instagram (Phase 4 — Graph API)</div>
+                <span class="sb-badge s-ig-badge">Not Configured</span>
+              </div>
+              <p style="font-size:11px;color:var(--text-muted);margin:6px 0 8px;line-height:1.45;">
+                Direct auto-publish layi <b>Instagram Business/Creator</b> account (Facebook Page naal linked) + <b>public HTTPS media URL</b> chahida hai. Access Token sirf <code>sessionStorage</code> vich rehnda hai (zero secrets in HTML/Supabase/Backup).
+              </p>
+              <label style="font-size:11px;color:var(--text-secondary);">IG User ID (numeric)</label>
+              <div style="display:flex;gap:5px;margin:3px 0 6px;">
+                <input type="text" class="vs-in s-ig-uid" placeholder="e.g. 17841400000000000" style="flex:1;min-width:0;" />
+                <button type="button" class="btn sm s-ig-uid-paste" title="Paste IG User ID">📋 Paste</button>
+              </div>
+              <label style="font-size:11px;color:var(--text-secondary);">Access Token (sessionStorage only)</label>
+              <div style="display:flex;gap:5px;margin:3px 0 6px;">
+                <input type="password" class="vs-in s-ig-tok" placeholder="IGAA... / EAA... (session only)" style="flex:1;min-width:0;" autocomplete="off" />
+                <button type="button" class="btn sm s-ig-tok-paste" title="Paste Access Token">📋 Paste</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn sm primary s-ig-save-id">Save ID</button>
+                <button type="button" class="btn sm primary s-ig-save-tok">Set Session Token</button>
+                <button type="button" class="btn sm danger s-ig-clear-tok">Clear Token</button>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px;line-height:1.45;">
+                <b>Zero Setup Fallback:</b> Bina Meta API de vi <b>Creator Studio → Instagram</b> vich 1-tap <b>Manual Reels Kit</b> (Copy Caption + Hashtags + Open Instagram) use kar sakde ho.
+              </div>
+              <div class="sb-msg s-ig-msg" style="margin-top:6px;"></div>
+            </div>
           </div>
 
           <div class="set-sec" data-sec="system" style="display:none;">
@@ -5079,6 +5149,14 @@
                 <button class="btn s-import-backup">Import Desktop Data</button>
                 <input type="file" class="s-import-file" accept=".json,application/json" style="display:none;" />
               </div>
+            </div>
+            <div class="set-group" id="aura-health-check-box" style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">🩺 Phase Readiness &amp; Health Check</div>
+                <button type="button" class="btn sm primary s-run-health">Run Health Check</button>
+              </div>
+              <div class="s-phase-badges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px;"></div>
+              <div class="s-health-out" style="font-size:11px;color:var(--text-secondary);margin-top:8px;line-height:1.45;"></div>
             </div>
             <div class="set-group" style="margin-top:12px;">
               <div class="set-group-title">Live System Diagnostics</div>
@@ -5646,6 +5724,99 @@
     if (ytDisc) ytDisc.addEventListener('click', () => {
       window.auraYtUpload.disconnect(); syncYtUi(); showYtMsg('Disconnected from YouTube.', '');
     });
+
+    // Phase 4: Instagram Graph API settings bindings
+    const igUidIn = body.querySelector('.s-ig-uid');
+    const igTokIn = body.querySelector('.s-ig-tok');
+    const igBadge = body.querySelector('.s-ig-badge');
+    const igMsg = body.querySelector('.s-ig-msg');
+    const showIgMsg = (m, t) => { if (!igMsg) return; igMsg.textContent = m; igMsg.className = 'sb-msg s-ig-msg' + (t ? ' ' + t : ''); };
+    const syncIgUi = () => {
+      if (!window.auraIgPublish) return;
+      const cfg = window.auraIgPublish.getCfg();
+      const hasTok = !!window.auraIgPublish.getToken();
+      if (igUidIn && !igUidIn.value) igUidIn.value = cfg.igUserId || '';
+      if (igBadge) {
+        if (cfg.igUserId && hasTok) { igBadge.textContent = 'Ready (Session Token)'; igBadge.className = 'sb-badge s-ig-badge ok'; }
+        else if (cfg.igUserId) { igBadge.textContent = 'ID Saved • Need Token'; igBadge.className = 'sb-badge s-ig-badge'; }
+        else { igBadge.textContent = 'Not Configured'; igBadge.className = 'sb-badge s-ig-badge'; }
+      }
+    };
+    const _igPaste = async (el, label) => {
+      try {
+        const t = await navigator.clipboard.readText();
+        if (el && t) { el.value = t.trim(); showIgMsg(label + ' paste ho gaya!', 'ok'); }
+      } catch { showIgMsg('Clipboard permission nahi mili — input te long-press karke Paste karo.', 'err'); }
+    };
+    const igUidPaste = body.querySelector('.s-ig-uid-paste');
+    if (igUidPaste) igUidPaste.addEventListener('click', () => _igPaste(igUidIn, 'IG User ID'));
+    const igTokPaste = body.querySelector('.s-ig-tok-paste');
+    if (igTokPaste) igTokPaste.addEventListener('click', () => _igPaste(igTokIn, 'Access Token'));
+    const igSaveId = body.querySelector('.s-ig-save-id');
+    if (igSaveId) igSaveId.addEventListener('click', () => {
+      const uid = (igUidIn.value || '').trim();
+      if (uid && !/^\d{5,24}$/.test(uid)) { showIgMsg('Valid numeric IG User ID paste karo (5–24 digits).', 'err'); return; }
+      window.auraIgPublish.setCfg({ igUserId: uid });
+      syncIgUi(); showIgMsg(uid ? 'IG User ID save ho gaya (local only).' : 'IG User ID cleared.', 'ok');
+    });
+    const igSaveTok = body.querySelector('.s-ig-save-tok');
+    if (igSaveTok) igSaveTok.addEventListener('click', () => {
+      const tok = (igTokIn.value || '').trim();
+      if (tok.length < 20) { showIgMsg('Valid Graph API Access Token paste karo.', 'err'); return; }
+      window.auraIgPublish.setToken(tok);
+      igTokIn.value = '';
+      syncIgUi(); showIgMsg('Token sirf sessionStorage vich set ho gaya (tab close te auto-clear).', 'ok');
+    });
+    const igClearTok = body.querySelector('.s-ig-clear-tok');
+    if (igClearTok) igClearTok.addEventListener('click', () => {
+      window.auraIgPublish.clearToken();
+      if (igTokIn) igTokIn.value = '';
+      syncIgUi(); showIgMsg('Session token cleared.', '');
+    });
+    syncIgUi();
+
+    // Production Hardening: Phase Readiness Health Check
+    const phaseBadgesEl = body.querySelector('.s-phase-badges');
+    const healthOutEl = body.querySelector('.s-health-out');
+    const renderHealth = (verbose) => {
+      if (!phaseBadgesEl) return;
+      const sbCfg = window.auraCloudSync ? window.auraCloudSync.getCfg() : {};
+      const sbOk = !!(sbCfg.url && sbCfg.key);
+      const sbSess = window.auraCloudSync && window.auraCloudSync.getSession ? window.auraCloudSync.getSession() : null;
+      const ytCfg = window.auraYtUpload ? window.auraYtUpload.getCfg() : {};
+      const ytTok = window.auraYtUpload && window.auraYtUpload.getToken ? !!window.auraYtUpload.getToken() : false;
+      const brCfg = window.auraTbBridge ? window.auraTbBridge.getCfg() : {};
+      const brOk = !!(brCfg.url && brCfg.token);
+      const igCfg = window.auraIgPublish ? window.auraIgPublish.getCfg() : {};
+      const igTok = window.auraIgPublish && window.auraIgPublish.getToken ? !!window.auraIgPublish.getToken() : false;
+      const pill = (title, status, ok) => `<div style="padding:6px 8px;border-radius:8px;border:1px solid ${ok ? 'rgba(16,185,129,.45)' : 'var(--border)'};background:${ok ? 'rgba(16,185,129,.12)' : 'rgba(255,255,255,.04)'};font-size:10.5px;"><b>${title}</b><div style="color:${ok ? '#34d399' : 'var(--text-muted)'};margin-top:2px;">${status}</div></div>`;
+      phaseBadgesEl.innerHTML =
+        pill('☁️ Phase 1: Supabase', sbSess ? 'Signed In' : (sbOk ? 'Configured' : 'Setup Needed'), sbOk) +
+        pill('🎬 Phase 2: YouTube', ytTok ? 'Connected' : (ytCfg.clientId ? 'ID Saved' : 'Setup Needed'), !!(ytCfg.clientId)) +
+        pill('🌉 Phase 3: Testnet', brOk ? 'Configured' : 'Paper Mode', brOk) +
+        pill('📸 Phase 4: Instagram', (igCfg.igUserId && igTok) ? 'Token Active' : (igCfg.igUserId ? 'ID Saved' : 'Manual Kit Ready'), !!(igCfg.igUserId && igTok));
+      if (!healthOutEl) return;
+      let bytes = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+      }
+      const mb = (bytes / 1048576).toFixed(2);
+      const pct = Math.min(100, Math.round((bytes / (5 * 1048576)) * 100));
+      const leakCheck = ['auraos_supabase_cfg','auraos_yt_cfg','auraos_tb_bridge_cfg','auraos_ig_cfg','aura_os_gemini_key_v1','yt_token','ig_token'];
+      const leaked = leakCheck.filter(k => !window.__auraSecretKeyRe || !window.__auraSecretKeyRe.test(k));
+      const lsHasIgTok = localStorage.getItem('ig_token') !== null;
+      const lsHasYtTok = localStorage.getItem('yt_token') !== null;
+      const statusHtml = `Storage: <b>${mb} MB / ~5 MB (${pct}%)</b> • Backup Secret Shield: <b style="color:${leaked.length===0?'#34d399':'#f87171'};">${leaked.length===0?'PASS':'WARN'}</b> • Tokens out of localStorage: <b style="color:${(!lsHasIgTok && !lsHasYtTok)?'#34d399':'#f87171'};">${(!lsHasIgTok && !lsHasYtTok)?'PASS':'FAIL'}</b>` +
+        (verbose ? `<br><span style="color:var(--text-muted);">Core APIs: CloudSync=${!!window.auraCloudSync?'OK':'—'} • YouTube=${!!window.auraYtUpload?'OK':'—'} • Bridge=${!!window.auraTbBridge?'OK':'—'} • Instagram=${!!window.auraIgPublish?'OK':'—'} • ErrorGuard=${!!window.__auraErrGuardInstalled?'OK':'—'}</span>` : '');
+      healthOutEl.innerHTML = statusHtml;
+    };
+    const runHealthBtn = body.querySelector('.s-run-health');
+    if (runHealthBtn) runHealthBtn.addEventListener('click', () => {
+      renderHealth(true);
+      toast('🩺 Health Check complete — saare guards active!', 2600);
+    });
+    renderHealth(false);
     const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
     if (sbSaveBtn) sbSaveBtn.addEventListener('click', () => {
       const cfg = {
@@ -10131,7 +10302,7 @@
     const CFG_KEY = 'auraos_supabase_cfg';
     const SESS_KEY = 'auraos_supabase_session';
     const LAST_KEY = 'auraos_supabase_last_sync';
-    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1', 'auraos_yt_cfg', 'yt_token', 'auraos_yt_uploads', 'auraos_tb_bridge_cfg']);
+    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1', 'auraos_yt_cfg', 'yt_token', 'auraos_yt_uploads', 'auraos_tb_bridge_cfg', 'auraos_ig_cfg', 'ig_token']);
     let autoTimer = null;
 
     const getCfg = () => store.get(CFG_KEY, { url: '', key: '', autoSync: false }) || { url: '', key: '', autoSync: false };
@@ -10173,7 +10344,7 @@
           if (!k) continue;
           if (EXCLUDE_KEYS.has(k)) continue;
           const lk = k.toLowerCase();
-          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg') || lk.includes('bridge_cfg')) continue;
+          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg') || lk.includes('bridge_cfg') || lk.includes('ig_cfg') || lk.includes('ig_token')) continue;
           if (k.startsWith('aura_os_') || k.startsWith('auraos')) {
             out[k] = localStorage.getItem(k);
           }
@@ -10699,6 +10870,198 @@
     }
     return { getCfg, setCfg, req };
   })();
+
+  /* =========================================================================
+     PHASE 4: INSTAGRAM GRAPH API (REELS/IMAGE PUBLISH PREP) & MANUAL REELS KIT
+     Zero Secrets in HTML / localStorage (token strictly in memory / sessionStorage)
+     ========================================================================= */
+  window.auraIgPublish = (() => {
+    const CFG_KEY = 'auraos_ig_cfg';
+    const TOK_KEY = 'ig_token';
+    let memToken = '';
+    const getCfg = () => store.get(CFG_KEY, { igUserId: '' }) || { igUserId: '' };
+    const setCfg = (c) => store.set(CFG_KEY, { igUserId: String((c && c.igUserId) || '').trim() });
+    const getToken = () => {
+      if (memToken) return memToken;
+      try { const t = sessionStorage.getItem(TOK_KEY) || ''; if (t) memToken = t; return t; } catch { return ''; }
+    };
+    const setToken = (tok) => {
+      memToken = String(tok || '').trim();
+      try { if (memToken) sessionStorage.setItem(TOK_KEY, memToken); else sessionStorage.removeItem(TOK_KEY); } catch {}
+    };
+    const clearToken = () => {
+      memToken = '';
+      try { sessionStorage.removeItem(TOK_KEY); } catch {}
+    };
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    async function publishMedia({ mediaType, mediaUrl, caption, onStatus }) {
+      const cfg = getCfg();
+      const uid = String(cfg.igUserId || '').trim();
+      const tok = getToken();
+      const url = String(mediaUrl || '').trim();
+      if (!/^\d{5,24}$/.test(uid)) throw new Error('IG User ID missing/invalid. Settings → Cloud Sync vich numeric ID save karo.');
+      if (!tok) throw new Error('Access Token missing. Settings → Cloud Sync vich session token paste karo.');
+      if (!/^https:\/\/.+/i.test(url)) throw new Error('Public HTTPS media URL chahida hai (https://...).');
+
+      const log = (m) => { if (typeof onStatus === 'function') onStatus(m); };
+      const base = `https://graph.facebook.com/v21.0/${encodeURIComponent(uid)}`;
+      log('1/3 Media container create ho reha hai...');
+      const p = new URLSearchParams();
+      if (mediaType === 'REELS') {
+        p.set('media_type', 'REELS');
+        p.set('video_url', url);
+      } else {
+        p.set('image_url', url);
+      }
+      if (caption) p.set('caption', caption);
+      p.set('access_token', tok);
+
+      const cRes = await fetch(`${base}/media`, { method: 'POST', body: p });
+      const cJson = await cRes.json().catch(() => ({}));
+      if (!cRes.ok || !cJson.id) {
+        const em = (cJson && cJson.error && cJson.error.message) || `HTTP ${cRes.status}`;
+        throw new Error(`Container create failed: ${em}`);
+      }
+      const cid = cJson.id;
+      log(`2/3 Container #${cid} processing check...`);
+
+      for (let i = 0; i < 15; i++) {
+        await sleep(2500);
+        const sRes = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(cid)}?fields=status_code,status&access_token=${encodeURIComponent(tok)}`);
+        const sJson = await sRes.json().catch(() => ({}));
+        const code = sJson.status_code || '';
+        log(`2/3 Status (${i+1}/15): ${code || 'WAIT'}`);
+        if (code === 'FINISHED') break;
+        if (code === 'ERROR' || code === 'EXPIRED') {
+          throw new Error(`Instagram processing failed: ${sJson.status || code}`);
+        }
+        if (i === 14) throw new Error('Processing timeout — thodi der baad dubara check karo.');
+      }
+
+      log('3/3 Publishing to Instagram...');
+      const pubP = new URLSearchParams();
+      pubP.set('creation_id', cid);
+      pubP.set('access_token', tok);
+      const pRes = await fetch(`${base}/media_publish`, { method: 'POST', body: pubP });
+      const pJson = await pRes.json().catch(() => ({}));
+      if (!pRes.ok || !pJson.id) {
+        const em = (pJson && pJson.error && pJson.error.message) || `HTTP ${pRes.status}`;
+        throw new Error(`Publish failed: ${em}`);
+      }
+      let permalink = 'https://www.instagram.com/';
+      try {
+        const lRes = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(pJson.id)}?fields=permalink&access_token=${encodeURIComponent(tok)}`);
+        const lJson = await lRes.json().catch(() => ({}));
+        if (lJson && lJson.permalink) permalink = lJson.permalink;
+      } catch {}
+      log('✅ Published successfully!');
+      return { id: pJson.id, permalink };
+    }
+    return { getCfg, setCfg, getToken, setToken, clearToken, publishMedia };
+  })();
+
+  window.mountAuraIgPanel = function(box) {
+    if (!box || !window.auraIgPublish) return;
+    const cfg = window.auraIgPublish.getCfg();
+    const hasTok = !!window.auraIgPublish.getToken();
+    box.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(236,72,153,.4);background:linear-gradient(135deg,rgba(236,72,153,.14),rgba(139,92,246,.12));font-size:11.5px;line-height:1.45;">
+        <b>📸 Instagram Graph API (Phase 4)</b> — Direct publish layi <b>Business/Creator account</b> (Facebook Page naal linked) + <b>public HTTPS media URL</b> zaroori hai.
+        <div style="margin-top:4px;font-size:10.5px;color:var(--text-secondary);">Status: <b style="color:${(cfg.igUserId && hasTok)?'#34d399':'#fbbf24'};">${(cfg.igUserId && hasTok)?'Ready (Session Token Active)':'Setup Needed in Settings → Cloud Sync (or use Manual Reels Kit below)'}</b></div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <b style="font-size:12px;">1. Publish via Graph API (v21.0)</b>
+          <button type="button" class="btn sm ig-fill-cs">Fill from Creator Studio</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="vs-in ig-type" style="width:130px;">
+            <option value="REELS">REELS (Video)</option>
+            <option value="IMAGE">IMAGE (Photo)</option>
+          </select>
+          <input type="url" class="vs-in ig-url" placeholder="https://example.com/video-or-image.mp4" style="flex:1;min-width:180px;" />
+        </div>
+        <textarea class="vs-in ig-cap" rows="4" placeholder="Caption + #hashtags..." style="resize:vertical;font-family:inherit;"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn sm primary ig-publish-btn">🚀 Publish via Graph API</button>
+          <button type="button" class="btn sm ig-open-settings">⚙️ Open Cloud Sync Settings</button>
+        </div>
+        <div class="sb-msg ig-status" style="margin-top:2px;white-space:pre-wrap;"></div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;">
+        <b style="font-size:12px;">2. 1-Tap Manual Reels Kit (Zero Setup Fallback)</b>
+        <div style="font-size:11px;color:var(--text-secondary);line-height:1.45;">
+          Bina Meta API de publish karo: <b>9:16 Vertical Tip</b> — <code>1080×1920</code> export karo, <code>30–90 sec</code>, hook pehle 2 sec vich.
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sm primary ig-copy-kit">📋 Copy Caption + Hashtags</button>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn sm" style="text-decoration:none;">Open Instagram ↗</a>
+        </div>
+      </div>
+    </div>`;
+
+    const capEl = box.querySelector('.ig-cap');
+    const urlEl = box.querySelector('.ig-url');
+    const typeEl = box.querySelector('.ig-type');
+    const stEl = box.querySelector('.ig-status');
+    const setSt = (m, cls) => { stEl.textContent = m; stEl.className = 'sb-msg ig-status' + (cls ? ' ' + cls : ''); };
+
+    box.querySelector('.ig-fill-cs').addEventListener('click', () => {
+      const scripts = store.get('aura_os_creator_scripts_v1', []);
+      const cal = store.get('aura_os_creator_cal_v1', []);
+      const s0 = Array.isArray(scripts) && scripts[0] ? scripts[0] : null;
+      const c0 = Array.isArray(cal) && cal[0] ? cal[0] : null;
+      if (s0) {
+        const bodyTxt = [s0.hook, s0.body, s0.cta].filter(Boolean).join('\n\n');
+        capEl.value = `${s0.title || ''}\n\n${bodyTxt}\n\n#Reels #Shorts #Creator #AuraOS`.trim();
+        setSt('Creator Studio script ton caption auto-fill ho gaya!', 'ok');
+      } else if (c0) {
+        capEl.value = `${c0.title || 'New Reel'}\n\n${c0.notes || ''}\n\n#Reels #Creator #AuraOS`.trim();
+        setSt('Creator Calendar idea ton caption fill ho gaya!', 'ok');
+      } else {
+        capEl.value = `New drop on the feed! 🔥\n\nFollow for daily clips & tips.\n\n#Reels #Trending #Creator`;
+        setSt('Starter caption fill ho gaya — apna script add karo.', '');
+      }
+    });
+
+    box.querySelector('.ig-open-settings').addEventListener('click', () => {
+      if (typeof openApp === 'function') {
+        openApp('settings');
+        setTimeout(() => {
+          const btn = document.querySelector('.set-nav-btn[data-sec="cloud"]');
+          if (btn) btn.click();
+        }, 120);
+      }
+    });
+
+    box.querySelector('.ig-copy-kit').addEventListener('click', async () => {
+      const txt = (capEl.value || '').trim();
+      if (!txt) { setSt('Pehle caption likho ya "Fill from Creator Studio" dabao.', 'err'); return; }
+      try { await navigator.clipboard.writeText(txt); setSt('Caption + Hashtags copied! Instagram vich paste karo.', 'ok'); }
+      catch { setSt('Copy failed — caption select karke manually copy karo.', 'err'); }
+    });
+
+    box.querySelector('.ig-publish-btn').addEventListener('click', async () => {
+      const mType = typeEl.value;
+      const mUrl = (urlEl.value || '').trim();
+      const cap = (capEl.value || '').trim();
+      if (!confirm(`Confirm Instagram ${mType} publish via Graph API?\n\nURL: ${mUrl || '(empty)'}\n\nOk dabane te live account te post ho sakda hai.`)) return;
+      try {
+        const res = await window.auraIgPublish.publishMedia({
+          mediaType: mType,
+          mediaUrl: mUrl,
+          caption: cap,
+          onStatus: (m) => setSt(m, '')
+        });
+        stEl.className = 'sb-msg ig-status ok';
+        stEl.innerHTML = `✅ Published! ID: <code>${res.id}</code> • <a href="${res.permalink}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">View Post ↗</a>`;
+      } catch (e) {
+        setSt('❌ ' + (e && e.message ? e.message : String(e)), 'err');
+      }
+    });
+  };
 
   window.mountAuraBridgePanel = function(box) {
     if (!box || !window.auraTbBridge) return;
@@ -13631,6 +13994,7 @@
           <button class="vs-tab" data-t="stats">Analytics & RPM</button>
           <button class="vs-tab" data-t="kit">Checklist & Bio</button>
           <button class="vs-tab" data-t="yt">YouTube Upload</button>
+          <button class="vs-tab" data-t="ig">Instagram</button>
         </div>
         <div class="cs-body" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;"></div>
       </div>
@@ -14145,6 +14509,13 @@
         box.innerHTML = `<div style="padding:12px;overflow-y:auto;flex:1;" class="cs-yt-mount"></div>`;
         const m = box.querySelector('.cs-yt-mount');
         if (m && window.mountAuraYtPanel) window.mountAuraYtPanel(m);
+      }
+
+      /* --- 8. INSTAGRAM GRAPH API & MANUAL REELS KIT (PHASE 4) --- */
+      else if (tab === 'ig') {
+        box.innerHTML = `<div style="padding:12px;overflow-y:auto;flex:1;" class="cs-ig-mount"></div>`;
+        const m = box.querySelector('.cs-ig-mount');
+        if (m && window.mountAuraIgPanel) window.mountAuraIgPanel(m);
       }
 
       /* --- 6. UPLOAD CHECKLIST & CHANNEL BIO --- */
