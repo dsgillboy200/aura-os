@@ -2131,6 +2131,14 @@
   .lw-cc-center { max-width: 78% !important; overflow: hidden !important; }
   .lw-cc-center .lw-cc-dig { font-size: clamp(10px, 2.5vw, 12px) !important; line-height: 1.15 !important; }
   .lw-cc-date-pill { max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+
+  /* ---------- Phase 2: YouTube Private Draft Upload MVP ---------- */
+  .yt-prog-track { width:100%; height:9px; border-radius:99px; background:rgba(255,255,255,0.09); overflow:hidden; display:none; }
+  .yt-prog-track.show { display:block; }
+  .yt-prog-fill { height:100%; width:0%; background:linear-gradient(90deg,#ef4444,#f97316); border-radius:99px; transition:width .15s ease; }
+  .yt-link-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .yt-link-row a { font-size:11px; color:#38bdf8; text-decoration:underline; word-break:break-all; }
+  .yt-up-item { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; border:1px solid var(--border); border-radius:7px; font-size:11px; background:rgba(15,23,42,0.35); flex-wrap:wrap; }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -5036,6 +5044,28 @@
               <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px;">Last sync: <strong class="s-sb-last">Never</strong></div>
               <div class="sb-msg s-sb-msg" style="margin-top:6px;"></div>
             </div>
+            <div class="set-group" id="aura-yt-oauth-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="set-group-title" style="margin:0;">🎬 YouTube Upload (Phase 2 — OAuth)</div>
+                <span class="sb-badge s-yt-badge">Not Configured</span>
+              </div>
+              <p style="font-size:11px;color:var(--text-secondary);margin:4px 0 6px;line-height:1.4;">
+                Video Studio &amp; Creator Studio ton sidha <b>Private Draft</b> upload karan layi apna Google OAuth Web Client ID paste karo. Token sirf memory/session vich rehnda hai (Supabase te sync nahi hunda).
+              </p>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <input type="text" class="vs-input s-yt-cid" placeholder="Google OAuth Client ID (xxxx.apps.googleusercontent.com)" autocomplete="off" style="flex:1;min-width:0;" />
+                <button type="button" class="btn sm s-yt-paste" style="white-space:nowrap;">📋 Paste</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn sm primary s-yt-save">Save Client ID</button>
+                <button type="button" class="btn sm primary s-yt-conn">Connect YouTube</button>
+                <button type="button" class="btn sm danger s-yt-disc">Disconnect</button>
+              </div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px;line-height:1.45;">
+                <b>3-Step Setup:</b> (1) Google Cloud Console vich <b>YouTube Data API v3</b> enable karo • (2) OAuth Consent screen te apni Gmail Test User add karo • (3) Authorized JS Origin: <code>https://dsgillboy200.github.io</code> (no trailing slash).
+              </div>
+              <div class="sb-msg s-yt-msg" style="margin-top:6px;"></div>
+            </div>
           </div>
 
           <div class="set-sec" data-sec="system" style="display:none;">
@@ -5568,6 +5598,54 @@
     };
     bindPaste('.s-sb-paste-url', sbUrl, 'Project URL');
     bindPaste('.s-sb-paste-key', sbKey, 'Anon Public Key');
+    // YouTube OAuth Settings card binding
+    const ytBadge = body.querySelector('.s-yt-badge');
+    const ytCid = body.querySelector('.s-yt-cid');
+    const ytMsg = body.querySelector('.s-yt-msg');
+    const showYtMsg = (txt, kind = '') => { if (!ytMsg) return; ytMsg.textContent = txt; ytMsg.className = 'sb-msg s-yt-msg show' + (kind ? ' ' + kind : ''); };
+    const syncYtUi = () => {
+      if (!window.auraYtUpload || !ytBadge) return;
+      const cfg = window.auraYtUpload.getCfg();
+      const tok = window.auraYtUpload.getTokenObj();
+      if (ytCid && !ytCid.value) ytCid.value = cfg.clientId || '';
+      if (tok) {
+        const expMin = Math.max(1, Math.round((tok.expires_at - Date.now()) / 60000));
+        ytBadge.textContent = `Connected (~${expMin}m)`; ytBadge.className = 'sb-badge s-yt-badge ok';
+      } else if (window.auraYtUpload.validateClientId(cfg.clientId)) {
+        ytBadge.textContent = 'Not Configured'; ytBadge.className = 'sb-badge s-yt-badge';
+      } else {
+        ytBadge.textContent = 'Disconnected'; ytBadge.className = 'sb-badge s-yt-badge warn';
+      }
+    };
+    syncYtUi();
+    const ytPaste = body.querySelector('.s-yt-paste');
+    if (ytPaste && ytCid) ytPaste.addEventListener('click', async () => {
+      try {
+        const txt = (await navigator.clipboard.readText() || '').trim();
+        if (!txt) { showYtMsg('Clipboard khali hai.', 'err'); return; }
+        ytCid.value = txt; showYtMsg('Client ID paste ho gaya!', 'ok');
+      } catch { ytCid.focus(); showYtMsg('Auto-paste blocked — box vich long-press / Ctrl+V karo.', 'err'); }
+    });
+    const ytSave = body.querySelector('.s-yt-save');
+    if (ytSave) ytSave.addEventListener('click', () => {
+      const err = window.auraYtUpload.validateClientId(ytCid.value);
+      if (err) { showYtMsg(err, 'err'); return; }
+      window.auraYtUpload.setCfg({ clientId: ytCid.value.trim() });
+      syncYtUi(); showYtMsg('Google OAuth Client ID save ho gaya!', 'ok');
+    });
+    const ytConn = body.querySelector('.s-yt-conn');
+    if (ytConn) ytConn.addEventListener('click', async () => {
+      try {
+        showYtMsg('Loading Google Sign-In...', '');
+        await window.auraYtUpload.connect(ytCid.value.trim());
+        syncYtUi(); showYtMsg('YouTube connected (private draft upload scope ready)!', 'ok');
+        toast('YouTube Connected!', 'success');
+      } catch (e) { showYtMsg(e.message, 'err'); }
+    });
+    const ytDisc = body.querySelector('.s-yt-disc');
+    if (ytDisc) ytDisc.addEventListener('click', () => {
+      window.auraYtUpload.disconnect(); syncYtUi(); showYtMsg('Disconnected from YouTube.', '');
+    });
     const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
     if (sbSaveBtn) sbSaveBtn.addEventListener('click', () => {
       const cfg = {
@@ -7135,6 +7213,8 @@
       rec.onstop = () => {
         if (!state.exportCancelled && chunks.length) {
           const blob = new Blob(chunks, { type: fmt.mimeType || `video/${fmt.ext}` });
+          window.__auraLastExportBlob = blob;
+          window.__auraLastExportName = `${(state.videoName || 'aura-short').replace(/\.[^.]+$/, '')}-${state.exportRes === '2160' ? '4K' : state.exportRes === '1440' ? '2K' : state.exportRes + 'p'}-${fps}fps.${fmt.ext}`;
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           const base = (state.videoName || 'aura-short').replace(/\.[^.]+$/, '');
@@ -8810,6 +8890,7 @@
               <button class="btn sm vs-sfx-test">Test SFX</button>
             </div>
           </div>
+          <div class="vs-yt-mount"></div>
           <div class="vs-card" style="background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.28);">
             <div class="vs-card-title" style="color:#10b981;">Baked Export Pipeline Checklist</div>
             <div style="font-size:10.5px;color:var(--text-secondary);line-height:1.5;display:grid;grid-template-columns:1fr 1fr;gap:2px;">
@@ -8827,6 +8908,7 @@
             Export ${state.exportRes === '2160' ? '4K UHD' : state.exportRes === '1440' ? '2K' : state.exportRes + 'p'} (${ew}×${eh}, ${state.exportFps}fps) .${fmt.ext}
           </button>
         `;
+        const _vsYtMount = panelEl.querySelector('.vs-yt-mount'); if (_vsYtMount && window.mountAuraYtPanel) window.mountAuraYtPanel(_vsYtMount);
         panelEl.querySelectorAll('.vs-pr-apply').forEach(b => b.addEventListener('click', () => {
           const pr = allVsPresets[Number(b.dataset.i)];
           if (!pr || !pr.data) return;
@@ -10049,7 +10131,7 @@
     const CFG_KEY = 'auraos_supabase_cfg';
     const SESS_KEY = 'auraos_supabase_session';
     const LAST_KEY = 'auraos_supabase_last_sync';
-    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1']);
+    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1', 'auraos_yt_cfg', 'yt_token', 'auraos_yt_uploads']);
     let autoTimer = null;
 
     const getCfg = () => store.get(CFG_KEY, { url: '', key: '', autoSync: false }) || { url: '', key: '', autoSync: false };
@@ -10091,7 +10173,7 @@
           if (!k) continue;
           if (EXCLUDE_KEYS.has(k)) continue;
           const lk = k.toLowerCase();
-          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key')) continue;
+          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg')) continue;
           if (k.startsWith('aura_os_') || k.startsWith('auraos')) {
             out[k] = localStorage.getItem(k);
           }
@@ -10105,7 +10187,7 @@
       Object.entries(dataObj).forEach(([k, v]) => {
         if (EXCLUDE_KEYS.has(k)) return;
         const lk = k.toLowerCase();
-        if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key')) return;
+        if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg')) return;
         if ((k.startsWith('aura_os_') || k.startsWith('auraos')) && typeof v === 'string') {
           try { localStorage.setItem(k, v); count++; } catch {}
         }
@@ -10231,6 +10313,295 @@
     startAutoIfEnabled();
     return { getCfg, setCfg, getSess, getLast, cleanUrl, validateCfg, signUp, signIn, signOut, push, pull, startAutoIfEnabled, stopAuto };
   })();
+
+  /* ---------- Phase 2: YouTube Data API v3 Resumable Upload MVP (Dynamic GIS, Zero Secrets) ---------- */
+  window.auraYtUpload = (function() {
+    const CFG_KEY = 'auraos_yt_cfg';
+    const TOK_KEY = 'yt_token';
+    const HIST_KEY = 'auraos_yt_uploads';
+    const SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
+    let memToken = null;
+    let gisPromise = null;
+
+    const getCfg = () => store.get(CFG_KEY, { clientId: '' }) || { clientId: '' };
+    const setCfg = (c) => store.set(CFG_KEY, { clientId: String((c && c.clientId) || '').trim() });
+    const getHist = () => { const h = store.get(HIST_KEY, []); return Array.isArray(h) ? h : []; };
+    const addHist = (item) => {
+      const h = getHist();
+      h.unshift(item);
+      store.set(HIST_KEY, h.slice(0, 12));
+    };
+    const getTokenObj = () => {
+      if (memToken && memToken.access_token && Date.now() < memToken.expires_at) return memToken;
+      try {
+        const raw = sessionStorage.getItem(TOK_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.access_token && Date.now() < parsed.expires_at) {
+            memToken = parsed;
+            return parsed;
+          }
+          sessionStorage.removeItem(TOK_KEY);
+        }
+      } catch {}
+      memToken = null;
+      return null;
+    };
+    const setTokenObj = (token, expiresInSec) => {
+      const expAt = Date.now() + Math.max(60, Number(expiresInSec || 3500) - 60) * 1000;
+      memToken = { access_token: token, expires_at: expAt };
+      try { sessionStorage.setItem(TOK_KEY, JSON.stringify(memToken)); } catch {}
+    };
+    const disconnect = () => {
+      memToken = null;
+      try { sessionStorage.removeItem(TOK_KEY); } catch {}
+    };
+    const validateClientId = (id) => {
+      const s = String(id || '').trim();
+      if (!s || !s.endsWith('.apps.googleusercontent.com')) {
+        return 'Valid Google OAuth Web Client ID paste karo (ends with .apps.googleusercontent.com).';
+      }
+      return '';
+    };
+    const loadGis = () => {
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
+      if (gisPromise) return gisPromise;
+      gisPromise = new Promise((resolve, reject) => {
+        if (!navigator.onLine) { reject(new Error('Offline ho — YouTube connect karan layi internet chahida.')); return; }
+        const sc = document.createElement('script');
+        sc.src = 'https://accounts.google.com/gsi/client';
+        sc.async = true; sc.defer = true;
+        sc.onload = () => resolve();
+        sc.onerror = () => { gisPromise = null; reject(new Error('Google Identity Services load nahi hoya (check network/adblocker).')); };
+        document.head.appendChild(sc);
+      });
+      return gisPromise;
+    };
+    const connect = async (clientIdOverride) => {
+      const cfg = getCfg();
+      const cid = String(clientIdOverride || cfg.clientId || '').trim();
+      const err = validateClientId(cid);
+      if (err) throw new Error(err);
+      setCfg({ clientId: cid });
+      await loadGis();
+      return new Promise((resolve, reject) => {
+        try {
+          const client = window.google.accounts.oauth2.initTokenClient({
+            client_id: cid,
+            scope: SCOPE,
+            callback: (resp) => {
+              if (!resp || resp.error) {
+                reject(new Error((resp && (resp.error_description || resp.error)) || 'OAuth cancelled or origin mismatch.'));
+                return;
+              }
+              setTokenObj(resp.access_token, resp.expires_in);
+              resolve(getTokenObj());
+            },
+            error_callback: (e) => reject(new Error((e && e.type) ? `OAuth popup error: ${e.type}` : 'OAuth popup blocked.'))
+          });
+          client.requestAccessToken({ prompt: 'consent' });
+        } catch (ex) {
+          reject(new Error(ex.message || 'OAuth init failed.'));
+        }
+      });
+    };
+    const openOAuthSettings = () => {
+      if (!window.wm) return;
+      window.wm.open('settings', { sec: 'cloud', onReuse: (w) => {
+        const btn = w.body.querySelector('.set-nav button[data-sec="cloud"]');
+        if (btn) btn.click();
+      }});
+    };
+    const resumableUpload = async ({ blob, title, description, tags, privacy, onProgress }) => {
+      if (!navigator.onLine) throw new Error('Offline ho — upload layi internet connect karo.');
+      const cfg = getCfg();
+      const cErr = validateClientId(cfg.clientId);
+      if (cErr) throw new Error('Pehla Settings → Cloud Sync vich Google OAuth Client ID save karo.');
+      const tok = getTokenObj();
+      if (!tok || !tok.access_token) throw new Error('YouTube connected nahi hai (ya token expire ho gaya) — Settings → Cloud Sync vich Connect YouTube dabao.');
+      if (!blob || !blob.size) throw new Error('Pehla video export karo ya phone/PC ton video file select karo.');
+
+      const safePrivacy = privacy === 'unlisted' ? 'unlisted' : 'private';
+      const tagArr = String(tags || '').split(/[,\s]+/).map(t => t.replace(/^#/, '').trim()).filter(Boolean).slice(0, 15);
+      const mime = blob.type || 'video/webm';
+
+      const initRes = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${tok.access_token}`,
+          'Content-Type': 'application/json; charset=UTF-8',
+          'X-Upload-Content-Length': String(blob.size),
+          'X-Upload-Content-Type': mime
+        },
+        body: JSON.stringify({
+          snippet: {
+            title: String(title || 'AuraOS Video Draft').slice(0, 100),
+            description: String(description || 'Uploaded from AuraOS').slice(0, 5000),
+            tags: tagArr,
+            categoryId: '22'
+          },
+          status: {
+            privacyStatus: safePrivacy,
+            selfDeclaredMadeForKids: false
+          }
+        })
+      });
+      if (!initRes.ok) {
+        const errData = await initRes.json().catch(() => ({}));
+        const reason = errData?.error?.errors?.[0]?.reason || '';
+        const msg = errData?.error?.message || `HTTP ${initRes.status}`;
+        if (initRes.status === 401) { disconnect(); throw new Error('Token invalid/expired — dubara Connect YouTube dabao.'); }
+        if (reason === 'quotaExceeded' || initRes.status === 403) throw new Error(`YouTube API Error / Quota: ${msg}`);
+        throw new Error(`Upload init failed: ${msg}`);
+      }
+      const uploadUrl = initRes.headers.get('Location');
+      if (!uploadUrl) throw new Error('YouTube ne resumable Upload URL return nahi kita (check CORS/origin).');
+
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', uploadUrl, true);
+        xhr.setRequestHeader('Content-Type', mime);
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable && typeof onProgress === 'function') {
+            onProgress(Math.min(100, Math.round((ev.loaded / ev.total) * 100)));
+          }
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const json = JSON.parse(xhr.responseText || '{}');
+              const id = json.id || '';
+              if (!id) { reject(new Error('Upload finished but missing video ID.')); return; }
+              const rec = { id, title: String(title || 'AuraOS Draft').slice(0, 100), privacy: safePrivacy, at: new Date().toLocaleString() };
+              addHist(rec);
+              resolve(rec);
+            } catch { reject(new Error('Invalid JSON response from YouTube.')); }
+          } else {
+            reject(new Error(`Upload failed (HTTP ${xhr.status}).`));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Network/CORS error during upload. Verify Authorized JS origin matches your site.'));
+        xhr.send(blob);
+      });
+    };
+
+    return { getCfg, setCfg, getTokenObj, disconnect, validateClientId, connect, openOAuthSettings, resumableUpload, getHist, SCOPE };
+  })();
+
+  window.mountAuraYtPanel = function(container) {
+    if (!container || !window.auraYtUpload) return;
+    let pickedFile = null;
+    const renderPanel = () => {
+      const tok = window.auraYtUpload.getTokenObj();
+      const cfg = window.auraYtUpload.getCfg();
+      const hasExp = !!(window.__auraLastExportBlob && window.__auraLastExportBlob.size);
+      const hist = window.auraYtUpload.getHist();
+      const statusHtml = tok
+        ? `<span class="sb-badge ok">Connected</span>`
+        : (window.auraYtUpload.validateClientId(cfg.clientId)
+          ? `<span class="sb-badge">Not Configured</span>`
+          : `<span class="sb-badge warn">Disconnected</span>`);
+      container.innerHTML = `
+        <div class="vs-card" style="padding:10px;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:12px;">YouTube Private Draft Upload (Phase 2)</strong>
+            ${statusHtml}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn sm yt-p-cfg">Configure YouTube OAuth</button>
+            <button type="button" class="btn sm yt-p-fill">Fill from Creator Studio</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;">
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="radio" name="yt-src-${Math.random().toString(36).slice(2,6)}" class="yt-src-exp" ${hasExp && !pickedFile ? 'checked' : ''} ${hasExp ? '' : 'disabled'} />
+              Latest Export ${hasExp ? `(${(window.__auraLastExportBlob.size/1024/1024).toFixed(1)} MB)` : '(none yet)'}
+            </label>
+            <button type="button" class="btn sm yt-pick-btn">Pick Video File</button>
+            <input type="file" class="yt-file-inp" accept="video/*" style="display:none;" />
+            <span class="yt-picked-lbl" style="color:var(--text-muted);font-size:10.5px;">${pickedFile ? escapeHtml(pickedFile.name) : ''}</span>
+          </div>
+          <input type="text" class="vs-input yt-p-title" placeholder="Video Title (max 100 chars)" maxlength="100" />
+          <textarea class="vs-input yt-p-desc" rows="2" placeholder="Description..." style="resize:vertical;"></textarea>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:6px;">
+            <input type="text" class="vs-input yt-p-tags" placeholder="Tags (comma separated)" />
+            <select class="vs-select yt-p-priv" style="width:auto;">
+              <option value="private" selected>Private Draft (Safe)</option>
+              <option value="unlisted">Unlisted</option>
+            </select>
+          </div>
+          <button type="button" class="btn sm primary yt-p-go">↑ Upload Draft to YouTube</button>
+          <div class="yt-prog-track yt-p-track"><div class="yt-prog-fill yt-p-fillbar"></div></div>
+          <div class="sb-msg yt-p-msg"></div>
+          ${hist.length ? `<div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Recent Uploads</div>
+            ${hist.slice(0,5).map(h=>`<div class="yt-up-item">
+              <span><strong>${escapeHtml(h.title)}</strong> <small style="color:var(--text-muted);">(${h.privacy} • ${h.at})</small></span>
+              <span class="yt-link-row" style="margin:0;">
+                <a href="https://studio.youtube.com/video/${encodeURIComponent(h.id)}/edit" target="_blank" rel="noopener">Studio</a>
+                <a href="https://youtu.be/${encodeURIComponent(h.id)}" target="_blank" rel="noopener">youtu.be</a>
+              </span>
+            </div>`).join('')}
+          </div>` : ''}
+        </div>
+      `;
+      const msgEl = container.querySelector('.yt-p-msg');
+      const track = container.querySelector('.yt-p-track');
+      const fill = container.querySelector('.yt-p-fillbar');
+      const showMsg = (html, kind = '') => {
+        msgEl.innerHTML = html;
+        msgEl.className = 'sb-msg yt-p-msg show' + (kind ? ' ' + kind : '');
+      };
+      container.querySelector('.yt-p-cfg').addEventListener('click', () => window.auraYtUpload.openOAuthSettings());
+      container.querySelector('.yt-p-fill').addEventListener('click', () => {
+        const scripts = store.get('aura_os_creator_scripts_v1', []);
+        const s0 = Array.isArray(scripts) && scripts[0] ? scripts[0] : null;
+        if (s0) {
+          container.querySelector('.yt-p-title').value = (s0.title || 'AuraOS Short').slice(0, 100);
+          container.querySelector('.yt-p-desc').value = (s0.text || '').slice(0, 1500);
+          container.querySelector('.yt-p-tags').value = 'Shorts, AuraOS, Viral';
+          showMsg('Filled from Creator Studio script!', 'ok');
+        } else {
+          showMsg('Creator Studio vich koi saved script nahi mili.', 'err');
+        }
+      });
+      const fInp = container.querySelector('.yt-file-inp');
+      container.querySelector('.yt-pick-btn').addEventListener('click', () => fInp.click());
+      fInp.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        pickedFile = f;
+        container.querySelector('.yt-picked-lbl').textContent = `${f.name} (${(f.size/1024/1024).toFixed(1)} MB)`;
+        const tInp = container.querySelector('.yt-p-title');
+        if (!tInp.value.trim()) tInp.value = f.name.replace(/\.[^.]+$/, '').slice(0, 100);
+      });
+      container.querySelector('.yt-p-priv').addEventListener('change', (e) => {
+        if (e.target.value !== 'private') showMsg('⚠️ Note: Video will upload as Unlisted (link-sharable).', '');
+      });
+      container.querySelector('.yt-p-go').addEventListener('click', async () => {
+        const blob = pickedFile || window.__auraLastExportBlob;
+        const title = container.querySelector('.yt-p-title').value.trim() || 'AuraOS Video Draft';
+        const desc = container.querySelector('.yt-p-desc').value.trim();
+        const tags = container.querySelector('.yt-p-tags').value.trim();
+        const priv = container.querySelector('.yt-p-priv').value;
+        try {
+          track.classList.add('show'); fill.style.width = '0%';
+          showMsg('Starting resumable upload to YouTube...', '');
+          const rec = await window.auraYtUpload.resumableUpload({
+            blob, title, description: desc, tags, privacy: priv,
+            onProgress: (pct) => { fill.style.width = pct + '%'; showMsg(`Uploading... ${pct}%`, ''); }
+          });
+          fill.style.width = '100%';
+          showMsg(`Uploaded as <b>${escapeHtml(rec.privacy)}</b>!<div class="yt-link-row"><a href="https://studio.youtube.com/video/${encodeURIComponent(rec.id)}/edit" target="_blank" rel="noopener">Open in YouTube Studio</a><a href="https://youtu.be/${encodeURIComponent(rec.id)}" target="_blank" rel="noopener">https://youtu.be/${encodeURIComponent(rec.id)}</a></div>`, 'ok');
+          if (typeof toast === 'function') toast('YouTube Draft Uploaded!', 'success');
+          setTimeout(renderPanel, 1200);
+        } catch (err) {
+          track.classList.remove('show');
+          showMsg(`Error: ${escapeHtml(err.message)}`, 'err');
+        }
+      });
+    };
+    renderPanel();
+  };
 
   function initLiveWidget() {
     if (__lwInitDone) return;
@@ -13032,6 +13403,7 @@
           <button class="vs-tab" data-t="cal">Calendar</button>
           <button class="vs-tab" data-t="stats">Analytics & RPM</button>
           <button class="vs-tab" data-t="kit">Checklist & Bio</button>
+          <button class="vs-tab" data-t="yt">YouTube Upload</button>
         </div>
         <div class="cs-body" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;"></div>
       </div>
@@ -13539,6 +13911,13 @@
         box.querySelectorAll('.cs-st-del').forEach(b => b.addEventListener('click', () => {
           statsList.splice(Number(b.dataset.i), 1); store.set('aura_os_creator_stats_v1', statsList); render();
         }));
+      }
+
+      /* --- 7. YOUTUBE PRIVATE DRAFT UPLOAD (PHASE 2) --- */
+      else if (tab === 'yt') {
+        box.innerHTML = `<div style="padding:12px;overflow-y:auto;flex:1;" class="cs-yt-mount"></div>`;
+        const m = box.querySelector('.cs-yt-mount');
+        if (m && window.mountAuraYtPanel) window.mountAuraYtPanel(m);
       }
 
       /* --- 6. UPLOAD CHECKLIST & CHANNEL BIO --- */
