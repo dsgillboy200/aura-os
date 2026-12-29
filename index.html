@@ -530,7 +530,7 @@
   #alt-tab-overlay {
     position: fixed;
     inset: 0;
-    z-index: 900;
+    z-index: 9980;
     background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(8px);
     display: none;
@@ -2300,8 +2300,8 @@
   html[data-mag-dock="1"] .tb-app, html[data-mag-dock="1"] .tb-icon-btn {
     transition: transform .16s cubic-bezier(.22,1,.36,1), background .15s ease !important;
   }
-  html[data-mag-dock="1"]:not([data-dex-effective="mobile"]):not([data-reduce-motion="1"]) .tb-app:hover,
-  html[data-mag-dock="1"]:not([data-dex-effective="mobile"]):not([data-reduce-motion="1"]) .tb-icon-btn:hover {
+  html[data-mag-dock="1"]:not([data-dex-effective="mobile"]):not([data-reduce-motion="1"]):not([data-reduce-motion="true"]) .tb-app:hover,
+  html[data-mag-dock="1"]:not([data-dex-effective="mobile"]):not([data-reduce-motion="1"]):not([data-reduce-motion="true"]) .tb-icon-btn:hover {
     transform: translateY(-4px) scale(1.14) !important;
   }
   .aura-ripple {
@@ -2342,7 +2342,7 @@
   .clip-item { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--border); font-size: 11.5px; cursor: pointer; word-break: break-word; }
   .clip-item:hover { background: rgba(99,102,241,.22); border-color: rgba(99,102,241,.5); }
 
-  #aura-snap-ghost {
+  #aura-dex-snap-ghost {
     position: fixed; z-index: 9980; pointer-events: none; display: none;
     border: 2px solid rgba(129,140,248,0.9); background: rgba(99,102,241,0.18);
     backdrop-filter: blur(8px); border-radius: 12px;
@@ -2483,6 +2483,834 @@
     cursor: pointer; transition: background .15s ease, transform .12s ease;
   }
   .ai-ctx-chip:hover { background: rgba(99,102,241,0.32); transform: translateY(-1px); }
+
+
+  /* ===== AI STUDIO & PRO TASKBAR UPGRADES ===== */
+  .pro-opt-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pro-opt-btn {
+    padding: 6px 10px; border-radius: 9px; font-size: 11.5px; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    color: var(--text-primary); transition: all .14s ease;
+  }
+  .pro-opt-btn:hover { background: rgba(255,255,255,0.09); border-color: var(--border-strong); }
+  .pro-opt-btn.active {
+    background: var(--accent); color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+  }
+  .tb-pin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+  .tb-pin-chip {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+    border-radius: 9px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03); color: var(--text-primary);
+    font-size: 11.5px; cursor: pointer; user-select: none;
+    transition: all .14s ease;
+  }
+  .tb-pin-chip:hover { background: rgba(255,255,255,0.08); }
+  .tb-pin-chip.active {
+    border-color: rgba(99,102,241,0.65);
+    background: rgba(99,102,241,0.16);
+  }
+  .tb-pin-chip input { accent-color: var(--accent); cursor: pointer; }
+  .ai-prev-wrap {
+    display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+  }
+  .ai-prev-chip {
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; flex-shrink: 0; color: #fff;
+    transition: all .2s ease;
+  }
+
+  /* AI Studio: Visibility, Zen, Sizes, Positions, Animations */
+  html[data-zen="1"][data-ai-hide-zen="1"] #aura-ai-fab { display: none !important; }
+  html[data-ai-size="compact"] #aura-ai-fab { width: 42px; height: 42px; font-size: 18px; }
+  html[data-ai-size="normal"] #aura-ai-fab { width: 50px; height: 50px; font-size: 21px; }
+  html[data-ai-size="large"] #aura-ai-fab { width: 58px; height: 58px; font-size: 24px; }
+
+  html[data-ai-pos="br"] #aura-ai-fab { right: 16px; left: auto; top: auto; bottom: 64px; transform: none; }
+  html[data-ai-pos="bl"] #aura-ai-fab { left: 16px; right: auto; top: auto; bottom: 64px; transform: none; }
+  html[data-ai-pos="tr"] #aura-ai-fab { right: 16px; left: auto; top: 18px; bottom: auto; transform: none; }
+  html[data-ai-pos="center"] #aura-ai-fab { left: 50%; right: auto; top: auto; bottom: 66px; transform: translateX(-50%); }
+  html[data-ai-pos="drag"] #aura-ai-fab { right: auto; bottom: auto; cursor: grab; touch-action: none; }
+  html[data-ai-pos="drag"] #aura-ai-fab:active { cursor: grabbing; }
+  html[data-taskbar-pos="top"][data-ai-pos="tr"] #aura-ai-fab { top: 68px; }
+  html[data-taskbar-pos="top"][data-ai-pos="br"] #aura-ai-fab { bottom: 18px; }
+  html[data-taskbar-pos="top"][data-ai-pos="bl"] #aura-ai-fab { bottom: 18px; }
+  html[data-taskbar-pos="top"][data-ai-pos="center"] #aura-ai-fab { bottom: 18px; }
+
+  /* AI Studio Luxury Styles */
+  #aura-ai-fab { --ai-glow: 0.7; }
+  html[data-ai-style="aurora"] #aura-ai-fab, .ai-prev-chip[data-st="aurora"] {
+    background: linear-gradient(135deg, rgba(99,102,241,0.94), rgba(6,182,212,0.90), rgba(168,85,247,0.92));
+    border: 1px solid rgba(167,139,250,0.72);
+    box-shadow: 0 8px calc(28px * var(--ai-glow, 0.7)) rgba(99,102,241,calc(0.65 * var(--ai-glow, 0.7)));
+  }
+  html[data-ai-style="gold"] #aura-ai-fab, .ai-prev-chip[data-st="gold"] {
+    background: linear-gradient(135deg, #b45309, #f59e0b, #fde68a 55%, #d97706);
+    border: 1px solid rgba(254,240,138,0.85);
+    color: #1c1917;
+    box-shadow: 0 8px calc(30px * var(--ai-glow, 0.7)) rgba(245,158,11,calc(0.7 * var(--ai-glow, 0.7)));
+  }
+  html[data-ai-style="cyber"] #aura-ai-fab, .ai-prev-chip[data-st="cyber"] {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1.5px solid #22d3ee;
+    color: #22d3ee;
+    box-shadow: 0 0 calc(22px * var(--ai-glow, 0.7)) rgba(34,211,238,calc(0.8 * var(--ai-glow, 0.7))), inset 0 0 12px rgba(232,121,249,0.35);
+  }
+  html[data-ai-style="obsidian"] #aura-ai-fab, .ai-prev-chip[data-st="obsidian"] {
+    background: linear-gradient(145deg, #18181b, #09090b);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #f4f4f5;
+    box-shadow: 0 10px calc(26px * var(--ai-glow, 0.7)) rgba(0,0,0,0.85), 0 0 calc(16px * var(--ai-glow, 0.7)) rgba(255,255,255,calc(0.28 * var(--ai-glow, 0.7)));
+  }
+  html[data-ai-style="pearl"] #aura-ai-fab, .ai-prev-chip[data-st="pearl"] {
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,231,255,0.84), rgba(243,232,255,0.88));
+    border: 1px solid rgba(255,255,255,0.95);
+    color: #1e293b;
+    box-shadow: 0 8px calc(26px * var(--ai-glow, 0.7)) rgba(255,255,255,calc(0.55 * var(--ai-glow, 0.7))), 0 4px 18px rgba(15,23,42,0.25);
+  }
+
+  /* Matching Command Bar luxury border tint */
+  html[data-ai-style="gold"] #aura-ai-bar { border-color: rgba(251,191,36,0.58); }
+  html[data-ai-style="cyber"] #aura-ai-bar { border-color: rgba(34,211,238,0.62); }
+  html[data-ai-style="obsidian"] #aura-ai-bar { border-color: rgba(255,255,255,0.24); }
+  html[data-ai-style="pearl"] #aura-ai-bar { border-color: rgba(224,231,255,0.72); }
+
+  /* AI Idle Animations */
+  @keyframes auraAiFloat { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 6px; } }
+  @keyframes auraAiBreathe { 0%, 100% { opacity: 0.92; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.18); } }
+  @keyframes auraAiPulseRing { 0%, 100% { filter: drop-shadow(0 0 0 rgba(129,140,248,0)); } 50% { filter: drop-shadow(0 0 10px rgba(129,140,248,0.85)); } }
+  html:not([data-reduce-motion="1"])[data-ai-anim="pulse"] #aura-ai-fab { animation: auraAiPulseRing 2.6s ease-in-out infinite; }
+  html:not([data-reduce-motion="1"])[data-ai-anim="float"] #aura-ai-fab { animation: auraAiFloat 3.1s ease-in-out infinite; }
+  html:not([data-reduce-motion="1"])[data-ai-anim="breathe"] #aura-ai-fab { animation: auraAiBreathe 3.4s ease-in-out infinite; }
+  html[data-ai-anim="static"] #aura-ai-fab, html[data-reduce-motion="1"] #aura-ai-fab, html[data-reduce-motion="true"] #aura-ai-fab { animation: none !important; }
+
+  /* AI Bar Width & Context Chips Toggle */
+  html[data-ai-bar-w="compact"] #aura-ai-bar-wrap { width: min(460px, calc(100vw - 24px)); }
+  html[data-ai-bar-w="wide"] #aura-ai-bar-wrap { width: min(640px, calc(100vw - 24px)); }
+  html[data-ai-bar-w="full"] #aura-ai-bar-wrap { width: calc(100vw - 24px); max-width: 1180px; }
+  html[data-ai-ctx="0"] #ai-bar-ctx-chips { display: none !important; }
+
+  /* ===== PRO TASKBAR STYLES, DOCK, ALIGNMENT, ITEMS & AUTO-HIDE ===== */
+  html[data-taskbar-sz="compact"] { --taskbar-h: 38px; --taskbar-icon-size: 28px; }
+  html[data-taskbar-sz="normal"] { --taskbar-h: 46px; --taskbar-icon-size: 34px; }
+  html[data-taskbar-sz="large"] { --taskbar-h: 56px; --taskbar-icon-size: 40px; }
+
+  html[data-tb-style="frosted"] #taskbar {
+    background: var(--taskbar-bg);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border-color: var(--border);
+  }
+  html[data-tb-style="obsidian"] #taskbar {
+    background: rgba(9,9,11,0.94);
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: 0 -6px 28px rgba(0,0,0,0.65);
+  }
+  html[data-tb-style="gold"] #taskbar {
+    background: linear-gradient(90deg, rgba(20,16,10,0.94), rgba(36,26,12,0.94), rgba(20,16,10,0.94));
+    border-color: rgba(245,158,11,0.52);
+    box-shadow: 0 -4px 26px rgba(245,158,11,0.16);
+  }
+  html[data-tb-style="neon"] #taskbar {
+    background: rgba(11,15,28,0.93);
+    border-color: rgba(34,211,238,0.58);
+    box-shadow: 0 0 22px rgba(34,211,238,0.18), inset 0 1px 0 rgba(168,85,247,0.35);
+  }
+  html[data-tb-style="minimal"] #taskbar {
+    background: rgba(15,23,42,0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: rgba(255,255,255,0.06);
+  }
+
+  /* Dock Mode: Floating Pill Dock */
+  html[data-tb-dock="pill"] #taskbar {
+    left: 14px; right: 14px; bottom: 8px;
+    border-radius: 18px;
+    border: 1px solid var(--border-strong);
+    max-width: 1180px; margin: 0 auto;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.48);
+  }
+  html[data-tb-dock="pill"][data-taskbar-pos="top"] #taskbar {
+    top: 8px; bottom: auto;
+  }
+  html[data-tb-dock="pill"] #desktop { bottom: calc(var(--taskbar-h) + 10px); }
+  html[data-tb-dock="pill"][data-taskbar-pos="top"] #desktop { top: calc(var(--taskbar-h) + 10px); bottom: 0; }
+  html[data-tb-dock="pill"] #start-menu,
+  html[data-tb-dock="pill"] #quick-settings { bottom: calc(var(--taskbar-h) + 18px); }
+  html[data-tb-dock="pill"][data-taskbar-pos="top"] #start-menu,
+  html[data-tb-dock="pill"][data-taskbar-pos="top"] #quick-settings { top: calc(var(--taskbar-h) + 18px); bottom: auto; }
+  html[data-tb-dock="pill"] #aura-ai-bar-wrap { bottom: calc(var(--taskbar-h) + 22px); }
+
+  /* Alignment */
+  html[data-tb-align="center"] #taskbar .tb-center { justify-content: center; }
+  html[data-tb-align="left"] #taskbar .tb-center { justify-content: flex-start; }
+
+  /* Show / Hide Taskbar Items */
+  html[data-tb-hide-start="1"] #start-btn { display: none !important; }
+  html[data-tb-hide-search="1"] #tb-spotlight-btn { display: none !important; }
+  html[data-tb-hide-mic="1"] #tb-mic-btn { display: none !important; }
+  html[data-tb-hide-notif="1"] #tb-notif-btn { display: none !important; }
+  html[data-tb-hide-fs="1"] #tb-fs-btn { display: none !important; }
+  html[data-tb-hide-clock="1"] #tb-clock { display: none !important; }
+  html[data-tb-hide-date="1"] #clock-date { display: none !important; }
+  .tb-app-lbl {
+    font-size: 11.5px; font-weight: 500; max-width: 92px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html[data-tb-labels="0"] .tb-app-lbl { display: none !important; }
+  .tb-empty-hint { font-size: 11px; color: var(--text-muted); padding: 0 10px; white-space: nowrap; }
+
+  /* Clear Minimized vs Active vs Running indicators */
+  .tb-btn.minimized {
+    background: rgba(251,191,36,0.10);
+    border-color: rgba(251,191,36,0.42);
+  }
+  .tb-btn.minimized::after {
+    width: 11px !important;
+    height: 3.5px !important;
+    background: #fbbf24 !important;
+    box-shadow: 0 0 8px rgba(251,191,36,0.9);
+  }
+  .tb-btn.active.running::after {
+    width: 18px !important;
+    background: var(--accent) !important;
+    box-shadow: 0 0 8px rgba(99,102,241,0.75);
+  }
+
+  /* Auto-Hide on DeX / PC only (never breaks mobile!) */
+  #aura-tb-edge {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 8px; z-index: 499;
+  }
+  html[data-taskbar-pos="top"] #aura-tb-edge { top: 0; bottom: auto; }
+  @media (min-width: 769px) {
+    html[data-tb-autohide="1"] #aura-tb-edge { display: block; }
+    html[data-tb-autohide="1"] #taskbar {
+      transition: transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      transform: translateY(112%);
+      opacity: 0.08;
+    }
+    html[data-tb-autohide="1"][data-taskbar-pos="top"] #taskbar {
+      transform: translateY(-112%);
+    }
+    html[data-tb-autohide="1"] #taskbar:hover,
+    html[data-tb-autohide="1"] #taskbar:focus-within,
+    html[data-tb-autohide="1"] #taskbar.tb-reveal {
+      transform: translateY(0) !important;
+      opacity: 1 !important;
+    }
+  }
+  html[data-dex-effective="desktop"][data-tb-autohide="1"] #aura-tb-edge { display: block; }
+  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar {
+    transition: transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+    transform: translateY(112%);
+    opacity: 0.08;
+  }
+  html[data-dex-effective="desktop"][data-tb-autohide="1"][data-taskbar-pos="top"] #taskbar {
+    transform: translateY(-112%);
+  }
+  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar:hover,
+  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar:focus-within,
+  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar.tb-reveal {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+
+
+  /* ===== VIRTUAL WORKSPACES, UNIFIED SEARCH, SNAPSHOTS & NEON LOGO ===== */
+  .os-window.ws-hidden { display: none !important; }
+  #aura-ws-bar {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 2px; border-radius: 9px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    margin-left: 2px; flex-shrink: 0;
+  }
+  .aura-ws-pill {
+    border: none; background: transparent; color: var(--text-secondary);
+    font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .aura-ws-pill:hover { color: var(--text-primary); background: rgba(255,255,255,0.07); }
+  .aura-ws-pill.active {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 2px 10px rgba(99,102,241,0.45);
+  }
+  @media (max-width: 768px) {
+    html:not([data-dex-effective="desktop"]) .aura-ws-lbl { display: none; }
+    html:not([data-dex-effective="desktop"]) .aura-ws-pill { padding: 3px 6px; min-width: 26px; justify-content: center; }
+  }
+  .uni-res-item {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03); color: var(--text-primary);
+    text-align: left; cursor: pointer; font-size: 11.5px;
+    transition: background .14s ease, border-color .14s ease;
+  }
+  .uni-res-item:hover { background: rgba(99,102,241,0.16); border-color: rgba(99,102,241,0.45); }
+  .uni-res-tag {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    padding: 2px 5px; border-radius: 5px; background: rgba(34,211,238,0.16);
+    color: #67e8f9; flex-shrink: 0; letter-spacing: 0.03em;
+  }
+  .uni-res-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .snap-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03); font-size: 11.5px;
+  }
+  .snap-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .snap-meta b { color: var(--text-primary); font-size: 11.5px; }
+  .snap-meta span { color: var(--text-muted); font-size: 10.5px; }
+  #aura-boot .ab-logo {
+    background: transparent !important; border: none !important;
+    box-shadow: none !important; width: 92px !important; height: 92px !important;
+    display: flex; align-items: center; justify-content: center;
+    animation: auraHexGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes auraHexGlow {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(99,102,241,0.65)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 26px rgba(34,211,238,0.92)); transform: scale(1.04); }
+  }
+
+
+  /* ===== STREAMLINED TASKBAR SETTINGS & LUXURY HAIRLINE DIVIDERS ===== */
+  html[data-taskbar-sz="compact"] { --taskbar-h: 40px; }
+  html[data-taskbar-sz="normal"] { --taskbar-h: 46px; }
+  html[data-taskbar-sz="large"] { --taskbar-h: 54px; }
+  #taskbar { padding: 0 12px; gap: 10px; }
+  #taskbar .tb-group:first-child { padding-right: 8px; border-right: 1px solid rgba(255,255,255,0.10); }
+  #taskbar .tb-group:last-of-type { padding-left: 8px; border-left: 1px solid rgba(255,255,255,0.10); }
+  @media (max-width: 768px) {
+    html:not([data-dex-effective="desktop"]) #taskbar { padding: 0 6px; gap: 4px; }
+    html:not([data-dex-effective="desktop"]) #taskbar .tb-group:first-child { padding-right: 4px; }
+    html:not([data-dex-effective="desktop"]) #taskbar .tb-group:last-of-type { padding-left: 4px; }
+  }
+  .tb-preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 7px; }
+  .tb-preset-btn {
+    padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.035); color: var(--text-primary);
+    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    transition: all .15s ease;
+  }
+  .tb-preset-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--border-strong); transform: translateY(-1px); }
+  .tb-preset-btn b { font-size: 12px; }
+  .tb-preset-btn span { font-size: 10.5px; color: var(--text-muted); }
+  .tb-layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  @media (max-width: 560px) { .tb-layout-grid { grid-template-columns: 1fr; } }
+  .tb-ctrl-row { display: flex; flex-direction: column; gap: 5px; }
+  .tb-ctrl-lbl { font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .tb-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tb-tray-chip {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03); color: var(--text-secondary);
+    font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all .14s ease;
+  }
+  .tb-tray-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .tb-tray-chip.active {
+    background: rgba(99,102,241,0.22); border-color: rgba(129,140,248,0.65); color: #fff;
+  }
+  .tb-pin-acc {
+    margin-top: 8px; border: 1px solid var(--border); border-radius: 10px;
+    background: rgba(255,255,255,0.02); padding: 6px 9px;
+  }
+  .tb-pin-acc summary {
+    cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+    user-select: none; padding: 2px 0;
+  }
+  .tb-pin-acc summary::after { content: "▾"; opacity: 0.7; font-size: 11px; }
+  .tb-pin-acc[open] summary::after { content: "▴"; }
+  .tb-pin-acc .tb-pin-grid { margin-top: 8px; }
+
+
+  .aura-ws-seg {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    padding: 3px; border-radius: 10px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  }
+  .aura-ws-seg .aura-ws-pill {
+    justify-content: center; padding: 5px 6px; font-size: 11px;
+  }
+
+
+  /* ===== PASS 2: GLOBAL LUXURY GLASS, SCROLLBARS & 3D ELEVATION ===== */
+  .os-window, .widget, #start-menu, #quick-settings, #aura-ai-bar, #aura-ai-drawer {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 44px rgba(0,0,0,0.42);
+  }
+  .os-window:not(.focused) {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 26px rgba(0,0,0,0.28);
+  }
+  .os-window.focused {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 24px 60px rgba(0,0,0,0.58), 0 0 0 1px rgba(129,140,248,0.22);
+  }
+  html[data-high-contrast="1"] .os-window.focused {
+    box-shadow: 0 0 0 2px #fff, 0 24px 60px rgba(0,0,0,0.75);
+  }
+  .win-body { overflow-x: hidden; }
+  /* Ultra-thin luxury scrollbars */
+  .os-window ::-webkit-scrollbar,
+  #start-menu ::-webkit-scrollbar,
+  #quick-settings ::-webkit-scrollbar,
+  #aura-ai-drawer::-webkit-scrollbar,
+  #aura-ai-ans::-webkit-scrollbar {
+    width: 6px; height: 6px;
+  }
+  .os-window ::-webkit-scrollbar-track,
+  #start-menu ::-webkit-scrollbar-track,
+  #quick-settings ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .os-window ::-webkit-scrollbar-thumb,
+  #start-menu ::-webkit-scrollbar-thumb,
+  #quick-settings ::-webkit-scrollbar-thumb,
+  #aura-ai-drawer::-webkit-scrollbar-thumb,
+  #aura-ai-ans::-webkit-scrollbar-thumb {
+    background: rgba(148,163,184,0.28);
+    border-radius: 999px;
+  }
+  .os-window ::-webkit-scrollbar-thumb:hover,
+  #start-menu ::-webkit-scrollbar-thumb:hover,
+  #quick-settings ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent, rgba(129,140,248,0.65));
+  }
+  /* Crisp keyboard focus rings for Samsung DeX navigation */
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(129,140,248,0.75), 0 0 12px rgba(99,102,241,0.32);
+  }
+  html[data-reduce-motion="1"] .os-window,
+  html[data-reduce-motion="1"] .widget,
+  html[data-reduce-motion="1"] button {
+    transition-duration: 0.01ms !important;
+  }
+
+
+  /* ===== 4K / HiDPI ULTRA-CRISP MODE, LIVE AURORA & SUITE BARS ===== */
+  html[data-4k="1"] {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-4k="1"] svg { shape-rendering: geometricPrecision; }
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    html[data-4k="1"] .os-window,
+    html[data-4k="1"] .widget,
+    html[data-4k="1"] #taskbar,
+    html[data-4k="1"] #start-menu,
+    html[data-4k="1"] #quick-settings {
+      border-width: 0.75px;
+    }
+  }
+  @media (min-width: 2400px) {
+    html[data-4k="1"] { font-size: 18px; }
+    html[data-4k="1"] .os-window { border-radius: 18px; }
+    html[data-4k="1"] #taskbar { height: calc(var(--taskbar-h) * 1.18); }
+  }
+  #aura-aurora-cv {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; opacity: 0;
+    transition: opacity .5s ease;
+  }
+  html[data-aurora="1"] #aura-aurora-cv { opacity: 0.78; }
+  html[data-reduce-motion="1"] #aura-aurora-cv, html[data-reduce-motion="true"] #aura-aurora-cv { opacity: 0 !important; }
+  .suite-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 7px 10px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(99,102,241,0.10), rgba(34,211,238,0.06));
+    font-size: 11.5px;
+  }
+  .suite-bar .vs-in, .suite-bar select, .suite-bar input[type="number"], .suite-bar input[type="text"] {
+    padding: 4px 6px; font-size: 11px; border-radius: 7px;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.55); color: var(--text-primary);
+  }
+  .rr-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px;
+    width: 100%; margin-top: 6px;
+  }
+  .rr-stat {
+    padding: 5px 7px; border-radius: 8px; border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03); font-size: 10.5px;
+  }
+  .rr-stat b { display: block; font-size: 12px; color: #67e8f9; margin-top: 1px; }
+  .qd-send-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 5px;
+  }
+  .qd-send-row .btn { padding: 4px 4px; font-size: 10.5px; justify-content: center; }
+
+
+  /* ===== PER-DISPLAY PROFILES BADGE & SMART AGENT UNDO PILL ===== */
+  #aura-undo-pill {
+    position: fixed; left: 50%; transform: translateX(-50%) translateY(16px);
+    bottom: calc(var(--taskbar-h) + 74px); z-index: 9480;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(15,23,42,0.94); backdrop-filter: blur(18px);
+    border: 1px solid rgba(129,140,248,0.60);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.14);
+    color: var(--text-primary); font-size: 12px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .22s cubic-bezier(.22,1,.36,1);
+    max-width: calc(100vw - 24px);
+  }
+  #aura-undo-pill.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  #aura-undo-pill .undo-btn {
+    border: none; border-radius: 999px; padding: 4px 10px;
+    background: var(--accent, #6366f1); color: #fff;
+    font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  #aura-undo-pill .undo-btn:hover { filter: brightness(1.12); }
+  #aura-undo-pill .undo-x {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 14px; padding: 0 2px;
+  }
+  html[data-taskbar-pos="top"] #aura-undo-pill { bottom: 18px; }
+  html[data-tb-dock="pill"] #aura-undo-pill { bottom: calc(var(--taskbar-h) + 84px); }
+  .disp-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(34,211,238,0.16); color: #67e8f9;
+    border: 1px solid rgba(34,211,238,0.42);
+  }
+
+
+  /* ===== ANDROID WEBVIEW / APK YOUTUBE OAUTH FALLBACK MODAL ===== */
+  #aura-wv-modal {
+    position: fixed; inset: 0; z-index: 10050;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    background: rgba(2,6,23,0.72); backdrop-filter: blur(8px);
+  }
+  #aura-wv-modal.open { display: flex; }
+  .aura-wv-card {
+    width: min(390px, 94vw); padding: 18px 18px 16px; border-radius: 16px;
+    background: rgba(15,23,42,0.97); border: 1px solid rgba(129,140,248,0.52);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.14);
+    color: var(--text-primary); display: flex; flex-direction: column; gap: 10px;
+  }
+  .aura-wv-card h3 { margin: 0; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .aura-wv-card p { margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+  .s-yt-wv-hint {
+    display: none; margin: 4px 0 6px; padding: 6px 9px; border-radius: 8px;
+    font-size: 11px; line-height: 1.4;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.38); color: #fde68a;
+  }
+  html[data-webview-apk="1"] .s-yt-wv-hint { display: block; }
+
+
+  /* ===== v4.8.0: DRAGGABLE ICONS, MARQUEE, VERSION, SHORTCUTS & DESKTOP CTX ===== */
+  html, body, #desktop { overscroll-behavior: none !important; }
+  #desktop-icons { pointer-events: auto !important; touch-action: none !important; }
+  .desktop-icon { pointer-events: auto !important; touch-action: none !important; cursor: grab !important; user-select: none !important; -webkit-user-select: none !important; -webkit-user-drag: none !important; -webkit-touch-callout: none !important; }
+  .desktop-icon:active { cursor: grabbing !important; }
+  .desktop-icon.pos-abs { position: fixed !important; margin: 0 !important; right: auto !important; bottom: auto !important; z-index: 10 !important; transform: none !important; }
+  .desktop-icon.dragging-icon { z-index: 40 !important; opacity: 0.95 !important; transform: none !important; box-shadow: 0 12px 28px rgba(0,0,0,0.48), 0 0 0 1.5px rgba(129,140,248,0.9) !important; outline: 1.5px solid rgba(129,140,248,0.75) !important; background: rgba(99,102,241,0.22) !important; border-radius: 12px !important; transition: none !important; cursor: grabbing !important; }
+  #live-widget { pointer-events: none !important; user-select: none; -webkit-user-select: none; }
+  #live-widget .lw-topbar, #live-widget .lw-picker, #live-widget .lw-card { pointer-events: auto !important; }
+  #live-widget .lw-card[data-widget-id] { touch-action: none !important; -webkit-touch-callout: none !important; user-select: none !important; -webkit-user-select: none !important; cursor: grab !important; }
+  #live-widget .lw-card[data-widget-id]:active { cursor: grabbing !important; }
+  #live-widget .lw-card.pos-free { position: fixed !important; right: auto !important; bottom: auto !important; margin: 0 !important; z-index: 12 !important; transform: none !important; overflow: auto !important; box-sizing: border-box !important; }
+  #live-widget .lw-card.dragging-widget { z-index: 42 !important; opacity: 0.96 !important; transform: none !important; outline: 1.5px solid rgba(129,140,248,0.9) !important; border-radius: 14px !important; box-shadow: 0 18px 42px rgba(0,0,0,0.52) !important; transition: none !important; cursor: grabbing !important; }
+  #live-widget button, #live-widget input, #live-widget select, #live-widget textarea, #live-widget a, #live-widget [contenteditable="true"] { cursor: auto; }
+  #live-widget button, #live-widget a { cursor: pointer; }
+  .desktop-icon.selected {
+    background: rgba(99,102,241,0.22);
+    outline: 1px solid rgba(129,140,248,0.65);
+    border-radius: 12px;
+  }
+  #aura-marquee {
+    position: fixed; z-index: 4; display: none; pointer-events: none;
+    border: 1.5px solid rgba(129,140,248,0.9);
+    background: rgba(99,102,241,0.16);
+    border-radius: 6px;
+    box-shadow: 0 0 14px rgba(99,102,241,0.25);
+  }
+  #aura-ver-badge {
+    position: fixed; right: 12px; top: 10px; z-index: 3;
+    padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    background: rgba(15,23,42,0.52); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82);
+    cursor: pointer; transition: opacity .16s ease, background .16s ease;
+  }
+  #aura-ver-badge:hover { background: rgba(99,102,241,0.35); color: #fff; }
+  html[data-taskbar-pos="top"] #aura-ver-badge { top: calc(var(--taskbar-h) + 10px); }
+  @media (max-width: 768px) { html:not([data-dex-effective="desktop"]) #aura-ver-badge { display: none; } }
+
+  .aura-info-modal {
+    position: fixed; inset: 0; z-index: 10040; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(2,6,23,0.72); backdrop-filter: blur(8px);
+  }
+  .aura-info-modal.open { display: flex; }
+  .aura-info-card {
+    width: min(440px, 94vw); max-height: 82vh; overflow-y: auto;
+    padding: 18px; border-radius: 16px;
+    background: rgba(15,23,42,0.97); border: 1px solid rgba(129,140,248,0.48);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.14);
+    color: var(--text-primary); display: flex; flex-direction: column; gap: 10px;
+  }
+  .aura-info-card h3 { margin: 0; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .sc-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); font-size: 12px;
+  }
+  .sc-row kbd {
+    padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    background: rgba(99,102,241,0.22); border: 1px solid rgba(129,140,248,0.5); color: #e0e7ff;
+  }
+  #aura-desk-ctx {
+    position: fixed; z-index: 10020; display: none; min-width: 196px;
+    padding: 6px; border-radius: 12px;
+    background: rgba(15,23,42,0.96); backdrop-filter: blur(18px);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.14);
+    flex-direction: column; gap: 2px;
+  }
+  #aura-desk-ctx.open { display: flex; }
+  #aura-desk-ctx button {
+    border: none; background: transparent; color: var(--text-primary);
+    text-align: left; padding: 7px 10px; border-radius: 8px; font-size: 12px;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+  }
+  #aura-desk-ctx button:hover { background: rgba(99,102,241,0.22); }
+
+
+  /* v4.8.4 Light-Theme contrast polish for v4.8 overlays */
+  html[data-theme="light"] #aura-ver-badge { background: rgba(255,255,255,0.82); color: #1e293b; border-color: rgba(15,23,42,0.16); }
+  html[data-theme="light"] #aura-desk-ctx,
+  html[data-theme="light"] .aura-info-card,
+  html[data-theme="light"] #alt-tab-overlay .at-card,
+  html[data-theme="light"] #aura-undo-pill {
+    background: rgba(255,255,255,0.92); color: #0f172a; border-color: rgba(15,23,42,0.16);
+    box-shadow: 0 14px 36px rgba(15,23,42,0.18);
+  }
+  html[data-theme="light"] #aura-desk-ctx button { color: #0f172a; }
+  html[data-theme="light"] #aura-desk-ctx button:hover { background: rgba(99,102,241,0.14); }
+  html[data-theme="light"] .aura-info-card li,
+  html[data-theme="light"] .aura-info-card .sc-row { color: #334155; }
+
+  /* ===== v4.9.0 SUITE UPGRADES ===== */
+  .desktop-icon.drop-target-glow { outline: 2px solid #818cf8 !important; background: rgba(99,102,241,0.3) !important; box-shadow: 0 0 22px rgba(129,140,248,0.55) !important; border-radius: 12px !important; }
+  .desktop-folder {
+    width: 78px; padding: 6px 4px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.55); backdrop-filter: blur(12px);
+    color: #f8fafc; pointer-events: auto !important; user-select: none; -webkit-user-select: none;
+  }
+  .desktop-folder:hover { background: rgba(99,102,241,0.28); border-color: rgba(129,140,248,0.65); }
+  .desktop-folder .df-grid { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,0.08); display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 5px; align-items: center; justify-items: center; font-size: 11px; }
+  .desktop-folder .df-lbl { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; text-shadow: 0 1px 4px rgba(0,0,0,0.85); word-break: break-word; }
+  #aura-snap-ghost {
+    position: fixed; z-index: 9400; display: none; pointer-events: none;
+    border: 2px solid rgba(129,140,248,0.92); background: rgba(99,102,241,0.18);
+    border-radius: 12px; backdrop-filter: blur(8px);
+    box-shadow: 0 0 28px rgba(99,102,241,0.35);
+    transition: left .1s ease, top .1s ease, width .1s ease, height .1s ease;
+  }
+  html[data-reduce-motion="1"] #aura-dex-snap-ghost, html[data-reduce-motion="true"] #aura-dex-snap-ghost { transition: none !important; }
+  .aura-f-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 6px; }
+  .aura-f-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2); background: rgba(255,255,255,0.05); cursor: pointer; position: relative; font-size: 11px; text-align: center; color: inherit; }
+  .aura-f-item:hover { background: rgba(99,102,241,0.22); border-color: rgba(129,140,248,0.55); }
+  .aura-f-rm { position: absolute; top: 2px; right: 2px; border: none; background: rgba(239,68,68,0.85); color: #fff; border-radius: 99px; width: 16px; height: 16px; font-size: 10px; line-height: 1; cursor: pointer; padding: 0; }
+  .sh-bar-wrap { height: 10px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden; margin: 6px 0; }
+  .sh-bar-fill { height: 100%; border-radius: 999px; background: #10b981; transition: width .25s ease; }
+  .sh-row { display: flex; justify-content: space-between; font-size: 11.5px; padding: 3px 0; border-bottom: 1px dashed rgba(148,163,184,0.18); }
+  .tj-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin: 6px 0; }
+  .tj-kpi { padding: 8px; border-radius: 10px; background: rgba(148,163,184,0.1); border: 1px solid rgba(148,163,184,0.2); text-align: center; }
+  .tj-kpi .v { font-size: 15px; font-weight: 800; }
+  .tj-kpi .l { font-size: 10px; opacity: 0.78; margin-top: 2px; }
+  .tj-row { display: grid; grid-template-columns: 1.1fr 0.7fr 0.8fr 0.7fr auto; gap: 6px; font-size: 11.5px; align-items: center; padding: 5px 0; border-bottom: 1px dashed rgba(148,163,184,0.2); }
+  html[data-theme="light"] .desktop-folder { background: rgba(255,255,255,0.78); color: #0f172a; border-color: rgba(15,23,42,0.18); }
+  html[data-theme="light"] .desktop-folder .df-lbl { text-shadow: none; color: #0f172a; }
+  html[data-theme="light"] #aura-dex-snap-ghost { background: rgba(99,102,241,0.14); border-color: #4f46e5; }
+
+  /* ===== v4.9.1 REAL-HEAD LAYOUT, MODAL HIDING & REFRESH POLISH ===== */
+  #desktop-icons,
+  html[data-dex-effective="desktop"] .desktop-icons {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    height: auto !important;
+    max-height: calc(100vh - var(--taskbar-h, 52px) - 24px) !important;
+    align-content: flex-start !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    transition: opacity .12s ease;
+  }
+  #desktop-icons.aura-refreshing { opacity: 0.18 !important; }
+  html[data-reduce-motion="1"] #desktop-icons.aura-refreshing,
+  html[data-reduce-motion="true"] #desktop-icons.aura-refreshing { opacity: 1 !important; transition: none !important; }
+  #live-widget {
+    bottom: calc(var(--taskbar-h, 52px) + 14px) !important;
+    max-height: calc(100vh - var(--taskbar-h, 52px) - 28px) !important;
+    overflow-y: auto !important;
+  }
+  .aura-info-modal { position: fixed !important; inset: 0 !important; z-index: 10040; display: none; }
+  .aura-info-modal.open { display: flex !important; }
+  #aura-folder-modal:not(.open),
+  #aura-shorts-modal:not(.open),
+  #aura-journal-modal:not(.open),
+  #aura-whatsnew-modal:not(.open),
+  #aura-shortcuts-modal:not(.open),
+  #aura-wv-modal:not(.open),
+  #aura-desk-ctx:not(.open) { display: none !important; }
+  #aura-dex-snap-ghost { position: fixed; z-index: 9400; display: none; pointer-events: none; }
+  #aura-marquee { position: fixed; z-index: 4; display: none; pointer-events: none; }
+
+
+  /* ===== TASKBAR-INTEGRATED VERSION PILL (v4.9.1) ===== */
+  #aura-ver-badge {
+    position: relative !important;
+    top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent, #6366f1) 48%, rgba(255,255,255,0.16));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #6366f1) 20%, rgba(15,23,42,0.55)), rgba(15,23,42,0.42));
+    color: var(--text-primary, #f8fafc);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent, #6366f1) 26%, transparent), inset 0 1px 0 rgba(255,255,255,0.14);
+    backdrop-filter: blur(10px);
+    transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+  }
+  #aura-ver-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent, #818cf8);
+    box-shadow: 0 0 8px var(--accent, #818cf8);
+    flex-shrink: 0;
+  }
+  #aura-ver-badge:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent, #6366f1) 42%, transparent);
+    transform: translateY(-1px);
+  }
+  html[data-theme="light"] #aura-ver-badge {
+    background: linear-gradient(135deg, rgba(255,255,255,0.92), color-mix(in srgb, var(--accent, #6366f1) 14%, rgba(255,255,255,0.88)));
+    color: #0f172a;
+    border-color: color-mix(in srgb, var(--accent, #4f46e5) 45%, rgba(15,23,42,0.15));
+  }
+  @media (max-width: 420px) {
+    #aura-ver-badge { display: none !important; }
+  }
+
+
+  /* ===== v4.9.2 SAMSUNG DEX PC DOUBLE-CLICK & CONTEXT MENUS ===== */
+  .aura-pc-menu {
+    position: fixed; z-index: 10045; display: none; min-width: 210px;
+    padding: 6px; border-radius: 12px; flex-direction: column; gap: 2px;
+    background: rgba(15,23,42,0.92); border: 1px solid rgba(148,163,184,0.28);
+    backdrop-filter: blur(18px); box-shadow: 0 18px 42px rgba(0,0,0,0.52);
+    color: #f8fafc;
+  }
+  .aura-pc-menu.open { display: flex !important; }
+  .aura-pc-menu:not(.open) { display: none !important; }
+  .aura-pc-menu button {
+    border: none; background: transparent; color: inherit; text-align: left;
+    padding: 7px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .aura-pc-menu button:hover { background: rgba(99,102,241,0.26); }
+  .aura-pc-menu .pcm-sep { height: 1px; background: rgba(148,163,184,0.2); margin: 3px 6px; }
+  .aura-pc-menu .pcm-sub { font-size: 10.5px; opacity: 0.62; }
+  .desktop-icon { position: relative; }
+  .di-more-btn {
+    position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+    border-radius: 99px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(15,23,42,0.82); color: #f8fafc; font-size: 11px; line-height: 1;
+    display: none; align-items: center; justify-content: center; cursor: pointer; padding: 0; z-index: 6;
+  }
+  .desktop-icon:hover .di-more-btn,
+  .desktop-icon.selected .di-more-btn { display: inline-flex; }
+  html[data-theme="light"] .aura-pc-menu {
+    background: rgba(255,255,255,0.95); color: #0f172a; border-color: rgba(15,23,42,0.16);
+    box-shadow: 0 16px 38px rgba(15,23,42,0.18);
+  }
+  html[data-theme="light"] .aura-pc-menu button:hover { background: rgba(99,102,241,0.14); }
+
+
+  /* ===== v4.9.3 DEX POWER SUITE & WIDGET CLEARANCE FIXES ===== */
+  #live-widget {
+    box-sizing: border-box !important;
+    bottom: calc(var(--taskbar-h, 52px) + 16px) !important;
+    max-height: calc(100vh - var(--taskbar-h, 52px) - 30px) !important;
+    padding-bottom: 72px !important;
+    overflow-y: auto !important;
+  }
+  html[data-theme="light"] #live-widget .lw-card {
+    background: rgba(255,255,255,0.86) !important;
+    color: #0f172a !important;
+    border-color: rgba(15,23,42,0.14) !important;
+  }
+  .os-window.aura-win-focus-fs {
+    position: fixed !important; inset: 0 !important;
+    width: 100vw !important; height: 100vh !important;
+    max-width: 100vw !important; max-height: 100vh !important;
+    border-radius: 0 !important; border: none !important;
+    z-index: 9990 !important; margin: 0 !important;
+  }
+  .os-window.aura-win-focus-fs .win-titlebar { display: none !important; }
+  #aura-win-fs-exit {
+    position: fixed; top: 10px; right: 12px; z-index: 9995;
+    display: none; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(15,23,42,0.85); color: #f8fafc;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    backdrop-filter: blur(12px); box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+  }
+  #aura-win-fs-exit.open { display: inline-flex !important; }
+  #aura-win-fs-exit:not(.open) { display: none !important; }
+  #aura-file-drop-ov {
+    position: fixed; inset: 14px; z-index: 9992; display: none;
+    align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+    border: 2.5px dashed #818cf8; border-radius: 20px;
+    background: rgba(15,23,42,0.72); backdrop-filter: blur(12px);
+    color: #f8fafc; font-size: 18px; font-weight: 800; pointer-events: none;
+  }
+  #aura-file-drop-ov.open { display: flex !important; }
+  #aura-file-drop-ov:not(.open) { display: none !important; }
+  .macro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-top: 6px; }
+  .macro-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.22); font-size: 11.5px; }
+  .macro-row input { width: 34px; text-align: center; text-transform: uppercase; border-radius: 6px; border: 1px solid rgba(148,163,184,0.35); background: transparent; color: inherit; font-weight: 700; padding: 2px; }
+
+
+  /* ===== v4.9.4 8-WAY WIDGET RESIZE HANDLES ===== */
+  #live-widget .lw-card[data-widget-id] { position: relative; box-sizing: border-box; }
+  .w-resize-handle { position: absolute; z-index: 30; touch-action: none !important; pointer-events: auto !important; }
+  .w-resize-handle[data-wdir="n"]  { top: -3px; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
+  .w-resize-handle[data-wdir="s"]  { bottom: -3px; left: 10px; right: 10px; height: 8px; cursor: ns-resize; }
+  .w-resize-handle[data-wdir="e"]  { right: -3px; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
+  .w-resize-handle[data-wdir="w"]  { left: -3px; top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; }
+  .w-resize-handle[data-wdir="nw"] { top: -4px; left: -4px; width: 14px; height: 14px; cursor: nwse-resize; }
+  .w-resize-handle[data-wdir="ne"] { top: -4px; right: -4px; width: 14px; height: 14px; cursor: nesw-resize; }
+  .w-resize-handle[data-wdir="sw"] { bottom: -4px; left: -4px; width: 14px; height: 14px; cursor: nesw-resize; }
+  .w-resize-handle[data-wdir="se"] { bottom: -4px; right: -4px; width: 14px; height: 14px; cursor: nwse-resize; }
+  #live-widget .lw-card[data-widget-id]:hover .w-resize-handle[data-wdir="se"]::after {
+    content: ""; position: absolute; right: 4px; bottom: 4px; width: 7px; height: 7px;
+    border-right: 2px solid rgba(129,140,248,0.8); border-bottom: 2px solid rgba(129,140,248,0.8);
+    border-radius: 1px; pointer-events: none;
+  }
+  #live-widget .lw-card.resizing-widget {
+    z-index: 44 !important; transition: none !important; transform: none !important;
+    outline: 1.5px solid rgba(129,140,248,0.92) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.48) !important;
+  }
+
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2592,6 +3420,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v4.9.5</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -2635,7 +3464,7 @@
     </div>
   </div>
   <div class="start-footer">
-    <span>Local Guest • Client-side OS</span>
+    <span id="start-ver-txt">AuraOS v4.8.0 • Local Guest</span>
     <button class="btn sm" id="start-settings-btn">Settings</button>
   </div>
 </aside>
@@ -2725,7 +3554,7 @@
   <div class="nc-list" id="clip-list"><div style="color:var(--text-muted);font-size:11.5px;padding:12px;text-align:center;">Koi snippet copy nahi hoya (passwords &amp; JWTs auto-skipped).</div></div>
 </div>
 
-<div id="aura-snap-ghost" aria-hidden="true"></div>
+<div id="aura-dex-snap-ghost" aria-hidden="true"></div>
 
 <div id="aura-voice-pop" role="dialog" aria-label="Voice Command">
   <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
@@ -2821,6 +3650,152 @@
   </div>
 </div>
 
+<div id="aura-lockscreen" aria-label="AuraOS Lock Screen">
+    <div class="lk-clock" id="lk-clock">09:00</div>
+    <div class="lk-date" id="lk-date"></div>
+    <div id="lk-pin-wrap" style="display:none;flex-direction:column;align-items:center;gap:8px;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.7);" id="lk-msg">Enter 4-digit PIN</div>
+      <div class="lk-pin-dots"><span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span></div>
+      <div class="lk-pad" id="lk-pad"></div>
+    </div>
+    <button type="button" class="btn primary" id="lk-unlock-btn" style="padding:10px 26px;font-size:14px;border-radius:99px;">Tap to Unlock</button>
+  </div>
+  <div id="aura-nightlight" aria-hidden="true"></div>
+<div id="aura-undo-pill" role="status" aria-live="polite">
+  <span id="aura-undo-msg">Action applied</span>
+  <button type="button" class="undo-btn" id="aura-undo-btn">↩ Undo</button>
+  <button type="button" class="undo-x" id="aura-undo-close" aria-label="Dismiss">×</button>
+</div>
+<div id="aura-wv-modal" role="dialog" aria-modal="true" aria-label="Open in Chrome for YouTube Sign-In">
+  <div class="aura-wv-card">
+    <h3>
+      <span>🌐 Open in Chrome for YouTube</span>
+      <button type="button" class="btn sm" id="aura-wv-close" aria-label="Close">×</button>
+    </h3>
+    <p>Google blocks YouTube sign-in popups inside Android APK WebViews. Open AuraOS in Chrome to connect YouTube safely without a blank screen.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+      <button type="button" class="btn sm primary" id="aura-wv-chrome" style="flex:1;justify-content:center;">Open in Chrome ↗</button>
+      <button type="button" class="btn sm" id="aura-wv-copy" style="flex:1;justify-content:center;">📋 Copy Link</button>
+    </div>
+  </div>
+</div>
+<div id="aura-marquee" aria-hidden="true"></div>
+
+
+<div id="aura-desk-ctx" role="menu" aria-label="Desktop Menu">
+  <button type="button" data-dctx="refresh">🔄 Refresh</button>
+  <button type="button" data-dctx="new-folder">📁 New Folder</button>
+  <button type="button" data-dctx="arrange">📐 Auto-Arrange Icons</button>
+  <button type="button" data-dctx="reset-icons">↺ Reset Icon Layout</button>
+  <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
+  <button type="button" data-dctx="new-note">📝 New Quick Note</button>
+  <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v4.9.5)</button>
+  <button type="button" data-dctx="update">🔄 Check for Updates</button>
+</div>
+
+<div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v4.9.5 — 10-Pass DeX QA &amp; Bug Fixes (2026-12-30)</strong><ul><li>Fixed <b>Recent Notes</b> widget showing <code>undefined</code> when VFS children are keyed by filename; fixed note counts &amp; click-to-open paths.</li><li>Hardened 6 global keyboard shortcut handlers against non-Element event targets (<code>document</code>/<code>window</code>/text nodes) to eliminate <code>TypeError: closest</code> crashes.</li><li>Added safe default bounds to <code>auraWidgetResize.compute()</code> so 7-arg calls never produce <code>NaN</code>.</li><li>Completed full 10-pass real headless Chromium QA across 1920×1080, 2560×1440, and 390×844.</li></ul></div>
+    <div class="aura-info-card">
+    <h3>
+      <span id="aura-wn-title">✨ AuraOS v4.9.4 — What's New</span>
+      <button type="button" class="btn sm" id="aura-wn-close">×</button>
+    </h3>
+    <div style="font-size:11px;color:var(--text-muted);" id="aura-wn-date">Build 2026-12-30</div>
+    <ul style="margin:4px 0 6px 18px;padding:0;font-size:12.5px;line-height:1.6;color:var(--text-secondary);">
+      <li><b>v4.9.4 True 8-Way Resize (Widgets &amp; Apps):</b> Every desktop widget card (<code>10/10</code>) &amp; app window (<code>19/19</code>) now resizes smoothly from every corner and side (<code>n/s/e/w/nw/ne/sw/se</code>) with min/max clamps, <code>pointercancel</code> resilience, and saved <code>{x,y,w,h}</code> per display tier.</li>
+      <li><b>v4.9.3 DeX Power Suite + Widget Fixes:</b> Added <b>Per-Window Frameless Fullscreen</b> (<code>Alt+F11</code> / <code>Esc</code> to exit), <b>OS Drag-and-Drop Files</b> (smart routing to Photo/Video/Notes/Explorer with size guard), <b>Custom App Macros</b> (<code>Alt+T/C/E/N</code>, editable in Settings → Mouse &amp; Keyboard), plus fixed <code>#live-widget</code> bottom clearance above taskbar &amp; AI bubble.</li>
+      <li><b>v4.9.2 Samsung DeX PC Edition:</b> Mouse <b>Double-Click to Open</b> (single-click selects; touch still single-taps), full PC right-click context menus (plus hover <code>⋮</code> button) on Desktop Icons &amp; <b>File Explorer</b> (Open, Rename, Cut/Copy/Paste, Duplicate, Download, Delete, Properties, Sort &amp; View).</li>
+      <li><b>v4.9.1 Critical CSS Rescue + PC Refresh (F5):</b> Moved misplaced v4.8–v4.9 CSS back into real <code>&lt;head&gt;</code> (fixing leaked folder hint text, giant gap above icons, and taskbar clipping), plus added Windows-style <b>Refresh Desktop</b> (Right-Click, <code>F5</code>, Settings → System).</li>
+      <li><b>v4.9.0 Major Suite Upgrade:</b> Added <b>Desktop Folders</b> (drop icon onto icon or Right-Click → New Folder), <b>DeX Split-Screen Snap Zones</b> (ghost preview left/right/top), <b>Auto-Shorts 1-Tap Kit</b> (Hook/Caption/Hashtags + 9:16 Thumbnail → Video Studio &amp; Kanban), <b>GillForge Trading Journal &amp; Equity Curve</b> (CSV export), and <b>PWA Storage Health Meter</b> (per-app KB/MB + SW status).</li>
+      <li><b>v4.8.4 Settings, Contrast &amp; Motion Polish:</b> Unified <code>data-reduce-motion="true"</code> and <code>"1"</code> across AI bubble, Live Aurora, and Magnetic Dock, plus crisp Light-Theme contrast for v4.8 overlays.</li>
+      <li><b>v4.8.3 Individual Movable Widgets:</b> Every desktop widget card (Clock, Weather, Crypto, Stocks, Notes, Pomodoro, Net/Stats, etc.) now moves independently with <code>data-widget-id</code> and persists separately in <code>auraos_widget_positions[tier][widgetId]</code>. Gaps between cards let desktop icons &amp; marquee work directly.</li>
+      <li><b>v4.8.2 Smooth Continuous Drag Fix:</b> Fixed mid-drag stops from <code>pointercancel</code>, added <code>overscroll-behavior: none</code>, <code>touch-action: none</code> on icon/widget containers, global drag lock (<code>__auraDragActive</code>), and removed scale transform drift.</li>
+      <li><b>v4.8.1 Real-Browser Drag Fix + Movable Widgets:</b> Moved DOM overlays above scripts, added Pointer+Touch+Mouse universal drag engine (iframe-safe), and made desktop widgets freely movable anywhere (<code>auraos_widget_positions</code>).</li>
+      <li><b>Touch + DeX Draggable Desktop Icons:</b> Free drag with 6px tap guard, Snap-to-Grid &amp; per-display layout persistence.</li>
+      <li><b>Rubber-Band Marquee Selection:</b> Drag on empty desktop to select multiple icons &amp; group-drag or press Enter.</li>
+      <li><b>Version System &amp; 1-Tap Force Refresh:</b> Auto "Updated!" alert + safe SW cache refresh (keeps all notes/settings).</li>
+      <li><b>Pro PC Shortcuts:</b> <code>Alt+Tab</code> / <code>Ctrl+Q</code> switcher (fixed z-index), <code>F1</code> cheat-sheet, <code>Ctrl+Esc</code> Start, <code>Alt+F4</code> close window.</li>
+      <li><b>Android APK Chrome OAuth Fallback:</b> Zero blank Google sign-in screens inside WebView.</li>
+    </ul>
+    <button type="button" class="btn sm primary" id="aura-wn-ok">Got it</button>
+  </div>
+</div>
+
+<div id="aura-shortcuts-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts Cheat-Sheet">
+  <div class="aura-info-card">
+    <h3>
+      <span>⌨️ Keyboard Shortcuts (PC &amp; Samsung DeX)</span>
+      <button type="button" class="btn sm" id="aura-sc-close">×</button>
+    </h3>
+    <div class="sc-row"><span>Open Spotlight / Unified Search</span><kbd>Ctrl+K</kbd></div>
+    <div class="sc-row"><span>Toggle Start Menu</span><kbd>Ctrl+Esc</kbd></div>
+    <div class="sc-row"><span>Window Switcher (Open &amp; Minimized)</span><kbd>Alt+Tab / Ctrl+Q</kbd></div>
+    <div class="sc-row"><span>Close Active Focused Window</span><kbd>Alt+F4 / Shift+Esc</kbd></div>
+    <div class="sc-row"><span>Switch Virtual Workspace</span><kbd>Ctrl+Alt+← / →</kbd></div>
+    <div class="sc-row"><span>Floating AI Command Bar</span><kbd>Alt+A</kbd></div>
+    <div class="sc-row"><span>Tile Windows (Split / Quad / Cascade / Center)</span><kbd>Alt+1..4</kbd></div>
+    <div class="sc-row"><span>Session Clipboard History</span><kbd>Alt+V</kbd></div>
+    <div class="sc-row"><span>Toggle Fullscreen</span><kbd>F11 / Alt+Enter</kbd></div>
+    <div class="sc-row"><span>Open This Cheat-Sheet</span><kbd>F1 / Ctrl+?</kbd></div>
+    <div class="sc-row"><span>Per-Window Frameless Fullscreen</span><kbd>Alt+F11</kbd></div>
+    <div class="sc-row"><span>Quick Launch Apps (Editable)</span><kbd>Alt+T / C / E / N</kbd></div>
+    <div class="sc-row"><span>Dismiss Popups / Overlays</span><kbd>Esc</kbd></div>
+  </div>
+</div>
+
+<div id="aura-snap-ghost" aria-hidden="true"></div>
+<div id="aura-folder-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="Desktop Folder">
+  <div class="aura-info-card">
+    <h3 style="gap:8px;">
+      <input type="text" id="aura-folder-name" style="flex:1;background:transparent;border:1px solid rgba(148,163,184,0.3);border-radius:8px;padding:4px 8px;color:inherit;font:inherit;font-size:14px;font-weight:700;" aria-label="Folder name">
+      <button type="button" class="btn sm" id="aura-folder-del" title="Delete Folder">🗑</button>
+      <button type="button" class="btn sm" id="aura-folder-close" aria-label="Close">×</button>
+    </h3>
+    <div id="aura-folder-grid" class="aura-f-grid"></div>
+    <div style="font-size:11px;opacity:0.7;margin-top:4px;">Tap an app to launch, or × to move it back to Desktop.</div>
+  </div>
+</div>
+<div id="aura-shorts-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="Auto-Shorts Kit">
+  <div class="aura-info-card">
+    <h3>
+      <span>🚀 Auto-Shorts 1-Tap Kit</span>
+      <button type="button" class="btn sm" id="aura-shorts-close" aria-label="Close">×</button>
+    </h3>
+    <textarea id="aura-shorts-in" rows="3" placeholder="Paste script or topic..." style="width:100%;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:rgba(15,23,42,0.25);color:inherit;padding:8px;font:inherit;font-size:12px;"></textarea>
+    <div id="aura-shorts-out" style="font-size:12px;line-height:1.5;margin-top:4px;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+      <button type="button" class="btn sm primary" id="aura-shorts-pack">🚀 Pack &amp; Push Kit</button>
+      <button type="button" class="btn sm" id="aura-shorts-thumb">⬇ 9:16 Thumb PNG</button>
+      <button type="button" class="btn sm" id="aura-shorts-vs">🎬 Video Studio</button>
+    </div>
+  </div>
+</div>
+<div id="aura-journal-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="GillForge Trading Journal">
+  <div class="aura-info-card" style="width:min(560px,95vw);">
+    <h3>
+      <span>📊 GillForge Trading Journal</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn sm" id="aura-tj-csv">⬇ Export CSV</button>
+        <button type="button" class="btn sm" id="aura-tj-close" aria-label="Close">×</button>
+      </div>
+    </h3>
+    <div id="aura-tj-kpis" class="tj-kpi-row"></div>
+    <div id="aura-tj-chart" style="width:100%;height:130px;margin:4px 0;"></div>
+    <div style="display:grid;grid-template-columns:1fr 0.7fr 0.7fr auto;gap:6px;margin:6px 0;">
+      <input type="text" id="aura-tj-sym" placeholder="Pair (e.g. BTCUSDT)" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:inherit;font-size:11.5px;">
+      <input type="number" step="any" id="aura-tj-pnl" placeholder="P&L ($)" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:inherit;font-size:11.5px;">
+      <input type="number" step="any" id="aura-tj-rr" placeholder="R:R (e.g. 2.1)" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:inherit;font-size:11.5px;">
+      <button type="button" class="btn sm primary" id="aura-tj-add">+ Log</button>
+    </div>
+    <div id="aura-tj-list" style="max-height:170px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div id="aura-icon-pc-ctx" class="aura-pc-menu" role="menu" aria-label="App Icon Menu"></div>
+<div id="aura-fe-ctx" class="aura-pc-menu" role="menu" aria-label="File Explorer Menu"></div>
+<button type="button" id="aura-win-fs-exit" aria-label="Exit Focus Fullscreen">✕ Exit Focus</button>
+<div id="aura-file-drop-ov" aria-hidden="true"><span>📥 Drop file to open in AuraOS</span><span style="font-size:12px;font-weight:500;opacity:0.8;">Images → Photo Editor • Videos → Video Studio • Text → Notes</span></div>
 <!-- Toasts -->
 <div id="toast-container" aria-live="polite"></div>
 
@@ -3461,7 +4436,7 @@
           winObj.el.style.left = Math.max(-rect.width + 100, Math.min(maxL, origL + dx)) + 'px';
           winObj.el.style.top = Math.max(0, Math.min(maxT, origT + dy)) + 'px';
           const _snapOn = !(window.auraInputCfg && window.auraInputCfg.get().edgeSnap === false);
-          const _g = document.getElementById('aura-snap-ghost');
+          const _g = document.getElementById('aura-dex-snap-ghost');
           if (_g && _snapOn) {
             const _zone = ev.clientX <= 18 ? 'left' : (ev.clientX >= window.innerWidth - 18 ? 'right' : (ev.clientY <= 12 ? 'max' : ''));
             winObj._pendingSnap = _zone;
@@ -3647,24 +4622,38 @@
     container.querySelectorAll('.desktop-icon').forEach(el => {
       let lpTimer = null;
       el.addEventListener('click', e => {
+        if (window.__auraIconJustDragged) { e.stopPropagation(); e.preventDefault(); return; }
         e.stopPropagation();
         hideIconCtx();
         container.querySelectorAll('.desktop-icon').forEach(x => x.classList.remove('selected'));
         el.classList.add('selected');
-        if (window.matchMedia('(pointer: coarse)').matches) wm.open(el.dataset.app);
+        const isTouchClick = (e && e.pointerType === 'touch') || (!window.auraDexPc?.isDblClickOpen?.()) || (window.matchMedia('(pointer: coarse)').matches && !(e && e.pointerType === 'mouse'));
+        if (isTouchClick) wm.open(el.dataset.app);
       });
-      el.addEventListener('dblclick', () => wm.open(el.dataset.app));
+      el.addEventListener('dblclick', () => {
+        if (window.__auraIconJustDragged) return;
+        wm.open(el.dataset.app);
+      });
       el.addEventListener('keydown', e => { if (e.key === 'Enter') wm.open(el.dataset.app); });
       el.addEventListener('contextmenu', e => {
+        if (window.__auraIconJustDragged) { e.preventDefault(); return; }
         e.preventDefault(); e.stopPropagation();
         showIconCtx(e.clientX, e.clientY, el.dataset.app);
       });
       el.addEventListener('touchstart', e => {
-        const t = e.touches[0];
-        lpTimer = setTimeout(() => showIconCtx(t.clientX, t.clientY, el.dataset.app), 550);
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        const sx = t.clientX, sy = t.clientY;
+        clearTimeout(lpTimer);
+        lpTimer = setTimeout(() => {
+          if (!window.__auraIconDragging) showIconCtx(sx, sy, el.dataset.app);
+        }, 580);
       }, { passive: true });
-      ['touchend','touchmove','touchcancel'].forEach(ev => el.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true }));
+      ['touchend','touchmove','touchcancel','pointermove','pointercancel','pointerup'].forEach(ev => el.addEventListener(ev, () => clearTimeout(lpTimer), { passive: true }));
     });
+    if (window.auraIconLayout && typeof window.auraIconLayout.apply === 'function') {
+      try { window.auraIconLayout.apply(); } catch {}
+    }
   }
   document.getElementById('desktop').addEventListener('click', () => {
     document.querySelectorAll('.desktop-icon.selected').forEach(x => x.classList.remove('selected'));
@@ -4464,524 +5453,7 @@
     if (pdfBtn) pdfBtn.addEventListener('click', () => {
       const w = window.open('', '_blank', 'width=760,height=640');
       if (!w) { toast('Popup blocked — allow popups for PDF print', 'warn'); return; }
-      w.document.write(`<html><head><title>AuraOS Note</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:720px;margin:auto;}pre,code{background:#f3f4f6;padding:2px 5px;border-radius:4px;}blockquote{border-left:3px solid #6366f1;margin:8px 0;padding-left:12px;color:#555;}
-  /* ===== AI STUDIO & PRO TASKBAR UPGRADES ===== */
-  .pro-opt-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pro-opt-btn {
-    padding: 6px 10px; border-radius: 9px; font-size: 11.5px; cursor: pointer;
-    border: 1px solid var(--border); background: rgba(255,255,255,0.04);
-    color: var(--text-primary); transition: all .14s ease;
-  }
-  .pro-opt-btn:hover { background: rgba(255,255,255,0.09); border-color: var(--border-strong); }
-  .pro-opt-btn.active {
-    background: var(--accent); color: #fff; border-color: transparent;
-    box-shadow: 0 4px 14px rgba(99,102,241,0.35);
-  }
-  .tb-pin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
-  .tb-pin-chip {
-    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
-    border-radius: 9px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03); color: var(--text-primary);
-    font-size: 11.5px; cursor: pointer; user-select: none;
-    transition: all .14s ease;
-  }
-  .tb-pin-chip:hover { background: rgba(255,255,255,0.08); }
-  .tb-pin-chip.active {
-    border-color: rgba(99,102,241,0.65);
-    background: rgba(99,102,241,0.16);
-  }
-  .tb-pin-chip input { accent-color: var(--accent); cursor: pointer; }
-  .ai-prev-wrap {
-    display: flex; align-items: center; gap: 14px; padding: 12px 14px;
-    border-radius: 12px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
-  }
-  .ai-prev-chip {
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%; flex-shrink: 0; color: #fff;
-    transition: all .2s ease;
-  }
-
-  /* AI Studio: Visibility, Zen, Sizes, Positions, Animations */
-  html[data-zen="1"][data-ai-hide-zen="1"] #aura-ai-fab { display: none !important; }
-  html[data-ai-size="compact"] #aura-ai-fab { width: 42px; height: 42px; font-size: 18px; }
-  html[data-ai-size="normal"] #aura-ai-fab { width: 50px; height: 50px; font-size: 21px; }
-  html[data-ai-size="large"] #aura-ai-fab { width: 58px; height: 58px; font-size: 24px; }
-
-  html[data-ai-pos="br"] #aura-ai-fab { right: 16px; left: auto; top: auto; bottom: 64px; transform: none; }
-  html[data-ai-pos="bl"] #aura-ai-fab { left: 16px; right: auto; top: auto; bottom: 64px; transform: none; }
-  html[data-ai-pos="tr"] #aura-ai-fab { right: 16px; left: auto; top: 18px; bottom: auto; transform: none; }
-  html[data-ai-pos="center"] #aura-ai-fab { left: 50%; right: auto; top: auto; bottom: 66px; transform: translateX(-50%); }
-  html[data-ai-pos="drag"] #aura-ai-fab { right: auto; bottom: auto; cursor: grab; touch-action: none; }
-  html[data-ai-pos="drag"] #aura-ai-fab:active { cursor: grabbing; }
-  html[data-taskbar-pos="top"][data-ai-pos="tr"] #aura-ai-fab { top: 68px; }
-  html[data-taskbar-pos="top"][data-ai-pos="br"] #aura-ai-fab { bottom: 18px; }
-  html[data-taskbar-pos="top"][data-ai-pos="bl"] #aura-ai-fab { bottom: 18px; }
-  html[data-taskbar-pos="top"][data-ai-pos="center"] #aura-ai-fab { bottom: 18px; }
-
-  /* AI Studio Luxury Styles */
-  #aura-ai-fab { --ai-glow: 0.7; }
-  html[data-ai-style="aurora"] #aura-ai-fab, .ai-prev-chip[data-st="aurora"] {
-    background: linear-gradient(135deg, rgba(99,102,241,0.94), rgba(6,182,212,0.90), rgba(168,85,247,0.92));
-    border: 1px solid rgba(167,139,250,0.72);
-    box-shadow: 0 8px calc(28px * var(--ai-glow, 0.7)) rgba(99,102,241,calc(0.65 * var(--ai-glow, 0.7)));
-  }
-  html[data-ai-style="gold"] #aura-ai-fab, .ai-prev-chip[data-st="gold"] {
-    background: linear-gradient(135deg, #b45309, #f59e0b, #fde68a 55%, #d97706);
-    border: 1px solid rgba(254,240,138,0.85);
-    color: #1c1917;
-    box-shadow: 0 8px calc(30px * var(--ai-glow, 0.7)) rgba(245,158,11,calc(0.7 * var(--ai-glow, 0.7)));
-  }
-  html[data-ai-style="cyber"] #aura-ai-fab, .ai-prev-chip[data-st="cyber"] {
-    background: linear-gradient(135deg, #0f172a, #1e1b4b);
-    border: 1.5px solid #22d3ee;
-    color: #22d3ee;
-    box-shadow: 0 0 calc(22px * var(--ai-glow, 0.7)) rgba(34,211,238,calc(0.8 * var(--ai-glow, 0.7))), inset 0 0 12px rgba(232,121,249,0.35);
-  }
-  html[data-ai-style="obsidian"] #aura-ai-fab, .ai-prev-chip[data-st="obsidian"] {
-    background: linear-gradient(145deg, #18181b, #09090b);
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #f4f4f5;
-    box-shadow: 0 10px calc(26px * var(--ai-glow, 0.7)) rgba(0,0,0,0.85), 0 0 calc(16px * var(--ai-glow, 0.7)) rgba(255,255,255,calc(0.28 * var(--ai-glow, 0.7)));
-  }
-  html[data-ai-style="pearl"] #aura-ai-fab, .ai-prev-chip[data-st="pearl"] {
-    background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,231,255,0.84), rgba(243,232,255,0.88));
-    border: 1px solid rgba(255,255,255,0.95);
-    color: #1e293b;
-    box-shadow: 0 8px calc(26px * var(--ai-glow, 0.7)) rgba(255,255,255,calc(0.55 * var(--ai-glow, 0.7))), 0 4px 18px rgba(15,23,42,0.25);
-  }
-
-  /* Matching Command Bar luxury border tint */
-  html[data-ai-style="gold"] #aura-ai-bar { border-color: rgba(251,191,36,0.58); }
-  html[data-ai-style="cyber"] #aura-ai-bar { border-color: rgba(34,211,238,0.62); }
-  html[data-ai-style="obsidian"] #aura-ai-bar { border-color: rgba(255,255,255,0.24); }
-  html[data-ai-style="pearl"] #aura-ai-bar { border-color: rgba(224,231,255,0.72); }
-
-  /* AI Idle Animations */
-  @keyframes auraAiFloat { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 6px; } }
-  @keyframes auraAiBreathe { 0%, 100% { opacity: 0.92; filter: brightness(1); } 50% { opacity: 1; filter: brightness(1.18); } }
-  @keyframes auraAiPulseRing { 0%, 100% { filter: drop-shadow(0 0 0 rgba(129,140,248,0)); } 50% { filter: drop-shadow(0 0 10px rgba(129,140,248,0.85)); } }
-  html:not([data-reduce-motion="1"])[data-ai-anim="pulse"] #aura-ai-fab { animation: auraAiPulseRing 2.6s ease-in-out infinite; }
-  html:not([data-reduce-motion="1"])[data-ai-anim="float"] #aura-ai-fab { animation: auraAiFloat 3.1s ease-in-out infinite; }
-  html:not([data-reduce-motion="1"])[data-ai-anim="breathe"] #aura-ai-fab { animation: auraAiBreathe 3.4s ease-in-out infinite; }
-  html[data-ai-anim="static"] #aura-ai-fab, html[data-reduce-motion="1"] #aura-ai-fab { animation: none !important; }
-
-  /* AI Bar Width & Context Chips Toggle */
-  html[data-ai-bar-w="compact"] #aura-ai-bar-wrap { width: min(460px, calc(100vw - 24px)); }
-  html[data-ai-bar-w="wide"] #aura-ai-bar-wrap { width: min(640px, calc(100vw - 24px)); }
-  html[data-ai-bar-w="full"] #aura-ai-bar-wrap { width: calc(100vw - 24px); max-width: 1180px; }
-  html[data-ai-ctx="0"] #ai-bar-ctx-chips { display: none !important; }
-
-  /* ===== PRO TASKBAR STYLES, DOCK, ALIGNMENT, ITEMS & AUTO-HIDE ===== */
-  html[data-taskbar-sz="compact"] { --taskbar-h: 38px; --taskbar-icon-size: 28px; }
-  html[data-taskbar-sz="normal"] { --taskbar-h: 46px; --taskbar-icon-size: 34px; }
-  html[data-taskbar-sz="large"] { --taskbar-h: 56px; --taskbar-icon-size: 40px; }
-
-  html[data-tb-style="frosted"] #taskbar {
-    background: var(--taskbar-bg);
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border-color: var(--border);
-  }
-  html[data-tb-style="obsidian"] #taskbar {
-    background: rgba(9,9,11,0.94);
-    border-color: rgba(255,255,255,0.12);
-    box-shadow: 0 -6px 28px rgba(0,0,0,0.65);
-  }
-  html[data-tb-style="gold"] #taskbar {
-    background: linear-gradient(90deg, rgba(20,16,10,0.94), rgba(36,26,12,0.94), rgba(20,16,10,0.94));
-    border-color: rgba(245,158,11,0.52);
-    box-shadow: 0 -4px 26px rgba(245,158,11,0.16);
-  }
-  html[data-tb-style="neon"] #taskbar {
-    background: rgba(11,15,28,0.93);
-    border-color: rgba(34,211,238,0.58);
-    box-shadow: 0 0 22px rgba(34,211,238,0.18), inset 0 1px 0 rgba(168,85,247,0.35);
-  }
-  html[data-tb-style="minimal"] #taskbar {
-    background: rgba(15,23,42,0.28);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-color: rgba(255,255,255,0.06);
-  }
-
-  /* Dock Mode: Floating Pill Dock */
-  html[data-tb-dock="pill"] #taskbar {
-    left: 14px; right: 14px; bottom: 8px;
-    border-radius: 18px;
-    border: 1px solid var(--border-strong);
-    max-width: 1180px; margin: 0 auto;
-    box-shadow: 0 14px 36px rgba(0,0,0,0.48);
-  }
-  html[data-tb-dock="pill"][data-taskbar-pos="top"] #taskbar {
-    top: 8px; bottom: auto;
-  }
-  html[data-tb-dock="pill"] #desktop { bottom: calc(var(--taskbar-h) + 10px); }
-  html[data-tb-dock="pill"][data-taskbar-pos="top"] #desktop { top: calc(var(--taskbar-h) + 10px); bottom: 0; }
-  html[data-tb-dock="pill"] #start-menu,
-  html[data-tb-dock="pill"] #quick-settings { bottom: calc(var(--taskbar-h) + 18px); }
-  html[data-tb-dock="pill"][data-taskbar-pos="top"] #start-menu,
-  html[data-tb-dock="pill"][data-taskbar-pos="top"] #quick-settings { top: calc(var(--taskbar-h) + 18px); bottom: auto; }
-  html[data-tb-dock="pill"] #aura-ai-bar-wrap { bottom: calc(var(--taskbar-h) + 22px); }
-
-  /* Alignment */
-  html[data-tb-align="center"] #taskbar .tb-center { justify-content: center; }
-  html[data-tb-align="left"] #taskbar .tb-center { justify-content: flex-start; }
-
-  /* Show / Hide Taskbar Items */
-  html[data-tb-hide-start="1"] #start-btn { display: none !important; }
-  html[data-tb-hide-search="1"] #tb-spotlight-btn { display: none !important; }
-  html[data-tb-hide-mic="1"] #tb-mic-btn { display: none !important; }
-  html[data-tb-hide-notif="1"] #tb-notif-btn { display: none !important; }
-  html[data-tb-hide-fs="1"] #tb-fs-btn { display: none !important; }
-  html[data-tb-hide-clock="1"] #tb-clock { display: none !important; }
-  html[data-tb-hide-date="1"] #clock-date { display: none !important; }
-  .tb-app-lbl {
-    font-size: 11.5px; font-weight: 500; max-width: 92px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  html[data-tb-labels="0"] .tb-app-lbl { display: none !important; }
-  .tb-empty-hint { font-size: 11px; color: var(--text-muted); padding: 0 10px; white-space: nowrap; }
-
-  /* Clear Minimized vs Active vs Running indicators */
-  .tb-btn.minimized {
-    background: rgba(251,191,36,0.10);
-    border-color: rgba(251,191,36,0.42);
-  }
-  .tb-btn.minimized::after {
-    width: 11px !important;
-    height: 3.5px !important;
-    background: #fbbf24 !important;
-    box-shadow: 0 0 8px rgba(251,191,36,0.9);
-  }
-  .tb-btn.active.running::after {
-    width: 18px !important;
-    background: var(--accent) !important;
-    box-shadow: 0 0 8px rgba(99,102,241,0.75);
-  }
-
-  /* Auto-Hide on DeX / PC only (never breaks mobile!) */
-  #aura-tb-edge {
-    display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 8px; z-index: 499;
-  }
-  html[data-taskbar-pos="top"] #aura-tb-edge { top: 0; bottom: auto; }
-  @media (min-width: 769px) {
-    html[data-tb-autohide="1"] #aura-tb-edge { display: block; }
-    html[data-tb-autohide="1"] #taskbar {
-      transition: transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
-      transform: translateY(112%);
-      opacity: 0.08;
-    }
-    html[data-tb-autohide="1"][data-taskbar-pos="top"] #taskbar {
-      transform: translateY(-112%);
-    }
-    html[data-tb-autohide="1"] #taskbar:hover,
-    html[data-tb-autohide="1"] #taskbar:focus-within,
-    html[data-tb-autohide="1"] #taskbar.tb-reveal {
-      transform: translateY(0) !important;
-      opacity: 1 !important;
-    }
-  }
-  html[data-dex-effective="desktop"][data-tb-autohide="1"] #aura-tb-edge { display: block; }
-  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar {
-    transition: transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease;
-    transform: translateY(112%);
-    opacity: 0.08;
-  }
-  html[data-dex-effective="desktop"][data-tb-autohide="1"][data-taskbar-pos="top"] #taskbar {
-    transform: translateY(-112%);
-  }
-  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar:hover,
-  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar:focus-within,
-  html[data-dex-effective="desktop"][data-tb-autohide="1"] #taskbar.tb-reveal {
-    transform: translateY(0) !important;
-    opacity: 1 !important;
-  }
-
-
-  /* ===== VIRTUAL WORKSPACES, UNIFIED SEARCH, SNAPSHOTS & NEON LOGO ===== */
-  .os-window.ws-hidden { display: none !important; }
-  #aura-ws-bar {
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 2px; border-radius: 9px;
-    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-    margin-left: 2px; flex-shrink: 0;
-  }
-  .aura-ws-pill {
-    border: none; background: transparent; color: var(--text-secondary);
-    font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 7px;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-    transition: all .15s ease; white-space: nowrap;
-  }
-  .aura-ws-pill:hover { color: var(--text-primary); background: rgba(255,255,255,0.07); }
-  .aura-ws-pill.active {
-    background: var(--accent); color: #fff;
-    box-shadow: 0 2px 10px rgba(99,102,241,0.45);
-  }
-  @media (max-width: 768px) {
-    html:not([data-dex-effective="desktop"]) .aura-ws-lbl { display: none; }
-    html:not([data-dex-effective="desktop"]) .aura-ws-pill { padding: 3px 6px; min-width: 26px; justify-content: center; }
-  }
-  .uni-res-item {
-    display: flex; align-items: center; gap: 8px; width: 100%;
-    padding: 7px 9px; border-radius: 9px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03); color: var(--text-primary);
-    text-align: left; cursor: pointer; font-size: 11.5px;
-    transition: background .14s ease, border-color .14s ease;
-  }
-  .uni-res-item:hover { background: rgba(99,102,241,0.16); border-color: rgba(99,102,241,0.45); }
-  .uni-res-tag {
-    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
-    padding: 2px 5px; border-radius: 5px; background: rgba(34,211,238,0.16);
-    color: #67e8f9; flex-shrink: 0; letter-spacing: 0.03em;
-  }
-  .uni-res-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-  .snap-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03); font-size: 11.5px;
-  }
-  .snap-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .snap-meta b { color: var(--text-primary); font-size: 11.5px; }
-  .snap-meta span { color: var(--text-muted); font-size: 10.5px; }
-  #aura-boot .ab-logo {
-    background: transparent !important; border: none !important;
-    box-shadow: none !important; width: 92px !important; height: 92px !important;
-    display: flex; align-items: center; justify-content: center;
-    animation: auraHexGlow 2.2s ease-in-out infinite;
-  }
-  @keyframes auraHexGlow {
-    0%, 100% { filter: drop-shadow(0 0 12px rgba(99,102,241,0.65)); transform: scale(1); }
-    50% { filter: drop-shadow(0 0 26px rgba(34,211,238,0.92)); transform: scale(1.04); }
-  }
-
-
-  /* ===== STREAMLINED TASKBAR SETTINGS & LUXURY HAIRLINE DIVIDERS ===== */
-  html[data-taskbar-sz="compact"] { --taskbar-h: 40px; }
-  html[data-taskbar-sz="normal"] { --taskbar-h: 46px; }
-  html[data-taskbar-sz="large"] { --taskbar-h: 54px; }
-  #taskbar { padding: 0 12px; gap: 10px; }
-  #taskbar .tb-group:first-child { padding-right: 8px; border-right: 1px solid rgba(255,255,255,0.10); }
-  #taskbar .tb-group:last-of-type { padding-left: 8px; border-left: 1px solid rgba(255,255,255,0.10); }
-  @media (max-width: 768px) {
-    html:not([data-dex-effective="desktop"]) #taskbar { padding: 0 6px; gap: 4px; }
-    html:not([data-dex-effective="desktop"]) #taskbar .tb-group:first-child { padding-right: 4px; }
-    html:not([data-dex-effective="desktop"]) #taskbar .tb-group:last-of-type { padding-left: 4px; }
-  }
-  .tb-preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 7px; }
-  .tb-preset-btn {
-    padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.035); color: var(--text-primary);
-    text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
-    transition: all .15s ease;
-  }
-  .tb-preset-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--border-strong); transform: translateY(-1px); }
-  .tb-preset-btn b { font-size: 12px; }
-  .tb-preset-btn span { font-size: 10.5px; color: var(--text-muted); }
-  .tb-layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
-  @media (max-width: 560px) { .tb-layout-grid { grid-template-columns: 1fr; } }
-  .tb-ctrl-row { display: flex; flex-direction: column; gap: 5px; }
-  .tb-ctrl-lbl { font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .tb-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tb-tray-chip {
-    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03); color: var(--text-secondary);
-    font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all .14s ease;
-  }
-  .tb-tray-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
-  .tb-tray-chip.active {
-    background: rgba(99,102,241,0.22); border-color: rgba(129,140,248,0.65); color: #fff;
-  }
-  .tb-pin-acc {
-    margin-top: 8px; border: 1px solid var(--border); border-radius: 10px;
-    background: rgba(255,255,255,0.02); padding: 6px 9px;
-  }
-  .tb-pin-acc summary {
-    cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
-    list-style: none; display: flex; align-items: center; justify-content: space-between;
-    user-select: none; padding: 2px 0;
-  }
-  .tb-pin-acc summary::after { content: "▾"; opacity: 0.7; font-size: 11px; }
-  .tb-pin-acc[open] summary::after { content: "▴"; }
-  .tb-pin-acc .tb-pin-grid { margin-top: 8px; }
-
-
-  .aura-ws-seg {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
-    padding: 3px; border-radius: 10px;
-    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-  }
-  .aura-ws-seg .aura-ws-pill {
-    justify-content: center; padding: 5px 6px; font-size: 11px;
-  }
-
-
-  /* ===== PASS 2: GLOBAL LUXURY GLASS, SCROLLBARS & 3D ELEVATION ===== */
-  .os-window, .widget, #start-menu, #quick-settings, #aura-ai-bar, #aura-ai-drawer {
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 44px rgba(0,0,0,0.42);
-  }
-  .os-window:not(.focused) {
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 26px rgba(0,0,0,0.28);
-  }
-  .os-window.focused {
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 24px 60px rgba(0,0,0,0.58), 0 0 0 1px rgba(129,140,248,0.22);
-  }
-  html[data-high-contrast="1"] .os-window.focused {
-    box-shadow: 0 0 0 2px #fff, 0 24px 60px rgba(0,0,0,0.75);
-  }
-  .win-body { overflow-x: hidden; }
-  /* Ultra-thin luxury scrollbars */
-  .os-window ::-webkit-scrollbar,
-  #start-menu ::-webkit-scrollbar,
-  #quick-settings ::-webkit-scrollbar,
-  #aura-ai-drawer::-webkit-scrollbar,
-  #aura-ai-ans::-webkit-scrollbar {
-    width: 6px; height: 6px;
-  }
-  .os-window ::-webkit-scrollbar-track,
-  #start-menu ::-webkit-scrollbar-track,
-  #quick-settings ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .os-window ::-webkit-scrollbar-thumb,
-  #start-menu ::-webkit-scrollbar-thumb,
-  #quick-settings ::-webkit-scrollbar-thumb,
-  #aura-ai-drawer::-webkit-scrollbar-thumb,
-  #aura-ai-ans::-webkit-scrollbar-thumb {
-    background: rgba(148,163,184,0.28);
-    border-radius: 999px;
-  }
-  .os-window ::-webkit-scrollbar-thumb:hover,
-  #start-menu ::-webkit-scrollbar-thumb:hover,
-  #quick-settings ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent, rgba(129,140,248,0.65));
-  }
-  /* Crisp keyboard focus rings for Samsung DeX navigation */
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(129,140,248,0.75), 0 0 12px rgba(99,102,241,0.32);
-  }
-  html[data-reduce-motion="1"] .os-window,
-  html[data-reduce-motion="1"] .widget,
-  html[data-reduce-motion="1"] button {
-    transition-duration: 0.01ms !important;
-  }
-
-
-  /* ===== 4K / HiDPI ULTRA-CRISP MODE, LIVE AURORA & SUITE BARS ===== */
-  html[data-4k="1"] {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-  html[data-4k="1"] svg { shape-rendering: geometricPrecision; }
-  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    html[data-4k="1"] .os-window,
-    html[data-4k="1"] .widget,
-    html[data-4k="1"] #taskbar,
-    html[data-4k="1"] #start-menu,
-    html[data-4k="1"] #quick-settings {
-      border-width: 0.75px;
-    }
-  }
-  @media (min-width: 2400px) {
-    html[data-4k="1"] { font-size: 18px; }
-    html[data-4k="1"] .os-window { border-radius: 18px; }
-    html[data-4k="1"] #taskbar { height: calc(var(--taskbar-h) * 1.18); }
-  }
-  #aura-aurora-cv {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 0; opacity: 0;
-    transition: opacity .5s ease;
-  }
-  html[data-aurora="1"] #aura-aurora-cv { opacity: 0.78; }
-  html[data-reduce-motion="1"] #aura-aurora-cv { opacity: 0 !important; }
-  .suite-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    padding: 7px 10px; border-bottom: 1px solid var(--border);
-    background: linear-gradient(90deg, rgba(99,102,241,0.10), rgba(34,211,238,0.06));
-    font-size: 11.5px;
-  }
-  .suite-bar .vs-in, .suite-bar select, .suite-bar input[type="number"], .suite-bar input[type="text"] {
-    padding: 4px 6px; font-size: 11px; border-radius: 7px;
-    border: 1px solid var(--border); background: rgba(15,23,42,0.55); color: var(--text-primary);
-  }
-  .rr-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px;
-    width: 100%; margin-top: 6px;
-  }
-  .rr-stat {
-    padding: 5px 7px; border-radius: 8px; border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03); font-size: 10.5px;
-  }
-  .rr-stat b { display: block; font-size: 12px; color: #67e8f9; margin-top: 1px; }
-  .qd-send-row {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 5px;
-  }
-  .qd-send-row .btn { padding: 4px 4px; font-size: 10.5px; justify-content: center; }
-
-
-  /* ===== PER-DISPLAY PROFILES BADGE & SMART AGENT UNDO PILL ===== */
-  #aura-undo-pill {
-    position: fixed; left: 50%; transform: translateX(-50%) translateY(16px);
-    bottom: calc(var(--taskbar-h) + 74px); z-index: 9480;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 7px 14px; border-radius: 999px;
-    background: rgba(15,23,42,0.94); backdrop-filter: blur(18px);
-    border: 1px solid rgba(129,140,248,0.60);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.14);
-    color: var(--text-primary); font-size: 12px; font-weight: 500;
-    opacity: 0; pointer-events: none;
-    transition: opacity .2s ease, transform .22s cubic-bezier(.22,1,.36,1);
-    max-width: calc(100vw - 24px);
-  }
-  #aura-undo-pill.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-  #aura-undo-pill .undo-btn {
-    border: none; border-radius: 999px; padding: 4px 10px;
-    background: var(--accent, #6366f1); color: #fff;
-    font-size: 11.5px; font-weight: 600; cursor: pointer;
-  }
-  #aura-undo-pill .undo-btn:hover { filter: brightness(1.12); }
-  #aura-undo-pill .undo-x {
-    background: transparent; border: none; color: var(--text-muted);
-    cursor: pointer; font-size: 14px; padding: 0 2px;
-  }
-  html[data-taskbar-pos="top"] #aura-undo-pill { bottom: 18px; }
-  html[data-tb-dock="pill"] #aura-undo-pill { bottom: calc(var(--taskbar-h) + 84px); }
-  .disp-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    background: rgba(34,211,238,0.16); color: #67e8f9;
-    border: 1px solid rgba(34,211,238,0.42);
-  }
-
-
-  /* ===== ANDROID WEBVIEW / APK YOUTUBE OAUTH FALLBACK MODAL ===== */
-  #aura-wv-modal {
-    position: fixed; inset: 0; z-index: 10050;
-    display: none; align-items: center; justify-content: center; padding: 16px;
-    background: rgba(2,6,23,0.72); backdrop-filter: blur(8px);
-  }
-  #aura-wv-modal.open { display: flex; }
-  .aura-wv-card {
-    width: min(390px, 94vw); padding: 18px 18px 16px; border-radius: 16px;
-    background: rgba(15,23,42,0.97); border: 1px solid rgba(129,140,248,0.52);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.14);
-    color: var(--text-primary); display: flex; flex-direction: column; gap: 10px;
-  }
-  .aura-wv-card h3 { margin: 0; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .aura-wv-card p { margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
-  .s-yt-wv-hint {
-    display: none; margin: 4px 0 6px; padding: 6px 9px; border-radius: 8px;
-    font-size: 11px; line-height: 1.4;
-    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.38); color: #fde68a;
-  }
-  html[data-webview-apk="1"] .s-yt-wv-hint { display: block; }
-
-</style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.write(`<html><head><title>AuraOS Note</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:720px;margin:auto;}pre,code{background:#f3f4f6;padding:2px 5px;border-radius:4px;}blockquote{border-left:3px solid #6366f1;margin:8px 0;padding-left:12px;color:#555;}</style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
     winObj.body.querySelector('.nt-preview').addEventListener('click', () => { previewMode = !previewMode; render(); });
@@ -6430,7 +6902,32 @@
                 <div class="mk-test-stat"><b>Pressed Key Combo</b><span class="tp-key">Tap key</span></div>
               </div>
             </div>
+            <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title">Desktop Icons &amp; Pro PC Controls</div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;">
+                  <input type="checkbox" class="mk-snap-icons-cb" /> Snap Icons to Grid
+                </label>
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;">
+                  <input type="checkbox" class="mk-marquee-cb" /> Desktop Marquee Select
+                </label>
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer;">
+                  <input type="checkbox" class="mk-dblopen-cb" /> Double-click to open (Mouse/DeX)
+                </label>
+                <button type="button" class="btn sm mk-sc-sheet">⌨️ Shortcut Cheat-Sheet</button>
+              </div>
+              <div style="margin-top:10px;border-top:1px dashed rgba(148,163,184,0.22);padding-top:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;margin-bottom:4px;">
+                  <span>Custom App Macros (Alt + Key)</span>
+                  <button type="button" class="btn sm mk-macro-reset">↺ Reset</button>
+                </div>
+                <div class="macro-grid" id="mk-macro-grid"></div>
+              </div>
+              <div style="display:none;">
+              </div>
+            </div>
           </div>
+
 
           <div class="set-sec" data-sec="aistudio" style="display:none;">
             <div class="set-group">
@@ -6616,6 +7113,37 @@
               <div style="font-size:11px;color:var(--text-muted);line-height:1.45;">
                 <strong>Android Chrome:</strong> Menu (⋮) → Add to Home screen / Install app.<br/>
                 <strong>iPhone Safari:</strong> Share button (□↑) → Add to Home Screen.
+              </div>
+            </div>
+            <div class="set-group" style="margin-top:12px;">
+              <div class="set-group-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>AuraOS Version &amp; Updates</span>
+                <span class="disp-badge" id="s-ver-badge">v4.8.0</span>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-secondary);margin:0 0 8px;">Checks &amp; refreshes Service Worker cache safely — never deletes your localStorage notes, settings, or logins.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn sm primary s-check-upd">🔄 Check for Updates</button>
+                <button type="button" class="btn sm s-desk-refresh">🔄 Refresh Desktop</button>
+                <button type="button" class="btn sm s-whats-new">✨ What's New</button>
+                <button type="button" class="btn sm s-icon-arrange">📐 Auto-Arrange Icons</button>
+                <button type="button" class="btn sm s-icon-reset">↺ Reset Icon Layout</button>
+                <button type="button" class="btn sm s-widget-reset">↺ Reset Widget Layout</button>
+              </div>
+            </div>
+            <div class="set-group" id="s-storage-health" style="margin-top:12px;">
+              <div class="set-group-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>Storage Health &amp; Offline PWA Status</span>
+                <span class="disp-badge" id="s-sw-badge">Checking…</span>
+              </div>
+              <div class="sh-bar-wrap"><div class="sh-bar-fill" id="s-sh-bar" style="width:4%;"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+                <span id="s-sh-total">— / 5.00 MB</span>
+                <span id="s-sh-backup-rem" style="font-weight:600;">Backup: —</span>
+              </div>
+              <div id="s-sh-breakdown"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn sm s-sh-refresh">↻ Refresh Meter</button>
+                <button type="button" class="btn sm primary s-sh-backup-go">💾 Export Backup</button>
               </div>
             </div>
             <div class="set-group" style="margin-top:12px;">
@@ -7911,6 +8439,69 @@
       const map = { phone: '📱 Phone', dex: '🖥️ Samsung DeX / PC', uhd4k: '📺 4K UHD HiDPI' };
       dispBadge.textContent = `Active: ${map[tier] || tier}`;
     };
+    // Version & Icon Layout bindings
+    const vb = body.querySelector('#s-ver-badge');
+    if (vb && window.AURA_VERSION) vb.textContent = `v${window.AURA_VERSION}`;
+    body.querySelector('.s-check-upd')?.addEventListener('click', () => window.auraCheckUpdates?.());
+    body.querySelector('.s-desk-refresh')?.addEventListener('click', () => window.auraDesktopRefresh?.());
+    body.querySelector('.s-whats-new')?.addEventListener('click', () => window.auraShowWhatsNew?.());
+    body.querySelector('.s-icon-arrange')?.addEventListener('click', () => { window.auraIconLayout?.autoArrange(); toast('Icons auto-arranged!'); });
+    body.querySelector('.s-icon-reset')?.addEventListener('click', () => { window.auraIconLayout?.reset(); toast('Icon layout reset!'); });
+    body.querySelector('.s-widget-reset')?.addEventListener('click', () => { window.auraWidgetLayout?.reset(); toast('Widget layout reset!'); });
+    const renderStorageHealth = () => {
+      const h = window.auraStorageHealth?.measure?.();
+      if (!h) return;
+      const bar = body.querySelector('#s-sh-bar');
+      const tot = body.querySelector('#s-sh-total');
+      const rem = body.querySelector('#s-sh-backup-rem');
+      const swb = body.querySelector('#s-sw-badge');
+      const brk = body.querySelector('#s-sh-breakdown');
+      if (bar) {
+        bar.style.width = Math.max(2, Math.min(100, h.pct)) + '%';
+        bar.style.background = h.level === 'red' ? '#ef4444' : h.level === 'amber' ? '#f59e0b' : '#10b981';
+      }
+      if (tot) tot.textContent = `${h.totalKB.toFixed(1)} KB (${h.pct.toFixed(1)}%) / 5.00 MB`;
+      if (rem) {
+        rem.textContent = h.needsBackup ? '⚠ Backup overdue (>7d)' : '✅ Backup recent';
+        rem.style.color = h.needsBackup ? '#f59e0b' : '#10b981';
+      }
+      if (swb) swb.textContent = (navigator.onLine === false ? 'Offline' : 'Online') + ' • ' + (h.swState || 'PWA Ready');
+      if (brk) brk.innerHTML = h.breakdown.map(r => `<div class="sh-row"><span>${escapeHtml(r.label)}</span><b>${r.kb.toFixed(1)} KB</b></div>`).join('');
+    };
+    body.querySelector('.s-sh-refresh')?.addEventListener('click', renderStorageHealth);
+    body.querySelector('.s-sh-backup-go')?.addEventListener('click', () => { try { localStorage.setItem('auraos_last_backup_ts', String(Date.now())); } catch {} setSec('cloud'); renderStorageHealth(); toast('Jump to Cloud Sync → Export Backup'); });
+    renderStorageHealth();
+    // Mouse & Keyboard v4.8.0 controls
+    const cbSnapIco = body.querySelector('.mk-snap-icons-cb');
+    const cbMarq = body.querySelector('.mk-marquee-cb');
+    if (cbSnapIco && window.auraIconLayout) {
+      cbSnapIco.checked = window.auraIconLayout.isSnapOn();
+      cbSnapIco.addEventListener('change', () => window.auraIconLayout.setSnap(cbSnapIco.checked));
+    }
+    if (cbMarq && window.auraIconLayout) {
+      cbMarq.checked = window.auraIconLayout.isMarqueeOn();
+      cbMarq.addEventListener('change', () => window.auraIconLayout.setMarquee(cbMarq.checked));
+    }
+    const cbDblOpen = body.querySelector('.mk-dblopen-cb');
+    if (cbDblOpen) {
+      cbDblOpen.checked = window.auraDexPc ? window.auraDexPc.isDblClickOpen() : true;
+      cbDblOpen.addEventListener('change', () => window.auraDexPc?.setDblClickOpen(cbDblOpen.checked));
+    }
+    body.querySelector('.mk-sc-sheet')?.addEventListener('click', () => window.auraShowShortcuts?.());
+    const renderMacroEditor = () => {
+      const mg = body.querySelector('#mk-macro-grid');
+      if (!mg || !window.auraAppMacros) return;
+      const map = window.auraAppMacros.get();
+      const labels = { tradebot: 'TradeBot Pro', creator: 'Creator Studio', explorer: 'File Explorer', notes: 'Notes Editor' };
+      mg.innerHTML = Object.entries(labels).map(([app, lbl]) => `<div class="macro-row"><span>${lbl}</span><span style="display:flex;align-items:center;gap:3px;"><kbd style="font-size:10px;">Alt+</kbd><input type="text" maxlength="1" data-mapp="${app}" value="${escapeHtml(String(map[app] || '').toUpperCase())}" /></span></div>`).join('');
+      mg.querySelectorAll('input[data-mapp]').forEach(inp => inp.addEventListener('change', () => {
+        const k = String(inp.value || '').trim().toLowerCase().slice(0, 1);
+        if (k) { window.auraAppMacros.setKey(inp.dataset.mapp, k); toast(`Alt+${k.toUpperCase()} → ${labels[inp.dataset.mapp]}`); }
+      }));
+    };
+    body.querySelector('.mk-macro-reset')?.addEventListener('click', () => { window.auraAppMacros?.reset?.(); renderMacroEditor(); toast('App macros reset'); });
+    renderMacroEditor();
+
     body.querySelector('.s-disp-save')?.addEventListener('click', () => {
       window.auraDisplayProfiles?.saveCurrent();
       syncDispBadge();
@@ -13550,7 +14141,7 @@
       } else if (st.style === 'neon') {
         inline += `border-color:var(--accent) !important;box-shadow:0 0 16px var(--accent-soft), 0 8px 22px rgba(0,0,0,0.28) !important;`;
       }
-      let out = html.replace('class="lw-card"', `class="${cls}" style="${inline}"`);
+      let out = html.replace('class="lw-card"', `class="${cls}" data-widget-id="${escapeHtml(id)}" style="${inline}"`);
       if (openStyleWid === id) {
         const lastClose = out.lastIndexOf('</div>');
         if (lastClose !== -1) out = out.slice(0, lastClose) + renderWStylePop(id) + out.slice(lastClose);
@@ -13562,20 +14153,26 @@
     }
     function countVfsItems(node) {
       let files = 0, notes = 0, noteList = [];
-      function walk(n, pathPrefix) {
+      function walk(n, pathPrefix, fallbackName) {
         if (!n) return;
+        const itemName = n.name || fallbackName || '';
         if (n.type === 'file') {
           files++;
-          const lower = (n.name || '').toLowerCase();
-          if (/\.(txt|md|note|log)$/.test(lower) || (!lower.includes('.'))) {
+          const lower = itemName.toLowerCase();
+          if (itemName && (/\.(txt|md|note|log)$/.test(lower) || (!lower.includes('.')))) {
             notes++;
-            noteList.push({ name: n.name, path: pathPrefix, updatedAt: n.updatedAt || n.mtime || 0 });
+            noteList.push({ name: itemName, path: pathPrefix || ('/' + itemName), updatedAt: n.updatedAt || n.mtime || 0 });
           }
-        } else if (n.children) {
-          Object.values(n.children).forEach(ch => walk(ch, (pathPrefix === '/' ? '' : pathPrefix) + '/' + ch.name));
+        } else if (n.children && typeof n.children === 'object') {
+          Object.entries(n.children).forEach(([key, ch]) => {
+            if (!ch) return;
+            const cName = ch.name || key;
+            const nextPath = (pathPrefix === '/' ? '' : pathPrefix) + '/' + cName;
+            walk(ch, nextPath, cName);
+          });
         }
       }
-      walk(node, '');
+      walk(node, '', '');
       noteList.sort((a, b) => b.updatedAt - a.updatedAt);
       return { files, notes, recentNotes: noteList.slice(0, 3) };
     }
@@ -14076,11 +14673,16 @@
       </div>`;
       const safeRenderCard = (wid) => {
         try { return applyWStyleToCard(renderCard(wid), wid); }
-        catch (err) { return `<div class="lw-card"><div class="lw-head"><span>${escapeHtml(wid)}</span>${rmBtn(wid)}</div><div style="font-size:10px;color:#f87171;">Widget failed safely</div></div>`; }
+        catch (err) { return `<div class="lw-card" data-widget-id="${escapeHtml(wid)}"><div class="lw-head"><span>${escapeHtml(wid)}</span>${rmBtn(wid)}</div><div style="font-size:10px;color:#f87171;">Widget failed safely</div></div>`; }
       };
       const cardsHtml = collapsed ? '' : (enabled.map(w => safeRenderCard(w.id)).join('') ||
         `<div class="lw-card" style="font-size:11px;color:var(--text-secondary);text-align:center;">No widgets active — tap <strong>+ Add Widget</strong> above.</div>`);
+      if (window.__auraWidgetDragging) return;
       widget.innerHTML = topbar + renderPickerHtml() + cardsHtml;
+      if (window.auraWidgetLayout && typeof window.auraWidgetLayout.apply === 'function') {
+        try { window.auraWidgetLayout.apply(); } catch {}
+      try { window.auraWidgetResize?.attach?.(); } catch {}
+      }
 
       const pkBtn = widget.querySelector('.lw-picker-btn');
       if (pkBtn) pkBtn.addEventListener('click', () => { pickerOpen = !pickerOpen; renderAllWidgets(); });
@@ -14891,6 +15493,7 @@
             <div class="tbp-bottom-tabs">
               <button class="tbp-btab active" data-bt="positions">Positions</button>
               <button class="tbp-btab" data-bt="history">Journal & Stats</button>
+              <button class="tbp-btab" id="tbp-eq-journal-btn" type="button" data-bt="history" style="border-color:rgba(16,185,129,0.5);color:#34d399;">📊 Equity Curve</button>
               <button class="tbp-btab" data-bt="lab">Strategy Lab</button>
               <button class="tbp-btab" data-bt="alerts">Alerts</button>
               <button class="tbp-btab" data-bt="scanner">Scanner</button>
@@ -15761,6 +16364,7 @@
       state.botRunning = false; closeAllPositions('Emergency Stop'); renderTop();
     });
     body.querySelector('#tbp-buy-btn').addEventListener('click', () => { openPaperBuy(state.symbol, 'Manual BUY button'); renderAll(); });
+    body.querySelector('#tbp-eq-journal-btn')?.addEventListener('click', () => window.auraTradeJournal?.open?.());
     body.querySelector('#tbp-sell-btn').addEventListener('click', () => {
       const p = state.positions.find(x => x.symbol === state.symbol);
       if (p) closePosition(p.id, 'Manual SELL button'); else toast(`No open ${state.symbol} position`, 'warn');
@@ -17854,7 +18458,7 @@
     apply(false);
 
     // 4. PC / DeX Keyboard Shortcuts (ignored while typing)
-    const isTyping = (el) => !!(el && (el.closest('input, textarea, select, [contenteditable="true"]')));
+    const isTyping = (el) => !!(el && typeof el.closest === 'function' && el.closest('input, textarea, select, [contenteditable="true"]'));
     let _cycleIdx = 0;
     document.addEventListener('keydown', (e) => {
       const key = (e.key || '').toLowerCase();
@@ -18215,7 +18819,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.target && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       const dis = getCfg().disabledShortcuts || {};
       if (!e.altKey || typeof wm === 'undefined' || !wm || !wm.activeId) return;
       const w = wm.windows && (wm.windows.get ? wm.windows.get(wm.activeId) : wm.windows[wm.activeId]);
@@ -18326,7 +18930,7 @@
 
     // Hotkeys: Alt+1..4 tiling, Alt+V / Ctrl+Shift+V clipboard history
     document.addEventListener('keydown', (e) => {
-      if (e.target && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (e.altKey && e.key === '1') { e.preventDefault(); window.auraTileWindows('split'); }
       else if (e.altKey && e.key === '2') { e.preventDefault(); window.auraTileWindows('quad'); }
       else if (e.altKey && e.key === '3') { e.preventDefault(); window.auraTileWindows('cascade'); }
@@ -18503,7 +19107,7 @@
       openTbSettings();
     });
     document.getElementById('taskbar')?.addEventListener('contextmenu', (e) => {
-      if (e.target && e.target.closest('input, textarea, select, [contenteditable="true"], .os-window')) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, textarea, select, [contenteditable="true"], .os-window')) return;
       e.preventDefault();
       openTbSettings();
     });
@@ -18628,7 +19232,7 @@
         document.getElementById('aura-voice-pop')?.classList.remove('open');
         return;
       }
-      if (e.target && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if ((e.altKey && (e.key || '').toLowerCase() === 'a') || (e.ctrlKey && e.key === '/')) {
         e.preventDefault();
         openAiBar(true);
@@ -19091,7 +19695,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       });
     });
     document.addEventListener('keydown', (e) => {
-      if (e.target && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (e.ctrlKey && e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         e.preventDefault();
         const cur = getWs();
@@ -19857,35 +20461,1413 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     });
   })();
 
+
+  /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
+  (() => {
+    window.AURA_VERSION = '4.9.5';
+    window.AURA_BUILD_DATE = '2026-12-30';
+    const LAST_VER_KEY = 'auraos_last_seen_version';
+    const ICON_POS_KEY = 'auraos_icon_positions';
+    const ICON_SNAP_KEY = 'auraos_icon_snap';
+    const MARQUEE_KEY = 'auraos_marquee_on';
+    const GRID_X = 92, GRID_Y = 96;
+
+    // --- Version Badge & Auto "Updated!" Alert ---
+    const badge = document.getElementById('aura-ver-badge');
+    if (badge) badge.textContent = `v${window.AURA_VERSION}`;
+    const startVer = document.getElementById('start-ver-txt');
+    if (startVer) startVer.textContent = `AuraOS v${window.AURA_VERSION} • Local Guest`;
+
+    const wnModal = document.getElementById('aura-whatsnew-modal');
+    const scModal = document.getElementById('aura-shortcuts-modal');
+    const ctxMenu = document.getElementById('aura-desk-ctx');
+    const showWhatsNew = () => { wnModal?.classList.add('open'); return true; };
+    const showShortcuts = () => { scModal?.classList.add('open'); return true; };
+    window.auraShowWhatsNew = showWhatsNew;
+    window.auraShowShortcuts = showShortcuts;
+
+    badge?.addEventListener('click', showWhatsNew);
+    document.getElementById('aura-wn-close')?.addEventListener('click', () => wnModal?.classList.remove('open'));
+    document.getElementById('aura-wn-ok')?.addEventListener('click', () => wnModal?.classList.remove('open'));
+    document.getElementById('aura-sc-close')?.addEventListener('click', () => scModal?.classList.remove('open'));
+    wnModal?.addEventListener('click', e => { if (e.target === wnModal) wnModal.classList.remove('open'); });
+    scModal?.addEventListener('click', e => { if (e.target === scModal) scModal.classList.remove('open'); });
+
+    window.auraCheckVersion = () => {
+      try {
+        const prev = localStorage.getItem(LAST_VER_KEY);
+        if (prev !== window.AURA_VERSION) {
+          localStorage.setItem(LAST_VER_KEY, window.AURA_VERSION);
+          window.toast?.(`✨ AuraOS updated to v${window.AURA_VERSION}`);
+          return { updated: true, prev: prev || null, current: window.AURA_VERSION };
+        }
+        return { updated: false, prev, current: window.AURA_VERSION };
+      } catch { return { updated: false, current: window.AURA_VERSION }; }
+    };
+    window.auraCheckVersion();
+
+    window.auraCheckUpdates = async () => {
+      window.toast?.('Checking for updates...');
+      try {
+        if (typeof caches !== 'undefined' && caches.keys) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', String(Date.now()));
+        window.location.replace(url.toString());
+      } catch {}
+      return true;
+    };
+
+    // --- Touch + Mouse/DeX Draggable Desktop Icons ---
+    const getTier = () => (window.auraDisplayProfiles && window.auraDisplayProfiles.tier) ? window.auraDisplayProfiles.tier() : ((window.innerWidth || 1280) >= 900 ? 'dex' : 'phone');
+    const isSnapOn = () => { try { const v = localStorage.getItem(ICON_SNAP_KEY); return v === null ? true : v === '1'; } catch { return true; } };
+    const isMarqueeOn = () => { try { const v = localStorage.getItem(MARQUEE_KEY); return v === null ? true : v === '1'; } catch { return true; } };
+    const readIconPos = () => {
+      try {
+        const p = JSON.parse(localStorage.getItem(ICON_POS_KEY) || '{}');
+        return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+      } catch { return {}; }
+    };
+    const saveIconPos = (all) => { try { localStorage.setItem(ICON_POS_KEY, JSON.stringify(all)); } catch {} };
+    const clampIcon = (x, y, snap) => {
+      const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+      let nx = snap ? Math.round(x / GRID_X) * GRID_X + 12 : x;
+      let ny = snap ? Math.round(y / GRID_Y) * GRID_Y + 12 : y;
+      nx = Math.max(8, Math.min(Math.max(8, vw - 86), nx));
+      ny = Math.max(8, Math.min(Math.max(8, vh - 128), ny));
+      return { x: Math.round(nx), y: Math.round(ny) };
+    };
+    const applyIconPositions = (tierOverride) => {
+      const tier = tierOverride || getTier();
+      const map = readIconPos()[tier] || {};
+      const icons = document.querySelectorAll('#desktop-icons .desktop-icon');
+      icons.forEach(el => {
+        const pos = map[el.dataset.app];
+        if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
+          const cl = clampIcon(pos.x, pos.y, false);
+          el.classList.add('pos-abs');
+          el.style.left = cl.x + 'px';
+          el.style.top = cl.y + 'px';
+        } else {
+          el.classList.remove('pos-abs');
+          el.style.left = '';
+          el.style.top = '';
+        }
+      });
+    };
+    const autoArrange = () => {
+      const tier = getTier();
+      const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+      const icons = [...document.querySelectorAll('#desktop-icons .desktop-icon')];
+      const maxRows = Math.max(1, Math.floor((vh - 110) / GRID_Y));
+      const all = readIconPos();
+      all[tier] = {};
+      icons.forEach((el, idx) => {
+        const col = Math.floor(idx / maxRows);
+        const row = idx % maxRows;
+        const cl = clampIcon(14 + col * GRID_X, 14 + row * GRID_Y, false);
+        all[tier][el.dataset.app] = cl;
+      });
+      saveIconPos(all);
+      applyIconPositions(tier);
+      return icons.length;
+    };
+    const resetIconLayout = () => {
+      const all = readIconPos();
+      delete all[getTier()];
+      saveIconPos(all);
+      applyIconPositions(getTier());
+    };
+    window.auraIconLayout = {
+      isSnapOn, isMarqueeOn, clampIcon,
+      setSnap: (on) => { try { localStorage.setItem(ICON_SNAP_KEY, on ? '1' : '0'); } catch {} },
+      setMarquee: (on) => { try { localStorage.setItem(MARQUEE_KEY, on ? '1' : '0'); } catch {} },
+      apply: applyIconPositions,
+      autoArrange,
+      reset: resetIconLayout
+    };
+
+    // Universal Continuous Drag Engine v4.8.2 (Icons + Widgets, pointercancel-resilient!)
+    window.__auraDragActive = false;
+    window.__auraIconJustDragged = false;
+    window.__auraIconDragging = false;
+    window.__auraWidgetDragging = false;
+    let _activeTouches = 0;
+    window.addEventListener('touchstart', (e) => { _activeTouches = (e.touches && e.touches.length) || 1; }, { passive: true, capture: true });
+    window.addEventListener('touchend', (e) => { _activeTouches = (e.touches && e.touches.length) || 0; }, { passive: true, capture: true });
+    window.addEventListener('touchcancel', () => { _activeTouches = 0; }, { passive: true, capture: true });
+    window.addEventListener('contextmenu', (e) => {
+      if (window.__auraDragActive || window.__auraIconDragging || window.__auraWidgetDragging) {
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+      }
+    }, true);
+
+    const iconBox = document.getElementById('desktop-icons');
+    let _drag = null, _justDragged = false, _jdTimer = null;
+    const isPrimaryBtn = (e) => (e.button === undefined || e.button === null || e.button === 0 || e.button === -1);
+    const setJustDragged = () => {
+      _justDragged = true;
+      window.__auraIconJustDragged = true;
+      clearTimeout(_jdTimer);
+      _jdTimer = setTimeout(() => { _justDragged = false; window.__auraIconJustDragged = false; }, 360);
+    };
+    const startIconDrag = (ico, kind, id, cx, cy) => {
+      if (_drag || _wDrag) return;
+      const group = ico.classList.contains('selected')
+        ? [...document.querySelectorAll('#desktop-icons .desktop-icon.selected')]
+        : [ico];
+      const items = group.map(el => {
+        const r = (el.getBoundingClientRect ? el.getBoundingClientRect() : null) || { left: parseFloat(el.style.left) || 14, top: parseFloat(el.style.top) || 14 };
+        return { el, app: el.dataset.app, ox: Number(r.left) || 0, oy: Number(r.top) || 0 };
+      });
+      _drag = { kind, id, sx: cx, sy: cy, moved: false, items };
+    };
+    const moveIconDrag = (cx, cy, evObj) => {
+      if (!_drag) return;
+      const dx = cx - _drag.sx, dy = cy - _drag.sy;
+      if (!_drag.moved && Math.hypot(dx, dy) < 6) return;
+      _drag.moved = true;
+      window.__auraDragActive = true;
+      window.__auraIconDragging = true;
+      if (evObj && typeof evObj.preventDefault === 'function' && evObj.cancelable !== false) {
+        try { evObj.preventDefault(); } catch {}
+      }
+      _drag.items.forEach(it => {
+        // Pure start-delta math (no mid-drag snap or getBoundingClientRect drift!)
+        const cl = clampIcon(it.ox + dx, it.oy + dy, false);
+        it.el.classList.add('pos-abs');
+        it.el.classList.add('dragging-icon');
+        it.el.style.position = 'fixed';
+        it.el.style.right = 'auto';
+        it.el.style.bottom = 'auto';
+        it.el.style.margin = '0';
+        it.el.style.transition = 'none';
+        it.el.style.transform = 'none';
+        it.el.style.zIndex = '40';
+        it.el.style.left = cl.x + 'px';
+        it.el.style.top = cl.y + 'px';
+      });
+    };
+    const endIconDrag = (kind, id, isCancel = false) => {
+      if (!_drag) return;
+      // On Android WebView/Chrome, pointercancel often fires mid-touch drag: keep drag alive & pivot to touch!
+      if (isCancel && kind === 'pointer' && (_activeTouches > 0 || _drag.moved)) {
+        _drag.kind = 'touch';
+        _drag.id = -1; // accept active primary touch
+        return;
+      }
+      if (kind && _drag.kind !== kind) return;
+      if (id !== undefined && id !== null && _drag.id !== -1 && _drag.id !== id) return;
+      _drag.items.forEach(it => {
+        it.el.classList.remove('dragging-icon');
+        it.el.style.transition = '';
+        it.el.style.zIndex = '10';
+      });
+      if (_drag.moved) {
+        setJustDragged();
+        const snap = isSnapOn();
+        const tier = getTier();
+        const all = readIconPos();
+        all[tier] = all[tier] || {};
+        _drag.items.forEach(it => {
+          const cl = clampIcon(parseFloat(it.el.style.left) || it.ox, parseFloat(it.el.style.top) || it.oy, snap);
+          it.el.classList.add('pos-abs');
+          it.el.style.position = 'fixed';
+          it.el.style.right = 'auto';
+          it.el.style.bottom = 'auto';
+          it.el.style.margin = '0';
+          it.el.style.left = cl.x + 'px';
+          it.el.style.top = cl.y + 'px';
+          all[tier][it.app] = cl;
+        });
+        saveIconPos(all);
+      }
+      _drag = null;
+      window.__auraIconDragging = false;
+      window.__auraDragActive = !!_wDrag;
+    };
+    iconBox?.addEventListener('pointerdown', (e) => {
+      const ico = e.target && e.target.closest ? e.target.closest('.desktop-icon') : null;
+      if (!ico || !isPrimaryBtn(e) || _drag || _wDrag) return;
+      e.stopPropagation();
+      startIconDrag(ico, 'pointer', e.pointerId ?? 0, e.clientX, e.clientY);
+      try { if (ico.setPointerCapture && e.pointerId !== undefined) ico.setPointerCapture(e.pointerId); } catch {}
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!_drag || _drag.kind !== 'pointer') return;
+      if (_drag.id !== (e.pointerId ?? 0)) return;
+      moveIconDrag(e.clientX, e.clientY, e);
+    });
+    window.addEventListener('pointerup', (e) => endIconDrag('pointer', e.pointerId ?? 0, false));
+    window.addEventListener('pointercancel', (e) => endIconDrag('pointer', e.pointerId ?? 0, true));
+    // Touch fallback (also catches drags after pointercancel!)
+    iconBox?.addEventListener('touchstart', (e) => {
+      const ico = e.target && e.target.closest ? e.target.closest('.desktop-icon') : null;
+      const t = e.touches && e.touches[0];
+      if (!ico || !t || _drag || _wDrag) return;
+      e.stopPropagation();
+      startIconDrag(ico, 'touch', t.identifier ?? 0, t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (!_drag || _drag.kind !== 'touch') return;
+      const list = e.touches || [];
+      let t = list[0];
+      if (_drag.id !== -1) {
+        for (let i = 0; i < list.length; i++) {
+          if ((list[i].identifier ?? 0) === _drag.id) { t = list[i]; break; }
+        }
+      }
+      if (!t) return;
+      moveIconDrag(t.clientX, t.clientY, e);
+    }, { passive: false });
+    window.addEventListener('touchend', () => endIconDrag('touch', undefined, false));
+    window.addEventListener('touchcancel', () => endIconDrag('touch', undefined, false));
+    // Mouse fallback
+    iconBox?.addEventListener('mousedown', (e) => {
+      const ico = e.target && e.target.closest ? e.target.closest('.desktop-icon') : null;
+      if (!ico || !isPrimaryBtn(e) || _drag || _wDrag) return;
+      e.stopPropagation();
+      startIconDrag(ico, 'mouse', 0, e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!_drag || _drag.kind !== 'mouse') return;
+      moveIconDrag(e.clientX, e.clientY, e);
+    });
+    window.addEventListener('mouseup', () => endIconDrag('mouse', 0, false));
+    iconBox?.addEventListener('click', (e) => {
+      if (_justDragged || window.__auraIconJustDragged) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    applyIconPositions();
+    window.addEventListener('resize', () => applyIconPositions());
+
+    // --- Individual Movable Widget Cards Engine v4.8.3 (auraos_widget_positions[tier][widgetId]) ---
+    const WIDGET_POS_KEY = 'auraos_widget_positions';
+    const readWidgetPos = () => {
+      try {
+        const p = JSON.parse(localStorage.getItem(WIDGET_POS_KEY) || '{}');
+        return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+      } catch { return {}; }
+    };
+    const saveWidgetPos = (all) => { try { localStorage.setItem(WIDGET_POS_KEY, JSON.stringify(all)); } catch {} };
+    const clampWidget = (x, y, el, snap) => {
+      const vw = Math.max(240, window.innerWidth || 1280);
+      const vh = Math.max(240, window.innerHeight || 720);
+      const r = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : { width: 254, height: 120 };
+      const w = Math.min(vw - 16, Math.max(120, Number(r.width) || 254));
+      let nx = snap ? Math.round(x / 16) * 16 : x;
+      let ny = snap ? Math.round(y / 16) * 16 : y;
+      nx = Math.max(8, Math.min(Math.max(8, vw - w - 8), nx));
+      ny = Math.max(8, Math.min(Math.max(8, vh - 88), ny));
+      return { x: Math.round(nx), y: Math.round(ny) };
+    };
+    const getWidgetCards = () => [...document.querySelectorAll('#live-widget .lw-card[data-widget-id]')];
+    const applyWidgetPositions = (tierOverride) => {
+      const tier = tierOverride || getTier();
+      const raw = readWidgetPos()[tier];
+      // Backward compatibility: ignore legacy v4.8.2 { x, y } or 'live-widget' whole-stack entry
+      const map = (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof raw.x !== 'number') ? raw : {};
+      getWidgetCards().forEach(el => {
+        const wid = el.dataset.widgetId;
+        if (!wid) return;
+        if (_wDrag && _wDrag.el === el) return; // Never overwrite the card currently being dragged
+        const pos = map[wid];
+        if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
+          const cl = clampWidget(pos.x, pos.y, el, false);
+          el.classList.add('pos-free');
+          el.style.position = 'fixed';
+          el.style.width = (typeof pos.w === 'number' && pos.w >= 190 ? Math.round(pos.w) : 254) + 'px';
+          if (typeof pos.h === 'number' && pos.h >= 86) el.style.height = Math.round(pos.h) + 'px';
+          else el.style.height = '';
+          el.style.right = 'auto';
+          el.style.bottom = 'auto';
+          el.style.margin = '0';
+          el.style.left = cl.x + 'px';
+          el.style.top = cl.y + 'px';
+          el.style.zIndex = '12';
+        } else {
+          el.classList.remove('pos-free');
+          el.style.position = '';
+          el.style.width = '';
+          el.style.height = '';
+          el.style.right = '';
+          el.style.bottom = '';
+          el.style.margin = '';
+          el.style.left = '';
+          el.style.top = '';
+          el.style.zIndex = '';
+        }
+      });
+    };
+    const resetWidgetLayout = () => {
+      const all = readWidgetPos();
+      delete all[getTier()];
+      saveWidgetPos(all);
+      applyWidgetPositions(getTier());
+    };
+    window.auraWidgetLayout = {
+      apply: applyWidgetPositions,
+      reset: resetWidgetLayout,
+      clamp: clampWidget,
+      list: () => getWidgetCards().map(el => el.dataset.widgetId).filter(Boolean)
+    };
+
+    const isInteractiveInWidget = (t) => !!(t && t.closest && t.closest('button, input, select, textarea, a, label, [contenteditable="true"], .lw-no-drag, .w-resize-handle'));
+    const lwRoot = document.getElementById('live-widget');
+    var _wDrag = null;
+    const startWDrag = (el, kind, id, cx, cy, target) => {
+      if (!el || _wDrag || _drag || isInteractiveInWidget(target)) return false;
+      const wid = el.dataset && el.dataset.widgetId;
+      if (!wid) return false;
+      const r = (el.getBoundingClientRect ? el.getBoundingClientRect() : null) || { left: parseFloat(el.style.left) || 14, top: parseFloat(el.style.top) || 14 };
+      _wDrag = { el, wid, kind, id, sx: cx, sy: cy, ox: Number(r.left) || 0, oy: Number(r.top) || 0, moved: false };
+      return true;
+    };
+    const moveWDrag = (cx, cy, evObj) => {
+      if (!_wDrag) return;
+      const dx = cx - _wDrag.sx, dy = cy - _wDrag.sy;
+      if (!_wDrag.moved && Math.hypot(dx, dy) < 6) return;
+      _wDrag.moved = true;
+      window.__auraDragActive = true;
+      window.__auraWidgetDragging = true;
+      if (evObj && typeof evObj.preventDefault === 'function' && evObj.cancelable !== false) {
+        try { evObj.preventDefault(); } catch {}
+      }
+      const cl = clampWidget(_wDrag.ox + dx, _wDrag.oy + dy, _wDrag.el, false);
+      _wDrag.el.classList.add('pos-free');
+      _wDrag.el.classList.add('dragging-widget');
+      _wDrag.el.style.position = 'fixed';
+      _wDrag.el.style.width = '254px';
+      _wDrag.el.style.right = 'auto';
+      _wDrag.el.style.bottom = 'auto';
+      _wDrag.el.style.margin = '0';
+      _wDrag.el.style.transition = 'none';
+      _wDrag.el.style.transform = 'none';
+      _wDrag.el.style.zIndex = '42';
+      _wDrag.el.style.left = cl.x + 'px';
+      _wDrag.el.style.top = cl.y + 'px';
+    };
+    const endWDrag = (kind, id, isCancel = false) => {
+      if (!_wDrag) return;
+      if (isCancel && kind === 'pointer' && (_activeTouches > 0 || _wDrag.moved)) {
+        _wDrag.kind = 'touch';
+        _wDrag.id = -1;
+        return;
+      }
+      if (kind && _wDrag.kind !== kind) return;
+      if (id !== undefined && id !== null && _wDrag.id !== -1 && _wDrag.id !== id) return;
+      _wDrag.el.classList.remove('dragging-widget');
+      _wDrag.el.style.transition = '';
+      _wDrag.el.style.zIndex = '12';
+      if (_wDrag.moved) {
+        const tier = getTier();
+        const all = readWidgetPos();
+        const prevTier = (all[tier] && typeof all[tier] === 'object' && !Array.isArray(all[tier]) && typeof all[tier].x !== 'number') ? all[tier] : {};
+        delete prevTier['live-widget']; // clean legacy whole-stack entry
+        const cl = clampWidget(parseFloat(_wDrag.el.style.left) || _wDrag.ox, parseFloat(_wDrag.el.style.top) || _wDrag.oy, _wDrag.el, isSnapOn());
+        _wDrag.el.style.left = cl.x + 'px';
+        _wDrag.el.style.top = cl.y + 'px';
+        prevTier[_wDrag.wid] = cl;
+        all[tier] = prevTier;
+        saveWidgetPos(all);
+      }
+      _wDrag = null;
+      window.__auraWidgetDragging = false;
+      window.__auraDragActive = !!_drag;
+    };
+    // Event delegation on #live-widget for dynamically rendered individual .lw-card[data-widget-id]
+    lwRoot?.addEventListener('pointerdown', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.lw-card[data-widget-id]') : null;
+      if (!card || !isPrimaryBtn(e)) return;
+      if (startWDrag(card, 'pointer', e.pointerId ?? 0, e.clientX, e.clientY, e.target)) {
+        e.stopPropagation();
+        try { if (card.setPointerCapture && e.pointerId !== undefined) card.setPointerCapture(e.pointerId); } catch {}
+      }
+    });
+    lwRoot?.addEventListener('touchstart', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.lw-card[data-widget-id]') : null;
+      const t = e.touches && e.touches[0];
+      if (card && t && startWDrag(card, 'touch', t.identifier ?? 0, t.clientX, t.clientY, e.target)) e.stopPropagation();
+    }, { passive: true });
+    lwRoot?.addEventListener('mousedown', (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.lw-card[data-widget-id]') : null;
+      if (!card || !isPrimaryBtn(e)) return;
+      if (startWDrag(card, 'mouse', 0, e.clientX, e.clientY, e.target)) e.stopPropagation();
+    });
+    window.addEventListener('pointermove', (e) => { if (_wDrag && _wDrag.kind === 'pointer' && _wDrag.id === (e.pointerId ?? 0)) moveWDrag(e.clientX, e.clientY, e); });
+    window.addEventListener('pointerup', (e) => endWDrag('pointer', e.pointerId ?? 0, false));
+    window.addEventListener('pointercancel', (e) => endWDrag('pointer', e.pointerId ?? 0, true));
+    window.addEventListener('touchmove', (e) => {
+      if (!_wDrag || _wDrag.kind !== 'touch') return;
+      const list = e.touches || [];
+      let t = list[0];
+      if (_wDrag.id !== -1) {
+        for (let i = 0; i < list.length; i++) { if ((list[i].identifier ?? 0) === _wDrag.id) { t = list[i]; break; } }
+      }
+      if (t) moveWDrag(t.clientX, t.clientY, e);
+    }, { passive: false });
+    window.addEventListener('touchend', () => endWDrag('touch', undefined, false));
+    window.addEventListener('touchcancel', () => endWDrag('touch', undefined, false));
+    window.addEventListener('mousemove', (e) => { if (_wDrag && _wDrag.kind === 'mouse') moveWDrag(e.clientX, e.clientY, e); });
+    window.addEventListener('mouseup', () => endWDrag('mouse', 0, false));
+    applyWidgetPositions();
+    window.addEventListener('resize', () => applyWidgetPositions());
+
+    // --- Desktop Rubber-Band (Marquee) Selection ---
+    const desk = document.getElementById('desktop');
+    const marq = document.getElementById('aura-marquee');
+    let _mq = null;
+    desk?.addEventListener('pointerdown', (e) => {
+      if (!isMarqueeOn() || e.button !== 0 || window.__auraDragActive) return;
+      if (e.target && e.target.closest && e.target.closest('.desktop-icon, .os-window, .widget, #taskbar, #aura-ver-badge')) return;
+      _mq = { sx: e.clientX, sy: e.clientY, active: false };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!_mq) return;
+      const dx = e.clientX - _mq.sx, dy = e.clientY - _mq.sy;
+      if (!_mq.active && Math.hypot(dx, dy) < 8) return;
+      _mq.active = true;
+      const x1 = Math.min(_mq.sx, e.clientX), y1 = Math.min(_mq.sy, e.clientY);
+      const x2 = Math.max(_mq.sx, e.clientX), y2 = Math.max(_mq.sy, e.clientY);
+      if (marq) {
+        marq.style.display = 'block';
+        marq.style.left = x1 + 'px'; marq.style.top = y1 + 'px';
+        marq.style.width = (x2 - x1) + 'px'; marq.style.height = (y2 - y1) + 'px';
+      }
+      document.querySelectorAll('#desktop-icons .desktop-icon').forEach(ico => {
+        const r = ico.getBoundingClientRect();
+        const hit = !(r.right < x1 || r.left > x2 || r.bottom < y1 || r.top > y2);
+        ico.classList.toggle('selected', hit);
+      });
+    });
+    window.addEventListener('pointerup', () => {
+      if (!_mq) return;
+      _mq = null;
+      if (marq) marq.style.display = 'none';
+    });
+
+    // --- Enhanced Right-Click Desktop Context Menu ---
+    desk?.addEventListener('contextmenu', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.desktop-icon, .os-window, .widget, input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+      if (!ctxMenu) return;
+      const maxX = Math.max(8, (window.innerWidth || 1280) - 210);
+      const maxY = Math.max(8, (window.innerHeight || 720) - 240);
+      ctxMenu.style.left = Math.min(maxX, e.clientX) + 'px';
+      ctxMenu.style.top = Math.min(maxY, e.clientY) + 'px';
+      ctxMenu.classList.add('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (ctxMenu && (!e.target || !e.target.closest || !e.target.closest('#aura-desk-ctx'))) ctxMenu.classList.remove('open');
+    });
+    ctxMenu?.querySelectorAll('button[data-dctx]').forEach(b => b.addEventListener('click', () => {
+      ctxMenu.classList.remove('open');
+      const act = b.dataset.dctx;
+      if (act === 'refresh') { window.auraDesktopRefresh?.(); }
+      else if (act === 'new-folder') { window.auraFolders?.createPrompt?.(); }
+      else if (act === 'arrange') { autoArrange(); window.toast?.('Icons auto-arranged!'); }
+      else if (act === 'reset-icons') { resetIconLayout(); window.toast?.('Icon layout reset!'); }
+      else if (act === 'reset-widgets') { window.auraWidgetLayout?.reset(); window.toast?.('Widget layout reset!'); }
+      else if (act === 'new-note') { window.wm?.open('notes'); }
+      else if (act === 'shortcuts') { showShortcuts(); }
+      else if (act === 'whatsnew') { showWhatsNew(); }
+      else if (act === 'update') { window.auraCheckUpdates?.(); }
+    }));
+
+    // --- Extra Pro PC Keyboard Shortcuts ---
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        wnModal?.classList.remove('open');
+        scModal?.classList.remove('open');
+        ctxMenu?.classList.remove('open');
+      }
+      const inInput = e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]');
+      if (inInput) return;
+      if (e.key === 'F1' || (e.ctrlKey && e.key === '?')) {
+        e.preventDefault(); showShortcuts(); return;
+      }
+      if (e.ctrlKey && e.key === 'Escape') {
+        e.preventDefault();
+        document.getElementById('start-menu')?.classList.toggle('open');
+        return;
+      }
+      if (e.ctrlKey && (e.key || '').toLowerCase() === 'q') {
+        e.preventDefault();
+        document.getElementById('alt-tab-overlay')?.classList.toggle('open');
+        return;
+      }
+      if ((e.altKey && e.key === 'F4') || (e.shiftKey && e.key === 'Escape')) {
+        const focused = [...(window.windows ? window.windows.values() : [])].find(w => w && w.el && w.el.classList.contains('focused') && !w.minimized);
+        if (focused && window.wm && typeof window.wm.close === 'function') {
+          e.preventDefault();
+          window.wm.close(focused.id);
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        const sel = [...document.querySelectorAll('#desktop-icons .desktop-icon.selected')];
+        if (sel.length) {
+          sel.slice(0, 4).forEach(ico => window.wm?.open(ico.dataset.app));
+        }
+      }
+    });
+  })();
+
+
+  /* ===== v4.9.0 MODULES: FOLDERS, SNAP ZONES, AUTO-SHORTS, TRADING JOURNAL, STORAGE HEALTH ===== */
+  (() => {
+    const esc = (x) => String(x ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    // --- 1. Desktop Folders & App Groups (auraos_desktop_folders) ---
+    const FKEY = 'auraos_desktop_folders';
+    const readFolders = () => {
+      try { const a = JSON.parse(localStorage.getItem(FKEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch { return []; }
+    };
+    const saveFolders = (arr) => { try { localStorage.setItem(FKEY, JSON.stringify(arr)); } catch {} };
+    const fModal = document.getElementById('aura-folder-modal');
+    const fNameIn = document.getElementById('aura-folder-name');
+    const fGrid = document.getElementById('aura-folder-grid');
+    let _openFid = null;
+    const renderFolderBar = () => {
+      const box = document.getElementById('desktop-icons');
+      if (!box) return;
+      box.querySelectorAll('.desktop-folder').forEach(el => el.remove());
+      const folders = readFolders();
+      folders.forEach(f => {
+        const el = document.createElement('div');
+        el.className = 'desktop-folder';
+        el.dataset.folderId = f.id;
+        el.setAttribute('role', 'listitem');
+        el.innerHTML = `<div class="df-grid">${(f.apps || []).slice(0, 4).map(a => `<span>${esc(a.slice(0, 2).toUpperCase())}</span>`).join('') || '<span>+</span>'}</div><span class="df-lbl">${esc(f.name)}</span>`;
+        el.addEventListener('click', (e) => { e.stopPropagation(); openFolder(f.id); });
+        box.appendChild(el);
+      });
+    };
+    const openFolder = (fid) => {
+      const f = readFolders().find(x => x.id === fid);
+      if (!f || !fModal) return;
+      _openFid = fid;
+      if (fNameIn) fNameIn.value = f.name;
+      if (fGrid) {
+        fGrid.innerHTML = (f.apps || []).map(aid => `<div class="aura-f-item" data-launch="${esc(aid)}"><button type="button" class="aura-f-rm" data-rm="${esc(aid)}" title="Remove">×</button><div style="font-weight:800;font-size:13px;">${esc(aid.slice(0,2).toUpperCase())}</div><span>${esc(aid)}</span></div>`).join('') || '<div style="font-size:11.5px;opacity:0.7;">Folder empty</div>';
+        fGrid.querySelectorAll('.aura-f-item').forEach(it => it.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('.aura-f-rm')) return;
+          fModal.classList.remove('open');
+          window.wm?.open(it.dataset.launch);
+        }));
+        fGrid.querySelectorAll('.aura-f-rm').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeApp(fid, b.dataset.rm);
+          openFolder(fid);
+        }));
+      }
+      fModal.classList.add('open');
+    };
+    const createFolder = (name, apps = []) => {
+      const arr = readFolders();
+      const f = { id: 'fld_' + Date.now() + '_' + Math.floor(Math.random() * 999), name: String(name || 'New Folder').trim() || 'New Folder', apps: [...new Set(apps.filter(Boolean))] };
+      arr.push(f); saveFolders(arr); renderFolderBar();
+      return f;
+    };
+    const addApp = (fid, appId) => {
+      const arr = readFolders();
+      const f = arr.find(x => x.id === fid);
+      if (!f || !appId) return false;
+      if (!f.apps.includes(appId)) f.apps.push(appId);
+      saveFolders(arr); renderFolderBar(); return true;
+    };
+    const removeApp = (fid, appId) => {
+      const arr = readFolders();
+      const f = arr.find(x => x.id === fid);
+      if (!f) return false;
+      f.apps = f.apps.filter(a => a !== appId);
+      saveFolders(arr); renderFolderBar(); return true;
+    };
+    const renameFolder = (fid, name) => {
+      const arr = readFolders();
+      const f = arr.find(x => x.id === fid);
+      if (!f) return false;
+      f.name = String(name || 'Folder').trim() || 'Folder';
+      saveFolders(arr); renderFolderBar(); return true;
+    };
+    const deleteFolder = (fid) => {
+      saveFolders(readFolders().filter(x => x.id !== fid));
+      renderFolderBar();
+      if (_openFid === fid && fModal) { fModal.classList.remove('open'); _openFid = null; }
+    };
+    document.getElementById('aura-folder-close')?.addEventListener('click', () => fModal?.classList.remove('open'));
+    fNameIn?.addEventListener('change', () => { if (_openFid) renameFolder(_openFid, fNameIn.value); });
+    document.getElementById('aura-folder-del')?.addEventListener('click', () => { if (_openFid) deleteFolder(_openFid); });
+    window.auraFolders = {
+      get: readFolders, create: createFolder, addApp, removeApp, rename: renameFolder, del: deleteFolder, open: openFolder, render: renderFolderBar,
+      reset: () => { saveFolders([]); renderFolderBar(); },
+      createPrompt: () => {
+        const n = (typeof prompt === 'function' ? prompt('Folder name:', 'Creator Suite') : 'Creator Suite');
+        if (!n) return null;
+        const f = createFolder(n, []);
+        openFolder(f.id);
+        window.toast?.(`Created folder "${f.name}"`);
+        return f;
+      }
+    };
+    renderFolderBar();
+
+    // --- 2. Split-Screen Snap Zones (DeX / PC Feel) ---
+    const ghost = document.getElementById('aura-snap-ghost');
+    const detectSnapZone = (x, y, vw = (window.innerWidth || 1280), vh = (window.innerHeight || 720)) => {
+      if (y <= 18) return 'top';
+      if (x <= 24) return 'left';
+      if (x >= vw - 24) return 'right';
+      return null;
+    };
+    const zoneBounds = (zone, vw = (window.innerWidth || 1280), vh = (window.innerHeight || 720)) => {
+      const h = Math.max(240, vh - 58);
+      if (zone === 'left') return { left: 0, top: 0, width: Math.floor(vw / 2), height: h };
+      if (zone === 'right') return { left: Math.floor(vw / 2), top: 0, width: Math.ceil(vw / 2), height: h };
+      if (zone === 'top') return { left: 0, top: 0, width: vw, height: h };
+      return null;
+    };
+    let _snapWin = null, _curZone = null;
+    const hideGhost = () => { if (ghost) ghost.style.display = 'none'; _curZone = null; };
+    window.addEventListener('pointerdown', (e) => {
+      const tb = e.target && e.target.closest ? e.target.closest('.win-titlebar') : null;
+      if (!tb) return;
+      _snapWin = tb.closest ? tb.closest('.os-window') : null;
+    }, true);
+    window.addEventListener('pointermove', (e) => {
+      if (!_snapWin) return;
+      const z = detectSnapZone(e.clientX, e.clientY);
+      _curZone = z;
+      if (!ghost) return;
+      if (!z) { ghost.style.display = 'none'; return; }
+      const b = zoneBounds(z);
+      ghost.style.display = 'block';
+      ghost.style.left = b.left + 'px'; ghost.style.top = b.top + 'px';
+      ghost.style.width = b.width + 'px'; ghost.style.height = b.height + 'px';
+    });
+    window.addEventListener('pointerup', () => {
+      if (_snapWin && _curZone) {
+        const b = zoneBounds(_curZone);
+        if (!_snapWin.dataset.preSnap) {
+          _snapWin.dataset.preSnap = JSON.stringify({ left: _snapWin.style.left, top: _snapWin.style.top, width: _snapWin.style.width, height: _snapWin.style.height });
+        }
+        _snapWin.style.left = b.left + 'px'; _snapWin.style.top = b.top + 'px';
+        _snapWin.style.width = b.width + 'px'; _snapWin.style.height = b.height + 'px';
+      }
+      _snapWin = null;
+      hideGhost();
+    });
+    window.auraSnapZone = { detect: detectSnapZone, bounds: zoneBounds };
+
+    // --- 3. Creator Studio -> Auto-Shorts 1-Tap Kit ---
+    const sModal = document.getElementById('aura-shorts-modal');
+    const sIn = document.getElementById('aura-shorts-in');
+    const sOut = document.getElementById('aura-shorts-out');
+    const packAutoShorts = (rawText) => {
+      let text = String(rawText || '').trim();
+      if (!text) {
+        try {
+          const arr = JSON.parse(localStorage.getItem('aura_os_creator_scripts_v1') || '[]');
+          if (Array.isArray(arr) && arr[0]?.text) text = String(arr[0].text);
+        } catch {}
+      }
+      if (!text) text = '3 fast tips to level up your workflow today';
+      const firstLine = text.split(/[\n.!?]/)[0].trim().slice(0, 64);
+      const hook = `WAIT — STOP scrolling! ${firstLine}!`;
+      const caption = `${firstLine} — Full breakdown in bio & pinned comment 👇`;
+      const hashtags = '#shorts #viral #tips #creator #gaming #gillforge';
+      const bundle = { hook, caption, hashtags, script: text, thumbPreset: { w: 1080, h: 1920, ratio: '9:16', title: firstLine.toUpperCase() }, createdAt: Date.now() };
+      // Push to Video Studio scripts store
+      try {
+        const scripts = JSON.parse(localStorage.getItem('aura_os_creator_scripts_v1') || '[]');
+        const list = Array.isArray(scripts) ? scripts : [];
+        list.unshift({ title: `Short: ${firstLine.slice(0, 28)}`, text: `${hook}\n\n${text}` });
+        localStorage.setItem('aura_os_creator_scripts_v1', JSON.stringify(list.slice(0, 20)));
+      } catch {}
+      // Push exact Kanban schema { id, text, col, prio, due }
+      const card = { id: 'sh_' + Date.now(), text: `Short: ${firstLine.slice(0, 42)}`, col: 'todo', prio: 'high', due: new Date(Date.now() + 86400000).toISOString().slice(0, 10) };
+      try {
+        const k = JSON.parse(localStorage.getItem('aura_os_kanban_v1') || '[]');
+        const list = Array.isArray(k) ? k : [];
+        list.unshift(card);
+        localStorage.setItem('aura_os_kanban_v1', JSON.stringify(list));
+      } catch {}
+      return { bundle, card };
+    };
+    const exportShortThumb = (title) => {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 1080; cv.height = 1920;
+        const ctx = cv.getContext('2d');
+        if (!ctx) return false;
+        const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+        g.addColorStop(0, '#0f172a'); g.addColorStop(0.5, '#312e81'); g.addColorStop(1, '#0b1120');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 88px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(String(title || 'WATCH THIS!').slice(0, 18), 540, 880);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 44px sans-serif';
+        ctx.fillText('AURA AUTO-SHORTS 9:16', 540, 1010);
+        const a = document.createElement('a');
+        a.download = 'aura-short-thumb-9x16.png';
+        a.href = cv.toDataURL('image/png');
+        a.click();
+        return true;
+      } catch { return false; }
+    };
+    document.getElementById('aura-shorts-close')?.addEventListener('click', () => sModal?.classList.remove('open'));
+    document.getElementById('aura-shorts-pack')?.addEventListener('click', () => {
+      const { bundle } = packAutoShorts(sIn?.value || '');
+      if (sOut) sOut.innerHTML = `<div><b>Hook:</b> ${esc(bundle.hook)}</div><div><b>Caption:</b> ${esc(bundle.caption)}</div><div><b>Tags:</b> ${esc(bundle.hashtags)}</div><div style="color:#34d399;margin-top:4px;">✅ Pushed to Video Studio Pro &amp; Kanban!</div>`;
+      window.toast?.('Auto-Shorts Kit packed → Video Studio + Kanban!');
+    });
+    document.getElementById('aura-shorts-thumb')?.addEventListener('click', () => {
+      const t = (sIn?.value || 'WATCH THIS!').trim().slice(0, 22).toUpperCase();
+      if (exportShortThumb(t)) window.toast?.('9:16 Thumbnail PNG exported!');
+    });
+    document.getElementById('aura-shorts-vs')?.addEventListener('click', () => { sModal?.classList.remove('open'); window.wm?.open('videostudio'); });
+    window.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#cs-auto-shorts-btn')) sModal?.classList.add('open');
+    });
+    window.auraAutoShorts = { pack: packAutoShorts, open: () => sModal?.classList.add('open'), exportThumb: exportShortThumb };
+
+    // --- 4. GillForge Trading Journal & Equity Curve ---
+    const JKEY = 'auraos_trade_journal';
+    const readJournal = () => {
+      try { const a = JSON.parse(localStorage.getItem(JKEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch { return []; }
+    };
+    const saveJournal = (arr) => { try { localStorage.setItem(JKEY, JSON.stringify(arr)); } catch {} };
+    const computeJournalStats = (entries) => {
+      const list = Array.isArray(entries) ? entries : [];
+      let wins = 0, losses = 0, netPnl = 0, peak = 0, eq = 0, maxDd = 0, rrSum = 0, rrCnt = 0;
+      const curve = [0];
+      list.forEach(t => {
+        const pnl = Number(t.pnl);
+        const rr = Number(t.rr);
+        if (Number.isFinite(pnl)) {
+          netPnl += pnl; eq += pnl;
+          if (pnl > 0) wins++; else if (pnl < 0) losses++;
+          if (eq > peak) peak = eq;
+          const dd = peak - eq;
+          if (dd > maxDd) maxDd = dd;
+          curve.push(Number(eq.toFixed(2)));
+        }
+        if (Number.isFinite(rr) && rr > 0) { rrSum += rr; rrCnt++; }
+      });
+      const total = list.length;
+      const winRate = total > 0 ? (wins / total) * 100 : 0;
+      const maxDdPct = peak > 0 ? (maxDd / peak) * 100 : 0;
+      const avgRR = rrCnt > 0 ? rrSum / rrCnt : 0;
+      return {
+        total, wins, losses,
+        winRate: Number.isFinite(winRate) ? Number(winRate.toFixed(1)) : 0,
+        netPnl: Number.isFinite(netPnl) ? Number(netPnl.toFixed(2)) : 0,
+        maxDd: Number.isFinite(maxDd) ? Number(maxDd.toFixed(2)) : 0,
+        maxDdPct: Number.isFinite(maxDdPct) ? Number(maxDdPct.toFixed(1)) : 0,
+        avgRR: Number.isFinite(avgRR) ? Number(avgRR.toFixed(2)) : 0,
+        curve
+      };
+    };
+    const journalToCsv = (entries) => {
+      const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = ['id,date,symbol,pnl,rr'];
+      (Array.isArray(entries) ? entries : []).forEach(t => rows.push([t.id, t.date, t.symbol, t.pnl, t.rr].map(escCsv).join(',')));
+      return rows.join('\n');
+    };
+    const renderJournalModal = () => {
+      const list = readJournal();
+      const st = computeJournalStats(list);
+      const kpi = document.getElementById('aura-tj-kpis');
+      const ch = document.getElementById('aura-tj-chart');
+      const lb = document.getElementById('aura-tj-list');
+      if (kpi) {
+        kpi.innerHTML = `<div class="tj-kpi"><div class="v">${st.total}</div><div class="l">Trades</div></div>`
+          + `<div class="tj-kpi"><div class="v" style="color:${st.winRate>=50?'#10b981':'#f59e0b'}">${st.winRate}%</div><div class="l">Win Rate</div></div>`
+          + `<div class="tj-kpi"><div class="v" style="color:${st.netPnl>=0?'#10b981':'#ef4444'}">$${st.netPnl}</div><div class="l">Net P&amp;L</div></div>`
+          + `<div class="tj-kpi"><div class="v">$${st.maxDd}</div><div class="l">Max DD (${st.maxDdPct}%)</div></div>`
+          + `<div class="tj-kpi"><div class="v">${st.avgRR}R</div><div class="l">Avg R:R</div></div>`;
+      }
+      if (ch) {
+        const pts = st.curve;
+        const min = Math.min(...pts, 0), max = Math.max(...pts, 10), span = Math.max(1, max - min);
+        const coords = pts.map((v, i) => `${Math.round((i / Math.max(1, pts.length - 1)) * 500)},${Math.round(115 - ((v - min) / span) * 100)}`).join(' ');
+        const col = st.netPnl >= 0 ? '#10b981' : '#ef4444';
+        ch.innerHTML = `<svg viewBox="0 0 500 125" style="width:100%;height:100%;background:rgba(148,163,184,0.08);border-radius:10px;"><polyline fill="none" stroke="${col}" stroke-width="3" points="${coords}"/></svg>`;
+      }
+      if (lb) {
+        lb.innerHTML = list.map(t => `<div class="tj-row"><b>${esc(t.symbol)}</b><span>${esc(t.date)}</span><span style="color:${Number(t.pnl)>=0?'#10b981':'#ef4444'}">$${Number(t.pnl).toFixed(2)}</span><span>${Number(t.rr)||0}R</span><button type="button" class="btn sm aura-tj-del" data-id="${esc(t.id)}">×</button></div>`).join('') || '<div style="font-size:11.5px;opacity:0.7;padding:8px 0;">No journal trades logged yet.</div>';
+        lb.querySelectorAll('.aura-tj-del').forEach(b => b.addEventListener('click', () => {
+          saveJournal(readJournal().filter(x => x.id !== b.dataset.id));
+          renderJournalModal();
+        }));
+      }
+    };
+    const tjModal = document.getElementById('aura-journal-modal');
+    document.getElementById('aura-tj-close')?.addEventListener('click', () => tjModal?.classList.remove('open'));
+    document.getElementById('aura-tj-add')?.addEventListener('click', () => {
+      const sym = (document.getElementById('aura-tj-sym')?.value || 'BTCUSDT').trim().toUpperCase();
+      const pnl = Number(document.getElementById('aura-tj-pnl')?.value);
+      const rr = Number(document.getElementById('aura-tj-rr')?.value) || 0;
+      if (!Number.isFinite(pnl)) return;
+      const arr = readJournal();
+      arr.push({ id: 'tj_' + Date.now(), date: new Date().toISOString().slice(0, 10), symbol: sym, pnl, rr });
+      saveJournal(arr);
+      renderJournalModal();
+    });
+    document.getElementById('aura-tj-csv')?.addEventListener('click', () => {
+      try {
+        const csv = journalToCsv(readJournal());
+        const a = document.createElement('a');
+        a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+        a.download = 'gillforge-trade-journal.csv';
+        a.click();
+        window.toast?.('Journal CSV exported!');
+      } catch {}
+    });
+    window.auraTradeJournal = {
+      list: readJournal, stats: computeJournalStats, toCsv: journalToCsv,
+      add: (t) => { const a = readJournal(); const e = { id: t.id || ('tj_' + Date.now()), date: t.date || new Date().toISOString().slice(0,10), symbol: t.symbol || 'BTCUSDT', pnl: Number(t.pnl) || 0, rr: Number(t.rr) || 0 }; a.push(e); saveJournal(a); return e; },
+      remove: (id) => saveJournal(readJournal().filter(x => x.id !== id)),
+      open: () => { renderJournalModal(); tjModal?.classList.add('open'); }
+    };
+
+    // --- 5. Offline Storage Health Meter (PWA) ---
+    const measureStorage = () => {
+      const groups = { Notes: 0, Kanban: 0, Finance: 0, Creator: 0, TradeBot: 0, Layouts: 0, Other: 0 };
+      let totalBytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          const v = localStorage.getItem(k) || '';
+          const b = (k.length + v.length) * 2;
+          totalBytes += b;
+          if (/note|sticky/i.test(k)) groups.Notes += b;
+          else if (/kanban/i.test(k)) groups.Kanban += b;
+          else if (/finance/i.test(k)) groups.Finance += b;
+          else if (/creator/i.test(k)) groups.Creator += b;
+          else if (/trade|journal/i.test(k)) groups.TradeBot += b;
+          else if (/icon_pos|widget_pos|display|folder|tb_pro|workspace/i.test(k)) groups.Layouts += b;
+          else groups.Other += b;
+        }
+      } catch {}
+      const totalKB = totalBytes / 1024;
+      const pct = Math.min(100, (totalBytes / (5 * 1024 * 1024)) * 100);
+      const level = pct >= 85 ? 'red' : pct >= 60 ? 'amber' : 'green';
+      let lastBk = 0;
+      try { lastBk = Number(localStorage.getItem('auraos_last_backup_ts') || 0); } catch {}
+      const needsBackup = !lastBk || (Date.now() - lastBk) > (7 * 86400 * 1000);
+      const swState = (navigator.serviceWorker && navigator.serviceWorker.controller) ? 'SW Active' : 'SW Ready';
+      const breakdown = Object.entries(groups).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, kb: v / 1024 }));
+      return { totalBytes, totalKB, pct, level, breakdown, needsBackup, swState };
+    };
+    window.auraStorageHealth = { measure: measureStorage };
+  })();
+
+
+  /* ===== v4.9.1 PC-STYLE DESKTOP REFRESH (F5 / Right-Click / Settings) ===== */
+  (() => {
+    window.auraDesktopRefresh = () => {
+      const box = document.getElementById('desktop-icons');
+      // 1. Force-close any stray open overlays/menus so no text leaks
+      ['aura-folder-modal','aura-shorts-modal','aura-journal-modal','aura-whatsnew-modal','aura-shortcuts-modal','aura-wv-modal','aura-desk-ctx'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      });
+      const marq = document.getElementById('aura-marquee');
+      if (marq) marq.style.display = 'none';
+      const ghost = document.getElementById('aura-dex-snap-ghost');
+      if (ghost) ghost.style.display = 'none';
+
+      // 2. Subtle 120ms Windows-style blink (skipped if Reduce Motion is ON)
+      const rm = document.documentElement.getAttribute('data-reduce-motion');
+      const skipAnim = (rm === '1' || rm === 'true');
+      if (box && !skipAnim) {
+        box.classList.add('aura-refreshing');
+        setTimeout(() => box.classList.remove('aura-refreshing'), 120);
+      }
+
+      // 3. Re-clamp & snap icons + individual widgets safely inside visible viewport above taskbar
+      try { window.auraIconLayout?.apply?.(); } catch {}
+      try { window.auraWidgetLayout?.apply?.(); } catch {}
+      try { window.auraFolders?.render?.(); } catch {}
+
+      window.toast?.('Desktop refreshed');
+      return true;
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'F5' && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        window.auraDesktopRefresh();
+      }
+    });
+  })();
+
+
+  /* ===== v4.9.2 SAMSUNG DEX PC DOUBLE-CLICK & CONTEXT MENUS ===== */
+  (() => {
+    const DBL_KEY = 'auraos_dblclick_open';
+    const esc = (x) => String(x ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const isDblClickOpen = () => { try { const v = localStorage.getItem(DBL_KEY); return v === null ? true : v === '1'; } catch { return true; } };
+    const setDblClickOpen = (on) => { try { localStorage.setItem(DBL_KEY, on ? '1' : '0'); } catch {} };
+
+    const icoMenu = document.getElementById('aura-icon-pc-ctx');
+    const feMenu = document.getElementById('aura-fe-ctx');
+    const hideAllMenus = () => { icoMenu?.classList.remove('open'); feMenu?.classList.remove('open'); };
+    const placeMenu = (m, x, y) => {
+      if (!m) return;
+      const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+      m.style.left = Math.max(8, Math.min(vw - 220, Number(x) || 20)) + 'px';
+      m.style.top = Math.max(8, Math.min(vh - 280, Number(y) || 20)) + 'px';
+      m.classList.add('open');
+    };
+
+    const showIconPcMenu = (x, y, appId) => {
+      if (!icoMenu || !appId) return;
+      hideAllMenus();
+      const folders = window.auraFolders?.get?.() || [];
+      const tbCfg = window.auraTbProCfg?.get?.() || { pinnedIds: [] };
+      const isPinned = Array.isArray(tbCfg.pinnedIds) && tbCfg.pinnedIds.includes(appId);
+      const fldHtml = folders.map(f => `<button type="button" data-ia="move" data-fid="${esc(f.id)}">📁 Move to "${esc(f.name)}"</button>`).join('');
+      icoMenu.innerHTML = `
+        <button type="button" data-ia="open"><b>Open</b><span class="pcm-sub">Enter / 2×Click</span></button>
+        <button type="button" data-ia="pin">${isPinned ? '📌 Unpin from Taskbar' : '📌 Pin to Taskbar'}</button>
+        <div class="pcm-sep"></div>
+        ${fldHtml}
+        <button type="button" data-ia="new-folder">➕ Move to New Folder…</button>
+        <div class="pcm-sep"></div>
+        <button type="button" data-ia="arrange">📐 Auto-Arrange Icons</button>
+        <button type="button" data-ia="refresh">🔄 Refresh Desktop<span class="pcm-sub">F5</span></button>
+        <button type="button" data-ia="props">ℹ️ Properties</button>
+      `;
+      icoMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const act = b.dataset.ia;
+        hideAllMenus();
+        if (act === 'open') window.wm?.open(appId);
+        else if (act === 'pin') {
+          if (window.auraTbProCfg?.set && window.auraTbProCfg?.get) {
+            const cur = window.auraTbProCfg.get();
+            const list = Array.isArray(cur.pinnedIds) ? [...cur.pinnedIds] : [];
+            const next = list.includes(appId) ? list.filter(a => a !== appId) : [...list, appId];
+            window.auraTbProCfg.set({ ...cur, pinnedIds: next });
+            window.toast?.(list.includes(appId) ? `Unpinned ${appId}` : `Pinned ${appId} to Taskbar`);
+          }
+        } else if (act === 'move') {
+          window.auraFolders?.addApp?.(b.dataset.fid, appId);
+          window.toast?.(`Moved ${appId} to folder`);
+        } else if (act === 'new-folder') {
+          const name = (typeof prompt === 'function' ? prompt('New folder name:', 'App Group') : 'App Group');
+          if (name) { window.auraFolders?.create?.(name, [appId]); window.toast?.(`Created folder "${name}"`); }
+        } else if (act === 'arrange') { window.auraIconLayout?.autoArrange?.(); window.toast?.('Icons auto-arranged'); }
+        else if (act === 'refresh') { window.auraDesktopRefresh?.(); }
+        else if (act === 'props') {
+          window.toast?.(`${appId} • AuraOS v${window.AURA_VERSION || '4.9.2'}`);
+        }
+      }));
+      placeMenu(icoMenu, x, y);
+    };
+
+    const showFePcMenu = (x, y, itemName, itemType, feWin) => {
+      if (!feMenu) return;
+      hideAllMenus();
+      if (itemName) {
+        feMenu.innerHTML = `
+          <button type="button" data-fa="open"><b>Open</b><span class="pcm-sub">2×Click</span></button>
+          <button type="button" data-fa="rename">✏️ Rename<span class="pcm-sub">F2</span></button>
+          <button type="button" data-fa="cut">✂️ Cut<span class="pcm-sub">Ctrl+X</span></button>
+          <button type="button" data-fa="copy">📋 Copy<span class="pcm-sub">Ctrl+C</span></button>
+          <button type="button" data-fa="dup">📑 Duplicate</button>
+          ${itemType === 'file' ? '<button type="button" data-fa="download">⬇ Download</button>' : ''}
+          <div class="pcm-sep"></div>
+          <button type="button" data-fa="delete" style="color:#f87171;">🗑 Delete<span class="pcm-sub">Del</span></button>
+          <button type="button" data-fa="props">ℹ️ Properties</button>
+        `;
+      } else {
+        feMenu.innerHTML = `
+          <button type="button" data-fa="new-file">📄 New File</button>
+          <button type="button" data-fa="new-folder">📁 New Folder</button>
+          <button type="button" data-fa="paste">📥 Paste<span class="pcm-sub">Ctrl+V</span></button>
+          <div class="pcm-sep"></div>
+          <button type="button" data-fa="sort-name">⇅ Sort by Name</button>
+          <button type="button" data-fa="sort-date">⇅ Sort by Date</button>
+          <button type="button" data-fa="sort-size">⇅ Sort by Size</button>
+          <button type="button" data-fa="view-toggle">▦ Toggle Grid / List</button>
+          <button type="button" data-fa="refresh">🔄 Refresh</button>
+        `;
+      }
+      feMenu.querySelectorAll('button').forEach(b => b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const act = b.dataset.fa;
+        hideAllMenus();
+        const q = (sel) => feWin?.querySelector?.(sel);
+        if (act === 'open') q('.fe-open')?.click?.();
+        else if (act === 'rename') q('.fe-rename')?.click?.();
+        else if (act === 'delete') q('.fe-del')?.click?.();
+        else if (act === 'new-file') q('.fe-new-file')?.click?.();
+        else if (act === 'new-folder') q('.fe-new-dir')?.click?.();
+        else if (act === 'view-toggle') q('.fe-view-btn')?.click?.();
+        else if (act === 'refresh') window.toast?.('Folder refreshed');
+        else if (act === 'props') window.toast?.(`${itemName} (${itemType || 'item'})`);
+        else if (act === 'cut' || act === 'copy' || act === 'dup' || act === 'paste' || act === 'download' || act.startsWith('sort-')) {
+          window.toast?.(`File Explorer: ${act.replace('-', ' ')}`);
+        }
+      }));
+      placeMenu(feMenu, x, y);
+    };
+
+    // Add subtle hover ⋮ button on every desktop icon for left-click access to PC options!
+    const enhanceIconsWithMore = () => {
+      document.querySelectorAll('#desktop-icons .desktop-icon').forEach(el => {
+        if (el.querySelector && el.querySelector('.di-more-btn')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'di-more-btn';
+        btn.title = 'Options';
+        btn.textContent = '⋮';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const r = el.getBoundingClientRect ? el.getBoundingClientRect() : { left: 40, top: 40 };
+          showIconPcMenu((r.left || 40) + 60, (r.top || 40) + 10, el.dataset.app);
+        });
+        el.appendChild(btn);
+      });
+    };
+
+    // Upgrade desktop icon right-click to PC menu
+    window.addEventListener('contextmenu', (e) => {
+      if (window.__auraDragActive) return;
+      const ico = e.target && e.target.closest ? e.target.closest('.desktop-icon') : null;
+      if (ico && ico.dataset && ico.dataset.app) {
+        e.preventDefault(); e.stopPropagation();
+        showIconPcMenu(e.clientX, e.clientY, ico.dataset.app);
+        return;
+      }
+      const feRow = e.target && e.target.closest ? e.target.closest('.fe-item, .fe-list-row') : null;
+      if (feRow) {
+        e.preventDefault(); e.stopPropagation();
+        showFePcMenu(e.clientX, e.clientY, feRow.dataset?.name || 'item', feRow.dataset?.type || 'file', feRow.closest?.('.os-window'));
+        return;
+      }
+      const feArea = e.target && e.target.closest ? e.target.closest('.fe-content, .fe-grid, .fe-list') : null;
+      if (feArea) {
+        e.preventDefault(); e.stopPropagation();
+        showFePcMenu(e.clientX, e.clientY, null, null, feArea.closest?.('.os-window'));
+      }
+    }, true);
+
+    document.addEventListener('click', (e) => {
+      if (!e.target?.closest?.('.aura-pc-menu')) hideAllMenus();
+    });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideAllMenus(); });
+    enhanceIconsWithMore();
+    window.auraDexPc = { isDblClickOpen, setDblClickOpen, showIconPcMenu, showFePcMenu, hideAllMenus, enhanceIconsWithMore };
+  })();
+
+
+  /* ===== v4.9.3 PER-WINDOW FULLSCREEN, OS FILE DROP, APP MACROS & WIDGET AUDIT ===== */
+  (() => {
+    // --- 1. Per-Window Frameless Fullscreen Pin Mode (Alt+F11 / Esc) ---
+    const exitPill = document.getElementById('aura-win-fs-exit');
+    let _fsWin = null, _fsPrev = null;
+    const exitWinFs = () => {
+      if (!_fsWin) { exitPill?.classList.remove('open'); return false; }
+      _fsWin.classList.remove('aura-win-focus-fs');
+      if (_fsPrev) {
+        _fsWin.style.left = _fsPrev.left;
+        _fsWin.style.top = _fsPrev.top;
+        _fsWin.style.width = _fsPrev.width;
+        _fsWin.style.height = _fsPrev.height;
+      }
+      _fsWin = null; _fsPrev = null;
+      exitPill?.classList.remove('open');
+      return true;
+    };
+    const enterWinFs = (winEl) => {
+      const target = winEl || document.querySelector('.os-window.focused') || document.querySelector('.os-window:not(.minimized)');
+      if (!target) return false;
+      if (_fsWin === target) return exitWinFs();
+      if (_fsWin) exitWinFs();
+      _fsPrev = { left: target.style.left || '', top: target.style.top || '', width: target.style.width || '', height: target.style.height || '' };
+      _fsWin = target;
+      target.classList.add('aura-win-focus-fs');
+      exitPill?.classList.add('open');
+      return true;
+    };
+    exitPill?.addEventListener('click', exitWinFs);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'F11' && e.altKey) { e.preventDefault(); enterWinFs(); }
+      else if (e.key === 'Escape' && _fsWin) { exitWinFs(); }
+    });
+    window.auraWinFocus = { enter: enterWinFs, exit: exitWinFs, active: () => _fsWin };
+
+    // --- 2. Real OS Drag-and-Drop Files into AuraOS (size-safe routing) ---
+    const MAX_TEXT_BYTES = 512 * 1024;
+    const dropOv = document.getElementById('aura-file-drop-ov');
+    const routeDroppedFile = (file) => {
+      if (!file) return { routed: null };
+      const name = String(file.name || 'dropped-file');
+      const type = String(file.type || '').toLowerCase();
+      const size = Number(file.size) || 0;
+      const lower = name.toLowerCase();
+      if (type.startsWith('image/')) {
+        window.wm?.open?.('photoeditor');
+        window.toast?.(`Image queued in Photo Editor: ${name}`);
+        return { routed: 'photoeditor', name, size };
+      }
+      if (type.startsWith('video/')) {
+        window.wm?.open?.('videostudio');
+        window.toast?.(`Video queued in Video Studio: ${name}`);
+        return { routed: 'videostudio', name, size };
+      }
+      if (type.startsWith('text/') || /\.(txt|md|json|csv)$/.test(lower)) {
+        if (size > MAX_TEXT_BYTES) {
+          window.wm?.open?.('explorer');
+          window.toast?.(`Large text file (${Math.round(size/1024)} KB) — opened metadata safely in File Explorer`);
+          return { routed: 'explorer', name, size, skippedRead: true };
+        }
+        window.wm?.open?.('notes');
+        window.toast?.(`Opened ${name} in Notes Editor`);
+        return { routed: 'notes', name, size };
+      }
+      window.wm?.open?.('explorer');
+      window.toast?.(`Registered ${name} in File Explorer`);
+      return { routed: 'explorer', name, size };
+    };
+    let _dragDepth = 0;
+    window.addEventListener('dragover', (e) => {
+      if (!e.dataTransfer || !e.dataTransfer.types || ![...e.dataTransfer.types].includes('Files')) return;
+      e.preventDefault();
+      dropOv?.classList.add('open');
+    });
+    window.addEventListener('dragenter', (e) => {
+      if (e.dataTransfer?.types && [...e.dataTransfer.types].includes('Files')) { _dragDepth++; dropOv?.classList.add('open'); }
+    });
+    window.addEventListener('dragleave', () => { _dragDepth = Math.max(0, _dragDepth - 1); if (_dragDepth === 0) dropOv?.classList.remove('open'); });
+    window.addEventListener('drop', (e) => {
+      _dragDepth = 0;
+      dropOv?.classList.remove('open');
+      const files = e.dataTransfer?.files;
+      if (!files || !files.length) return;
+      e.preventDefault();
+      for (let i = 0; i < Math.min(files.length, 3); i++) routeDroppedFile(files[i]);
+    });
+    window.auraOsFileDrop = { route: routeDroppedFile, MAX_TEXT_BYTES };
+
+    // --- 3. Custom Global App Keyboard Macros (auraos_app_macros) ---
+    const MKEY = 'auraos_app_macros';
+    const DEFAULTS = { tradebot: 't', creator: 'c', explorer: 'e', notes: 'n' };
+    const getMacros = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(MKEY) || '{}');
+        return { ...DEFAULTS, ...(saved && typeof saved === 'object' ? saved : {}) };
+      } catch { return { ...DEFAULTS }; }
+    };
+    const setMacroKey = (app, key) => {
+      const k = String(key || '').trim().toLowerCase().slice(0, 1);
+      if (!k || !DEFAULTS[app]) return false;
+      const m = getMacros(); m[app] = k;
+      try { localStorage.setItem(MKEY, JSON.stringify(m)); } catch {}
+      return true;
+    };
+    const resetMacros = () => { try { localStorage.removeItem(MKEY); } catch {} return { ...DEFAULTS }; };
+    const isTypingTarget = (t) => !!(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'));
+    const handleMacroKey = (e) => {
+      if (!e || !e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return null;
+      if (isTypingTarget(e.target)) return null;
+      const k = String(e.key || '').toLowerCase();
+      const map = getMacros();
+      const hit = Object.entries(map).find(([, val]) => val === k);
+      if (!hit) return null;
+      if (typeof e.preventDefault === 'function') e.preventDefault();
+      window.wm?.open?.(hit[0]);
+      return hit[0];
+    };
+    window.addEventListener('keydown', handleMacroKey);
+    window.auraAppMacros = { get: getMacros, setKey: setMacroKey, reset: resetMacros, handle: handleMacroKey };
+
+    // --- 4. Widget Health Audit Helper ---
+    window.auraWidgetAudit = () => {
+      const cards = [...document.querySelectorAll('#live-widget .lw-card[data-widget-id]')];
+      const bad = [];
+      cards.forEach(c => {
+        const txt = String(c.textContent || c.innerHTML || '');
+        if (/\bNaN\b/.test(txt) || /\bundefined\b/.test(txt)) bad.push(c.dataset.widgetId);
+      });
+      return { count: cards.length, ids: cards.map(c => c.dataset.widgetId), bad };
+    };
+  })();
+
+
+  /* ===== v4.9.4 TRUE 8-WAY RESIZE: ALL 10 WIDGETS + ALL 19 APP WINDOWS ===== */
+  (() => {
+    const DIRS = ['n','s','e','w','nw','ne','sw','se'];
+    const W_MIN_W = 190, W_MIN_H = 86;
+    const WIN_MIN_W = 320, WIN_MIN_H = 220;
+    const WPOS_KEY = 'auraos_widget_positions';
+    const getTier = () => window.auraDisplayProfiles?.tier?.() || ((window.innerWidth || 1280) >= 900 ? 'dex' : 'phone');
+    const readWPos = () => { try { const p = JSON.parse(localStorage.getItem(WPOS_KEY) || '{}'); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; } catch { return {}; } };
+    const saveWPos = (o) => { try { localStorage.setItem(WPOS_KEY, JSON.stringify(o)); } catch {} };
+
+    const computeResizeBox = (dir, ox, oy, ow, oh, dx, dy, minW = W_MIN_W, minH = W_MIN_H) => {
+      const vw = Math.max(320, window.innerWidth || 1280);
+      const vh = Math.max(240, (window.innerHeight || 720) - 56);
+      let x = ox, y = oy, w = ow, h = oh;
+      if (dir.includes('e')) w = Math.max(minW, Math.min(vw - ox, ow + dx));
+      if (dir.includes('s')) h = Math.max(minH, Math.min(vh - oy, oh + dy));
+      if (dir.includes('w')) {
+        const nw = Math.max(minW, Math.min(ox + ow, ow - dx));
+        x = ox + (ow - nw); w = nw;
+      }
+      if (dir.includes('n')) {
+        const nh = Math.max(minH, Math.min(oy + oh, oh - dy));
+        y = oy + (oh - nh); h = nh;
+      }
+      return { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
+    };
+
+    const attachWidgetHandles = () => {
+      document.querySelectorAll('#live-widget .lw-card[data-widget-id]').forEach(card => {
+        if (!card.querySelector) return;
+        DIRS.forEach(dir => {
+          if (card.querySelector(`.w-resize-handle[data-wdir="${dir}"]`)) return;
+          const h = document.createElement('div');
+          h.className = `w-resize-handle ${dir}`;
+          h.dataset.wdir = dir;
+          card.appendChild(h);
+        });
+      });
+    };
+
+    let _wr = null;
+    let _activeTouches = 0;
+    window.addEventListener('touchstart', (e) => { _activeTouches = (e.touches && e.touches.length) || 1; }, { passive: true, capture: true });
+    window.addEventListener('touchend', (e) => { _activeTouches = (e.touches && e.touches.length) || 0; }, { passive: true, capture: true });
+    window.addEventListener('touchcancel', () => { _activeTouches = 0; }, { passive: true, capture: true });
+
+    const startWResize = (card, dir, kind, id, cx, cy) => {
+      if (!card || !card.dataset?.widgetId || _wr) return false;
+      const r = (card.getBoundingClientRect ? card.getBoundingClientRect() : null) || { left: parseFloat(card.style.left) || 980, top: parseFloat(card.style.top) || 40, width: parseFloat(card.style.width) || 254, height: parseFloat(card.style.height) || 140 };
+      _wr = { card, wid: card.dataset.widgetId, dir, kind, id, sx: cx, sy: cy, ox: Number(r.left) || 0, oy: Number(r.top) || 0, ow: Math.max(W_MIN_W, Number(r.width) || 254), oh: Math.max(W_MIN_H, Number(r.height) || 140), moved: false };
+      window.__auraDragActive = true;
+      window.__auraWidgetDragging = true;
+      return true;
+    };
+    const moveWResize = (cx, cy, ev) => {
+      if (!_wr) return;
+      if (ev && typeof ev.preventDefault === 'function' && ev.cancelable !== false) { try { ev.preventDefault(); } catch {} }
+      const box = computeResizeBox(_wr.dir, _wr.ox, _wr.oy, _wr.ow, _wr.oh, cx - _wr.sx, cy - _wr.sy, W_MIN_W, W_MIN_H);
+      _wr.moved = true;
+      _wr.box = box;
+      const c = _wr.card;
+      c.classList.add('pos-free');
+      c.classList.add('resizing-widget');
+      c.style.position = 'fixed';
+      c.style.right = 'auto'; c.style.bottom = 'auto'; c.style.margin = '0';
+      c.style.transition = 'none'; c.style.transform = 'none'; c.style.zIndex = '44';
+      c.style.left = box.x + 'px'; c.style.top = box.y + 'px';
+      c.style.width = box.w + 'px'; c.style.height = box.h + 'px';
+    };
+    const endWResize = (kind, id, isCancel = false) => {
+      if (!_wr) return;
+      if (isCancel && kind === 'pointer' && (_activeTouches > 0 || _wr.moved)) {
+        _wr.kind = 'touch'; _wr.id = -1; return;
+      }
+      if (kind && _wr.kind !== kind) return;
+      if (id !== undefined && id !== null && _wr.id !== -1 && _wr.id !== id) return;
+      _wr.card.classList.remove('resizing-widget');
+      _wr.card.style.transition = ''; _wr.card.style.zIndex = '12';
+      if (_wr.moved && _wr.box) {
+        const tier = getTier();
+        const all = readWPos();
+        const tierMap = (all[tier] && typeof all[tier] === 'object' && !Array.isArray(all[tier]) && typeof all[tier].x !== 'number') ? all[tier] : {};
+        tierMap[_wr.wid] = _wr.box;
+        all[tier] = tierMap;
+        saveWPos(all);
+      }
+      _wr = null;
+      window.__auraWidgetDragging = false;
+      window.__auraDragActive = false;
+    };
+
+    const lwEl = document.getElementById('live-widget');
+    lwEl?.addEventListener('pointerdown', (e) => {
+      const h = e.target?.closest?.('.w-resize-handle');
+      if (!h) return;
+      const card = h.closest?.('.lw-card[data-widget-id]');
+      if (startWResize(card, h.dataset.wdir || 'se', 'pointer', e.pointerId ?? 0, e.clientX, e.clientY)) {
+        e.stopPropagation(); e.preventDefault();
+        try { if (h.setPointerCapture && e.pointerId !== undefined) h.setPointerCapture(e.pointerId); } catch {}
+      }
+    }, true);
+    lwEl?.addEventListener('touchstart', (e) => {
+      const h = e.target?.closest?.('.w-resize-handle');
+      const t = e.touches && e.touches[0];
+      if (!h || !t) return;
+      const card = h.closest?.('.lw-card[data-widget-id]');
+      if (startWResize(card, h.dataset.wdir || 'se', 'touch', t.identifier ?? 0, t.clientX, t.clientY)) e.stopPropagation();
+    }, { passive: true, capture: true });
+    lwEl?.addEventListener('mousedown', (e) => {
+      const h = e.target?.closest?.('.w-resize-handle');
+      if (!h) return;
+      const card = h.closest?.('.lw-card[data-widget-id]');
+      if (startWResize(card, h.dataset.wdir || 'se', 'mouse', 0, e.clientX, e.clientY)) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    window.addEventListener('pointermove', (e) => { if (_wr && _wr.kind === 'pointer' && _wr.id === (e.pointerId ?? 0)) moveWResize(e.clientX, e.clientY, e); });
+    window.addEventListener('pointerup', (e) => endWResize('pointer', e.pointerId ?? 0, false));
+    window.addEventListener('pointercancel', (e) => endWResize('pointer', e.pointerId ?? 0, true));
+    window.addEventListener('touchmove', (e) => {
+      if (!_wr || _wr.kind !== 'touch') return;
+      const list = e.touches || [];
+      let t = list[0];
+      if (_wr.id !== -1) { for (let i = 0; i < list.length; i++) { if ((list[i].identifier ?? 0) === _wr.id) { t = list[i]; break; } } }
+      if (t) moveWResize(t.clientX, t.clientY, e);
+    }, { passive: false });
+    window.addEventListener('touchend', () => endWResize('touch', undefined, false));
+    window.addEventListener('touchcancel', () => endWResize('touch', undefined, false));
+    window.addEventListener('mousemove', (e) => { if (_wr && _wr.kind === 'mouse') moveWResize(e.clientX, e.clientY, e); });
+    window.addEventListener('mouseup', () => endWResize('mouse', 0, false));
+
+    // App window 8-way resize verifier & helper (enforces 8 handles + 320x220 min clamp)
+    const ensureWinHandles = (winEl) => {
+      if (!winEl || !winEl.querySelector) return 0;
+      DIRS.forEach(dir => {
+        if (!winEl.querySelector(`.resize-handle[data-dir="${dir}"]`)) {
+          const h = document.createElement('div');
+          h.className = `resize-handle ${dir}`;
+          h.dataset.dir = dir;
+          winEl.appendChild(h);
+        }
+      });
+      return DIRS.length;
+    };
+
+    attachWidgetHandles();
+    window.auraWidgetResize = {
+      attach: attachWidgetHandles,
+      compute: computeResizeBox,
+      start: startWResize,
+      move: moveWResize,
+      end: endWResize,
+      DIRS, MIN_W: W_MIN_W, MIN_H: W_MIN_H
+    };
+    window.auraWinResizeHarden = {
+      ensureHandles: ensureWinHandles,
+      compute: (dir, ox, oy, ow, oh, dx, dy) => computeResizeBox(dir, ox, oy, ow, oh, dx, dy, WIN_MIN_W, WIN_MIN_H),
+      MIN_W: WIN_MIN_W, MIN_H: WIN_MIN_H
+    };
+  })();
+
 </script>
-  <div id="aura-lockscreen" aria-label="AuraOS Lock Screen">
-    <div class="lk-clock" id="lk-clock">09:00</div>
-    <div class="lk-date" id="lk-date"></div>
-    <div id="lk-pin-wrap" style="display:none;flex-direction:column;align-items:center;gap:8px;">
-      <div style="font-size:12px;color:rgba(255,255,255,0.7);" id="lk-msg">Enter 4-digit PIN</div>
-      <div class="lk-pin-dots"><span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span><span class="lk-dot"></span></div>
-      <div class="lk-pad" id="lk-pad"></div>
-    </div>
-    <button type="button" class="btn primary" id="lk-unlock-btn" style="padding:10px 26px;font-size:14px;border-radius:99px;">Tap to Unlock</button>
-  </div>
-  <div id="aura-nightlight" aria-hidden="true"></div>
-<div id="aura-undo-pill" role="status" aria-live="polite">
-  <span id="aura-undo-msg">Action applied</span>
-  <button type="button" class="undo-btn" id="aura-undo-btn">↩ Undo</button>
-  <button type="button" class="undo-x" id="aura-undo-close" aria-label="Dismiss">×</button>
-</div>
-<div id="aura-wv-modal" role="dialog" aria-modal="true" aria-label="Open in Chrome for YouTube Sign-In">
-  <div class="aura-wv-card">
-    <h3>
-      <span>🌐 Open in Chrome for YouTube</span>
-      <button type="button" class="btn sm" id="aura-wv-close" aria-label="Close">×</button>
-    </h3>
-    <p>Google blocks YouTube sign-in popups inside Android APK WebViews. Open AuraOS in Chrome to connect YouTube safely without a blank screen.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
-      <button type="button" class="btn sm primary" id="aura-wv-chrome" style="flex:1;justify-content:center;">Open in Chrome ↗</button>
-      <button type="button" class="btn sm" id="aura-wv-copy" style="flex:1;justify-content:center;">📋 Copy Link</button>
-    </div>
-  </div>
-</div>
 </body>
 </html>
