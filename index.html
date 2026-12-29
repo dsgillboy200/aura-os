@@ -2200,6 +2200,33 @@
   .dex-mode-btn.active { background: var(--accent) !important; color:#fff !important; border-color:var(--accent) !important; }
   .dex-kbd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:5px; margin-top:8px; font-size:11px; color:var(--text-secondary); }
   .dex-kbd-grid kbd { background:rgba(255,255,255,.1); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-family:inherit; font-size:10.5px; color:var(--text-primary); }
+
+  /* ===== PHONE TOUCH POLISH (<=768px, non-DeX mode) & QUICK DROP ===== */
+  #quick-drop-box textarea {
+    width: 100%; min-height: 68px; max-height: 150px; resize: vertical;
+    background: rgba(0,0,0,.28); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px;
+    font-size: 12px; font-family: inherit; user-select: text; -webkit-user-select: text;
+  }
+  .qd-btns { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+  .qd-btns .btn { flex:1; min-width:58px; justify-content:center; }
+  @media (max-width: 768px) {
+    html:not([data-dex-effective="desktop"]) #taskbar,
+    html:not([data-dex-effective="desktop"]) .taskbar {
+      padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)) !important;
+      min-height: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    html:not([data-dex-effective="desktop"]) .set-nav button,
+    html:not([data-dex-effective="desktop"]) #quick-settings .btn,
+    html:not([data-dex-effective="desktop"]) #tb-fs-btn,
+    html:not([data-dex-effective="desktop"]) .tb-icon-btn {
+      min-height: 42px !important;
+    }
+    html:not([data-dex-effective="desktop"]) .win-controls button {
+      min-width: 36px !important;
+      min-height: 36px !important;
+    }
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -2346,6 +2373,16 @@
       <button class="btn sm" id="qs-wp-match" style="flex:1;font-size:10.5px;">🎨 Match Theme</button>
     </div>
     <div id="qs-recent-wps" style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px;"></div>
+  </div>
+  <div class="qs-row" id="quick-drop-box">
+    <div class="qs-label"><span>📤 Quick Drop (Phone ↔ PC)</span><span id="qd-status" style="font-size:10px;color:var(--text-muted);">Cloud-Synced</span></div>
+    <textarea id="qd-text" placeholder="Scripts, links, titles ya hashtags paste karo — Supabase naal Phone ↔ PC sync!"></textarea>
+    <div class="qd-btns">
+      <button type="button" class="btn sm" id="qd-paste">📋 Paste</button>
+      <button type="button" class="btn sm primary" id="qd-copy">Copy</button>
+      <button type="button" class="btn sm" id="qd-share">Share</button>
+      <button type="button" class="btn sm danger" id="qd-clear">Clear</button>
+    </div>
   </div>
 </aside>
 
@@ -5215,6 +5252,10 @@
                 <button type="button" class="btn sm dex-mode-btn" data-dex-m="desktop">Force PC / DeX</button>
                 <button type="button" class="btn sm dex-mode-btn" data-dex-m="mobile">Mobile</button>
               </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn sm s-copy-sw">📋 Copy sw.js</button>
+                <button type="button" class="btn sm s-copy-manifest">📋 Copy manifest.json</button>
+              </div>
               <div class="s-dex-status" style="font-size:10.5px;color:var(--text-muted);margin-top:6px;"></div>
               <div class="dex-kbd-grid">
                 <div><kbd>Ctrl</kbd>+<kbd>K</kbd> Spotlight Search</div>
@@ -5912,7 +5953,8 @@
       const m = window.auraDexMode.getMode();
       const eff = window.auraDexMode.getEffective();
       dexBtns.forEach(b => b.classList.toggle('active', b.dataset.dexM === m));
-      if (dexStatusEl) dexStatusEl.innerHTML = `Mode: <b>${m}</b> • Active Layout: <b style="color:#34d399;">${eff.toUpperCase()}</b> • Screen: ${window.innerWidth}×${window.innerHeight}`;
+      const natDex = (window.AuraNative && typeof window.AuraNative.isDexMode === 'function') ? (window.AuraNative.isDexMode() ? ' • Native DeX: <b>YES</b>' : ' • Native App') : '';
+      if (dexStatusEl) dexStatusEl.innerHTML = `Mode: <b>${m}</b> • Active Layout: <b style="color:#34d399;">${eff.toUpperCase()}</b> • Screen: ${window.innerWidth}×${window.innerHeight}${natDex}`;
     };
     dexBtns.forEach(b => b.addEventListener('click', () => {
       if (window.auraDexMode) window.auraDexMode.setMode(b.dataset.dexM);
@@ -5921,6 +5963,16 @@
     const dexFsBtn = body.querySelector('.s-dex-fs-btn');
     if (dexFsBtn) dexFsBtn.addEventListener('click', () => {
       if (typeof window.toggleAuraFullscreen === 'function') window.toggleAuraFullscreen();
+    });
+    const copySwBtn = body.querySelector('.s-copy-sw');
+    if (copySwBtn) copySwBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.AURA_SW_JS || ''); toast('sw.js copied! GitHub repo root vich paste karo.', 2800); }
+      catch { toast('Copy failed — Drive file use karo.', 2400); }
+    });
+    const copyManBtn = body.querySelector('.s-copy-manifest');
+    if (copyManBtn) copyManBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.AURA_MANIFEST_JSON || ''); toast('manifest.json copied! GitHub repo root vich paste karo.', 2800); }
+      catch { toast('Copy failed — Drive file use karo.', 2400); }
     });
     syncDexUi();
     const sbSaveBtn = body.querySelector('.s-sb-save-cfg');
@@ -9661,9 +9713,16 @@
         hub.style.cssText = 'display:flex;flex:1;min-height:0;';
         hub.innerHTML = buildHubHtml();
         hub.querySelectorAll('.br-sd-launch').forEach(el => {
-          el.addEventListener('click', () => {
-            recordHistory(el.dataset.name || hostLabel(el.dataset.url), el.dataset.url, 'live');
-            toast(`Opening ${el.dataset.name} — if blocked, tap ⧉ to copy URL.`);
+          el.addEventListener('click', (e) => {
+            const url = el.dataset.url;
+            const title = el.dataset.name || hostLabel(url);
+            recordHistory(title, url, 'live');
+            if (window.openAuraUrl && window.openAuraUrl(url, title)) {
+              e.preventDefault();
+              toast(`Opening ${title} inside AuraOS...`);
+              return;
+            }
+            toast(`Opening ${title} — if blocked, tap ⧉ to copy URL.`);
           });
         });
         hub.querySelectorAll('.br-sd-copy').forEach(b => b.addEventListener('click', e => {
@@ -9703,7 +9762,8 @@
               For security, most websites block iframe embedding. Your live browser tab lets you sign in and multitask alongside AuraOS.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-              <a class="btn primary br-reopen-live" href="${escapeHtml(tab.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Live ↗</a>
+              ${(window.AuraNative && typeof window.AuraNative.openInApp === 'function') ? `<button type="button" class="btn primary br-open-native">Open Inside App</button>` : ''}
+              <a class="btn ${(window.AuraNative && typeof window.AuraNative.openInApp === 'function') ? '' : 'primary'} br-reopen-live" href="${escapeHtml(tab.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Live ↗</a>
               <button class="btn br-copy-live">Copy URL</button>
               <button class="btn br-try-frame">Try in Frame</button>
               <button class="btn br-back-hub">Back to Hub</button>
@@ -9711,7 +9771,20 @@
             <div style="font-size:11px;color:var(--text-muted);word-break:break-all;">${escapeHtml(tab.url)}</div>
           </div>
         `;
-        card.querySelector('.br-reopen-live').addEventListener('click', () => toast('Opening in new tab — if blocked, use Copy URL.'));
+        const nativeBtn = card.querySelector('.br-open-native');
+        if (nativeBtn) nativeBtn.addEventListener('click', () => {
+          if (window.openAuraUrl && window.openAuraUrl(tab.url, tab.title)) {
+            toast(`Opening ${tab.title} inside AuraOS...`);
+          }
+        });
+        card.querySelector('.br-reopen-live').addEventListener('click', (e) => {
+          if (window.openAuraUrl && window.openAuraUrl(tab.url, tab.title)) {
+            e.preventDefault();
+            toast(`Opening ${tab.title} inside AuraOS...`);
+            return;
+          }
+          toast('Opening in new tab — if blocked, use Copy URL.');
+        });
         card.querySelector('.br-copy-live').addEventListener('click', () => copyTextSafe(tab.url, 'URL copied!'));
         card.querySelector('.br-try-frame').addEventListener('click', () => { tab.mode = 'frame'; renderAll(); });
         card.querySelector('.br-back-hub').addEventListener('click', () => { tab.url = 'aura://newtab'; tab.title = 'Social Hub'; tab.mode = 'hub'; renderAll(); });
@@ -9786,7 +9859,15 @@
     /* Wire Controls */
     addrEl.addEventListener('keydown', e => { if (e.key === 'Enter') navigateActive(addrEl.value, 'live'); });
     body.querySelector('.br-go-frame').addEventListener('click', () => navigateActive(addrEl.value, 'frame'));
-    body.querySelector('.br-go-live').addEventListener('click', () => navigateActive(addrEl.value, 'live'));
+    body.querySelector('.br-go-live').addEventListener('click', () => {
+      const parsed = normalizeInput(addrEl.value);
+      if (parsed && parsed.url && parsed.url !== 'aura://newtab' && window.openAuraUrl && window.openAuraUrl(parsed.url, hostLabel(parsed.url))) {
+        recordHistory(hostLabel(parsed.url), parsed.url, 'live');
+        toast(`Opening ${hostLabel(parsed.url)} inside AuraOS...`);
+        return;
+      }
+      navigateActive(addrEl.value, 'live');
+    });
     body.querySelector('.br-home').addEventListener('click', () => navigateActive('aura://newtab', 'hub'));
     body.querySelector('.br-back').addEventListener('click', () => {
       const t = getTab(activeTabId);
@@ -10518,11 +10599,38 @@
       setSess(null);
       stopAuto();
     }
-    async function push() {
+    const SYNC_TS_KEY = 'auraos_last_sync_ts';
+    const getLocalSyncTs = () => Number(localStorage.getItem(SYNC_TS_KEY) || 0) || 0;
+    const setLocalSyncTs = (ms) => { try { localStorage.setItem(SYNC_TS_KEY, String(ms || Date.now())); } catch {} };
+    async function checkRemoteNewer() {
+      const cfg = getCfg();
+      if (validateCfg(cfg)) return null;
+      const sess = getSess();
+      if (!sess || !sess.access_token) return null;
+      try {
+        const res = await fetch(`${cleanUrl(cfg.url)}/rest/v1/auraos_sync?user_id=eq.${encodeURIComponent(sess.user_id)}&select=updated_at&limit=1`, {
+          headers: { 'apikey': cfg.key.trim(), 'Authorization': `Bearer ${sess.access_token}` }
+        });
+        if (!res.ok) return null;
+        const rows = await res.json().catch(() => []);
+        if (!rows || !rows[0] || !rows[0].updated_at) return null;
+        const remoteMs = Date.parse(rows[0].updated_at);
+        const localMs = getLocalSyncTs();
+        return { remoteMs, localMs, iso: rows[0].updated_at, newer: !!(remoteMs && localMs && (remoteMs - localMs > 5000)) };
+      } catch { return null; }
+    }
+    async function push(force) {
       const cfg = getCfg();
       const err = validateCfg(cfg); if (err) throw new Error(err);
       let sess = getSess();
       if (!sess || !sess.access_token) throw new Error('Pehla email naal Sign In karo.');
+      if (!force) {
+        const info = await checkRemoteNewer();
+        if (info && info.newer) {
+          const doPull = confirm('Cloud vich nawa data hai — pehla Pull kariye?\n\nOK = Pull Now (Recommended)\nCancel = Push Anyway');
+          if (doPull) return await pull();
+        }
+      }
       const payload = collectPayload();
       const doReq = (token) => fetch(`${cleanUrl(cfg.url)}/rest/v1/auraos_sync`, {
         method: 'POST',
@@ -10545,7 +10653,7 @@
       }
       const ts = new Date().toLocaleString();
       setLast(ts);
-      return { count: Object.keys(payload).length, at: ts };
+      setLocalSyncTs(Date.now()); return { count: Object.keys(payload).length, at: ts };
     }
     async function pull() {
       const cfg = getCfg();
@@ -10588,7 +10696,7 @@
       }
     }
     startAutoIfEnabled();
-    return { getCfg, setCfg, getSess, getLast, cleanUrl, validateCfg, signUp, signIn, signOut, push, pull, startAutoIfEnabled, stopAuto };
+    return { getCfg, setCfg, getSess, getLast, cleanUrl, validateCfg, signUp, signIn, signOut, push, pull, checkRemoteNewer, getLocalSyncTs, setLocalSyncTs, startAutoIfEnabled, stopAuto };
   })();
 
   /* ---------- Phase 2: YouTube Data API v3 Resumable Upload MVP (Dynamic GIS, Zero Secrets) ---------- */
@@ -15806,6 +15914,11 @@
     };
     const calcEffective = (mode) => {
       if (mode === 'desktop' || mode === 'mobile') return mode;
+      try {
+        if (window.AuraNative && typeof window.AuraNative.isDexMode === 'function' && window.AuraNative.isDexMode()) {
+          return 'desktop';
+        }
+      } catch {}
       const w = window.innerWidth || 0;
       const h = window.innerHeight || 0;
       const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -15911,6 +16024,96 @@
       }
     });
   })();
+
+
+  /* ===== PWA FILES, IDLE SPEED BOOST, CONFLICT CHECK & QUICK DROP ===== */
+  window.AURA_SW_JS = "// AuraOS Lightweight Offline Service Worker (Network-First with Cache Fallback)\nconst CACHE_NAME = 'auraos-pwa-v1';\nconst CORE_ASSETS = ['./', './index.html', './manifest.json'];\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open(CACHE_NAME)\n      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))\n      .then(() => self.skipWaiting())\n  );\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil(\n    caches.keys()\n      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))\n      .then(() => self.clients.claim())\n  );\n});\n\nself.addEventListener('fetch', (event) => {\n  const req = event.request;\n  if (req.method !== 'GET') return;\n  const url = new URL(req.url);\n  if (url.origin !== self.location.origin) return;\n\n  // Network-first so GitHub Pages updates always load fresh when online; offline falls back to cache\n  event.respondWith(\n    fetch(req)\n      .then((res) => {\n        if (res && res.status === 200) {\n          const copy = res.clone();\n          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});\n        }\n        return res;\n      })\n      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html') || caches.match('./')))\n  );\n});\n";
+  window.AURA_MANIFEST_JSON = "{\n  \"name\": \"AuraOS Desktop\",\n  \"short_name\": \"AuraOS\",\n  \"description\": \"Self-contained PC & Samsung DeX Interactive Desktop OS\",\n  \"start_url\": \"./index.html\",\n  \"scope\": \"./\",\n  \"display\": \"standalone\",\n  \"orientation\": \"any\",\n  \"background_color\": \"#0b1020\",\n  \"theme_color\": \"#0b1020\",\n  \"icons\": [\n    {\n      \"src\": \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='%230b1020'/%3E%3Ccircle cx='96' cy='96' r='54' fill='url(%23g)'/%3E%3Ctext x='96' y='118' font-family='sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/svg+xml\",\n      \"purpose\": \"any maskable\"\n    },\n    {\n      \"src\": \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='%230b1020'/%3E%3Ccircle cx='96' cy='96' r='54' fill='url(%23g)'/%3E%3Ctext x='96' y='118' font-family='sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/svg+xml\",\n      \"purpose\": \"any maskable\"\n    }\n  ]\n}";
+  window.auraRunIdle = (fn, timeout = 1200) => {
+    if (typeof requestIdleCallback === 'function') return requestIdleCallback(fn, { timeout });
+    return setTimeout(fn, 350);
+  };
+
+  (() => {
+    try {
+      const okProto = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (okProto && !document.querySelector('link[rel="manifest"][href="./manifest.json"]')) {
+        const ml = document.createElement('link');
+        ml.rel = 'manifest';
+        ml.href = './manifest.json';
+        document.head.appendChild(ml);
+      }
+      window.auraRunIdle(() => {
+        if (okProto && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+        if (navigator.onLine && window.auraCloudSync && window.auraCloudSync.checkRemoteNewer) {
+          window.auraCloudSync.checkRemoteNewer().then((info) => {
+            if (info && info.newer) {
+              if (typeof toast === 'function') toast('☁️ Cloud vich nawa data hai — Settings → Cloud Sync ton Pull karo!', 4800);
+            }
+          }).catch(() => {});
+        }
+      }, 1800);
+    } catch {}
+
+    // Quick Drop (Phone ↔ PC, synced via Supabase as auraos_quick_drop)
+    const QD_KEY = 'auraos_quick_drop';
+    const qdText = document.getElementById('qd-text');
+    const qdSt = document.getElementById('qd-status');
+    const setQdSt = (m) => { if (qdSt) qdSt.textContent = m; };
+    if (qdText) {
+      try { qdText.value = localStorage.getItem(QD_KEY) || ''; } catch {}
+      let _qdTimer = null;
+      qdText.addEventListener('input', () => {
+        clearTimeout(_qdTimer);
+        _qdTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(QD_KEY, qdText.value);
+            if (typeof window.__auraNotifyDataChange === 'function') window.__auraNotifyDataChange(QD_KEY);
+            setQdSt('Saved • Sync Ready');
+          } catch {}
+        }, 250);
+      });
+      document.getElementById('qd-paste')?.addEventListener('click', async () => {
+        try {
+          const t = await navigator.clipboard.readText();
+          if (t) { qdText.value = t; qdText.dispatchEvent(new Event('input')); setQdSt('Pasted!'); }
+        } catch { setQdSt('Long-press → Paste'); }
+      });
+      document.getElementById('qd-copy')?.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(qdText.value || ''); setQdSt('Copied!'); }
+        catch { setQdSt('Copy failed'); }
+      });
+      document.getElementById('qd-share')?.addEventListener('click', async () => {
+        const v = (qdText.value || '').trim();
+        if (!v) { setQdSt('Empty'); return; }
+        if (navigator.share) {
+          try { await navigator.share({ title: 'AuraOS Quick Drop', text: v }); setQdSt('Shared!'); return; } catch {}
+        }
+        try { await navigator.clipboard.writeText(v); setQdSt('Copied (no Share API)'); } catch { setQdSt('Share unavailable'); }
+      });
+      document.getElementById('qd-clear')?.addEventListener('click', () => {
+        qdText.value = '';
+        qdText.dispatchEvent(new Event('input'));
+        setQdSt('Cleared');
+      });
+    }
+  })();
+
+
+  /* ===== NATIVE ANDROID + SAMSUNG DeX BRIDGE (window.AuraNative) ===== */
+  window.openAuraUrl = function(url, title) {
+    try {
+      const clean = String(url || '').trim();
+      if (!/^https?:\/\//i.test(clean)) return false;
+      if (window.AuraNative && typeof window.AuraNative.openInApp === 'function') {
+        window.AuraNative.openInApp(clean, String(title || 'Web App'));
+        return true;
+      }
+    } catch {}
+    return false;
+  };
 
 </script>
   <div id="aura-lockscreen" aria-label="AuraOS Lock Screen">
