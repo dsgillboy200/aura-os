@@ -10131,7 +10131,7 @@
     const CFG_KEY = 'auraos_supabase_cfg';
     const SESS_KEY = 'auraos_supabase_session';
     const LAST_KEY = 'auraos_supabase_last_sync';
-    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1', 'auraos_yt_cfg', 'yt_token', 'auraos_yt_uploads']);
+    const EXCLUDE_KEYS = new Set([CFG_KEY, SESS_KEY, LAST_KEY, 'aura_os_gemini_key_v1', 'auraos_yt_cfg', 'yt_token', 'auraos_yt_uploads', 'auraos_tb_bridge_cfg']);
     let autoTimer = null;
 
     const getCfg = () => store.get(CFG_KEY, { url: '', key: '', autoSync: false }) || { url: '', key: '', autoSync: false };
@@ -10173,7 +10173,7 @@
           if (!k) continue;
           if (EXCLUDE_KEYS.has(k)) continue;
           const lk = k.toLowerCase();
-          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg')) continue;
+          if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg') || lk.includes('bridge_cfg')) continue;
           if (k.startsWith('aura_os_') || k.startsWith('auraos')) {
             out[k] = localStorage.getItem(k);
           }
@@ -10187,7 +10187,7 @@
       Object.entries(dataObj).forEach(([k, v]) => {
         if (EXCLUDE_KEYS.has(k)) return;
         const lk = k.toLowerCase();
-        if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg')) return;
+        if (lk.includes('token') || lk.includes('secret') || lk.includes('supabase') || lk.includes('api_key') || lk.includes('gemini_key') || lk.includes('oauth') || lk.includes('yt_cfg') || lk.includes('bridge_cfg')) return;
         if ((k.startsWith('aura_os_') || k.startsWith('auraos')) && typeof v === 'string') {
           try { localStorage.setItem(k, v); count++; } catch {}
         }
@@ -10601,6 +10601,230 @@
       });
     };
     renderPanel();
+  };
+
+  /* ---------- Phase 3: Binance Spot Testnet Bridge Client (Demo Money ONLY — Zero Secrets in HTML) ---------- */
+  window.AURA_BRIDGE_SERVER_JS = [
+    "// AuraOS Binance Spot Testnet Bridge Server (Node.js 18+, ZERO dependencies)",
+    "// TESTNET ONLY: https://testnet.binance.vision (Demo Money — NO Real Funds!)",
+    "// Security: Enable Spot Trading ONLY, keep Withdrawals OFF, restrict by IP whitelist.",
+    "// Run: BINANCE_TESTNET_API_KEY=... BINANCE_TESTNET_API_SECRET=... BRIDGE_TOKEN=... node server.js",
+    "const http = require('http');",
+    "const crypto = require('crypto');",
+    "",
+    "const PORT = Number(process.env.PORT || 8787);",
+    "const API_KEY = process.env.BINANCE_TESTNET_API_KEY || '';",
+    "const API_SECRET = process.env.BINANCE_TESTNET_API_SECRET || '';",
+    "const BRIDGE_TOKEN = process.env.BRIDGE_TOKEN || '';",
+    "const MAX_ORDER_USDT = Number(process.env.MAX_ORDER_USDT || 50);",
+    "const BASE = 'https://testnet.binance.vision';",
+    "let killSwitch = false;",
+    "",
+    "const sign = (qs) => crypto.createHmac('sha256', API_SECRET).update(qs).digest('hex');",
+    "async function binanceReq(method, path, params = {}) {",
+    "  if (!API_KEY || !API_SECRET) throw new Error('Missing BINANCE_TESTNET_API_KEY / SECRET env vars');",
+    "  const qs = new URLSearchParams({ ...params, timestamp: String(Date.now()), recvWindow: '5000' }).toString();",
+    "  const url = `${BASE}${path}?${qs}&signature=${sign(qs)}`;",
+    "  const res = await fetch(url, { method, headers: { 'X-MBX-APIKEY': API_KEY } });",
+    "  const data = await res.json().catch(() => ({}));",
+    "  if (!res.ok) throw new Error(data.msg || `Binance HTTP ${res.status}`);",
+    "  return data;",
+    "}",
+    "function send(res, code, obj) {",
+    "  res.writeHead(code, {",
+    "    'Content-Type': 'application/json',",
+    "    'Access-Control-Allow-Origin': process.env.ALLOW_ORIGIN || '*',",
+    "    'Access-Control-Allow-Headers': 'Content-Type, Authorization',",
+    "    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS'",
+    "  });",
+    "  res.end(JSON.stringify(obj));",
+    "}",
+    "function readBody(req) {",
+    "  return new Promise((resolve) => {",
+    "    let d = ''; req.on('data', c => d += c); req.on('end', () => { try { resolve(JSON.parse(d || '{}')); } catch { resolve({}); } });",
+    "  });",
+    "}",
+    "http.createServer(async (req, res) => {",
+    "  if (req.method === 'OPTIONS') return send(res, 200, { ok: true });",
+    "  const auth = (req.headers.authorization || '').replace(/^Bearer\\s+/i, '').trim();",
+    "  if (!BRIDGE_TOKEN || auth !== BRIDGE_TOKEN) return send(res, 401, { error: 'Unauthorized: invalid BRIDGE_TOKEN' });",
+    "  try {",
+    "    if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true, testnet: true, killSwitch, maxOrderUsdt: MAX_ORDER_USDT });",
+    "    if (req.method === 'POST' && req.url === '/kill') { const b = await readBody(req); killSwitch = typeof b.active === 'boolean' ? b.active : !killSwitch; return send(res, 200, { ok: true, killSwitch }); }",
+    "    if (req.method === 'GET' && req.url === '/balances') { const a = await binanceReq('GET', '/api/v3/account'); return send(res, 200, { balances: (a.balances || []).filter(x => Number(x.free) > 0 || Number(x.locked) > 0) }); }",
+    "    if (req.method === 'GET' && req.url === '/orders') { const o = await binanceReq('GET', '/api/v3/openOrders'); return send(res, 200, { orders: o }); }",
+    "    if (req.method === 'POST' && req.url === '/order') {",
+    "      if (killSwitch) return send(res, 403, { error: 'KILL-SWITCH ACTIVE: new orders blocked.' });",
+    "      const b = await readBody(req);",
+    "      const symbol = String(b.symbol || 'BTCUSDT').toUpperCase();",
+    "      const side = b.side === 'SELL' ? 'SELL' : 'BUY';",
+    "      const type = b.type === 'LIMIT' ? 'LIMIT' : 'MARKET';",
+    "      const p = { symbol, side, type };",
+    "      if (type === 'MARKET' && b.quoteOrderQty) {",
+    "        if (Number(b.quoteOrderQty) > MAX_ORDER_USDT) return send(res, 400, { error: `Order exceeds MAX_ORDER_USDT ($${MAX_ORDER_USDT})` });",
+    "        p.quoteOrderQty = String(b.quoteOrderQty);",
+    "      } else {",
+    "        if (!b.quantity) return send(res, 400, { error: 'quantity or quoteOrderQty required' });",
+    "        p.quantity = String(b.quantity);",
+    "        if (type === 'LIMIT') { p.price = String(b.price); p.timeInForce = 'GTC'; }",
+    "      }",
+    "      const r = await binanceReq('POST', '/api/v3/order', p);",
+    "      return send(res, 200, { ok: true, order: r });",
+    "    }",
+    "    return send(res, 404, { error: 'Not found' });",
+    "  } catch (e) { return send(res, 500, { error: e.message || 'Server error' }); }",
+    "}).listen(PORT, () => console.log(`AuraOS Testnet Bridge running on :${PORT} (TESTNET ONLY, cap $${MAX_ORDER_USDT})`));"
+  ].join('\n');
+
+  window.auraTbBridge = (function() {
+    const CFG_KEY = 'auraos_tb_bridge_cfg';
+    const getCfg = () => store.get(CFG_KEY, { url: '', token: '', maxUsdt: 50 }) || { url: '', token: '', maxUsdt: 50 };
+    const setCfg = (c) => store.set(CFG_KEY, {
+      url: String((c && c.url) || '').trim().replace(/\/+$/, ''),
+      token: String((c && c.token) || '').trim(),
+      maxUsdt: Math.max(5, Number((c && c.maxUsdt) || 50))
+    });
+    async function req(method, path, body) {
+      const cfg = getCfg();
+      if (!cfg.url || !/^https?:\/\//.test(cfg.url)) throw new Error('Valid Bridge URL enter karo (e.g. http://localhost:8787 or https://...).');
+      if (!cfg.token) throw new Error('Bridge Auth Token enter karo.');
+      const res = await fetch(`${cfg.url}${path}`, {
+        method,
+        headers: { 'Authorization': `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+    return { getCfg, setCfg, req };
+  })();
+
+  window.mountAuraBridgePanel = function(box) {
+    if (!box || !window.auraTbBridge) return;
+    let killState = false, connOk = false, bals = [], ords = [];
+    const cfg0 = window.auraTbBridge.getCfg();
+    box.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0;">
+      <div style="background:rgba(245,158,11,0.14);border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:11px;color:#fde68a;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span><strong>TESTNET BRIDGE (Demo Money — Zero Real Funds)</strong> • No Binance API keys stored in browser!</span>
+        <span class="sb-badge tbb-badge">Disconnected</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:center;">
+        <div style="display:flex;gap:4px;"><input type="url" class="vs-input tbb-url" placeholder="Bridge URL (https://...)" value="${escapeHtml(cfg0.url)}" style="flex:1;min-width:0;" /><button type="button" class="btn sm tbb-p-url" title="Paste URL">📋</button></div>
+        <div style="display:flex;gap:4px;"><input type="password" class="vs-input tbb-tok" placeholder="Bridge Auth Token" value="${escapeHtml(cfg0.token)}" style="flex:1;min-width:0;" /><button type="button" class="btn sm tbb-p-tok" title="Paste Token">📋</button></div>
+        <input type="number" class="vs-input tbb-cap" value="${cfg0.maxUsdt||50}" min="5" placeholder="Max $" title="Max Order Cap (USDT)" style="width:74px;" />
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn sm primary tbb-save">Save</button>
+        <button type="button" class="btn sm tbb-test">Test Connection</button>
+        <button type="button" class="btn sm tbb-bal">Refresh Balances</button>
+        <button type="button" class="btn sm tbb-ord-ref">Open Orders</button>
+        <button type="button" class="btn sm danger tbb-kill" style="font-weight:800;margin-left:auto;">🛑 KILL-SWITCH: OFF</button>
+        <button type="button" class="btn sm tbb-copy-srv">📋 Copy server.js</button>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:8px;padding:7px;background:rgba(15,23,42,0.35);display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+        <input type="text" class="vs-input tbb-sym" value="BTCUSDT" placeholder="Symbol" style="width:88px;" />
+        <select class="vs-select tbb-side" style="width:auto;"><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+        <select class="vs-select tbb-type" style="width:auto;"><option value="MARKET">MARKET</option><option value="LIMIT">LIMIT</option></select>
+        <input type="number" step="any" class="vs-input tbb-qty" placeholder="USDT / Qty" value="25" style="width:90px;" />
+        <input type="number" step="any" class="vs-input tbb-px" placeholder="Limit Price" style="width:90px;display:none;" />
+        <button type="button" class="btn sm primary tbb-send">Send Testnet Order</button>
+      </div>
+      <div class="sb-msg tbb-msg"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10.5px;">
+        <div class="tbb-bal-box" style="border:1px solid var(--border);border-radius:7px;padding:6px;min-height:42px;color:var(--text-secondary);">Balances: tap Refresh</div>
+        <div class="tbb-ord-box" style="border:1px solid var(--border);border-radius:7px;padding:6px;min-height:42px;color:var(--text-secondary);">Open Orders: tap refresh</div>
+      </div>
+    </div>`;
+
+    const msgEl = box.querySelector('.tbb-msg');
+    const badge = box.querySelector('.tbb-badge');
+    const killBtn = box.querySelector('.tbb-kill');
+    const showMsg = (t, k='') => { msgEl.textContent = t; msgEl.className = 'sb-msg tbb-msg show' + (k ? ' ' + k : ''); };
+    const updStatus = () => {
+      badge.textContent = connOk ? (killState ? 'KILL-SWITCH ON' : 'Connected (Testnet)') : 'Disconnected';
+      badge.className = 'sb-badge tbb-badge ' + (connOk ? (killState ? 'warn' : 'ok') : '');
+      killBtn.textContent = killState ? '🛑 KILL-SWITCH: ACTIVE (Unblock)' : '🛑 KILL-SWITCH: OFF';
+    };
+    const saveInputs = () => {
+      window.auraTbBridge.setCfg({
+        url: box.querySelector('.tbb-url').value,
+        token: box.querySelector('.tbb-tok').value,
+        maxUsdt: box.querySelector('.tbb-cap').value
+      });
+    };
+    const pasteInto = (btnSel, inpSel, lbl) => {
+      box.querySelector(btnSel).addEventListener('click', async () => {
+        try {
+          const t = (await navigator.clipboard.readText() || '').trim();
+          if (!t) { showMsg(`Clipboard khali (${lbl}).`, 'err'); return; }
+          box.querySelector(inpSel).value = t; showMsg(`${lbl} pasted!`, 'ok');
+        } catch { box.querySelector(inpSel).focus(); showMsg('Auto-paste blocked — long-press / Ctrl+V karo.', 'err'); }
+      });
+    };
+    pasteInto('.tbb-p-url', '.tbb-url', 'Bridge URL');
+    pasteInto('.tbb-p-tok', '.tbb-tok', 'Bridge Token');
+
+    box.querySelector('.tbb-type').addEventListener('change', e => {
+      box.querySelector('.tbb-px').style.display = e.target.value === 'LIMIT' ? 'inline-block' : 'none';
+    });
+    box.querySelector('.tbb-save').addEventListener('click', () => { saveInputs(); showMsg('Bridge config locally saved (excluded from Cloud Sync).', 'ok'); });
+    box.querySelector('.tbb-copy-srv').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.AURA_BRIDGE_SERVER_JS); showMsg('server.js copied! Set env vars (testnet ONLY, withdrawals OFF) & run node server.js.', 'ok'); }
+      catch { showMsg('Copy blocked — allow clipboard permission.', 'err'); }
+    });
+    box.querySelector('.tbb-test').addEventListener('click', async () => {
+      saveInputs();
+      try {
+        const d = await window.auraTbBridge.req('GET', '/health');
+        connOk = true; killState = !!d.killSwitch; updStatus();
+        showMsg(`Connected! Testnet=${d.testnet}, Server Cap=$${d.maxOrderUsdt}, Kill=${killState}`, 'ok');
+      } catch (e) { connOk = false; updStatus(); showMsg(`Connection error: ${e.message}`, 'err'); }
+    });
+    killBtn.addEventListener('click', async () => {
+      saveInputs();
+      try {
+        const d = await window.auraTbBridge.req('POST', '/kill', { active: !killState });
+        killState = !!d.killSwitch; connOk = true; updStatus();
+        showMsg(killState ? '🛑 KILL-SWITCH ON — naye orders blocked!' : 'Kill-Switch OFF — testnet ready.', killState ? 'err' : 'ok');
+      } catch (e) { showMsg(`Kill-Switch error: ${e.message}`, 'err'); }
+    });
+    box.querySelector('.tbb-bal').addEventListener('click', async () => {
+      saveInputs();
+      try {
+        const d = await window.auraTbBridge.req('GET', '/balances');
+        bals = d.balances || [];
+        box.querySelector('.tbb-bal-box').innerHTML = bals.slice(0, 6).map(x => `<div><b>${escapeHtml(x.asset)}</b>: ${Number(x.free).toFixed(4)}</div>`).join('') || 'No non-zero testnet balances.';
+        connOk = true; updStatus(); showMsg('Balances refreshed.', 'ok');
+      } catch (e) { showMsg(`Balances error: ${e.message}`, 'err'); }
+    });
+    box.querySelector('.tbb-ord-ref').addEventListener('click', async () => {
+      saveInputs();
+      try {
+        const d = await window.auraTbBridge.req('GET', '/orders');
+        ords = d.orders || [];
+        box.querySelector('.tbb-ord-box').innerHTML = ords.slice(0, 5).map(x => `<div><b>${escapeHtml(x.symbol)}</b> ${escapeHtml(x.side)} ${x.origQty}</div>`).join('') || 'No open orders.';
+        connOk = true; updStatus(); showMsg('Open orders refreshed.', 'ok');
+      } catch (e) { showMsg(`Orders error: ${e.message}`, 'err'); }
+    });
+    box.querySelector('.tbb-send').addEventListener('click', async () => {
+      saveInputs();
+      if (killState) { showMsg('KILL-SWITCH ACTIVE — pehla Kill-Switch OFF karo.', 'err'); return; }
+      const cfg = window.auraTbBridge.getCfg();
+      const sym = box.querySelector('.tbb-sym').value.trim().toUpperCase() || 'BTCUSDT';
+      const side = box.querySelector('.tbb-side').value;
+      const type = box.querySelector('.tbb-type').value;
+      const val = Number(box.querySelector('.tbb-qty').value);
+      const px = Number(box.querySelector('.tbb-px').value);
+      if (!val || val <= 0) { showMsg('Valid quantity / USDT enter karo.', 'err'); return; }
+      if (type === 'MARKET' && val > cfg.maxUsdt) { showMsg(`Cap exceeded! Max allowed: $${cfg.maxUsdt} USDT.`, 'err'); return; }
+      if (!confirm(`Send TESTNET (Demo) ${side} ${type} ${sym} for ${val}?`)) return;
+      try {
+        const payload = type === 'MARKET' ? { symbol: sym, side, type, quoteOrderQty: val } : { symbol: sym, side, type, quantity: val, price: px };
+        const d = await window.auraTbBridge.req('POST', '/order', payload);
+        showMsg(`Testnet order placed! ID: ${d.order?.orderId || 'OK'}`, 'ok');
+      } catch (e) { showMsg(`Order error: ${e.message}`, 'err'); }
+    });
   };
 
   function initLiveWidget() {
@@ -12202,6 +12426,7 @@
               <button class="tbp-btab" data-bt="logs">Log</button>
               <button class="tbp-btab" data-bt="backtest">Backtest</button>
               <button class="tbp-btab" data-bt="guide">Live Guide</button>
+              <button class="tbp-btab" data-bt="bridge">Testnet Bridge</button>
             </div>
             <div class="tbp-bottom-body" id="tbp-bottom"></div>
           </div>
@@ -12655,6 +12880,8 @@
           <div class="tbp-kpi"><small>Profit Factor</small><strong>${r.pf.toFixed(2)}</strong></div>
           <div class="tbp-kpi"><small>Max Drawdown</small><strong style="color:#f87171;">-${r.maxDD.toFixed(1)}%</strong></div>
         </div>`;
+      } else if (state.bottomTab === 'bridge') {
+        if (window.mountAuraBridgePanel) window.mountAuraBridgePanel(box);
       } else if (state.bottomTab === 'guide') {
         box.innerHTML = `<div style="line-height:1.5;color:#cbd5e1;font-size:11.5px;">
           <strong>Real-Money Exchange Bridge Guide (Honest Architecture):</strong><br/>
