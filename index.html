@@ -3999,6 +3999,997 @@
     border-left: none !important;
     border-top: 1px solid rgba(255,255,255,0.09) !important;
   }
+
+  /* ===== v6.3.0 TRADEBOT PRO — BINANCE PRO EDITION ===== */
+  :root {
+    --bp-buy: #0ecb81;
+    --bp-sell: #f6465d;
+    --bp-gold: #f0b90b;
+  }
+  .tbp-hero-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, rgba(240,185,11,0.08), rgba(14,203,129,0.06) 55%, rgba(15,23,42,0.5));
+    border-bottom: 1px solid rgba(240,185,11,0.22);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .tbp-hero-strip {
+    background: linear-gradient(90deg, rgba(240,185,11,0.14), rgba(14,203,129,0.08) 60%, rgba(241,245,249,0.95));
+    color: #0f172a;
+  }
+  .tbp-hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+  }
+  .tbp-hero-kpi { display: flex; flex-direction: column; gap: 1px; }
+  .tbp-hero-kpi small { font-size: 9.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+  [data-theme="light"] .tbp-hero-kpi small { color: #475569; }
+  .tbp-hero-kpi strong { font-size: 13px; font-weight: 800; color: #f8fafc; }
+  [data-theme="light"] .tbp-hero-kpi strong { color: #0f172a; }
+  .tbp-hero-dot {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    background: rgba(148,163,184,0.14); border: 1px solid rgba(148,163,184,0.3); color: #cbd5e1;
+  }
+  .tbp-hero-dot.live { background: rgba(14,203,129,0.14); border-color: rgba(14,203,129,0.5); color: var(--bp-buy); }
+  .tbp-hero-dot.kill { background: rgba(246,70,93,0.18); border-color: rgba(246,70,93,0.6); color: var(--bp-sell); }
+  .tbp-hero-alloc {
+    display: flex; height: 6px; width: 120px; border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .tbp-hero-alloc > span { display: block; height: 100%; }
+  .tbp-hero-kill {
+    padding: 5px 10px !important; font-size: 10.5px !important; font-weight: 800 !important;
+    border-radius: 7px !important; border: 1px solid rgba(246,70,93,0.55) !important;
+    background: rgba(246,70,93,0.14) !important; color: #ff8fa3 !important; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tbp-hero-kill.active { background: var(--bp-sell) !important; color: #fff !important; }
+  .tbp-pro-micro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 10px;
+    background: rgba(11,16,29,0.85);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .tbp-pro-micro-grid { background: #f8fafc; border-top-color: #cbd5e1; color: #0f172a; }
+  html[data-ui-mode="mobile"] .tbp-pro-micro-grid { grid-template-columns: 1fr !important; }
+  .tbp-micro-card {
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; padding: 7px 9px;
+    background: rgba(15,23,42,0.55); font-size: 10.5px; min-width: 0;
+  }
+  [data-theme="light"] .tbp-micro-card { background: #fff; border-color: #e2e8f0; }
+  .tbp-micro-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-weight: 700; color: var(--bp-gold); font-size: 10.5px; }
+  .tbp-ob-row { position: relative; display: flex; justify-content: space-between; padding: 1.5px 4px; font-variant-numeric: tabular-nums; border-radius: 3px; overflow: hidden; margin-bottom: 1px; }
+  .tbp-ob-row .tbp-ob-fill { position: absolute; top: 0; bottom: 0; right: 0; opacity: 0.16; pointer-events: none; }
+  .tbp-ob-row.ask .tbp-ob-fill { background: var(--bp-sell); }
+  .tbp-ob-row.bid .tbp-ob-fill { background: var(--bp-buy); }
+  .tbp-ob-row.ask b { color: var(--bp-sell); }
+  .tbp-ob-row.bid b { color: var(--bp-buy); }
+  .tbp-ob-spread { text-align: center; font-size: 9.5px; color: #94a3b8; padding: 2px 0; border-top: 1px dashed rgba(255,255,255,0.1); border-bottom: 1px dashed rgba(255,255,255,0.1); margin: 2px 0; }
+  .tbp-tape-row { display: flex; justify-content: space-between; padding: 1.5px 2px; font-variant-numeric: tabular-nums; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .tbp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(15,23,42,0.7); padding: 3px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+  .tbp-seg button { border: none; border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #94a3b8; transition: .15s; }
+  .tbp-seg button.buy.active { background: var(--bp-buy); color: #052e16; }
+  .tbp-seg button.sell.active { background: var(--bp-sell); color: #fff; }
+  .tbp-type-tabs { display: flex; gap: 6px; align-items: center; }
+  .tbp-type-tabs button { border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #cbd5e1; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .tbp-type-tabs button.active { border-color: var(--bp-gold); color: var(--bp-gold); background: rgba(240,185,11,0.12); }
+  .tbb-pct-row { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .tbb-pct { border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #e2e8f0; border-radius: 5px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+  .tbb-pct:hover { border-color: var(--bp-gold); color: var(--bp-gold); }
+  .tbp-hfilt-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .tbp-hfilt { border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #cbd5e1; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+  .tbp-hfilt.active { border-color: var(--bp-gold); background: rgba(240,185,11,0.16); color: var(--bp-gold); }
+  #tbp-confirm-modal { position: fixed; inset: 0; z-index: 99999; background: rgba(2,6,23,0.72); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 14px; }
+  #tbp-confirm-modal .tbp-cm-card { width: 100%; max-width: 390px; background: #0f172a; border: 1px solid rgba(240,185,11,0.45); border-radius: 14px; padding: 16px; color: #f8fafc; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+  [data-theme="light"] #tbp-confirm-modal .tbp-cm-card { background: #fff; color: #0f172a; }
+  .tbp-cm-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 12px; }
+  html[data-ui-mode="mobile"] .tbp-hero-strip { padding: 8px; gap: 8px; }
+  html[data-ui-mode="mobile"] .tbp-hero-alloc { width: 88px; }
+  html[data-ui-mode="mobile"] .tbp-hero-metrics { gap: 10px; }
+  .tbp-top-bridge-active { box-shadow: 0 0 0 1px rgba(240,185,11,0.6); }
+
+  /* ===== v6.4.0 MULTI-ASSET COMMAND BAR & PRO CHART UPGRADE ===== */
+  .tbp-asset-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(15,23,42,0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .tbp-asset-bar { background: #f1f5f9; border-bottom-color: #cbd5e1; color: #0f172a; }
+  .tbp-asset-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .tbp-asearch-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 200px;
+    min-width: 160px;
+    background: rgba(2,6,23,0.65);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 9px;
+    padding: 0 8px;
+    height: 32px;
+    gap: 6px;
+  }
+  [data-theme="light"] .tbp-asearch-wrap { background: #fff; border-color: #cbd5e1; }
+  .tbp-asearch-wrap:focus-within { border-color: var(--bp-gold, #f0b90b); box-shadow: 0 0 0 2px rgba(240,185,11,0.15); }
+  .tbp-asearch-wrap input {
+    flex: 1; min-width: 0; border: none; background: transparent; color: #f8fafc;
+    font-size: 12px; outline: none; font-family: inherit;
+  }
+  [data-theme="light"] .tbp-asearch-wrap input { color: #0f172a; }
+  .tbp-asearch-clear {
+    border: none; background: transparent; color: #94a3b8; cursor: pointer; font-size: 13px; padding: 0 2px; display: none;
+  }
+  .tbp-cat-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    padding-bottom: 1px;
+  }
+  .tbp-cat-pills::-webkit-scrollbar { display: none; }
+  .tbp-cat-pill {
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04);
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .14s;
+  }
+  [data-theme="light"] .tbp-cat-pill { background: #fff; border-color: #cbd5e1; color: #334155; }
+  .tbp-cat-pill.active {
+    border-color: var(--bp-gold, #f0b90b);
+    background: rgba(240,185,11,0.16);
+    color: var(--bp-gold, #f0b90b);
+  }
+  .tbp-fav-strip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tbp-fav-strip::-webkit-scrollbar { display: none; }
+  .tbp-fav-chip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(30,41,59,0.55);
+    color: #e2e8f0;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  [data-theme="light"] .tbp-fav-chip { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .tbp-fav-chip.active { border-color: var(--bp-buy, #0ecb81); background: rgba(14,203,129,0.14); }
+  .tbp-atype-badge {
+    font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; letter-spacing: .03em;
+    background: rgba(56,189,248,0.18); color: #38bdf8;
+  }
+  .tbp-atype-badge.SPOT { background: rgba(14,203,129,0.18); color: #0ecb81; }
+  .tbp-atype-badge.PERP { background: rgba(240,185,11,0.2); color: #f0b90b; }
+  .tbp-atype-badge.STK { background: rgba(167,139,250,0.2); color: #c4b5fd; }
+  .tbp-atype-badge.FX { background: rgba(56,189,248,0.2); color: #38bdf8; }
+  .tbp-atype-badge.CMDT { background: rgba(251,146,60,0.2); color: #fb923c; }
+  .tbp-atype-badge.IDX { background: rgba(244,114,182,0.2); color: #f472b6; }
+  .tbp-asset-tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .tbp-asset-card {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 7px 9px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(2,6,23,0.48);
+    cursor: pointer; text-align: left; font-size: 10.5px; color: #f8fafc;
+    transition: .12s;
+  }
+  [data-theme="light"] .tbp-asset-card { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .tbp-asset-card:hover { border-color: var(--bp-gold, #f0b90b); }
+  .tbp-asset-card.selected { border-color: var(--bp-buy, #0ecb81); background: rgba(14,203,129,0.12); }
+  .tbp-ac-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .tbp-ac-star { border: none; background: transparent; cursor: pointer; font-size: 12px; color: #64748b; padding: 0 2px; line-height: 1; }
+  .tbp-ac-star.fav { color: #f0b90b; }
+  .tbp-sim-gate {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+    background: rgba(240,185,11,0.16); border: 1px solid rgba(240,185,11,0.5); color: #f0b90b;
+  }
+  .tbp-ct-seg { display: inline-flex; border: 1px solid rgba(255,255,255,0.14); border-radius: 7px; overflow: hidden; background: rgba(2,6,23,0.4); }
+  .tbp-ct-btn { border: none; background: transparent; color: #94a3b8; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .tbp-ct-btn.active { background: rgba(240,185,11,0.2); color: #f0b90b; }
+  .tbp-chart-expanded .tbp-watch,
+  .tbp-chart-expanded .tbp-right,
+  .tbp-chart-expanded .tbp-pro-micro-grid,
+  .tbp-chart-expanded .tbp-bottom-tabs,
+  .tbp-chart-expanded #tbp-bottom { display: none !important; }
+  .tbp-chart-expanded .tbp-chart-wrap { min-height: 460px !important; flex: 1 !important; }
+  html[data-ui-mode="mobile"] .tbp-asset-bar { padding: 7px 8px; }
+  html[data-ui-mode="mobile"] .tbp-asset-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 185px; }
+  html[data-ui-mode="mobile"] .tbp-asearch-wrap { height: 36px; flex: 1 1 100%; }
+
+  /* ===== v6.4.1 ULTRA-CLEAN ACTIVE MARKET STRIP & FLOATING MARKETS MODAL ===== */
+  .tbp-market-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 12px;
+    min-height: 38px;
+    max-height: 44px;
+    background: rgba(15,23,42,0.82);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  [data-theme="light"] .tbp-market-strip { background: #f1f5f9; border-bottom-color: #cbd5e1; color: #0f172a; }
+  .tbp-ms-left, .tbp-ms-mid, .tbp-ms-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .tbp-ms-sym-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(240,185,11,0.45); background: rgba(240,185,11,0.1);
+    color: #f8fafc; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: .14s;
+  }
+  [data-theme="light"] .tbp-ms-sym-btn { color: #0f172a; background: rgba(240,185,11,0.16); }
+  .tbp-ms-sym-btn:hover { border-color: #f0b90b; background: rgba(240,185,11,0.2); }
+  .tbp-ms-price { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbp-ms-chg { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbp-ms-star {
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05);
+    color: #94a3b8; border-radius: 7px; padding: 3px 8px; font-size: 13px; cursor: pointer; line-height: 1.1;
+  }
+  .tbp-ms-star.fav { color: #f0b90b; border-color: rgba(240,185,11,0.5); background: rgba(240,185,11,0.12); }
+  #tbp-markets-modal {
+    position: fixed; inset: 0; z-index: 99998;
+    background: rgba(2,6,23,0.74); backdrop-filter: blur(7px);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  #tbp-markets-modal .tbp-mm-card {
+    width: 100%; max-width: 680px; max-height: 84vh;
+    display: flex; flex-direction: column; gap: 10px;
+    background: #0f172a; border: 1px solid rgba(240,185,11,0.4);
+    border-radius: 14px; padding: 14px 16px; color: #f8fafc;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.72);
+    overflow: hidden;
+  }
+  [data-theme="light"] #tbp-markets-modal .tbp-mm-card { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+  #tbp-markets-modal .tbp-asset-tray {
+    display: grid !important;
+    max-height: 48vh !important;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 8px;
+  }
+  html[data-ui-mode="mobile"] .tbp-market-strip {
+    max-height: none;
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  html[data-ui-mode="mobile"] .tbp-ms-mid { order: 3; width: 100%; justify-content: space-between; }
+  html[data-ui-mode="mobile"] #tbp-markets-modal .tbp-mm-card { max-width: 96vw; max-height: 86vh; padding: 12px; }
+
+  /* ===== v6.5.0 TRADEBOT PRO — BINGX OLED PRO REDESIGN ===== */
+  .bx-shell {
+    display: flex;
+    flex-direction: column;
+    background: #000000;
+    color: #f8fafc;
+    border-bottom: 1px solid #1e2226;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .bx-shell { background: #f8fafc; color: #0f172a; border-bottom-color: #cbd5e1; }
+  .bx-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #0a0b0d;
+    border-top: 1px solid #1e2226;
+    padding: 4px 2px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .bx-nav { background: #fff; border-top-color: #cbd5e1; }
+  .bx-nav-btn {
+    border: none; background: transparent; color: #7e8794;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 6px 4px; border-radius: 8px; cursor: pointer;
+    font-size: 10px; font-weight: 700; transition: .14s; white-space: nowrap;
+  }
+  .bx-nav-btn span.bx-ic { font-size: 14px; line-height: 1; }
+  .bx-nav-btn.active { color: #ffffff; background: rgba(255,255,255,0.06); }
+  [data-theme="light"] .bx-nav-btn.active { color: #0f172a; background: rgba(15,23,42,0.08); }
+  .bx-view { display: none; padding: 10px 12px; gap: 10px; flex-direction: column; }
+  .bx-view.active { display: flex; }
+  .bx-search-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: #111315; border: 1px solid #1e2226; border-radius: 999px;
+    padding: 8px 14px; color: #8c96a4; font-size: 12px; cursor: pointer; width: 100%; text-align: left;
+  }
+  [data-theme="light"] .bx-search-pill { background: #fff; border-color: #cbd5e1; color: #475569; }
+  .bx-qactions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .bx-qa-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: transparent; border: none; color: #cbd5e1; font-size: 10px; font-weight: 600;
+    cursor: pointer; padding: 4px 2px;
+  }
+  [data-theme="light"] .bx-qa-btn { color: #334155; }
+  .bx-qa-ic {
+    width: 34px; height: 34px; border-radius: 50%; background: #111315; border: 1px solid #1e2226;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  [data-theme="light"] .bx-qa-ic { background: #fff; border-color: #cbd5e1; }
+  .bx-pulse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bx-pulse-card {
+    background: #111315; border: 1px solid #1e2226; border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; text-align: left;
+  }
+  [data-theme="light"] .bx-pulse-card { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .bx-pulse-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .bx-coin-badge {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; color: #fff; flex-shrink: 0;
+  }
+  .bx-filter-row {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+  }
+  .bx-filter-row::-webkit-scrollbar { display: none; }
+  .bx-pill {
+    flex-shrink: 0; border: 1px solid #1e2226; background: #111315; color: #9ca3af;
+    border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  [data-theme="light"] .bx-pill { background: #fff; border-color: #cbd5e1; color: #475569; }
+  .bx-pill.active { background: #1e2226; color: #fff; border-color: #3a4048; }
+  [data-theme="light"] .bx-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .bx-row-list { display: flex; flex-direction: column; }
+  .bx-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 2px; border-bottom: 1px solid #16181c; cursor: pointer;
+  }
+  [data-theme="light"] .bx-row { border-bottom-color: #e2e8f0; }
+  .bx-row-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .bx-row-prices { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-variant-numeric: tabular-nums; margin-left: auto; }
+  .bx-chg-pill {
+    min-width: 64px; text-align: center; padding: 4px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .bx-chg-pill.up { background: #0ecb81; color: #052e16; }
+  .bx-chg-pill.dn { background: #f6465d; color: #fff; }
+  .bx-fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .bx-fav-card {
+    background: #111315; border: 1px solid #1e2226; border-radius: 12px; padding: 11px 12px;
+    display: flex; flex-direction: column; gap: 4px; cursor: pointer; text-align: left;
+  }
+  [data-theme="light"] .bx-fav-card { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .bx-white-pill {
+    width: 100%; border: none; border-radius: 999px; padding: 10px 14px;
+    background: #ffffff; color: #000000; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  [data-theme="light"] .bx-white-pill { background: #0f172a; color: #ffffff; }
+  .bx-dark-pill {
+    width: 100%; border: 1px solid #262b31; border-radius: 999px; padding: 10px 14px;
+    background: #111315; color: #e2e8f0; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  [data-theme="light"] .bx-dark-pill { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+  .bx-trade-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; align-items: start; }
+  html[data-ui-mode="mobile"] .bx-trade-split { grid-template-columns: 1fr !important; }
+  .bx-ticket {
+    background: #0a0b0d; border: 1px solid #1e2226; border-radius: 12px; padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  [data-theme="light"] .bx-ticket { background: #fff; border-color: #cbd5e1; }
+  .bx-oc-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #16181c; padding: 3px; border-radius: 8px; }
+  .bx-oc-btn { border: none; border-radius: 6px; padding: 6px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #9ca3af; }
+  .bx-oc-btn.open.active { background: #0ecb81; color: #052e16; }
+  .bx-oc-btn.close.active { background: #f6465d; color: #fff; }
+  .bx-inp-box {
+    display: flex; align-items: center; gap: 6px;
+    background: #16181c; border: 1px solid #262b31; border-radius: 8px; padding: 5px 8px;
+  }
+  [data-theme="light"] .bx-inp-box { background: #f1f5f9; border-color: #cbd5e1; }
+  .bx-inp-box input, .bx-inp-box select {
+    flex: 1; min-width: 0; border: none; background: transparent; color: #f8fafc; font-size: 12px; outline: none; font-family: inherit;
+  }
+  [data-theme="light"] .bx-inp-box input, [data-theme="light"] .bx-inp-box select { color: #0f172a; }
+  .bx-bbo-btn {
+    border: 1px solid #333a42; background: #1f242b; color: #f8fafc; border-radius: 6px;
+    padding: 3px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .bx-ob-card {
+    background: #0a0b0d; border: 1px solid #1e2226; border-radius: 12px; padding: 10px;
+    display: flex; flex-direction: column; gap: 4px; font-size: 10.5px;
+  }
+  [data-theme="light"] .bx-ob-card { background: #fff; border-color: #cbd5e1; }
+  .bx-pressure-wrap { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+  .bx-pressure-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: #1e2226; }
+  .bx-pressure-bar .b { background: #0ecb81; }
+  .bx-pressure-bar .s { background: #f6465d; }
+  .bx-pressure-lbl { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .bx-tpsl-box { display: none; flex-direction: column; gap: 6px; }
+  .bx-tpsl-box.show { display: flex; }
+  .bx-sub-pills { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .bx-chip-btn { border: 1px solid #262b31; background: #16181c; color: #cbd5e1; border-radius: 6px; padding: 3px 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+  .bx-chip-btn.active { border-color: #0ecb81; color: #0ecb81; background: rgba(14,203,129,0.12); }
+  .bx-asset-hero {
+    background: #111315; border: 1px solid #1e2226; border-radius: 12px; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  [data-theme="light"] .bx-asset-hero { background: #fff; border-color: #cbd5e1; }
+
+  /* ===== v6.5.1 DEEP BUG-HUNT & UNIFIED LAYOUT FIXES ===== */
+  .tbp-root {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tbp-main {
+    flex: 0 0 auto !important;
+    min-height: 360px !important;
+    overflow: visible !important;
+  }
+  .bx-shell {
+    position: relative;
+    z-index: 2;
+  }
+  #bx-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 25;
+  }
+  /* Eliminate duplicate Order Book when BingX OLED shell is active */
+  .tbp-root #tbp-micro-grid {
+    display: none !important;
+  }
+  /* Ensure compact single-line feel on Phone (reduce 320px triple-header bloat!) */
+  html[data-ui-mode="mobile"] .tbp-top {
+    padding: 5px 8px !important;
+    gap: 4px !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-hero-strip {
+    padding: 5px 8px !important;
+    gap: 6px !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-hero-kpi strong { font-size: 11.5px !important; }
+  html[data-ui-mode="mobile"] .tbp-hero-kpi small { font-size: 8.5px !important; }
+  html[data-ui-mode="mobile"] .tbp-market-strip {
+    padding: 4px 8px !important;
+    gap: 4px !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-ms-mid { order: 0 !important; width: auto !important; }
+  html[data-ui-mode="mobile"] .tbp-ms-price { font-size: 11.5px !important; }
+  html[data-ui-mode="mobile"] .tbp-ms-chg { font-size: 10px !important; }
+  html[data-ui-mode="mobile"] #tbp-ms-btn { padding: 3px 7px !important; font-size: 10.5px !important; }
+  /* Light Theme Contrast Fixes for BingX OLED views */
+  [data-theme="light"] .bx-oc-tabs { background: #e2e8f0 !important; }
+  [data-theme="light"] .bx-oc-btn { color: #334155 !important; }
+  [data-theme="light"] .bx-oc-btn.open.active { background: #0ecb81 !important; color: #052e16 !important; }
+  [data-theme="light"] .bx-oc-btn.close.active { background: #f6465d !important; color: #ffffff !important; }
+  [data-theme="light"] .bx-bbo-btn { background: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+  [data-theme="light"] .bx-chip-btn { background: #f1f5f9 !important; color: #1e293b !important; border-color: #cbd5e1 !important; }
+  [data-theme="light"] .bx-chip-btn.active { background: rgba(14,203,129,0.16) !important; color: #047857 !important; border-color: #0ecb81 !important; }
+  [data-theme="light"] .tbp-hero-kill { background: rgba(246,70,93,0.12) !important; color: #be123c !important; border-color: rgba(246,70,93,0.45) !important; }
+  [data-theme="light"] .tbp-hero-kill.active { background: #f6465d !important; color: #ffffff !important; }
+  [data-theme="light"] #bx-tr-lev { background: #dcfce7 !important; color: #047857 !important; }
+  [data-theme="light"] .bx-inp-box input::placeholder { color: #64748b; }
+  [data-theme="light"] #bx-tr-price:disabled { color: #64748b !important; opacity: 0.7; }
+  /* Clean disabled styling for MARKET price input */
+  #bx-tr-price:disabled { opacity: 0.55; cursor: not-allowed; }
+  /* Keep modals strictly above windows, taskbar & BingX sticky nav */
+  #tbp-markets-modal { z-index: 99998 !important; }
+  #tbp-confirm-modal { z-index: 99999 !important; }
+  /* Clean compact padding for TradeBot Pro DeX window */
+  html[data-ui-mode="dex"] .os-window[id*="tradebot"] { min-height: 540px; }
+
+  /* ===== v6.5.2 TRADINGVIEW DUAL-ENGINE CHART MODE ===== */
+  .tbp-eng-seg {
+    display: inline-flex; align-items: center;
+    border: 1px solid rgba(240,185,11,0.45); border-radius: 7px; overflow: hidden;
+    background: rgba(2,6,23,0.45); flex-shrink: 0;
+  }
+  [data-theme="light"] .tbp-eng-seg { background: #e2e8f0; border-color: #cbd5e1; }
+  .tbp-eng-btn {
+    border: none; background: transparent; color: #94a3b8;
+    padding: 3px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  [data-theme="light"] .tbp-eng-btn { color: #334155; }
+  .tbp-eng-btn.active { background: #f0b90b; color: #052e16; }
+  .tbp-tv-offline {
+    position: absolute; inset: 0; z-index: 4;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: rgba(10,15,28,0.94); color: #e2e8f0; font-size: 12px; padding: 16px; text-align: center;
+  }
+  [data-theme="light"] .tbp-tv-offline { background: rgba(248,250,252,0.96); color: #0f172a; }
+
+  /* ===== v6.5.3 EMERGENCY GRAPH & STABILITY REPAIR ===== */
+  #tbp-chart-wrap {
+    min-height: 360px !important;
+    position: relative !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-ui-mode="mobile"] #tbp-chart-wrap {
+    min-height: 300px !important;
+  }
+  #tbp-tv-frame {
+    min-height: 300px !important;
+  }
+  #tbp-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+  .tbp-chart-flash {
+    box-shadow: 0 0 0 2px #f0b90b !important;
+    transition: box-shadow .25s ease;
+  }
+
+  /* ===== v6.5.4 TRADINGVIEW LIVE DEFAULT ===== */
+  #tbp-tv-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    z-index: 3;
+    display: none;
+  }
+  #tbp-chart-wrap {
+    min-height: 420px !important;
+  }
+  @media (max-width: 600px) {
+    #tbp-chart-wrap, #tbp-tv-wrap, #tbp-tv-frame {
+      min-height: 340px !important;
+    }
+  }
+  html[data-ui-mode="mobile"] #tbp-chart-wrap,
+  html[data-ui-mode="mobile"] #tbp-tv-wrap,
+  html[data-ui-mode="mobile"] #tbp-tv-frame {
+    min-height: 340px !important;
+  }
+
+  /* ===== v6.6.0 PRO BRACKET ORDER & RISK SUITE ===== */
+  .bx-off-row { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .bx-off-btn, .bx-tp-chip, .bx-sl-chip {
+    border: 1px solid #262b31; background: #16181c; color: #cbd5e1;
+    border-radius: 5px; padding: 2px 7px; font-size: 9.5px; font-weight: 800; cursor: pointer;
+    white-space: nowrap;
+  }
+  .bx-tp-chip:hover { border-color: #0ecb81; color: #0ecb81; }
+  .bx-sl-chip:hover { border-color: #f6465d; color: #f6465d; }
+  .bx-off-btn:hover { border-color: #f0b90b; color: #f0b90b; }
+  [data-theme="light"] .bx-off-btn,
+  [data-theme="light"] .bx-tp-chip,
+  [data-theme="light"] .bx-sl-chip { background: #f1f5f9; border-color: #cbd5e1; color: #1e293b; }
+  .bx-rr-box {
+    background: #111315; border: 1px solid #1e2226; border-radius: 8px; padding: 7px 9px;
+    display: flex; flex-direction: column; gap: 3px; font-size: 10px; font-variant-numeric: tabular-nums;
+  }
+  [data-theme="light"] .bx-rr-box { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+  .bx-rr-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .bx-rr-badge { padding: 1px 7px; border-radius: 999px; font-weight: 800; font-size: 10px; }
+  .bx-rr-badge.good { background: rgba(14,203,129,0.18); color: #0ecb81; border: 1px solid rgba(14,203,129,0.45); }
+  .bx-rr-badge.mid { background: rgba(240,185,11,0.16); color: #f0b90b; border: 1px solid rgba(240,185,11,0.45); }
+  .bx-rr-badge.bad { background: rgba(246,70,93,0.18); color: #f6465d; border: 1px solid rgba(246,70,93,0.45); }
+  .bx-pos-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .bx-pos-card {
+    background: #111315; border: 1px solid #1e2226; border-radius: 10px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; font-variant-numeric: tabular-nums;
+  }
+  [data-theme="light"] .bx-pos-card { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .bx-rg-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; border: 1px solid rgba(14,203,129,0.45);
+    background: rgba(14,203,129,0.14); color: #0ecb81;
+  }
+  .bx-rg-pill.warn { border-color: rgba(240,185,11,0.55); background: rgba(240,185,11,0.16); color: #f0b90b; }
+  .bx-rg-pill.breach { border-color: rgba(246,70,93,0.6); background: rgba(246,70,93,0.18); color: #f6465d; }
+  .tbp-cm-chklist { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
+  .tbp-cm-chklist label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .bx-pos-act { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .bx-pos-act button { border: 1px solid #262b31; background: #16181c; color: #cbd5e1; border-radius: 5px; padding: 2px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+  [data-theme="light"] .bx-pos-act button { background: #f1f5f9; border-color: #cbd5e1; color: #1e293b; }
+
+  /* ===== v6.6.1 CHART-FIRST LAYOUT & DEAD GAP REMOVAL ===== */
+  .tbp-root > .tbp-top { order: 1 !important; }
+  .tbp-root > #tbp-hero-strip { order: 2 !important; }
+  .tbp-root > #tbp-market-strip { order: 3 !important; }
+  .tbp-root > .tbp-main {
+    order: 4 !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .tbp-root > #bx-shell {
+    order: 5 !important;
+    width: 100% !important;
+    border-top: 1px solid #1e2226 !important;
+    border-bottom: none !important;
+  }
+  [data-theme="light"] .tbp-root > #bx-shell { border-top-color: #cbd5e1 !important; }
+  #bx-shell .bx-nav {
+    order: 99 !important;
+    position: static !important;
+    z-index: 25 !important;
+    margin-top: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  #bx-shell .bx-view { order: 1 !important; }
+  .tbp-main .tbp-center {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+  #tbp-chart-wrap, #tbp-tv-wrap {
+    margin-top: 0 !important;
+    width: 100% !important;
+  }
+  /* Eliminate red-circled dead gap beside vertical watchlist column on Phone/Fold (<1024px) */
+  @media (max-width: 1023px) {
+    .tbp-main {
+      flex-direction: column !important;
+      gap: 0 !important;
+    }
+    .tbp-main > .tbp-watch {
+      display: none !important;
+    }
+    .tbp-main > .tbp-center {
+      order: 1 !important;
+      width: 100% !important;
+    }
+    .tbp-main > .tbp-right {
+      order: 2 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      border-left: none !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+    }
+  }
+  html[data-ui-mode="mobile"] .tbp-main {
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-main > .tbp-watch {
+    display: none !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-main > .tbp-center {
+    order: 1 !important;
+    width: 100% !important;
+  }
+  html[data-ui-mode="mobile"] .tbp-main > .tbp-right {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+  }
+  /* Keep wide DeX clean with zero dead void beside watchlist */
+  @media (min-width: 1024px) {
+    html:not([data-ui-mode="mobile"]) .tbp-main > .tbp-watch {
+      width: 162px !important;
+      flex: 0 0 162px !important;
+      max-height: none !important;
+      flex-direction: column !important;
+      overflow-y: auto !important;
+      align-self: stretch !important;
+    }
+  }
+
+
+  /* ===== v6.6.2 AUTO-SHOW CLEAN GRAPH & UNIFIED LAYOUT ===== */
+  #tbp-chart-hud, #tbp-hud-buy, #tbp-hud-sell, #tbp-mode-lines, #tbp-hud-tog {
+    display: none !important;
+  }
+  .tbp-root > .tbp-top {
+    padding: 5px 10px !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+  }
+  .tbp-root > .tbp-hero-strip {
+    padding: 4px 10px !important;
+    min-height: 0 !important;
+    gap: 6px !important;
+  }
+  .tbp-root > #tbp-market-strip {
+    min-height: 34px !important;
+    padding: 3px 10px !important;
+  }
+  .tbp-chart-wrap {
+    display: block !important;
+    min-height: 340px !important;
+  }
+  .tbp-tv-wrap {
+    min-height: 340px !important;
+  }
+  #bx-unified-actions {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+  }
+  @media (min-width: 1024px) {
+    .tbp-tv-wrap { height: 420px !important; }
+  }
+  @media (max-width: 1023px) {
+    .tbp-root > .tbp-top { padding: 4px 8px !important; }
+    .tbp-root > .tbp-hero-strip { padding: 4px 8px !important; }
+    .tbp-chart-wrap { min-height: 340px !important; }
+  }
+  html[data-ui-mode="mobile"] .tbp-tv-wrap { height: 340px !important; }
+
+
+  /* ===== v6.6.4 HEADER COLLISION FIX, FULL GRAPH OVERLAY & CLEAN TV TOOLBAR ===== */
+  .tbp-root > .tbp-top,
+  .tbp-root > #tbp-hero-strip,
+  .tbp-root > #tbp-market-strip {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    position: relative !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .tbp-root > .tbp-top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+    z-index: 4 !important;
+  }
+  .tbp-root > #tbp-hero-strip {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 6px 10px !important;
+    z-index: 3 !important;
+  }
+  .tbp-root > #tbp-market-strip {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 4px 10px !important;
+    z-index: 2 !important;
+  }
+  /* Reliable in-app Full Graph fixed fullscreen overlay (works inside Canvas & WebView iframes!) */
+  #tbp-chart-wrap.tbp-fs {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    z-index: 99995 !important;
+    background: #0b0e11 !important;
+    margin: 0 !important;
+    padding: 52px 8px 8px 8px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #tbp-chart-wrap.tbp-fs #tbp-tv-wrap {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: calc(100dvh - 60px) !important;
+    min-height: calc(100dvh - 60px) !important;
+  }
+  #tbp-chart-wrap.tbp-fs #tbp-tv-frame {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: calc(100dvh - 60px) !important;
+  }
+  #tbp-chart-wrap.tbp-fs #tbp-canvas {
+    width: 100% !important;
+    height: calc(100dvh - 60px) !important;
+  }
+  #tbp-chart-wrap.tbp-fs #tbp-fs-exit {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: fixed !important;
+    top: 10px !important;
+    right: 12px !important;
+    z-index: 99999 !important;
+    background: #f6465d !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 7px 14px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45) !important;
+  }
+  /* Hide duplicate Expand/Full pills (1 clean Full Graph button in header) */
+  #tbp-expand-chart, #tbp-fs-tog {
+    display: none !important;
+  }
+  /* Hide Built-in-only indicator/drawing controls when TradingView is active */
+  .tbp-mode-tv-active #tbp-ct-seg,
+  .tbp-mode-tv-active #tbp-ind-ema,
+  .tbp-mode-tv-active #tbp-ind-bb,
+  .tbp-mode-tv-active #tbp-ind-rsi,
+  .tbp-mode-tv-active #tbp-ind-sr,
+  .tbp-mode-tv-active #tbp-ind-vol,
+  .tbp-mode-tv-active #tbp-z-in,
+  .tbp-mode-tv-active #tbp-z-out,
+  .tbp-mode-tv-active #tbp-draw-hl,
+  .tbp-mode-tv-active #tbp-draw-clr,
+  .tbp-mode-tv-active #tbp-rep-tog,
+  .tbp-mode-tv-active #tbp-rep-play,
+  .tbp-mode-tv-active #tbp-ch-dec,
+  .tbp-mode-tv-active #tbp-ch-sz,
+  .tbp-mode-tv-active #tbp-ch-inc {
+    display: none !important;
+  }
+
+
+  /* ===== v6.6.5 BULLETPROOF DIRECT-TO-BODY FULL GRAPH MODAL ===== */
+  #tbp-fs-modal {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: 2147483000 !important;
+    background: #0b0e11;
+    color: #f8fafc;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  [data-theme="light"] #tbp-fs-modal {
+    background: #ffffff;
+    color: #0f172a;
+  }
+  #tbp-fs-modal.open {
+    display: flex !important;
+  }
+  .tbp-fs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #11151c;
+    border-bottom: 1px solid #1e293b;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .tbp-fs-bar {
+    background: #f1f5f9;
+    border-bottom-color: #cbd5e1;
+  }
+  .tbp-fs-left, .tbp-fs-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tbp-fs-sym {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0ecb81;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(14,203,129,0.12);
+    border: 1px solid rgba(14,203,129,0.35);
+  }
+  .tbp-fs-tf, .tbp-fs-eng {
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  [data-theme="light"] .tbp-fs-tf, [data-theme="light"] .tbp-fs-eng {
+    background: #fff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+  }
+  .tbp-fs-tf.active, .tbp-fs-eng.active {
+    background: #f0b90b !important;
+    color: #0b0e11 !important;
+    border-color: #f0b90b !important;
+  }
+  #tbp-fs-close {
+    background: #f6465d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #tbp-fs-ext {
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tbp-fs-stage {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #0b0e11;
+  }
+  [data-theme="light"] .tbp-fs-stage { background: #ffffff; }
+  #tbp-fs-tv-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #0f172a;
+  }
+  #tbp-fs-canvas {
+    width: 100%;
+    height: 100%;
+    display: none;
+  }
+
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -4181,6 +5172,55 @@
     <div id="aura-snp-list" style="display:flex;flex-direction:column;gap:5px;"></div>
   </div>
 </div>
+<div id="tbp-markets-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Select Market">
+  <div class="tbp-mm-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong style="font-size:14px;">Select Market (31 Assets)</strong>
+      <button type="button" class="btn sm" id="tbp-mm-close" style="padding:3px 9px;">✕</button>
+    </div>
+    <div class="tbp-asset-top">
+      <div class="tbp-asearch-wrap">
+        <span style="font-size:12px;opacity:.75;">🔍</span>
+        <input type="text" id="tbp-asset-search" placeholder="Search Spot, Futures, Stocks, Forex, Gold, Indices..." autocomplete="off" />
+        <button type="button" class="tbp-asearch-clear" id="tbp-asset-clear" title="Clear">✕</button>
+      </div>
+      <button type="button" class="btn sm" id="tbp-asset-custom" title="Add Custom Ticker">+ Custom</button>
+    </div>
+    <div class="tbp-cat-pills" id="tbp-cat-pills">
+      <button type="button" class="tbp-cat-pill active" data-cat="All">All</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Spot">Spot</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Futures">Futures</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Stocks">Stocks</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Forex">Forex</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Commodities">Commodities</button>
+      <button type="button" class="tbp-cat-pill" data-cat="Indices">Indices</button>
+    </div>
+    <div class="tbp-fav-strip" id="tbp-fav-strip"></div>
+    <div class="tbp-asset-tray" id="tbp-asset-tray"></div>
+  </div>
+</div>
+<div id="tbp-confirm-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Confirm Testnet Order">
+  <div class="tbp-cm-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+      <strong style="font-size:14px;">Confirm Testnet Order</strong>
+      <span style="padding:2px 8px;border-radius:999px;background:rgba(240,185,11,0.18);border:1px solid #f0b90b;color:#f0b90b;font-size:10px;font-weight:800;">TESTNET DEMO MONEY</span>
+    </div>
+    <div id="tbp-cm-summary"></div>
+    <div class="tbp-cm-chklist" id="tbp-cm-chklist">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:10.5px;color:#94a3b8;">Pre-Trade Check</strong>
+        <span id="tbp-cm-ready" style="font-size:10px;font-weight:800;color:#f0b90b;">0 / 3 Ready</span>
+      </div>
+      <label><input type="checkbox" class="tbp-cm-chk" /> Trend clear?</label>
+      <label><input type="checkbox" class="tbp-cm-chk" /> Stop-Loss set?</label>
+      <label><input type="checkbox" class="tbp-cm-chk" /> Max risk OK?</label>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button type="button" class="btn sm" id="tbp-cm-cancel" style="flex:1;">Cancel</button>
+      <button type="button" class="btn sm primary" id="tbp-cm-confirm" style="flex:1;font-weight:800;">Confirm &amp; Send</button>
+    </div>
+  </div>
+</div>
 <script>
   window.addEventListener('error', function() {
     var b = document.getElementById('aura-boot');
@@ -4235,7 +5275,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.2.1</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.6.5</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -4505,11 +5545,25 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v6.2.1)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v6.6.5)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v6.6.5 — Bulletproof Full Graph Modal (2026-12-30):</strong> Replaced DOM-moving fullscreen (which reloaded the iframe or hit WebView containing-block traps) with a dedicated direct-to-<code>document.body</code> overlay (<code>#tbp-fs-modal</code>, <code>z-index: 2147483000</code>, <code>100vw × 100dvh</code>). Includes timeframe chips, <b>TradingView Live | Built-in Pro</b> toggle, <b>Open in TradingView ↗</b>, dedicated <code>#tbp-fs-tv-frame</code> / <code>#tbp-fs-canvas</code>, and <b>✕ Close Full Graph</b> + <code>Esc</code> support. Main chart iframe is never reloaded!</div>
+          <div class="wn-item"><strong>v6.6.4 — Header Collision Fix &amp; Full Graph Overlay (2026-12-30):</strong> Fixed <code>.tbp-top</code> shrinking to 9–11px and overlapping <code>#tbp-hero-strip</code> (<code>KILL-SWITCH</code> colliding with <code>Stop &amp; Close All</code>), upgraded <b>Full Graph</b> to a rock-solid in-app fixed fullscreen overlay (<code>100vw × 100dvh</code>, <code>z-index: 99995</code>, <code>Esc</code> to close), synced <code>#tbp-market-strip</code> live price &amp; % with the chart header (removed stale <code>$95,240.5</code> mismatch), and hid Built-in-only toolbar controls when <b>TradingView</b> is active (single clean <code>Full Graph</code> button).</div>
+          <div class="wn-item"><strong>v6.6.3 — Dual-Engine Chart Conflict Fix &amp; Triple-Check Audit (2026-12-30):</strong> Fixed the root-cause bug where legacy <code>drawChart()</code> (checking stale <code>state.chartEngine = "builtin"</code>) overrode <code>syncChartEngine()</code> and set <code>#tbp-tv-frame</code> to <code>display: none</code> while <code>#tbp-canvas</code> was <code>visibility: hidden</code>, leaving a blank chart box on DeX &amp; Phone. Unified both engines into one source of truth (<code>window.auraGetTbpEngine()</code>), guaranteed crisp <code>Built-in Pro</code> fallback rendering, and verified <code>elementFromPoint</code>, all 5 BingX views, all 11 tabs, Order Ticket, Risk Guard, and all 19 apps across DeX, Fold &amp; Phone.</div>
+          <div class="wn-item"><strong>v6.6.2 — Auto-Show Clean Graph &amp; Unified Layout (2026-12-30):</strong> TradingView Live Graph now opens <b>immediately on launch</b> with zero button tap (`.tbp-root.scrollTop = 0` + synchronous `syncChartEngine()`), removed the on-graph Buy/Sell HUD &amp; <code>Touch Trade</code> overlay so the chart stays 100% clean, and merged/deduplicated redundant <code>Chart</code> / <code>Bridge</code> / <code>Quick Buy</code> action rows.</div>
+          <div class="wn-item"><strong>v6.6.1 — Chart-First Layout &amp; Dead Gap Removal (2026-12-30):</strong> Removed the blank dark gap beside the legacy watchlist column, moved the full-width <b>TradingView Live Graph</b> to the top (above Order Ticket, Order Book, Positions &amp; Risk Guard), pinned <code>#bx-nav</code> cleanly at the bottom, and removed the duplicate <code>TradingView</code> button from toolbar row 2.</div>
+          <div class="wn-item"><strong>v6.6.0 — Pro Bracket Order (Limit + TP/SL) &amp; Risk Suite (2026-12-30)</strong><ul><li><b>Smart TP/SL Bracket Ticket:</b> Entry offset chips (<code>-0.5% | -0.2% | BBO | +0.2%</code>), side-aware TP (<code>+1/+2/+5/+10%</code>) &amp; SL (<code>-1/-2/-3/-5%</code>) chips, live R:R &amp; PnL box (<code>USDT / ~A$</code> + Break-Even fee buffer), <b>Auto BE @ +1R</b> &amp; <b>Trailing SL %</b>.</li><li><b>Pre-Trade 3-Tick Checklist:</b> Bracket summary + 3-point discipline checklist inside <code>#tbp-confirm-modal</code>.</li><li><b>Pro Open Orders &amp; Positions Manager:</b> Persistent bracket orders (<code>auraos_tbp_orders_v1</code>) with <b>25% | 50% | 100%</b> partial close, inline <b>Edit TP/SL</b>, and Cancel.</li><li><b>Daily Risk Guard:</b> Live simulated daily PnL vs Max Daily Loss limit (default <code>$50</code>) with <code>SAFE / WARNING / COOLDOWN</code> badge &amp; 1-tap <code>Reset Day</code>.</li></ul></div>
+  <div class="wn-item"><strong>v6.5.4 — TradingView Live Default (2026-12-30)</strong><ul><li><b>TradingView Live Default:</b> Switched default chart engine back to <b>TradingView Live</b> (<code>auraos_tbp_chart_engine_v3</code>) whenever online, with 1-tap <b>Built-in Pro</b> offline fallback.</li><li><b>Official Embed Parameters:</b> Uses clean <code>s.tradingview.com/widgetembed/</code> with <code>frameElementId=tbp-tv-frame</code>, <code>symboledit=1</code>, <code>timezone=Australia%2FSydney</code>, <code>loading="eager"</code>, zero restrictive <code>sandbox</code>, <code>420px</code> DeX / <code>340px</code> Phone height.</li><li><b>Instant Live Sync:</b> Switching Symbol (<code>BTC/USDT → NVDA → XAU/USD</code>), Timeframe (<code>15m → 4H</code>), or Dark/Light theme updates <code>iframe.src</code> immediately.</li></ul></div>
+  <div class="wn-item"><strong>v6.5.3 — Emergency Graph &amp; Stability Repair (2026-12-30)</strong><ul><li><b>Fixed Graph Not Opening (3 Root Causes):</b> (1) Defaulted chart engine to <b>Built-in Pro</b> HiDPI Canvas (<code>auraos_tbp_chart_engine_v2</code>) so charts ALWAYS render immediately with zero blank screen even in offline/Android APK WebView; (2) Removed restrictive <code>sandbox</code> attribute from <code>#tbp-tv-frame</code> and added <code>allow="fullscreen"</code> + <code>referrerpolicy="no-referrer-when-downgrade"</code> for smooth TradingView Live mode; (3) Added 1-tap <b>📈 Chart</b> button in header + fixed <code>Chart</code> quick action to scroll straight to &amp; redraw the chart.</li><li><b>Canvas Sizing Guard:</b> Guaranteed <code>min-height: 300px</code> (Phone) / <code>360px</code> (DeX) on <code>#tbp-chart-wrap</code> and forced immediate HiDPI redraw so canvas never gets stuck at <code>300×150</code>.</li></ul></div>
+  <div class="wn-item"><strong>v6.5.2 — TradingView Interactive Graph Mode (2026-12-30)</strong><ul><li><b>Dual-Engine Chart Switcher:</b> Instant 1-tap toggle between official embedded <b>TradingView</b> (<code>s.tradingview.com/widgetembed</code>) and offline <b>Built-in Pro</b> HiDPI Canvas (<code>Candles | Line | Area</code>), saved in <code>localStorage</code>.</li><li><b>Full Multi-Asset Symbol Mapping:</b> Accurate <code>auraTvSymbol()</code> across Spot, Perps (<code>.P</code>), Stocks/ETFs, Forex, Commodities (<code>OANDA:XAUUSD</code> / <code>TVC:USOIL</code>), and Indices (<code>SP:SPX</code>, <code>ASX:XJO</code>).</li><li><b>Auto Sync & Offline Fallback:</b> Syncs Asset, Timeframe, and Dark/Light theme automatically; includes crisp offline fallback banner + <code>Open in TradingView ↗</code> external launch button.</li></ul></div>
+  <div class="wn-item"><strong>v6.5.1 — Deep Bug-Hunt & Unified Layout Fixes (2026-12-30)</strong><ul><li><b>Fixed Scroll & Clipping:</b> Made <code>.tbp-root</code> cleanly scrollable (<code>overflow-y: auto</code>) and pinned <code>#bx-nav</code> sticky at bottom so nothing ever gets pushed off-screen on DeX, Fold, or Phone.</li><li><b>Removed Duplicate Order Book:</b> Eliminated duplicate stacked Order Book (<code>#tbp-micro-grid</code> hidden when BingX OLED Trade view is active) so only one crisp Order Book renders.</li><li><b>Fixed Mobile Header Bloat:</b> Tightened compact padding across <code>.tbp-top</code>, <code>.tbp-hero-strip</code>, and <code>#tbp-market-strip</code> on Phone so trading content sits much higher above the fold.</li><li><b>Fixed Light Theme Contrast:</b> Proper light backgrounds/borders/text for <code>.bx-oc-tabs</code>, <code>.bx-bbo-btn</code>, <code>.bx-chip-btn</code>, <code>.bx-inp-box</code>, and <code>.tbp-hero-kill</code>.</li><li><b>Fixed Market/Limit & Price Sync:</b> Selecting <code>MARKET</code> now cleanly disables the Price input (showing <i>Market Price</i>), and switching symbols always updates <code>#bx-tr-price</code> (no stale BTC price on NVDA/Forex!).</li></ul></div>
+  <div class="wn-item"><strong>v6.5.0 — TradeBot Pro: BingX OLED Pro Redesign (2026-12-30)</strong><ul><li><b>Pure OLED Pro Aesthetic:</b> #000000 surface, #111315 cards, #1e2226 borders, #0ecb81 emerald & #f6465d crimson pills, crisp white primary pills (Light theme adapted cleanly too).</li><li><b>5 Instant BingX Views:</b> <code>Home</code> (2×2 Market Pulse + dual USD/A$ list), <code>Markets</code> (2-col Favorites grid + Manage pills), <code>Trade</code> (2-col Order Ticket + BBO + TP/SL + Order Book + Buy/Sell Pressure Bar), <code>TradFi</code> (Gold/Silver/Oil/Stocks/FX/Indices with PAPER/SIM badge), and <code>Assets</code> (Demo Balance + Kill-Switch + Allocation).</li><li><b>Safety First & Zero Regressions:</b> Live Spot Testnet strictly gated to Spot crypto; all 11/11 deep-feature tabs, Candles/Line/Area chart, and server.js remain 100% intact.</li></ul></div>
+  <div class="wn-item"><strong>v6.4.1 — Ultra-Clean Active Market Strip & Floating Markets Modal (2026-12-30)</strong><ul><li><b>Removed Clutter:</b> Deleted both the legacy sidebar <i>Add Pair</i> input row and the bulky inline multi-asset bar.</li><li><b>Single-Line Active Market Strip:</b> Sleek compact bar with clickable active symbol pill, inline Price / 24h % / safety badge, <code>+ Markets</code> button, and 1-tap Favorite star.</li><li><b>Floating Markets Modal:</b> Full search, 7 category pills, all 31 multi-asset symbols, favorites, and <code>+ Custom</code> ticker picker now live inside a clean popup modal (<code>#tbp-markets-modal</code>).</li></ul></div>
+  <div class="wn-item"><strong>v6.4.0 — Multi-Asset Command Bar & Pro Chart Upgrade (2026-12-30)</strong><ul><li><b>Premium Asset Command Bar:</b> Sleek TradingView/Binance-style search bar with <code>All / Spot / Futures / Stocks / Forex / Commodities / Indices</code> filter pills, expandable quick-pick tray, favorite stars (<code>localStorage</code>), and 1-tap Favorites strip.</li><li><b>31 Curated Multi-Asset Symbols:</b> Spot crypto, Perp Futures (with funding/leverage tags), Stocks & ETFs, Forex, Commodities, and Indices — plus <code>+ Custom</code> ticker support.</li><li><b>Safety Gate:</b> Live Testnet Bridge execution stays strictly limited to <b>Spot</b> crypto; non-Spot assets show a clear <b>PAPER / SIM</b> badge in the Order Ticket & Confirmation Modal.</li><li><b>Chart Upgrades:</b> Segmented <code>Candles | Line | Area</code> mode (new gradient Area chart), <code>Expand Chart</code> toggle, deterministic offline/multi-asset OHLC candles, and HiDPI resize redraw polish.</li></ul></div>
+  <div class="wn-item"><strong>v6.3.0 — TradeBot Pro: Binance Pro Edition (2026-12-30)</strong><ul><li><b>Binance-Style Order Ticket:</b> Green BUY / Red SELL segmented switcher, Market/Limit tabs, 25%/50%/75%/100% cap chips, live est. qty readout, and 1-tap Order Confirmation Modal (TESTNET DEMO MONEY).</li><li><b>Portfolio Hero Strip:</b> Total Demo Balance, Open Orders count, live Bridge Status dot, mini asset allocation bar, and pinned 🛑 KILL-SWITCH button.</li><li><b>Mini Depth Order Book & Recent Trades Tape:</b> Real-time style bid/ask depth bars with spread readout + timestamped recent trades tape (2-col DeX, stacked Phone).</li><li><b>Alerts Chime & History Filters:</b> Web Audio alert chime + ALL / BUY / SELL / WINS filter chips on Trade Journal history.</li><li><b>Dark & Light Theme Polish:</b> Crisp Binance emerald (#0ecb81), crimson (#f6465d), and subtle gold (#f0b90b) accents across DeX & Phone.</li></ul></div>
   <div class="wn-item"><strong>v6.2.1 — TradeBot Pro Tabs & Testnet Bridge Fix (2026-12-30)</strong><ul><li><b>Fixed Collapsed Tabs:</b> TradeBot Pro bottom tab bar (<code>.tbp-bottom-tabs</code>) & panel (<code>#tbp-bottom</code>) no longer squish on DeX or Phone — all 11/11 tabs (including <b>Testnet Bridge</b>) are clearly visible with spacious scrollable panels.</li><li><b>1-Tap Header Button:</b> Added <b>🔌 Testnet Bridge</b> quick-access pill in the TradeBot Pro header to jump straight to the Testnet Bridge panel on both Phone & DeX.</li><li><b>Bridge Server Alias:</b> Embedded <code>server.js</code> now supports both <code>GET /balances</code> and <code>GET /account</code> seamlessly.</li></ul></div>
   <div class="wn-item"><strong>v6.2.0 — Auto-Detect Mobile vs DeX/PC Mode (2026-12-30)</strong><ul><li><b>Global Auto-Detect (<code>data-ui-mode</code>):</b> Switches live between <code>mobile</code> (&lt;900px) and <code>dex</code> (&gt;=900px or native DeX) with zero reload.</li><li><b>CapCut Mobile Video Studio:</b> Clean vertical stack on phone (top preview, scrollable timeline, bottom inspector, single-row scrollable tabs, splitters hidden, 16px anti-zoom inputs).</li><li><b>Full-Screen Adaptive Mobile Apps:</b> All 19 apps &amp; floating modals fit cleanly inside phone viewport with zero horizontal overflow while keeping DeX/PC layout 100% untouched!</li></ul></div>
     <div class="wn-item"><strong>v6.1.0 — Macros, Series Planner, Snippets, Voice EQ &amp; SHA-256 (2026-12-30)</strong><ul><li><b>1-Tap Workspace Macro Chains:</b> <code>Creator Mode</code>, <code>Trading Mode</code>, <code>Deep Focus</code> + 1 custom routine with Undo snapshot.</li><li><b>📚 Shorts Series Planner:</b> Group Shorts into series (<code>PS5 Tips</code>, <code>GillForge Daily</code>) with <code>Idea → Edit → Ready → Posted</code> cycling.</li><li><b>Reusable Snippet Vault (<code>Ctrl+Shift+S</code>):</b> 1-tap Copy for hashtags, disclaimers &amp; CTAs (<code>auraos_snippets</code>).</li><li><b>Voice Clarity Audio Presets:</b> <code>Gaming Mic Crisp</code>, <code>Studio Podcast</code>, <code>Reduce Echo</code>, <code>Shorts Loudness Boost</code> with live LUFS readout.</li><li><b>SHA-256 Backup Integrity Checksum:</b> 64-char fingerprint &amp; 5-entry checkpoint log (<code>auraos_backup_log</code>).</li></ul></div>
@@ -14589,13 +15643,62 @@
     });
   };
 
+  window.auraTbHeroSync = function(info = {}) {
+    const balEl = document.getElementById('tbp-hero-bal');
+    const ordEl = document.getElementById('tbp-hero-ord');
+    const dotEl = document.getElementById('tbp-hero-dot');
+    const killEl = document.getElementById('tbp-hero-kill');
+    const allocEl = document.getElementById('tbp-hero-alloc');
+    if (balEl && typeof info.totalUsd === 'number' && Number.isFinite(info.totalUsd)) {
+      balEl.textContent = '$' + info.totalUsd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (ordEl && typeof info.openOrders === 'number') ordEl.textContent = String(info.openOrders);
+    if (dotEl && typeof info.connOk === 'boolean') {
+      if (info.killState) {
+        dotEl.textContent = '🛑 Kill Active';
+        dotEl.className = 'tbp-hero-dot kill';
+      } else if (info.connOk) {
+        dotEl.textContent = '🟢 Bridge Live';
+        dotEl.className = 'tbp-hero-dot live';
+      } else {
+        dotEl.textContent = '⚪ Standby';
+        dotEl.className = 'tbp-hero-dot';
+      }
+    }
+    if (killEl && typeof info.killState === 'boolean') {
+      killEl.textContent = info.killState ? '🛑 KILL-SWITCH: ON' : '🛑 KILL-SWITCH: OFF';
+      killEl.classList.toggle('active', info.killState);
+    }
+    if (allocEl && Array.isArray(info.alloc) && info.alloc.length) {
+      const colors = ['#0ecb81', '#f0b90b', '#38bdf8', '#a78bfa'];
+      allocEl.innerHTML = info.alloc.slice(0, 4).map((p, i) => `<span style="width:${Math.max(2, Math.min(100, Number(p)||0))}%;background:${colors[i%colors.length]};"></span>`).join('');
+    }
+  };
+
+  window.auraTbChime = function() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ac = new Ctx();
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1174, ac.currentTime + 0.14);
+      g.gain.setValueAtTime(0.08, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.28);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(); osc.stop(ac.currentTime + 0.3);
+    } catch {}
+  };
+
   window.mountAuraBridgePanel = function(box) {
     if (!box || !window.auraTbBridge) return;
     let killState = false, connOk = false, bals = [], ords = [];
     const cfg0 = window.auraTbBridge.getCfg();
-    box.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0;">
-      <div style="background:rgba(245,158,11,0.14);border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:11px;color:#fde68a;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span><strong>TESTNET BRIDGE (Demo Money — Zero Real Funds)</strong> • No Binance API keys stored in browser!</span>
+    box.innerHTML = `<div style="display:flex;flex-direction:column;gap:9px;padding:2px 0;">
+      <div style="background:rgba(240,185,11,0.12);border:1px solid #f0b90b;border-radius:8px;padding:7px 9px;font-size:11px;color:#fde68a;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span><strong>TESTNET BRIDGE (Demo Money — Zero Real Funds)</strong> • Zero API keys in browser</span>
         <span class="sb-badge tbb-badge">Disconnected</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:center;">
@@ -14611,13 +15714,33 @@
         <button type="button" class="btn sm danger tbb-kill" style="font-weight:800;margin-left:auto;">🛑 KILL-SWITCH: OFF</button>
         <button type="button" class="btn sm tbb-copy-srv">📋 Copy server.js</button>
       </div>
-      <div style="border:1px solid var(--border);border-radius:8px;padding:7px;background:rgba(15,23,42,0.35);display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-        <input type="text" class="vs-input tbb-sym" value="BTCUSDT" placeholder="Symbol" style="width:88px;" />
-        <select class="vs-select tbb-side" style="width:auto;"><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
-        <select class="vs-select tbb-type" style="width:auto;"><option value="MARKET">MARKET</option><option value="LIMIT">LIMIT</option></select>
-        <input type="number" step="any" class="vs-input tbb-qty" placeholder="USDT / Qty" value="25" style="width:90px;" />
-        <input type="number" step="any" class="vs-input tbb-px" placeholder="Limit Price" style="width:90px;display:none;" />
-        <button type="button" class="btn sm primary tbb-send">Send Testnet Order</button>
+      <div style="border:1px solid rgba(240,185,11,0.3);border-radius:10px;padding:10px;background:rgba(15,23,42,0.52);display:flex;flex-direction:column;gap:8px;">
+        <div class="tbp-seg">
+          <button type="button" class="tbb-side-btn buy active" data-side="BUY">BUY</button>
+          <button type="button" class="tbb-side-btn sell" data-side="SELL">SELL</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <div class="tbp-type-tabs">
+            <button type="button" class="tbb-type-btn active" data-type="MARKET">Market</button>
+            <button type="button" class="tbb-type-btn" data-type="LIMIT">Limit</button>
+          </div>
+          <div class="tbb-pct-row">
+            <button type="button" class="tbb-pct" data-pct="25">25%</button>
+            <button type="button" class="tbb-pct" data-pct="50">50%</button>
+            <button type="button" class="tbb-pct" data-pct="75">75%</button>
+            <button type="button" class="tbb-pct" data-pct="100">100%</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input type="text" class="vs-input tbb-sym" value="BTCUSDT" placeholder="Symbol" style="width:94px;" />
+          <select class="vs-select tbb-side" style="display:none;"><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+          <select class="vs-select tbb-type" style="display:none;"><option value="MARKET">MARKET</option><option value="LIMIT">LIMIT</option></select>
+          <input type="number" step="any" class="vs-input tbb-qty" placeholder="USDT / Qty" value="25" style="width:105px;" />
+          <input type="number" step="any" class="vs-input tbb-px" placeholder="Limit Price" style="width:105px;display:none;" />
+          <button type="button" class="btn sm primary tbb-send" style="font-weight:800;margin-left:auto;background:#0ecb81;color:#052e16;border-color:#0ecb81;">Send Testnet Order</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;"><span class="tbb-asset-gate" style="font-weight:800;color:#0ecb81;">SPOT TESTNET OK</span><span style="color:#64748b;">Binance Spot Testnet executes Spot crypto only</span></div>
+        <div class="tbb-est-readout" style="font-size:10.5px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
       </div>
       <div class="sb-msg tbb-msg"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10.5px;">
@@ -14629,17 +15752,41 @@
     const msgEl = box.querySelector('.tbb-msg');
     const badge = box.querySelector('.tbb-badge');
     const killBtn = box.querySelector('.tbb-kill');
+    const sideSel = box.querySelector('.tbb-side');
+    const typeSel = box.querySelector('.tbb-type');
+    const qtyInp = box.querySelector('.tbb-qty');
+    const pxInp = box.querySelector('.tbb-px');
+    const capInp = box.querySelector('.tbb-cap');
+    const symInp = box.querySelector('.tbb-sym');
+    const sendBtn = box.querySelector('.tbb-send');
+    const estEl = box.querySelector('.tbb-est-readout');
+
     const showMsg = (t, k='') => { msgEl.textContent = t; msgEl.className = 'sb-msg tbb-msg show' + (k ? ' ' + k : ''); };
     const updStatus = () => {
       badge.textContent = connOk ? (killState ? 'KILL-SWITCH ON' : 'Connected (Testnet)') : 'Disconnected';
       badge.className = 'sb-badge tbb-badge ' + (connOk ? (killState ? 'warn' : 'ok') : '');
       killBtn.textContent = killState ? '🛑 KILL-SWITCH: ACTIVE (Unblock)' : '🛑 KILL-SWITCH: OFF';
+      if (window.auraTbHeroSync) window.auraTbHeroSync({ connOk, killState, openOrders: ords.length });
+    };
+    const updateEst = () => {
+      const cap = Math.max(5, Number(capInp.value) || 50);
+      const val = Math.max(0, Number(qtyInp.value) || 0);
+      const sym = (symInp.value.trim().toUpperCase() || 'BTCUSDT');
+      const refPx = (typeSel.value === 'LIMIT' && Number(pxInp.value) > 0) ? Number(pxInp.value) : (sym.includes('ETH') ? 3200 : sym.includes('SOL') ? 185 : 95000);
+      const estQty = refPx > 0 ? (val / refPx) : 0;
+      const side = sideSel.value;
+      sendBtn.textContent = `${side === 'BUY' ? 'BUY' : 'SELL'} ${sym} (Testnet)`;
+      sendBtn.style.background = side === 'BUY' ? '#0ecb81' : '#f6465d';
+      sendBtn.style.borderColor = side === 'BUY' ? '#0ecb81' : '#f6465d';
+      sendBtn.style.color = side === 'BUY' ? '#052e16' : '#ffffff';
+      const safeQty = Number.isFinite(estQty) ? estQty.toFixed(6) : '0.000000';
+      estEl.innerHTML = `<span>Cap: <b style="color:#f0b90b;">$${cap.toFixed(2)}</b> • Order: <b>$${val.toFixed(2)}</b> (${typeSel.value})</span><span>Est. Qty: <b style="color:#f8fafc;">${safeQty}</b> ${escapeHtml(sym.replace(/USDT$/,''))}</span>`;
     };
     const saveInputs = () => {
       window.auraTbBridge.setCfg({
         url: box.querySelector('.tbb-url').value,
         token: box.querySelector('.tbb-tok').value,
-        maxUsdt: box.querySelector('.tbb-cap').value
+        maxUsdt: capInp.value
       });
     };
     const pasteInto = (btnSel, inpSel, lbl) => {
@@ -14654,9 +15801,29 @@
     pasteInto('.tbb-p-url', '.tbb-url', 'Bridge URL');
     pasteInto('.tbb-p-tok', '.tbb-tok', 'Bridge Token');
 
-    box.querySelector('.tbb-type').addEventListener('change', e => {
-      box.querySelector('.tbb-px').style.display = e.target.value === 'LIMIT' ? 'inline-block' : 'none';
-    });
+    box.querySelectorAll('.tbb-side-btn').forEach(b => b.addEventListener('click', () => {
+      box.querySelectorAll('.tbb-side-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      sideSel.value = b.dataset.side;
+      updateEst();
+    }));
+    box.querySelectorAll('.tbb-type-btn').forEach(b => b.addEventListener('click', () => {
+      box.querySelectorAll('.tbb-type-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      typeSel.value = b.dataset.type;
+      pxInp.style.display = typeSel.value === 'LIMIT' ? 'inline-block' : 'none';
+      updateEst();
+    }));
+    box.querySelectorAll('.tbb-pct').forEach(b => b.addEventListener('click', () => {
+      const cap = Math.max(5, Number(capInp.value) || 50);
+      const pct = Number(b.dataset.pct) || 0;
+      const amt = Math.min(cap, Number(((cap * pct) / 100).toFixed(2)));
+      qtyInp.value = String(amt);
+      updateEst();
+    }));
+    [qtyInp, pxInp, capInp, symInp].forEach(el => el.addEventListener('input', updateEst));
+    updateEst();
+
     box.querySelector('.tbb-save').addEventListener('click', () => { saveInputs(); showMsg('Bridge config locally saved (excluded from Cloud Sync).', 'ok'); });
     box.querySelector('.tbb-copy-srv').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(window.AURA_BRIDGE_SERVER_JS); showMsg('server.js copied! Set env vars (testnet ONLY, withdrawals OFF) & run node server.js.', 'ok'); }
@@ -14684,6 +15851,8 @@
         const d = await window.auraTbBridge.req('GET', '/balances');
         bals = d.balances || [];
         box.querySelector('.tbb-bal-box').innerHTML = bals.slice(0, 6).map(x => `<div><b>${escapeHtml(x.asset)}</b>: ${Number(x.free).toFixed(4)}</div>`).join('') || 'No non-zero testnet balances.';
+        const usdtBal = bals.find(x => x.asset === 'USDT');
+        if (usdtBal && window.auraTbHeroSync) window.auraTbHeroSync({ connOk: true, killState, totalUsd: Number(usdtBal.free || 0) });
         connOk = true; updStatus(); showMsg('Balances refreshed.', 'ok');
       } catch (e) { showMsg(`Balances error: ${e.message}`, 'err'); }
     });
@@ -14696,23 +15865,43 @@
         connOk = true; updStatus(); showMsg('Open orders refreshed.', 'ok');
       } catch (e) { showMsg(`Orders error: ${e.message}`, 'err'); }
     });
-    box.querySelector('.tbb-send').addEventListener('click', async () => {
+
+    sendBtn.addEventListener('click', () => {
       saveInputs();
+      if (window.auraIsSpotSymbol && !window.auraIsSpotSymbol(symInp.value)) { showMsg('PAPER / SIM asset — live Spot Testnet order disabled for non-Spot symbols.', 'err'); return; }
       if (killState) { showMsg('KILL-SWITCH ACTIVE — pehla Kill-Switch OFF karo.', 'err'); return; }
       const cfg = window.auraTbBridge.getCfg();
-      const sym = box.querySelector('.tbb-sym').value.trim().toUpperCase() || 'BTCUSDT';
-      const side = box.querySelector('.tbb-side').value;
-      const type = box.querySelector('.tbb-type').value;
-      const val = Number(box.querySelector('.tbb-qty').value);
-      const px = Number(box.querySelector('.tbb-px').value);
-      if (!val || val <= 0) { showMsg('Valid quantity / USDT enter karo.', 'err'); return; }
+      const sym = symInp.value.trim().toUpperCase() || 'BTCUSDT';
+      const side = sideSel.value;
+      const type = typeSel.value;
+      const val = Number(qtyInp.value);
+      const px = Number(pxInp.value);
+      if (!val || val <= 0 || !Number.isFinite(val)) { showMsg('Valid quantity / USDT enter karo.', 'err'); return; }
       if (type === 'MARKET' && val > cfg.maxUsdt) { showMsg(`Cap exceeded! Max allowed: $${cfg.maxUsdt} USDT.`, 'err'); return; }
-      if (!confirm(`Send TESTNET (Demo) ${side} ${type} ${sym} for ${val}?`)) return;
-      try {
-        const payload = type === 'MARKET' ? { symbol: sym, side, type, quoteOrderQty: val } : { symbol: sym, side, type, quantity: val, price: px };
-        const d = await window.auraTbBridge.req('POST', '/order', payload);
-        showMsg(`Testnet order placed! ID: ${d.order?.orderId || 'OK'}`, 'ok');
-      } catch (e) { showMsg(`Order error: ${e.message}`, 'err'); }
+      const modal = document.getElementById('tbp-confirm-modal');
+      const sumEl = document.getElementById('tbp-cm-summary');
+      if (!modal || !sumEl) return;
+      sumEl.innerHTML = `
+        <div class="tbp-cm-row"><span>Symbol</span><strong>${escapeHtml(sym)}</strong></div>
+        <div class="tbp-cm-row"><span>Side</span><strong style="color:${side==='BUY'?'#0ecb81':'#f6465d'};">${side}</strong></div>
+        <div class="tbp-cm-row"><span>Type</span><strong>${type}</strong></div>
+        <div class="tbp-cm-row"><span>Amount</span><strong>$${val.toFixed(2)} USDT</strong></div>
+        ${type === 'LIMIT' ? `<div class="tbp-cm-row"><span>Limit Price</span><strong>$${px}</strong></div>` : ''}
+      `;
+      modal.style.display = 'flex';
+      const closeModal = () => { modal.style.display = 'none'; };
+      const cancelBtn = document.getElementById('tbp-cm-cancel');
+      const confirmBtn = document.getElementById('tbp-cm-confirm');
+      cancelBtn.onclick = closeModal;
+      confirmBtn.onclick = async () => {
+        closeModal();
+        try {
+          const payload = type === 'MARKET' ? { symbol: sym, side, type, quoteOrderQty: val } : { symbol: sym, side, type, quantity: val, price: px };
+          const d = await window.auraTbBridge.req('POST', '/order', payload);
+          showMsg(`Testnet order placed! ID: ${d.order?.orderId || 'OK'}`, 'ok');
+          if (window.auraTbChime) window.auraTbChime();
+        } catch (e) { showMsg(`Order error: ${e.message}`, 'err'); }
+      };
     });
   };
 
@@ -15758,9 +16947,9 @@
       symbol: saved.symbol || 'BTCUSDT',
       tf: saved.tf || '15m',
       chartType: 'candle', // 'candle' | 'line'
-      chartEngine: 'builtin', // Default: instant Touch-to-Trade Candle SL/TP chart
+      chartEngine: 'tradingview', // Unified default matching tbpEngine='tv'
       chartHeight: Math.max(200, Math.min(760, Number(saved.chartHeight) || 340)),
-      showHud: saved.showHud !== undefined ? !!saved.showHud : true,
+      showHud: false,
       chartFs: false,
       showEma: true,
       showBb: false,
@@ -16262,19 +17451,244 @@
             <button class="btn sm danger" id="tbp-stop-all">Stop & Close All</button>
           </div>
         </div>
+        <div class="tbp-hero-strip" id="tbp-hero-strip">
+          <div class="tbp-hero-metrics">
+            <div class="tbp-hero-kpi"><small>Total Demo Balance</small><strong id="tbp-hero-bal">$10,000.00</strong></div>
+            <div class="tbp-hero-kpi"><small>Open Orders</small><strong id="tbp-hero-ord">0</strong></div>
+            <div class="tbp-hero-kpi"><small>Asset Allocation</small><div class="tbp-hero-alloc" id="tbp-hero-alloc" title="USDT / BTC / ETH / Other"><span style="width:68%;background:#0ecb81;"></span><span style="width:20%;background:#f0b90b;"></span><span style="width:12%;background:#38bdf8;"></span></div></div>
+            <span class="tbp-hero-dot" id="tbp-hero-dot">⚪ Standby</span>
+          </div>
+          <button type="button" class="tbp-hero-kill" id="tbp-hero-kill">🛑 KILL-SWITCH: OFF</button>
+        </div>
+        <div class="tbp-market-strip" id="tbp-market-strip">
+          <div class="tbp-ms-left">
+            <button type="button" class="tbp-ms-sym-btn" id="tbp-ms-open" title="Switch Market">
+              <span id="tbp-ms-sym">BTC/USDT</span>
+              <span class="tbp-atype-badge SPOT" id="tbp-ms-badge">SPOT</span>
+              <span style="font-size:10px;opacity:.75;">▾</span>
+            </button>
+          </div>
+          <div class="tbp-ms-mid">
+            <span class="tbp-ms-price" id="tbp-ms-price">$95,240.50</span>
+            <span class="tbp-ms-chg" id="tbp-ms-chg" style="color:#0ecb81;">+2.34%</span>
+            <span class="tbp-sim-gate" id="tbp-ms-gate" style="display:none;">PAPER / SIM</span>
+          </div>
+          <div class="tbp-ms-right">
+            <button type="button" class="tbp-ms-star fav" id="tbp-ms-star" title="Toggle Favorite">★</button>
+            <button type="button" class="btn sm" id="tbp-ms-btn" style="font-weight:700;border-color:rgba(240,185,11,0.45);color:#f0b90b;white-space:nowrap;">+ Markets</button>
+          </div>
+        </div>
+        <div class="bx-shell" id="bx-shell">
+          <!-- VIEW 1: HOME -->
+          <div class="bx-view" id="bx-view-home">
+            <button type="button" class="bx-search-pill" id="bx-home-search">🔍 Search BTC, ETH, NVDA, Gold, Forex...</button>
+            <div class="bx-qactions" id="bx-unified-actions">
+              <button type="button" class="bx-qa-btn" data-bx-go="trade"><span class="bx-qa-ic">⚡</span><span>Order Ticket</span></button>
+              <button type="button" class="bx-qa-btn" data-bx-go="markets"><span class="bx-qa-ic">📊</span><span>Markets</span></button>
+              <button type="button" class="bx-qa-btn" data-bx-go="tradfi"><span class="bx-qa-ic">🏛</span><span>TradFi</span></button>
+              <button type="button" class="bx-qa-btn" data-bx-go="assets"><span class="bx-qa-ic">💼</span><span>Assets</span></button>
+            </div>
+            <div class="bx-pulse-grid" id="bx-pulse-grid"></div>
+            <div class="bx-filter-row" id="bx-home-filters">
+              <button type="button" class="bx-pill active" data-hf="Hot">Hot</button>
+              <button type="button" class="bx-pill" data-hf="Favorites">Favorites</button>
+              <button type="button" class="bx-pill" data-hf="Stocks">Stocks</button>
+              <button type="button" class="bx-pill" data-hf="TradFi">TradFi</button>
+              <button type="button" class="bx-pill" data-hf="Gainers">Gainers</button>
+              <button type="button" class="bx-pill" data-hf="Volume">Volume</button>
+            </div>
+            <div style="font-size:9.5px;color:#7e8794;display:flex;justify-content:space-between;"><span>Name / Asset</span><span>USD / ~A$ (indicative 1.54×) &amp; 24h%</span></div>
+            <div class="bx-row-list" id="bx-home-list"></div>
+          </div>
+
+          <!-- VIEW 2: MARKETS -->
+          <div class="bx-view" id="bx-view-markets">
+            <div class="bx-filter-row" id="bx-mkt-tabs">
+              <button type="button" class="bx-pill active" data-mt="Favorites">Favorites</button>
+              <button type="button" class="bx-pill" data-mt="Overview">Overview</button>
+              <button type="button" class="bx-pill" data-mt="Crypto">Crypto</button>
+              <button type="button" class="bx-pill" data-mt="Stocks">Stocks</button>
+              <button type="button" class="bx-pill" data-mt="TradFi">TradFi</button>
+            </div>
+            <div class="bx-fav-grid" id="bx-fav-grid"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+              <button type="button" class="bx-white-pill" id="bx-manage-favs">Manage Favorites</button>
+              <button type="button" class="bx-dark-pill" id="bx-browse-all">Browse All Markets</button>
+            </div>
+          </div>
+
+          <!-- VIEW 3: TRADE -->
+          <div class="bx-view active" id="bx-view-trade">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <div class="bx-sub-pills" id="bx-trade-modes">
+                <button type="button" class="bx-chip-btn active" data-tm="Spot">Spot</button>
+                <button type="button" class="bx-chip-btn" data-tm="Futures">Perp Futures</button>
+                <button type="button" class="bx-chip-btn" data-tm="Stocks">Stocks</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:10.5px;">
+                <span id="bx-tr-funding" style="color:#8c96a4;display:none;">Funding (8h) <b style="color:#f0b90b;">0.0099%</b></span>
+                <span id="bx-tr-gate" class="tbp-sim-gate" style="display:none;">PAPER / SIM ONLY</span>
+              </div>
+            </div>
+            <div class="bx-trade-split">
+              <div class="bx-ticket">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <button type="button" class="tbp-ms-sym-btn" id="bx-tr-pair-btn"><span id="bx-tr-pair">BTC/USDT</span><span style="font-size:10px;opacity:.7;">▾</span></button>
+                  <span id="bx-tr-lev" style="display:none;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;background:#1f242b;color:#0ecb81;">Isolated • 10x SIM</span>
+                </div>
+                <div class="bx-oc-tabs">
+                  <button type="button" class="bx-oc-btn open active" data-side="BUY">Open / BUY</button>
+                  <button type="button" class="bx-oc-btn close" data-side="SELL">Close / SELL</button>
+                </div>
+                <div class="bx-inp-box">
+                  <select id="bx-tr-type"><option value="MARKET">Market</option><option value="LIMIT">Limit</option></select>
+                  <span style="font-size:10px;color:#7e8794;">GTC</span>
+                </div>
+                <div class="bx-inp-box">
+                  <input type="number" step="any" id="bx-tr-price" placeholder="Price (USDT)" />
+                  <button type="button" class="bx-bbo-btn" id="bx-tr-bbo">BBO</button>
+                </div>
+                <div class="bx-off-row">
+                  <button type="button" class="bx-off-btn" data-off="-0.5">-0.5%</button>
+                  <button type="button" class="bx-off-btn" data-off="-0.2">-0.2%</button>
+                  <button type="button" class="bx-off-btn" data-off="0">BBO</button>
+                  <button type="button" class="bx-off-btn" data-off="0.2">+0.2%</button>
+                  <span class="bx-rg-pill" id="bx-tr-rg-pill" style="margin-left:auto;">SAFE</span>
+                </div>
+                <div class="bx-inp-box">
+                  <input type="number" step="any" id="bx-tr-cost" value="25" placeholder="Cost (USDT)" />
+                  <span style="font-size:10.5px;color:#8c96a4;font-weight:700;">USDT</span>
+                </div>
+                <div class="bx-sub-pills">
+                  <button type="button" class="bx-chip-btn bx-pct-btn" data-bp="25">25%</button>
+                  <button type="button" class="bx-chip-btn bx-pct-btn" data-bp="50">50%</button>
+                  <button type="button" class="bx-chip-btn bx-pct-btn" data-bp="75">75%</button>
+                  <button type="button" class="bx-chip-btn bx-pct-btn" data-bp="100">100%</button>
+                </div>
+                <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;cursor:pointer;">
+                  <input type="checkbox" id="bx-tpsl-chk" /> <span>TP / SL Trigger</span>
+                </label>
+                <div class="bx-tpsl-box" id="bx-tpsl-box">
+                  <div class="bx-inp-box"><input type="number" step="any" id="bx-tp-inp" placeholder="TP Trigger (USDT)" /></div>
+                  <div class="bx-off-row">
+                    <span style="font-size:9px;color:#0ecb81;font-weight:800;">TP:</span>
+                    <button type="button" class="bx-tp-chip" data-tp="1">+1%</button>
+                    <button type="button" class="bx-tp-chip" data-tp="2">+2%</button>
+                    <button type="button" class="bx-tp-chip" data-tp="5">+5%</button>
+                    <button type="button" class="bx-tp-chip" data-tp="10">+10%</button>
+                  </div>
+                  <div class="bx-inp-box"><input type="number" step="any" id="bx-sl-inp" placeholder="SL Trigger (USDT)" /></div>
+                  <div class="bx-off-row">
+                    <span style="font-size:9px;color:#f6465d;font-weight:800;">SL:</span>
+                    <button type="button" class="bx-sl-chip" data-sl="1">-1%</button>
+                    <button type="button" class="bx-sl-chip" data-sl="2">-2%</button>
+                    <button type="button" class="bx-sl-chip" data-sl="3">-3%</button>
+                    <button type="button" class="bx-sl-chip" data-sl="5">-5%</button>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:#cbd5e1;">
+                    <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="bx-autobe-chk" /> Auto BE @ +1R</label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;">Trail % <input type="number" step="0.1" min="0" max="20" id="bx-trail-inp" placeholder="0" style="width:46px;background:#16181c;border:1px solid #262b31;border-radius:4px;color:inherit;padding:1px 4px;font-size:10px;" /></label>
+                  </div>
+                  <div class="bx-rr-box" id="bx-rr-box"></div>
+                </div>
+                <button type="button" class="bx-white-pill" id="bx-tr-submit" style="background:#0ecb81;color:#052e16;">Place Testnet BUY Order</button>
+              </div>
+              <div class="bx-ob-card">
+                <div style="display:flex;justify-content:space-between;color:#7e8794;font-size:9.5px;margin-bottom:2px;"><span>Price</span><span>Amount</span></div>
+                <div id="bx-ob-asks"></div>
+                <div style="text-align:center;font-size:14px;font-weight:900;padding:4px 0;font-variant-numeric:tabular-nums;" id="bx-ob-mid">$95,240.50</div>
+                <div id="bx-ob-bids"></div>
+                <div class="bx-pressure-wrap">
+                  <div class="bx-pressure-bar"><span class="b" id="bx-pr-b" style="width:55%;"></span><span class="s" id="bx-pr-s" style="width:45%;"></span></div>
+                  <div class="bx-pressure-lbl"><span style="color:#0ecb81;" id="bx-pr-blbl">55% B</span><span style="color:#f6465d;" id="bx-pr-slbl">45% S</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="bx-pos-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#cbd5e1;">
+                <span>Positions &amp; Open Bracket Orders (<span id="bx-pos-cnt">0</span>)</span>
+                <span style="font-size:9.5px;color:#7e8794;">Saved locally • Paper/Testnet Safe</span>
+              </div>
+              <div id="bx-pos-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+          </div>
+
+          <!-- VIEW 4: TRADFI -->
+          <div class="bx-view" id="bx-view-tradfi">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:13px;">TradFi • Gold, Stocks, Forex &amp; Indices</strong>
+              <span class="tbp-sim-gate">24/7 • PAPER / SIM ONLY</span>
+            </div>
+            <div class="bx-pressure-wrap" style="margin-top:0;">
+              <div class="bx-pressure-bar"><span class="b" style="width:62%;"></span><span class="s" style="width:38%;"></span></div>
+              <div class="bx-pressure-lbl"><span style="color:#0ecb81;">62% BUY Pressure</span><span style="color:#f6465d;">38% SELL Pressure</span></div>
+            </div>
+            <div class="bx-fav-grid" id="bx-tradfi-grid"></div>
+          </div>
+
+          <!-- VIEW 5: ASSETS -->
+          <div class="bx-view" id="bx-view-assets">
+            <div class="bx-asset-hero">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-size:10.5px;color:#8c96a4;">Total Demo Balance (USD)</div>
+                  <div style="font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;" id="bx-ast-bal">$10,000.00</div>
+                </div>
+                <span class="tbp-hero-dot" id="bx-ast-dot">⚪ Standby</span>
+              </div>
+              <div style="display:flex;height:7px;border-radius:999px;overflow:hidden;background:#1e2226;">
+                <span style="width:68%;background:#0ecb81;"></span><span style="width:20%;background:#f0b90b;"></span><span style="width:12%;background:#38bdf8;"></span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="bx-white-pill" id="bx-ast-bridge" style="flex:1;min-width:140px;">Open Testnet Bridge</button>
+                <button type="button" class="tbp-hero-kill" id="bx-ast-kill">🛑 KILL-SWITCH: OFF</button>
+              </div>
+            </div>
+            <div class="bx-asset-hero" id="bx-rg-card" style="padding:10px 12px;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong style="font-size:12px;">Daily Risk Guard</strong>
+                <span class="bx-rg-pill" id="bx-rg-badge">SAFE</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;gap:6px;flex-wrap:wrap;">
+                <span id="bx-rg-stats">Daily PnL: $0.00 / Max Loss: $50.00</span>
+                <span style="display:inline-flex;gap:5px;align-items:center;">
+                  <input type="number" id="bx-rg-limit" min="5" value="50" style="width:62px;background:#16181c;border:1px solid #262b31;border-radius:5px;color:inherit;padding:2px 5px;font-size:10.5px;" />
+                  <button type="button" class="bx-chip-btn" id="bx-rg-reset">Reset Day</button>
+                </span>
+              </div>
+            </div>
+            <div class="bx-row-list" id="bx-ast-holdings"></div>
+          </div>
+
+          <nav class="bx-nav" id="bx-nav" aria-label="BingX Pro Views">
+            <button type="button" class="bx-nav-btn" data-bx-view="home"><span class="bx-ic">🏠</span><span>Home</span></button>
+            <button type="button" class="bx-nav-btn" data-bx-view="markets"><span class="bx-ic">📊</span><span>Markets</span></button>
+            <button type="button" class="bx-nav-btn active" data-bx-view="trade"><span class="bx-ic">⚡</span><span>Trade</span></button>
+            <button type="button" class="bx-nav-btn" data-bx-view="tradfi"><span class="bx-ic">🥇</span><span>TradFi</span></button>
+            <button type="button" class="bx-nav-btn" data-bx-view="assets"><span class="bx-ic">💼</span><span>Assets</span></button>
+          </nav>
+        </div>
         <div class="tbp-main">
           <aside class="tbp-watch">
-            <div style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;gap:4px;">
-              <input type="text" class="vs-input" id="tbp-add-sym" placeholder="Add pair" style="padding:3px 6px;font-size:10.5px;" />
-              <button class="btn sm" id="tbp-add-btn" style="padding:2px 6px;">+</button>
-            </div>
             <div id="tbp-wl"></div>
           </aside>
           <div class="tbp-center">
             <div class="tbp-stats-bar" id="tbp-stats"></div>
             <div class="tbp-chart-bar">
               ${TIMEFRAMES.map(tf => `<button class="chip-toggle tbp-tf ${tf===state.tf?'active':''}" data-tf="${tf}">${tf}</button>`).join('')}
-              <button class="chip-toggle" id="tbp-ctype">Candles</button>
+              <span class="tbp-eng-seg" id="tbp-eng-seg">
+                <button type="button" class="tbp-eng-btn active" data-eng="tv">TradingView</button>
+                <button type="button" class="tbp-eng-btn" data-eng="builtin">Built-in Pro</button>
+              </span>
+              <button type="button" class="chip-toggle" id="tbp-tv-ext" title="Open Full TradingView">Open Full TradingView ↗</button>
+              <button type="button" class="chip-toggle" id="tbp-tb-fs" title="Open Bulletproof Full Graph">⛶ Full Graph</button>
+              <span class="tbp-ct-seg" id="tbp-ct-seg">
+                <button type="button" class="tbp-ct-btn active" data-ct="candle">Candles</button>
+                <button type="button" class="tbp-ct-btn" data-ct="line">Line</button>
+                <button type="button" class="tbp-ct-btn" data-ct="area">Area</button>
+              </span>
+              <button class="chip-toggle" id="tbp-ctype" style="display:none;">Candles</button>
+              <button class="chip-toggle" id="tbp-expand-chart" title="Expand Chart">⛶ Expand</button>
               <button class="chip-toggle active" id="tbp-ind-ema">EMA 9/21</button>
               <button class="chip-toggle" id="tbp-ind-bb">BB</button>
               <button class="chip-toggle active" id="tbp-ind-rsi">RSI 14</button>
@@ -16287,9 +17701,6 @@
               <button class="chip-toggle" id="tbp-rep-tog" title="Bar Replay Mode (step candle by candle)">Replay</button>
               <button class="chip-toggle" id="tbp-rep-step" style="display:none;" title="Next candle (+1)">+1 Bar</button>
               <button class="chip-toggle" id="tbp-rep-play" style="display:none;" title="Auto-play replay">▶ Play</button>
-              <button class="chip-toggle active" id="tbp-mode-lines" title="Touch anywhere on candles to BUY / Set SL / Set TP / Close">⚡ Touch Trade</button>
-              <button class="chip-toggle" id="tbp-mode-tv" title="External TradingView Live Chart (view only)">TradingView</button>
-              <button class="chip-toggle ${state.showHud?'active':''}" id="tbp-hud-tog" title="Toggle on-chart Buy/Sell HUD">HUD</button>
               <button class="chip-toggle" id="tbp-ch-dec" title="Smaller graph">Size −</button>
               <span id="tbp-ch-lbl" style="font-size:10px;color:#94a3b8;min-width:34px;text-align:center;">${state.chartHeight}px</span>
               <button class="chip-toggle" id="tbp-ch-inc" title="Bigger graph">Size +</button>
@@ -16298,12 +17709,17 @@
             <div class="tbp-chart-wrap" id="tbp-chart-wrap" style="height:${state.chartHeight}px;">
               <canvas class="tbp-canvas" id="tbp-canvas"></canvas>
               <div class="tbp-tooltip" id="tbp-tooltip"></div>
-              <iframe id="tbp-tv-frame" title="TradingView Live Chart" style="display:none;width:100%;height:100%;border:0;background:#0f172a;position:absolute;inset:0;z-index:3;" allowtransparency="true" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+              <div class="tbp-tv-offline" id="tbp-tv-offline">
+                <strong>Offline — TradingView chart requires internet</strong>
+                <span style="font-size:11px;color:#94a3b8;">Switch to Built-in Pro offline HiDPI Canvas chart anytime.</span>
+                <button type="button" class="btn sm primary" id="tbp-tv-fallback-btn">Switch to Built-in Chart</button>
+              </div>
+              <div id="tbp-tv-wrap"><iframe id="tbp-tv-frame" title="TradingView Live Chart" loading="eager" style="display:block;width:100%;height:100%;border:0;background:#0f172a;" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
               <div class="tbp-chart-pos" id="tbp-chart-pos"></div>
               <div class="tbp-pos-menu" id="tbp-pos-menu"></div>
               <div class="tbp-live-rail" id="tbp-live-rail" title="Live SL → Entry → TP distance (click to edit)"></div>
               <div class="tbp-candle-pop" id="tbp-candle-pop"></div>
-              <button type="button" class="tbp-fs-exit" id="tbp-fs-exit">✕ Exit Fullscreen</button>
+              <button type="button" class="tbp-fs-exit" id="tbp-fs-exit">✕ Close Full Graph</button>
               <div class="tbp-chart-hud ${state.showHud?'':'hidden'}" id="tbp-chart-hud">
                 <span id="tbp-hud-sym" style="font-weight:800;color:#fff;">${state.symbol}</span>
                 <span id="tbp-hud-px" style="font-weight:700;color:#38bdf8;">—</span>
@@ -16317,6 +17733,18 @@
               </div>
             </div>
             <div class="tbp-resize-bar" id="tbp-resize-bar" title="Drag up/down to resize graph"></div>
+            <div class="tbp-pro-micro-grid" id="tbp-micro-grid">
+              <div class="tbp-micro-card">
+                <div class="tbp-micro-hdr"><span>Order Book Depth</span><span id="tbp-ob-pair" style="color:#94a3b8;font-weight:600;">BTCUSDT</span></div>
+                <div id="tbp-ob-asks"></div>
+                <div class="tbp-ob-spread" id="tbp-ob-spread">Spread: $—</div>
+                <div id="tbp-ob-bids"></div>
+              </div>
+              <div class="tbp-micro-card">
+                <div class="tbp-micro-hdr"><span>Recent Trades Tape</span><span style="color:#94a3b8;font-weight:600;">Live Feed</span></div>
+                <div id="tbp-tape-list"></div>
+              </div>
+            </div>
             <div class="tbp-bottom-tabs">
               <button class="tbp-btab active" data-bt="positions">Positions</button>
               <button class="tbp-btab" data-bt="history">Journal & Stats</button>
@@ -16448,6 +17876,17 @@
         <span style="color:#94a3b8;">L: $${fmtPrice(tk.low)}</span>
         <span style="color:#94a3b8;">Cash: $${state.cash.toFixed(0)}</span>
       `;
+      if (tk && Number(tk.price) > 0) {
+        const __msPx = body.querySelector('#tbp-ms-price');
+        const __msCh = body.querySelector('#tbp-ms-chg');
+        const __obMid = body.querySelector('#bx-ob-mid');
+        if (__msPx) __msPx.textContent = '$' + fmtPrice(tk.price);
+        if (__msCh) {
+          __msCh.textContent = (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%';
+          __msCh.style.color = tk.chg >= 0 ? '#0ecb81' : '#f6465d';
+        }
+        if (__obMid) __obMid.textContent = '$' + fmtPrice(tk.price);
+      }
     }
 
     function drawChart() {
@@ -16683,18 +18122,30 @@
         </tbody></table>`;
         box.querySelectorAll('.tbp-close-pos').forEach(b => b.addEventListener('click', () => closePosition(b.dataset.id, 'Manual close')));
       } else if (state.bottomTab === 'history') {
+        if (!state.histFilter) state.histFilter = 'ALL';
         const wins = state.history.filter(h => h.pnl >= 0).length;
         const tot = state.history.length;
         const realPnl = state.history.reduce((a, b) => a + b.pnl, 0);
         const wr = tot ? (wins / tot) * 100 : 0;
+        const flt = state.histFilter;
+        const filtered = state.history.filter(h => {
+          if (flt === 'BUY') return String(h.side || 'BUY').toUpperCase() === 'BUY';
+          if (flt === 'SELL') return String(h.side || '').toUpperCase() === 'SELL';
+          if (flt === 'WINS') return Number(h.pnl || 0) >= 0;
+          return true;
+        });
         box.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
-            <span>Trades: <strong>${tot}</strong> • Win Rate: <strong>${wr.toFixed(1)}%</strong> • Realized: <strong style="color:${realPnl>=0?'#34d399':'#f87171'};">${realPnl>=0?'+':''}$${realPnl.toFixed(2)}</strong></span>
-            <button class="btn sm" id="tbp-csv-btn">Export CSV</button>
+            <span>Trades: <strong>${tot}</strong> • Win Rate: <strong>${wr.toFixed(1)}%</strong> • Realized: <strong style="color:${realPnl>=0?'#0ecb81':'#f6465d'};">${realPnl>=0?'+':''}$${realPnl.toFixed(2)}</strong></span>
+            <div class="tbp-hfilt-row">
+              ${['ALL','BUY','SELL','WINS'].map(k => `<button type="button" class="tbp-hfilt ${flt===k?'active':''}" data-hf="${k}">${k}</button>`).join('')}
+              <button class="btn sm" id="tbp-csv-btn">Export CSV</button>
+            </div>
           </div>
           <table class="tbp-tbl"><thead><tr><th>Time</th><th>Pair</th><th>PnL</th><th>Reason</th></tr></thead><tbody>
-            ${state.history.slice(0,25).map((h,idx) => `<tr><td>${h.at}</td><td>${h.symbol}</td><td style="color:${h.pnl>=0?'#34d399':'#f87171'};">${h.pnl>=0?'+':''}$${h.pnl.toFixed(2)}</td><td><select class="vs-select tbp-jtag" data-i="${idx}" style="padding:1px 4px;font-size:10px;width:auto;">${['','Trend','Breakout','FOMO','Mistake','Reversal'].map(tg=>`<option ${h.tag===tg?'selected':''}>${tg||'Tag'}</option>`).join('')}</select> <input type="text" class="vs-input tbp-jnote" data-i="${idx}" value="${escapeHtml(h.note||'')}" placeholder="Note..." style="padding:1px 4px;font-size:10px;width:90px;"/></td></tr>`).join('')}
+            ${filtered.slice(0,25).map((h,idx) => `<tr><td>${h.at}</td><td>${h.symbol}</td><td style="color:${h.pnl>=0?'#0ecb81':'#f6465d'};">${h.pnl>=0?'+':''}$${h.pnl.toFixed(2)}</td><td><select class="vs-select tbp-jtag" data-i="${idx}" style="padding:1px 4px;font-size:10px;width:auto;">${['','Trend','Breakout','FOMO','Mistake','Reversal'].map(tg=>`<option ${h.tag===tg?'selected':''}>${tg||'Tag'}</option>`).join('')}</select> <input type="text" class="vs-input tbp-jnote" data-i="${idx}" value="${escapeHtml(h.note||'')}" placeholder="Note..." style="padding:1px 4px;font-size:10px;width:90px;"/></td></tr>`).join('') || '<tr><td colspan="4" style="color:#64748b;text-align:center;padding:8px;">No matching trades for filter.</td></tr>'}
           </tbody></table>`;
+        box.querySelectorAll('.tbp-hfilt').forEach(btn => btn.addEventListener('click', () => { state.histFilter = btn.dataset.hf; renderBottom(); }));
         const csvBtn = box.querySelector('#tbp-csv-btn');
         if (csvBtn) csvBtn.addEventListener('click', () => {
           const csv = 'Time,Pair,Entry,Exit,PnL,Pct,Reason,Tag,Note\n' + state.history.map(h => `${h.at},${h.symbol},${h.entry},${h.exit},${h.pnl.toFixed(2)},${h.pct.toFixed(2)},"${h.reason}","${h.tag||''}","${(h.note||'').replace(/"/g,"'")}"`).join('\n');
@@ -16845,23 +18296,22 @@
       const __tt = __cwRoot.querySelector('#tbp-tooltip');
 
       if (__tvFr) {
-        const useTv = state.chartEngine === 'tradingview';
+        const __eng = (typeof window.auraGetTbpEngine === 'function') ? window.auraGetTbpEngine() : (state.chartEngine === 'tradingview' ? 'tv' : 'builtin');
+        const __online = (typeof navigator === 'undefined') ? true : (navigator.onLine !== false);
+        const useTv = (__eng === 'tv' && __online);
         if (__tvBtn) __tvBtn.classList.toggle('active', useTv);
-        body.querySelector('#tbp-mode-tv')?.classList.toggle('active', useTv);
-        body.querySelector('#tbp-mode-lines')?.classList.toggle('active', !useTv);
-        if (__cv) __cv.style.display = useTv ? 'none' : 'block';
-        if (__tt && useTv) __tt.style.display = 'none';
-        __tvFr.style.display = useTv ? 'block' : 'none';
         if (useTv) {
-          const ivMap = { '1m':'1', '5m':'5', '15m':'15', '30m':'30', '1h':'60', '4h':'240', '1d':'D', '1w':'W' };
-          const iv = ivMap[state.tf] || '15';
-          const tvTheme = (['light','sakura','arctic'].includes(prefs.theme)) ? 'light' : 'dark';
-          const wantKey = `${state.symbol}_${iv}_${tvTheme}`;
-          if (__tvFr.dataset.tvKey !== wantKey) {
-            __tvFr.dataset.tvKey = wantKey;
-            __tvFr.src = `https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A${encodeURIComponent(state.symbol)}&interval=${iv}&theme=${tvTheme}&style=1&timezone=Etc%2FUTC&hide_side_toolbar=0&allow_symbol_change=1&save_image=0&hidesidetoolbar=0`;
-          }
+          if (__cv) { __cv.style.display = 'none'; __cv.style.visibility = 'hidden'; }
+          if (__tt) __tt.style.display = 'none';
+          const __tw = __cwRoot.querySelector('#tbp-tv-wrap');
+          if (__tw) __tw.style.display = 'block';
+          __tvFr.style.display = 'block';
+          if (typeof window.auraSyncTbpChartEngine === 'function') window.auraSyncTbpChartEngine();
+          return;
         }
+        // Built-in Pro or offline fallback: always make canvas cleanly visible
+        if (__cv) { __cv.style.display = 'block'; __cv.style.visibility = 'visible'; }
+        __tvFr.style.display = 'none';
       }
       const __cw = state.chartFs ? document.getElementById('tbp-chart-wrap') : body.querySelector('#tbp-chart-wrap');
       if (__cw && !state.chartFs) {
@@ -17089,8 +18539,174 @@
     });
     body.querySelector('#tbp-mode-tv')?.addEventListener('click', () => { state.chartEngine = 'tradingview'; persist(); renderAll(); toast('TradingView Live chart active', 'info'); });
     body.querySelector('#tbp-mode-lines')?.addEventListener('click', () => { state.chartEngine = 'builtin'; persist(); renderAll(); toast('Candle SL/TP Lines active — drag TP/SL lines up or down!', 'success'); });
-    body.querySelector('#tbp-top-fs')?.addEventListener('click', () => setChartFs(!state.chartFs));
-    body.querySelector('#tbp-fs-tog')?.addEventListener('click', () => setChartFs(!state.chartFs));
+    /* ===== v6.6.5 BULLETPROOF FULL GRAPH MODAL (direct child of document.body) ===== */
+    const ensureFsModal = () => {
+      let m = document.getElementById('tbp-fs-modal');
+      if (m) return m;
+      m = document.createElement('div');
+      m.id = 'tbp-fs-modal';
+      m.setAttribute('role', 'dialog');
+      m.setAttribute('aria-label', 'Full Screen Trading Graph');
+      m.innerHTML = `
+        <div class="tbp-fs-bar">
+          <div class="tbp-fs-left">
+            <span class="tbp-fs-sym" id="tbp-fs-sym">BTC/USDT</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;" id="tbp-fs-tfs">
+              ${['1m','5m','15m','30m','1h','4h','1d','1w'].map(tf => `<button type="button" class="tbp-fs-tf" data-fstf="${tf}">${tf}</button>`).join('')}
+            </div>
+            <button type="button" class="tbp-fs-eng" id="tbp-fs-eng-tv" data-fseng="tv">TradingView Live</button>
+            <button type="button" class="tbp-fs-eng" id="tbp-fs-eng-bi" data-fseng="builtin">Built-in Pro</button>
+          </div>
+          <div class="tbp-fs-right">
+            <button type="button" id="tbp-fs-ext">Open in TradingView ↗</button>
+            <button type="button" id="tbp-fs-close">✕ Close Full Graph</button>
+          </div>
+        </div>
+        <div class="tbp-fs-stage">
+          <iframe id="tbp-fs-tv-frame" title="TradingView Full Screen Chart" loading="eager" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+          <canvas id="tbp-fs-canvas"></canvas>
+        </div>`;
+      document.body.appendChild(m);
+
+      m.querySelector('#tbp-fs-close')?.addEventListener('click', () => window.auraToggleFullGraph(false));
+      m.querySelector('#tbp-fs-ext')?.addEventListener('click', () => {
+        const sym = window.auraTvSymbol ? window.auraTvSymbol(state.symbol || 'BTCUSDT') : ('BINANCE:' + (state.symbol || 'BTCUSDT'));
+        const url = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
+        if (window.AuraNative && typeof window.AuraNative.openInApp === 'function') window.AuraNative.openInApp(url);
+        else window.open(url, '_blank', 'noopener');
+      });
+      m.querySelectorAll('.tbp-fs-tf').forEach(b => b.addEventListener('click', () => {
+        state.tf = b.dataset.fstf;
+        body.querySelectorAll('.tbp-tf').forEach(x => x.classList.toggle('active', x.dataset.tf === state.tf));
+        syncFsModal();
+      }));
+      m.querySelectorAll('.tbp-fs-eng').forEach(b => b.addEventListener('click', () => {
+        m.dataset.fsEng = b.dataset.fseng;
+        syncFsModal();
+      }));
+      return m;
+    };
+
+    const drawFsBuiltinCanvas = () => {
+      const m = document.getElementById('tbp-fs-modal');
+      const cv = m && m.querySelector('#tbp-fs-canvas');
+      if (!cv) return;
+      const stage = m.querySelector('.tbp-fs-stage');
+      const w = Math.max(300, stage ? stage.clientWidth : window.innerWidth);
+      const h = Math.max(240, stage ? stage.clientHeight : (window.innerHeight - 60));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const isLight = ['light','sakura','arctic'].includes(prefs.theme);
+      ctx.fillStyle = isLight ? '#ffffff' : '#0b0e11';
+      ctx.fillRect(0, 0, w, h);
+
+      // Pull live candles or generate clean sim candles
+      let candles = (state.candles && state.candles.length >= 10) ? state.candles : (window.auraGenSimCandles ? window.auraGenSimCandles(state.symbol || 'BTCUSDT', 90) : []);
+      if (!candles.length) {
+        let p = 50000;
+        for (let i = 0; i < 60; i++) {
+          const d = (Math.sin(i * 0.35) + (i % 3 === 0 ? 0.5 : -0.4)) * 220;
+          const o = p, c = p + d;
+          candles.push({ o, h: Math.max(o, c) + 120, l: Math.min(o, c) - 120, c });
+          p = c;
+        }
+      }
+      const padL = 16, padR = 72, padT = 24, padB = 28;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const highs = candles.map(c => Number(c.h ?? c.high ?? c.c ?? c.close));
+      const lows = candles.map(c => Number(c.l ?? c.low ?? c.c ?? c.close));
+      const maxP = Math.max(...highs), minP = Math.min(...lows);
+      const rng = Math.max(1e-6, maxP - minP);
+      const toY = v => padT + (1 - (v - minP) / rng) * ph;
+
+      // Grid
+      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.07)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (ph * i / 5);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        const pv = maxP - (rng * i / 5);
+        ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+        ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText('$' + (pv >= 100 ? pv.toFixed(2) : pv.toFixed(4)), w - padR + 6, y + 4);
+      }
+
+      const step = pw / candles.length;
+      const bw = Math.max(2, step * 0.64);
+      candles.forEach((c, i) => {
+        const o = Number(c.o ?? c.open ?? c.c ?? c.close);
+        const cl = Number(c.c ?? c.close);
+        const hi = Number(c.h ?? c.high ?? Math.max(o, cl));
+        const lo = Number(c.l ?? c.low ?? Math.min(o, cl));
+        const x = padL + i * step + step / 2;
+        const col = cl >= o ? '#0ecb81' : '#f6465d';
+        ctx.strokeStyle = col; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(x, toY(hi)); ctx.lineTo(x, toY(lo)); ctx.stroke();
+        const y1 = toY(Math.max(o, cl)), y2 = toY(Math.min(o, cl));
+        ctx.fillRect(x - bw / 2, y1, bw, Math.max(1.5, y2 - y1));
+      });
+    };
+
+    const syncFsModal = () => {
+      const m = ensureFsModal();
+      const sym = state.symbol || 'BTCUSDT';
+      const tvSym = window.auraTvSymbol ? window.auraTvSymbol(sym) : ('BINANCE:' + sym);
+      const ivMap = { '1m':'1', '5m':'5', '15m':'15', '30m':'30', '1h':'60', '4h':'240', '1d':'D', '1w':'W' };
+      const iv = ivMap[state.tf] || '15';
+      const isLight = ['light','sakura','arctic'].includes(prefs.theme);
+      const th = isLight ? 'light' : 'dark';
+      const fsEng = m.dataset.fsEng || ((typeof window.auraGetTbpEngine === 'function') ? window.auraGetTbpEngine() : 'tv');
+      const symEl = m.querySelector('#tbp-fs-sym');
+      if (symEl) symEl.textContent = sym;
+      m.querySelectorAll('.tbp-fs-tf').forEach(b => b.classList.toggle('active', b.dataset.fstf === (state.tf || '15m')));
+      m.querySelectorAll('.tbp-fs-eng').forEach(b => b.classList.toggle('active', b.dataset.fseng === fsEng));
+      const fr = m.querySelector('#tbp-fs-tv-frame');
+      const cv = m.querySelector('#tbp-fs-canvas');
+      if (fsEng === 'tv') {
+        const nextUrl = `https://s.tradingview.com/widgetembed/?frameElementId=tbp-fs-tv-frame&symbol=${encodeURIComponent(tvSym)}&interval=${encodeURIComponent(iv)}&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=${isLight ? 'f1f5f9' : '0f172a'}&studies=%5B%5D&theme=${th}&style=1&timezone=Australia%2FSydney&withdateranges=1&hide_top_toolbar=0&locale=en`;
+        if (cv) cv.style.display = 'none';
+        if (fr) {
+          fr.style.display = 'block';
+          if (fr.getAttribute('src') !== nextUrl) fr.setAttribute('src', nextUrl);
+        }
+      } else {
+        if (fr) fr.style.display = 'none';
+        if (cv) cv.style.display = 'block';
+        setTimeout(drawFsBuiltinCanvas, 20);
+      }
+    };
+
+    window.auraToggleFullGraph = (force) => {
+      const m = ensureFsModal();
+      const willOpen = (typeof force === 'boolean') ? force : !m.classList.contains('open');
+      state.chartFs = willOpen;
+      if (willOpen) {
+        m.dataset.fsEng = (typeof window.auraGetTbpEngine === 'function') ? window.auraGetTbpEngine() : 'tv';
+        m.classList.add('open');
+        m.style.display = 'flex';
+        syncFsModal();
+      } else {
+        m.classList.remove('open');
+        m.style.display = 'none';
+        const fr = m.querySelector('#tbp-fs-tv-frame');
+        if (fr) fr.setAttribute('src', 'about:blank');
+      }
+    };
+    ensureFsModal();
+    window.__auraSetChartFs = window.auraToggleFullGraph;
+    body.querySelector('#tbp-top-fs')?.addEventListener('click', () => window.auraToggleFullGraph());
+    body.querySelector('#tbp-tb-fs')?.addEventListener('click', () => window.auraToggleFullGraph());
+    body.querySelector('#tbp-fs-tog')?.addEventListener('click', () => window.auraToggleFullGraph());
+    body.querySelector('#tbp-expand-chart')?.addEventListener('click', () => window.auraToggleFullGraph());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('tbp-fs-modal')?.classList.contains('open')) window.auraToggleFullGraph(false); });
+    window.addEventListener('resize', () => {
+      const m = document.getElementById('tbp-fs-modal');
+      if (m && m.classList.contains('open') && m.dataset.fsEng === 'builtin') drawFsBuiltinCanvas();
+    });
+    /* #tbp-fs-tog handled by auraToggleFullGraph */
     body.querySelector('#tbp-fs-exit')?.addEventListener('click', () => setChartFs(false));
     const __onFsEsc = (e) => { if (e.key === 'Escape' && state.chartFs) setChartFs(false); };
     document.addEventListener('keydown', __onFsEsc);
@@ -17213,10 +18829,10 @@
     body.querySelector('#tbp-cmd-go').addEventListener('click', runCmd);
     body.querySelector('#tbp-cmd-inp').addEventListener('keydown', e => { if (e.key === 'Enter') runCmd(); });
 
-    body.querySelector('#tbp-add-btn').addEventListener('click', () => {
+    const __oldAddBtn = body.querySelector('#tbp-add-btn'); if (__oldAddBtn) __oldAddBtn.addEventListener('click', () => {
       let v = body.querySelector('#tbp-add-sym').value.trim().toUpperCase();
       if (!v) return;
-      if (!v.endsWith('USDT')) v += 'USDT';
+      if (!v.includes('/') && !v.includes('-') && /^[A-Z0-9]{2,6}$/.test(v) && !['AAPL','NVDA','TSLA','MSFT','AMZN','META','SPY','QQQ','WTI','SPX','NDX','ASX200'].includes(v) && !v.endsWith('USDT')) v += 'USDT';
       if (!state.pairs.includes(v)) state.pairs.push(v);
       body.querySelector('#tbp-add-sym').value = '';
       state.symbol = v; persist(); connectMarket();
@@ -17236,6 +18852,898 @@
     body.querySelector('#tbp-ind-rsi').addEventListener('click', e => { state.showRsi = !state.showRsi; e.target.classList.toggle('active', state.showRsi); drawChart(); });
 
     body.querySelectorAll('.tbp-btab').forEach(b => b.addEventListener('click', () => { state.bottomTab = b.dataset.bt; renderBottom(); }));
+    
+    const heroKillBtn = body.querySelector('#tbp-hero-kill');
+    if (heroKillBtn) heroKillBtn.addEventListener('click', () => {
+      state.bottomTab = 'bridge';
+      renderBottom();
+      const bTab = body.querySelector('.tbp-btab[data-bt="bridge"]');
+      if (bTab && bTab.scrollIntoView) bTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      const bPanel = body.querySelector('#tbp-bottom');
+      if (bPanel && bPanel.scrollIntoView) bPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    const renderMicroPro = () => {
+      const asksEl = body.querySelector('#tbp-ob-asks');
+      const bidsEl = body.querySelector('#tbp-ob-bids');
+      const sprEl = body.querySelector('#tbp-ob-spread');
+      const pairEl = body.querySelector('#tbp-ob-pair');
+      const tapeEl = body.querySelector('#tbp-tape-list');
+      if (!asksEl || !bidsEl || !tapeEl) return;
+      const sym = state.symbol || 'BTCUSDT';
+      const mid = (state.tickers && state.tickers[sym] && Number(state.tickers[sym].price)) || (sym.includes('ETH') ? 3200 : sym.includes('SOL') ? 185 : 95000);
+      if (pairEl) pairEl.textContent = sym;
+      const step = mid > 1000 ? 12.5 : mid > 50 ? 0.25 : 0.01;
+      const asks = [4,3,2,1].map(i => {
+        const px = mid + i * step;
+        const sz = (0.15 + ((i * 37) % 100) / 140).toFixed(3);
+        const pct = Math.min(98, 22 + i * 19);
+        return `<div class="tbp-ob-row ask"><span class="tbp-ob-fill" style="width:${pct}%"></span><b>${px.toFixed(mid>100?2:4)}</b><span>${sz}</span></div>`;
+      }).join('');
+      const bids = [1,2,3,4].map(i => {
+        const px = mid - i * step;
+        const sz = (0.18 + ((i * 29) % 100) / 130).toFixed(3);
+        const pct = Math.min(98, 24 + i * 18);
+        return `<div class="tbp-ob-row bid"><span class="tbp-ob-fill" style="width:${pct}%"></span><b>${px.toFixed(mid>100?2:4)}</b><span>${sz}</span></div>`;
+      }).join('');
+      asksEl.innerHTML = asks;
+      bidsEl.innerHTML = bids;
+      if (sprEl) sprEl.textContent = `Spread: $${(step * 2).toFixed(mid>100?2:4)} (${((step*2/mid)*100).toFixed(3)}%)`;
+      const now = new Date();
+      tapeEl.innerHTML = [0,1,2,3,4,5,6,7].map(i => {
+        const isBuy = (Math.floor(Date.now()/1000) + i) % 2 === 0;
+        const px = mid + (isBuy ? 1 : -1) * step * (i % 3) * 0.2;
+        const sz = (0.04 + ((i * 19 + now.getSeconds()) % 60) / 100).toFixed(3);
+        const ts = new Date(now.getTime() - i * 4000).toTimeString().slice(0,8);
+        return `<div class="tbp-tape-row"><span style="color:${isBuy?'#0ecb81':'#f6465d'};font-weight:700;">${px.toFixed(mid>100?2:4)}</span><span>${sz}</span><span style="color:#64748b;">${ts}</span></div>`;
+      }).join('');
+    };
+    renderMicroPro();
+    setInterval(renderMicroPro, 3500);
+    
+    /* ===== v6.4.0 MULTI-ASSET CATALOG & COMMAND BAR ===== */
+    window.AURA_ASSETS = [
+      // Spot Crypto (8)
+      { sym: 'BTCUSDT', label: 'BTC/USDT', name: 'Bitcoin', cat: 'Spot', badge: 'SPOT', price: 95240.50, chg: 2.34, live: true },
+      { sym: 'ETHUSDT', label: 'ETH/USDT', name: 'Ethereum', cat: 'Spot', badge: 'SPOT', price: 3218.40, chg: 1.82, live: true },
+      { sym: 'SOLUSDT', label: 'SOL/USDT', name: 'Solana', cat: 'Spot', badge: 'SPOT', price: 186.25, chg: 4.15, live: true },
+      { sym: 'BNBUSDT', label: 'BNB/USDT', name: 'BNB', cat: 'Spot', badge: 'SPOT', price: 618.90, chg: 0.94, live: true },
+      { sym: 'XRPUSDT', label: 'XRP/USDT', name: 'XRP', cat: 'Spot', badge: 'SPOT', price: 2.18, chg: -1.12, live: true },
+      { sym: 'DOGEUSDT', label: 'DOGE/USDT', name: 'Dogecoin', cat: 'Spot', badge: 'SPOT', price: 0.312, chg: 3.08, live: true },
+      { sym: 'ADAUSDT', label: 'ADA/USDT', name: 'Cardano', cat: 'Spot', badge: 'SPOT', price: 0.892, chg: -0.65, live: true },
+      { sym: 'AVAXUSDT', label: 'AVAX/USDT', name: 'Avalanche', cat: 'Spot', badge: 'SPOT', price: 36.45, chg: 2.71, live: true },
+      // Futures Perps (5)
+      { sym: 'BTCUSDT-PERP', label: 'BTCUSDT-PERP', name: 'BTC Perp • 100x', cat: 'Futures', badge: 'PERP', price: 95285.00, chg: 2.41, meta: 'Funding +0.010% • 100x' },
+      { sym: 'ETHUSDT-PERP', label: 'ETHUSDT-PERP', name: 'ETH Perp • 75x', cat: 'Futures', badge: 'PERP', price: 3221.10, chg: 1.89, meta: 'Funding +0.008% • 75x' },
+      { sym: 'SOLUSDT-PERP', label: 'SOLUSDT-PERP', name: 'SOL Perp • 50x', cat: 'Futures', badge: 'PERP', price: 186.60, chg: 4.22, meta: 'Funding +0.014% • 50x' },
+      { sym: 'BNBUSDT-PERP', label: 'BNBUSDT-PERP', name: 'BNB Perp • 50x', cat: 'Futures', badge: 'PERP', price: 619.20, chg: 0.98, meta: 'Funding +0.006% • 50x' },
+      { sym: 'XRPUSDT-PERP', label: 'XRPUSDT-PERP', name: 'XRP Perp • 25x', cat: 'Futures', badge: 'PERP', price: 2.185, chg: -1.04, meta: 'Funding -0.002% • 25x' },
+      // Stocks & ETFs (8)
+      { sym: 'AAPL', label: 'AAPL', name: 'Apple Inc.', cat: 'Stocks', badge: 'STK', price: 234.80, chg: 0.72 },
+      { sym: 'NVDA', label: 'NVDA', name: 'NVIDIA Corp.', cat: 'Stocks', badge: 'STK', price: 141.65, chg: 3.18 },
+      { sym: 'TSLA', label: 'TSLA', name: 'Tesla Inc.', cat: 'Stocks', badge: 'STK', price: 368.40, chg: -1.45 },
+      { sym: 'MSFT', label: 'MSFT', name: 'Microsoft Corp.', cat: 'Stocks', badge: 'STK', price: 446.20, chg: 0.54 },
+      { sym: 'AMZN', label: 'AMZN', name: 'Amazon.com', cat: 'Stocks', badge: 'STK', price: 224.90, chg: 1.26 },
+      { sym: 'META', label: 'META', name: 'Meta Platforms', cat: 'Stocks', badge: 'STK', price: 612.35, chg: 1.92 },
+      { sym: 'SPY', label: 'SPY', name: 'S&P 500 ETF', cat: 'Stocks', badge: 'STK', price: 598.15, chg: 0.48 },
+      { sym: 'QQQ', label: 'QQQ', name: 'Nasdaq 100 ETF', cat: 'Stocks', badge: 'STK', price: 521.40, chg: 0.89 },
+      // Forex (4)
+      { sym: 'EUR/USD', label: 'EUR/USD', name: 'Euro / US Dollar', cat: 'Forex', badge: 'FX', price: 1.0542, chg: -0.18 },
+      { sym: 'GBP/USD', label: 'GBP/USD', name: 'British Pound / USD', cat: 'Forex', badge: 'FX', price: 1.2684, chg: 0.24 },
+      { sym: 'AUD/USD', label: 'AUD/USD', name: 'Australian Dollar / USD', cat: 'Forex', badge: 'FX', price: 0.6495, chg: 0.41 },
+      { sym: 'USD/JPY', label: 'USD/JPY', name: 'US Dollar / Yen', cat: 'Forex', badge: 'FX', price: 152.38, chg: -0.32 },
+      // Commodities (3)
+      { sym: 'XAU/USD', label: 'XAU/USD', name: 'Gold Spot', cat: 'Commodities', badge: 'CMDT', price: 2684.50, chg: 0.63 },
+      { sym: 'XAG/USD', label: 'XAG/USD', name: 'Silver Spot', cat: 'Commodities', badge: 'CMDT', price: 31.42, chg: 1.15 },
+      { sym: 'WTI', label: 'WTI', name: 'Crude Oil WTI', cat: 'Commodities', badge: 'CMDT', price: 72.18, chg: -0.87 },
+      // Indices (3)
+      { sym: 'SPX', label: 'SPX', name: 'S&P 500 Index', cat: 'Indices', badge: 'IDX', price: 5986.40, chg: 0.51 },
+      { sym: 'NDX', label: 'NDX', name: 'Nasdaq 100 Index', cat: 'Indices', badge: 'IDX', price: 21142.80, chg: 0.96 },
+      { sym: 'ASX200', label: 'ASX200', name: 'S&P/ASX 200', cat: 'Indices', badge: 'IDX', price: 8364.20, chg: 0.34 }
+    ];
+    window.auraIsSpotSymbol = (sym) => {
+      const s = String(sym || '').toUpperCase();
+      if (s.includes('-PERP') || s.includes('/')) return false;
+      const hit = window.AURA_ASSETS.find(a => a.sym === s);
+      if (hit) return hit.cat === 'Spot';
+      return /^[A-Z0-9]{2,10}USDT$/.test(s);
+    };
+    window.auraGenSimCandles = (sym, basePx, count = 90) => {
+      let seed = 0;
+      for (let i = 0; i < String(sym).length; i++) seed = (seed * 31 + String(sym).charCodeAt(i)) % 9973;
+      const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+      let px = Number(basePx) || 100;
+      const volScale = px > 1000 ? 0.006 : px > 20 ? 0.008 : 0.004;
+      const now = Date.now();
+      const out = [];
+      for (let i = count; i >= 0; i--) {
+        const chg = (rnd() - 0.485) * volScale;
+        const o = px;
+        const c = Math.max(0.0001, o * (1 + chg));
+        const hi = Math.max(o, c) * (1 + rnd() * volScale * 0.6);
+        const lo = Math.min(o, c) * (1 - rnd() * volScale * 0.6);
+        out.push({ t: now - i * 60000, o, h: hi, l: lo, c, v: Math.round(100 + rnd() * 900) });
+        px = c;
+      }
+      return out;
+    };
+
+    const FAV_KEY = 'auraos_tbp_favs';
+    let tbpFavs = store.get(FAV_KEY, ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'NVDA', 'XAU/USD']) || ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+    let tbpCat = 'All';
+    const saveFavs = () => store.set(FAV_KEY, tbpFavs);
+
+    const selectAsset = (assetOrSym) => {
+      const a = typeof assetOrSym === 'string'
+        ? (window.AURA_ASSETS.find(x => x.sym === assetOrSym.toUpperCase()) || { sym: assetOrSym.toUpperCase(), label: assetOrSym.toUpperCase(), cat: window.auraIsSpotSymbol(assetOrSym) ? 'Spot' : 'Stocks', badge: window.auraIsSpotSymbol(assetOrSym) ? 'SPOT' : 'SIM', price: 100, chg: 0 })
+        : assetOrSym;
+      state.symbol = a.sym;
+      if (!state.pairs.includes(a.sym)) state.pairs.push(a.sym);
+      state.tickers[a.sym] = state.tickers[a.sym] || { price: a.price, chg: a.chg, high: a.price * 1.02, low: a.price * 0.98, vol: 1250000 };
+      const simBadge = !window.auraIsSpotSymbol(a.sym);
+      const symInp = document.querySelector('#tbp-bottom .tbb-sym');
+      if (symInp) { symInp.value = a.sym; symInp.dispatchEvent(new Event('input', { bubbles: true })); }
+      const gateEl = document.querySelector('#tbp-bottom .tbb-asset-gate');
+      if (gateEl) {
+        gateEl.textContent = simBadge ? `PAPER / SIM ONLY (${a.badge})` : 'SPOT TESTNET OK';
+        gateEl.style.color = simBadge ? '#f0b90b' : '#0ecb81';
+      }
+      if (simBadge) {
+        state.candles = window.auraGenSimCandles(a.sym, a.price);
+        state.connStatus = 'SIMULATED';
+        if (typeof drawChart === 'function') drawChart();
+        renderTop();
+        renderMicroPro();
+      } else {
+        connectMarket();
+      }
+      syncMarketStrip(a);
+      if (typeof renderBxTrade === 'function') renderBxTrade();
+      if (typeof window.auraSyncTbpChartEngine === 'function') window.auraSyncTbpChartEngine();
+      closeMarketsModal();
+      renderFavStrip();
+      renderAssetTray();
+      toast(`${a.label} (${a.badge})${simBadge ? ' • PAPER / SIM' : ''}`, 1800);
+    };
+
+    const mModal = document.getElementById('tbp-markets-modal');
+    const mClose = document.getElementById('tbp-mm-close');
+    const aSearch = document.getElementById('tbp-asset-search');
+    const aClear = document.getElementById('tbp-asset-clear');
+    const aTray = document.getElementById('tbp-asset-tray');
+    const aTrayTog = null;
+    const aFavStrip = document.getElementById('tbp-fav-strip');
+    const aCustomBtn = document.getElementById('tbp-asset-custom');
+    const msOpen = body.querySelector('#tbp-ms-open');
+    const msBtn = body.querySelector('#tbp-ms-btn');
+    const msStar = body.querySelector('#tbp-ms-star');
+    const syncMarketStrip = (aObj) => {
+      const sym = (aObj && aObj.sym) || state.symbol || 'BTCUSDT';
+      const a = aObj || window.AURA_ASSETS.find(x => x.sym === sym) || { sym, label: sym, badge: window.auraIsSpotSymbol(sym) ? 'SPOT' : 'SIM', price: (state.tickers[sym] && state.tickers[sym].price) || 100, chg: (state.tickers[sym] && state.tickers[sym].chg) || 0 };
+      const symEl = body.querySelector('#tbp-ms-sym');
+      const bdgEl = body.querySelector('#tbp-ms-badge');
+      const pxEl = body.querySelector('#tbp-ms-price');
+      const chgEl = body.querySelector('#tbp-ms-chg');
+      const gEl = body.querySelector('#tbp-ms-gate');
+      const isSpot = window.auraIsSpotSymbol(a.sym);
+      if (symEl) symEl.textContent = a.label;
+      if (bdgEl) { bdgEl.textContent = a.badge; bdgEl.className = 'tbp-atype-badge ' + a.badge; }
+      const livePx = (state.tickers[a.sym] && Number(state.tickers[a.sym].price)) || Number(a.price) || 0;
+      const liveChg = (state.tickers[a.sym] && typeof state.tickers[a.sym].chg === 'number') ? state.tickers[a.sym].chg : (Number(a.chg) || 0);
+      if (pxEl) pxEl.textContent = '$' + livePx.toLocaleString(undefined, { maximumFractionDigits: livePx < 2 ? 4 : 2 });
+      if (chgEl) { chgEl.textContent = (liveChg >= 0 ? '+' : '') + liveChg.toFixed(2) + '%'; chgEl.style.color = liveChg >= 0 ? '#0ecb81' : '#f6465d'; }
+      if (gEl) gEl.style.display = isSpot ? 'none' : 'inline-flex';
+      if (msStar) { const fav = tbpFavs.includes(a.sym); msStar.textContent = fav ? '★' : '☆'; msStar.classList.toggle('fav', fav); }
+    };
+    const openMarketsModal = () => { if (mModal) { mModal.style.display = 'flex'; renderFavStrip(); renderAssetTray(); if (aSearch) setTimeout(() => aSearch.focus(), 60); } };
+    const closeMarketsModal = () => { if (mModal) mModal.style.display = 'none'; };
+    if (msOpen) msOpen.addEventListener('click', openMarketsModal);
+    if (msBtn) msBtn.addEventListener('click', openMarketsModal);
+    if (mClose) mClose.addEventListener('click', closeMarketsModal);
+    if (mModal) mModal.addEventListener('click', (e) => { if (e.target === mModal) closeMarketsModal(); });
+    if (msStar) msStar.addEventListener('click', () => {
+      const s = state.symbol || 'BTCUSDT';
+      if (tbpFavs.includes(s)) tbpFavs = tbpFavs.filter(x => x !== s);
+      else tbpFavs.push(s);
+      saveFavs(); syncMarketStrip(); renderFavStrip();
+    });
+    syncMarketStrip();
+
+    const renderFavStrip = () => {
+      if (!aFavStrip) return;
+      aFavStrip.innerHTML = tbpFavs.map(sym => {
+        const a = window.AURA_ASSETS.find(x => x.sym === sym) || { sym, label: sym, badge: window.auraIsSpotSymbol(sym) ? 'SPOT' : 'SIM', chg: 0 };
+        const act = state.symbol === a.sym ? 'active' : '';
+        return `<button type="button" class="tbp-fav-chip ${act}" data-sym="${escapeHtml(a.sym)}"><span class="tbp-atype-badge ${a.badge}">${a.badge}</span><span>${escapeHtml(a.label)}</span></button>`;
+      }).join('');
+      aFavStrip.querySelectorAll('.tbp-fav-chip').forEach(b => b.addEventListener('click', () => selectAsset(b.dataset.sym)));
+    };
+
+    const renderAssetTray = () => {
+      if (!aTray) return;
+      const q = (aSearch ? aSearch.value : '').trim().toLowerCase();
+      const list = window.AURA_ASSETS.filter(a => {
+        const catOk = tbpCat === 'All' || a.cat === tbpCat;
+        const qOk = !q || a.sym.toLowerCase().includes(q) || a.label.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      aTray.innerHTML = list.map(a => {
+        const isFav = tbpFavs.includes(a.sym);
+        const sel = state.symbol === a.sym ? 'selected' : '';
+        const up = a.chg >= 0;
+        return `<div class="tbp-asset-card ${sel}" data-sym="${escapeHtml(a.sym)}">
+          <div class="tbp-ac-row">
+            <strong style="font-size:11px;">${escapeHtml(a.label)}</strong>
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="tbp-atype-badge ${a.badge}">${a.badge}</span>
+              <button type="button" class="tbp-ac-star ${isFav?'fav':''}" data-star="${escapeHtml(a.sym)}" title="Favorite">${isFav?'★':'☆'}</button>
+            </span>
+          </div>
+          <div class="tbp-ac-row" style="font-size:9.5px;color:#94a3b8;">
+            <span>${escapeHtml(a.name)}</span>
+            <span style="color:${up?'#0ecb81':'#f6465d'};font-weight:700;">${up?'+':''}${a.chg.toFixed(2)}%</span>
+          </div>
+          <div class="tbp-ac-row" style="font-variant-numeric:tabular-nums;">
+            <span style="font-weight:700;">$${a.price.toLocaleString(undefined,{maximumFractionDigits:a.price<2?4:2})}</span>
+            ${a.meta ? `<span style="font-size:8.5px;color:#f0b90b;">${escapeHtml(a.meta)}</span>` : (!window.auraIsSpotSymbol(a.sym) ? '<span class="tbp-sim-gate">PAPER / SIM</span>' : '')}
+          </div>
+        </div>`;
+      }).join('') || '<div style="grid-column:1/-1;color:#94a3b8;font-size:11px;padding:8px;">No matching assets. Tap + Custom to add any ticker.</div>';
+      aTray.querySelectorAll('.tbp-asset-card').forEach(card => card.addEventListener('click', (e) => {
+        if (e.target && e.target.dataset && e.target.dataset.star) return;
+        selectAsset(card.dataset.sym);
+      }));
+      aTray.querySelectorAll('.tbp-ac-star').forEach(st => st.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const s = st.dataset.star;
+        if (tbpFavs.includes(s)) tbpFavs = tbpFavs.filter(x => x !== s);
+        else tbpFavs.push(s);
+        saveFavs(); renderFavStrip(); renderAssetTray();
+      }));
+    };
+
+    if (aSearch) {
+      aSearch.addEventListener('focus', () => { if (aTray) { aTray.style.display = 'grid'; renderAssetTray(); } });
+      aSearch.addEventListener('input', () => {
+        if (aClear) aClear.style.display = aSearch.value ? 'inline-block' : 'none';
+        if (aTray) { aTray.style.display = 'grid'; renderAssetTray(); }
+      });
+    }
+    if (aClear) aClear.addEventListener('click', () => { aSearch.value = ''; aClear.style.display = 'none'; renderAssetTray(); });
+    if (aTrayTog) aTrayTog.addEventListener('click', () => {
+      const open = aTray.style.display !== 'none';
+      aTray.style.display = open ? 'none' : 'grid';
+      aTrayTog.textContent = open ? 'All Markets ▾' : 'Hide Markets ▴';
+      if (!open) renderAssetTray();
+    });
+    document.querySelectorAll('#tbp-markets-modal .tbp-cat-pill').forEach(p => p.addEventListener('click', () => {
+      document.querySelectorAll('#tbp-markets-modal .tbp-cat-pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      tbpCat = p.dataset.cat;
+      if (aTray) { aTray.style.display = 'grid'; if (aTrayTog) aTrayTog.textContent = 'Hide Markets ▴'; }
+      renderAssetTray();
+    }));
+    if (aCustomBtn) aCustomBtn.addEventListener('click', () => {
+      const raw = (aSearch && aSearch.value.trim()) || prompt('Enter custom ticker (e.g. LINKUSDT, PLTR, NZD/USD):', '');
+      if (!raw) return;
+      const sym = raw.trim().toUpperCase();
+      if (!tbpFavs.includes(sym)) { tbpFavs.push(sym); saveFavs(); }
+      selectAsset(sym);
+      if (aSearch) { aSearch.value = ''; if (aClear) aClear.style.display = 'none'; }
+    });
+    renderFavStrip();
+
+    // Segmented Candles | Line | Area + Expand Chart
+    body.querySelectorAll('.tbp-ct-btn').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('.tbp-ct-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.chartType = b.dataset.ct;
+      const legacy = body.querySelector('#tbp-ctype');
+      if (legacy) legacy.textContent = b.textContent;
+      if (typeof drawChart === 'function') drawChart();
+    }));
+    const expChartBtn = body.querySelector('#tbp-expand-chart');
+    if (expChartBtn) expChartBtn.addEventListener('click', () => {
+      const root = body.querySelector('.tbp-root') || body;
+      const on = root.classList.toggle('tbp-chart-expanded');
+      expChartBtn.classList.toggle('active', on);
+      expChartBtn.textContent = on ? '🗗 Restore' : '⛶ Expand';
+      setTimeout(() => { if (typeof drawChart === 'function') drawChart(); }, 80);
+    });
+    window.addEventListener('resize', () => { if (typeof drawChart === 'function') drawChart(); });
+    
+    /* ===== v6.5.0 BINGX OLED PRO 5-VIEW CONTROLLER ===== */
+    const bxColors = { SPOT: '#0ecb81', PERP: '#f0b90b', STK: '#a78bfa', FX: '#38bdf8', CMDT: '#fb923c', IDX: '#f472b6' };
+    const bxPulseNotes = {
+      BTCUSDT: 'Macro liquidity watching Fed path',
+      ETHUSDT: 'Staking flows driving tight range',
+      SOLUSDT: 'High DEX volume momentum',
+      NVDA: 'AI chip demand stays elevated'
+    };
+    let bxSide = 'BUY';
+    let bxHomeFilter = 'Hot';
+    let bxMktTab = 'Favorites';
+
+    const switchBxView = (v) => {
+      body.querySelectorAll('#bx-nav .bx-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.bxView === v));
+      body.querySelectorAll('#bx-shell .bx-view').forEach(el => el.classList.toggle('active', el.id === 'bx-view-' + v));
+      if (v === 'home') renderBxHome();
+      if (v === 'markets') renderBxMarkets();
+      if (v === 'trade') renderBxTrade();
+      if (v === 'tradfi') renderBxTradFi();
+      if (v === 'assets') renderBxAssets();
+    };
+    const renderBxHome = () => {
+      const pg = body.querySelector('#bx-pulse-grid');
+      const hl = body.querySelector('#bx-home-list');
+      if (!pg || !hl) return;
+      const pulseSyms = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'NVDA'];
+      pg.innerHTML = pulseSyms.map(s => {
+        const a = window.AURA_ASSETS.find(x => x.sym === s);
+        if (!a) return '';
+        const up = a.chg >= 0;
+        return `<button type="button" class="bx-pulse-card" data-bxsym="${escapeHtml(a.sym)}">
+          <div class="bx-pulse-top"><strong style="font-size:12px;">${escapeHtml(a.label.replace('/USDT',''))}</strong><span class="bx-coin-badge" style="background:${bxColors[a.badge]||'#38bdf8'};">${escapeHtml(a.badge[0])}</span></div>
+          <div style="font-size:13px;font-weight:800;color:${up?'#0ecb81':'#f6465d'};">${up?'+':''}${a.chg.toFixed(2)}%</div>
+          <div style="font-size:9.5px;color:#8c96a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(bxPulseNotes[s] || a.name)}</div>
+        </button>`;
+      }).join('');
+      let list = window.AURA_ASSETS.slice();
+      if (bxHomeFilter === 'Favorites') list = list.filter(a => tbpFavs.includes(a.sym));
+      else if (bxHomeFilter === 'Stocks') list = list.filter(a => a.cat === 'Stocks');
+      else if (bxHomeFilter === 'TradFi') list = list.filter(a => ['Commodities','Forex','Indices'].includes(a.cat));
+      else if (bxHomeFilter === 'Gainers') list = list.sort((a,b) => b.chg - a.chg);
+      else if (bxHomeFilter === 'Volume') list = list.slice().reverse();
+      hl.innerHTML = list.slice(0, 8).map(a => {
+        const up = a.chg >= 0;
+        const aud = a.price * 1.54;
+        return `<div class="bx-row" data-bxsym="${escapeHtml(a.sym)}">
+          <div class="bx-row-left">
+            <span class="bx-coin-badge" style="background:${bxColors[a.badge]||'#38bdf8'};">${escapeHtml(a.label.slice(0,2))}</span>
+            <div style="min-width:0;"><div style="font-size:11.5px;font-weight:800;">${escapeHtml(a.label)}</div><div style="font-size:9.5px;color:#7e8794;">${escapeHtml(a.name)}</div></div>
+          </div>
+          <div class="bx-row-prices">
+            <strong style="font-size:11.5px;">$${a.price.toLocaleString(undefined,{maximumFractionDigits:a.price<2?4:2})}</strong>
+            <span style="font-size:9.5px;color:#7e8794;">A$${aud.toLocaleString(undefined,{maximumFractionDigits:aud<2?4:2})}</span>
+          </div>
+          <span class="bx-chg-pill ${up?'up':'dn'}">${up?'+':''}${a.chg.toFixed(2)}%</span>
+        </div>`;
+      }).join('') || '<div style="color:#7e8794;font-size:11px;padding:8px;">No favorites yet.</div>';
+      [pg, hl].forEach(c => c.querySelectorAll('[data-bxsym]').forEach(el => el.addEventListener('click', () => { selectAsset(el.dataset.bxsym); switchBxView('trade'); })));
+    };
+    const renderBxMarkets = () => {
+      const g = body.querySelector('#bx-fav-grid');
+      if (!g) return;
+      let list = window.AURA_ASSETS.slice();
+      if (bxMktTab === 'Favorites') list = list.filter(a => tbpFavs.includes(a.sym));
+      else if (bxMktTab === 'Crypto') list = list.filter(a => a.cat === 'Spot' || a.cat === 'Futures');
+      else if (bxMktTab === 'Stocks') list = list.filter(a => a.cat === 'Stocks');
+      else if (bxMktTab === 'TradFi') list = list.filter(a => ['Commodities','Forex','Indices'].includes(a.cat));
+      g.innerHTML = list.slice(0, 8).map(a => {
+        const up = a.chg >= 0;
+        const fav = tbpFavs.includes(a.sym);
+        return `<button type="button" class="bx-fav-card" data-bxsym="${escapeHtml(a.sym)}">
+          <div class="bx-pulse-top"><span class="bx-coin-badge" style="background:${bxColors[a.badge]||'#38bdf8'};">${escapeHtml(a.label.slice(0,2))}</span><span style="font-size:11px;color:${fav?'#0ecb81':'#64748b'};">${fav?'✓':''}</span></div>
+          <div style="font-size:11px;font-weight:800;">${escapeHtml(a.label)}</div>
+          <div style="font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;">$${a.price.toLocaleString(undefined,{maximumFractionDigits:a.price<2?4:2})}</div>
+          <div style="font-size:10.5px;font-weight:700;color:${up?'#0ecb81':'#f6465d'};">${up?'+':''}${a.chg.toFixed(2)}%</div>
+        </button>`;
+      }).join('');
+      g.querySelectorAll('[data-bxsym]').forEach(el => el.addEventListener('click', () => { selectAsset(el.dataset.bxsym); switchBxView('trade'); }));
+    };
+    const renderBxTrade = () => {
+      const sym = state.symbol || 'BTCUSDT';
+      const a = window.AURA_ASSETS.find(x => x.sym === sym) || { sym, label: sym, badge: window.auraIsSpotSymbol(sym) ? 'SPOT' : 'SIM', price: 95240.5, chg: 0, cat: 'Spot' };
+      const isSpot = window.auraIsSpotSymbol(a.sym);
+      const isPerp = a.cat === 'Futures';
+      const px = (state.tickers[sym] && Number(state.tickers[sym].price)) || Number(a.price) || 100;
+      const pBtn = body.querySelector('#bx-tr-pair');
+      const pxInp = body.querySelector('#bx-tr-price');
+      const fEl = body.querySelector('#bx-tr-funding');
+      const lEl = body.querySelector('#bx-tr-lev');
+      const gEl = body.querySelector('#bx-tr-gate');
+      const subBtn = body.querySelector('#bx-tr-submit');
+      if (pBtn) pBtn.textContent = a.label;
+      const tpSelNow = body.querySelector('#bx-tr-type');
+      const isMktNow = !tpSelNow || tpSelNow.value === 'MARKET';
+      if (pxInp) {
+        pxInp.disabled = isMktNow;
+        pxInp.placeholder = isMktNow ? 'Market Price' : 'Limit Price (USDT)';
+        pxInp.value = isMktNow ? '' : String(px);
+      }
+      if (fEl) fEl.style.display = isPerp ? 'inline' : 'none';
+      if (lEl) lEl.style.display = isPerp ? 'inline-block' : 'none';
+      if (gEl) gEl.style.display = isSpot ? 'none' : 'inline-flex';
+      if (subBtn) {
+        subBtn.textContent = isSpot ? `Place Testnet ${bxSide} Order` : `${bxSide} ${a.label} (PAPER / SIM)`;
+        subBtn.style.background = bxSide === 'BUY' ? '#0ecb81' : '#f6465d';
+        subBtn.style.color = bxSide === 'BUY' ? '#052e16' : '#ffffff';
+      }
+      const asksEl = body.querySelector('#bx-ob-asks');
+      const bidsEl = body.querySelector('#bx-ob-bids');
+      const midEl = body.querySelector('#bx-ob-mid');
+      const step = px > 1000 ? 12.5 : px > 50 ? 0.25 : 0.005;
+      if (asksEl) asksEl.innerHTML = [4,3,2,1].map(i => `<div class="tbp-ob-row ask"><span class="tbp-ob-fill" style="width:${18+i*19}%"></span><b>${(px+i*step).toFixed(px>100?2:4)}</b><span>${(0.2+i*0.37).toFixed(3)}</span></div>`).join('');
+      if (bidsEl) bidsEl.innerHTML = [1,2,3,4].map(i => `<div class="tbp-ob-row bid"><span class="tbp-ob-fill" style="width:${20+i*18}%"></span><b>${(px-i*step).toFixed(px>100?2:4)}</b><span>${(0.25+i*0.31).toFixed(3)}</span></div>`).join('');
+      if (midEl) midEl.textContent = '$' + px.toLocaleString(undefined,{maximumFractionDigits:px<2?4:2});
+      const bPct = isSpot ? 55 : 34;
+      const sPct = 100 - bPct;
+      const pb = body.querySelector('#bx-pr-b'), ps = body.querySelector('#bx-pr-s');
+      const pbl = body.querySelector('#bx-pr-blbl'), psl = body.querySelector('#bx-pr-slbl');
+      if (pb) pb.style.width = bPct + '%';
+      if (ps) ps.style.width = sPct + '%';
+      if (pbl) pbl.textContent = bPct + '% B';
+      if (psl) psl.textContent = sPct + '% S';
+    };
+    const renderBxTradFi = () => {
+      const g = body.querySelector('#bx-tradfi-grid');
+      if (!g) return;
+      const list = window.AURA_ASSETS.filter(a => ['Commodities','Stocks','Forex','Indices'].includes(a.cat));
+      g.innerHTML = list.map(a => {
+        const up = a.chg >= 0;
+        return `<button type="button" class="bx-fav-card" data-bxsym="${escapeHtml(a.sym)}">
+          <div class="bx-pulse-top"><span class="tbp-atype-badge ${a.badge}">${a.badge}</span><span class="tbp-sim-gate">24/7</span></div>
+          <div style="font-size:11.5px;font-weight:800;">${escapeHtml(a.label)}</div>
+          <div style="font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;">$${a.price.toLocaleString(undefined,{maximumFractionDigits:a.price<2?4:2})}</div>
+          <div style="font-size:10px;font-weight:700;color:${up?'#0ecb81':'#f6465d'};">${up?'+':''}${a.chg.toFixed(2)}%</div>
+        </button>`;
+      }).join('');
+      g.querySelectorAll('[data-bxsym]').forEach(el => el.addEventListener('click', () => { selectAsset(el.dataset.bxsym); switchBxView('trade'); }));
+    };
+    const renderBxAssets = () => {
+      const hl = body.querySelector('#bx-ast-holdings');
+      const bEl = body.querySelector('#bx-ast-bal');
+      const heroBal = document.getElementById('tbp-hero-bal');
+      if (bEl && heroBal) bEl.textContent = heroBal.textContent;
+      if (!hl) return;
+      const items = [
+        { k: 'USDT', n: 'Tether Demo', v: 6800, p: '68%', c: '#0ecb81' },
+        { k: 'BTC', n: 'Bitcoin Demo', v: 2000, p: '20%', c: '#f0b90b' },
+        { k: 'ETH', n: 'Ethereum Demo', v: 1200, p: '12%', c: '#38bdf8' }
+      ];
+      hl.innerHTML = items.map(x => `<div class="bx-row"><div class="bx-row-left"><span class="bx-coin-badge" style="background:${x.c};">${x.k.slice(0,2)}</span><div><div style="font-weight:800;font-size:11.5px;">${x.k}</div><div style="font-size:9.5px;color:#7e8794;">${x.n}</div></div></div><div class="bx-row-prices"><strong>$${x.v.toLocaleString()}.00</strong><span style="font-size:9.5px;color:#7e8794;">${x.p}</span></div></div>`).join('');
+    };
+
+    body.querySelectorAll('#bx-nav .bx-nav-btn').forEach(b => b.addEventListener('click', () => switchBxView(b.dataset.bxView)));
+    body.querySelector('#bx-home-search')?.addEventListener('click', openMarketsModal);
+    body.querySelector('#bx-manage-favs')?.addEventListener('click', openMarketsModal);
+    body.querySelector('#bx-browse-all')?.addEventListener('click', openMarketsModal);
+    body.querySelector('#bx-tr-pair-btn')?.addEventListener('click', openMarketsModal);
+    body.querySelectorAll('[data-bx-go]').forEach(b => b.addEventListener('click', () => switchBxView(b.dataset.bxGo)));
+    body.querySelectorAll('[data-bx-act]').forEach(b => b.addEventListener('click', () => {
+      const act = b.dataset.bxAct;
+      if (act === 'bridge') { state.bottomTab = 'bridge'; renderBottom(); body.querySelector('#tbp-bottom')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      else if (act === 'alerts') { state.bottomTab = 'alerts'; renderBottom(); body.querySelector('#tbp-bottom')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      else if (act === 'chart') { window.auraOpenTbpChart && window.auraOpenTbpChart(); }
+    }));
+    body.querySelectorAll('#bx-home-filters .bx-pill').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('#bx-home-filters .bx-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); bxHomeFilter = b.dataset.hf; renderBxHome();
+    }));
+    body.querySelectorAll('#bx-mkt-tabs .bx-pill').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('#bx-mkt-tabs .bx-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); bxMktTab = b.dataset.mt; renderBxMarkets();
+    }));
+    body.querySelectorAll('#bx-trade-modes .bx-chip-btn').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('#bx-trade-modes .bx-chip-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const m = b.dataset.tm;
+      if (m === 'Futures') selectAsset('BTCUSDT-PERP');
+      else if (m === 'Stocks') selectAsset('NVDA');
+      else selectAsset('BTCUSDT');
+      renderBxTrade();
+    }));
+    body.querySelectorAll('.bx-oc-btn').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('.bx-oc-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); bxSide = b.dataset.side; renderBxTrade();
+    }));
+    body.querySelector('#bx-tr-type')?.addEventListener('change', () => {
+      const tp = body.querySelector('#bx-tr-type')?.value || 'MARKET';
+      const inp = body.querySelector('#bx-tr-price');
+      const sym = state.symbol || 'BTCUSDT';
+      const a = window.AURA_ASSETS.find(x => x.sym === sym);
+      const px = (state.tickers[sym] && Number(state.tickers[sym].price)) || (a && a.price) || 95240.5;
+      if (inp) {
+        inp.disabled = tp === 'MARKET';
+        inp.placeholder = tp === 'MARKET' ? 'Market Price' : 'Limit Price (USDT)';
+        inp.value = tp === 'MARKET' ? '' : String(px);
+      }
+    });
+    body.querySelector('#bx-tr-bbo')?.addEventListener('click', () => {
+      const sym = state.symbol || 'BTCUSDT';
+      const a = window.AURA_ASSETS.find(x => x.sym === sym);
+      const px = (state.tickers[sym] && Number(state.tickers[sym].price)) || (a && a.price) || 95240.5;
+      const inp = body.querySelector('#bx-tr-price');
+      const tpEl = body.querySelector('#bx-tr-type');
+      if (tpEl) tpEl.value = 'LIMIT';
+      if (inp) { inp.disabled = false; inp.placeholder = 'Limit Price (USDT)'; inp.value = String(px); }
+      toast('BBO filled: $' + px, 1400);
+    });
+    body.querySelectorAll('.bx-pct-btn').forEach(b => b.addEventListener('click', () => {
+      const cfg = window.auraTbBridge ? window.auraTbBridge.getCfg() : { maxUsdt: 50 };
+      const cap = Math.max(5, Number(cfg.maxUsdt) || 50);
+      const pct = Number(b.dataset.bp) || 25;
+      const inp = body.querySelector('#bx-tr-cost');
+      if (inp) inp.value = String(Math.min(cap, Number(((cap * pct) / 100).toFixed(2))));
+    }));
+    body.querySelector('#bx-tpsl-chk')?.addEventListener('change', (e) => {
+      body.querySelector('#bx-tpsl-box')?.classList.toggle('show', !!e.target.checked);
+    });
+    body.querySelector('#bx-tr-submit')?.addEventListener('click', () => {
+      const sym = state.symbol || 'BTCUSDT';
+      const val = Number(body.querySelector('#bx-tr-cost')?.value || 0);
+      const tp = body.querySelector('#bx-tr-type')?.value || 'MARKET';
+      const px = Number(body.querySelector('#bx-tr-price')?.value || 0);
+      const isSpot = window.auraIsSpotSymbol(sym);
+      const modal = document.getElementById('tbp-confirm-modal');
+      const sumEl = document.getElementById('tbp-cm-summary');
+      if (!modal || !sumEl) return;
+      sumEl.innerHTML = `
+        <div class="tbp-cm-row"><span>Symbol</span><strong>${escapeHtml(sym)} ${isSpot ? '' : '(PAPER / SIM)'}</strong></div>
+        <div class="tbp-cm-row"><span>Side</span><strong style="color:${bxSide==='BUY'?'#0ecb81':'#f6465d'};">${bxSide}</strong></div>
+        <div class="tbp-cm-row"><span>Type</span><strong>${tp}</strong></div>
+        <div class="tbp-cm-row"><span>Amount</span><strong>$${(Number.isFinite(val)?val:0).toFixed(2)} USDT</strong></div>
+        ${tp === 'LIMIT' ? `<div class="tbp-cm-row"><span>Price</span><strong>$${px}</strong></div>` : ''}
+      `;
+      modal.style.display = 'flex';
+      document.getElementById('tbp-cm-cancel').onclick = () => { modal.style.display = 'none'; };
+      document.getElementById('tbp-cm-confirm').onclick = async () => {
+        modal.style.display = 'none';
+        if (!isSpot) { toast(`Simulated ${bxSide} ${sym} $${val.toFixed(2)} (PAPER / SIM)`, 2400); return; }
+        state.bottomTab = 'bridge'; renderBottom();
+        body.querySelector('#tbp-bottom')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        toast('Opened Testnet Bridge — connect server.js to execute Spot order.', 2400);
+      };
+    });
+    body.querySelector('#bx-ast-bridge')?.addEventListener('click', () => {
+      state.bottomTab = 'bridge'; renderBottom();
+      body.querySelector('#tbp-bottom')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    body.querySelector('#bx-ast-kill')?.addEventListener('click', () => {
+      document.getElementById('tbp-hero-kill')?.click();
+    });
+    renderBxTrade();
+    
+    /* ===== v6.5.2 TRADINGVIEW INTERACTIVE GRAPH ENGINE ===== */
+    window.auraTvSymbol = (sym) => {
+      const s = String(sym || 'BTCUSDT').trim().toUpperCase();
+      const map = {
+        'NVDA': 'NASDAQ:NVDA', 'AAPL': 'NASDAQ:AAPL', 'TSLA': 'NASDAQ:TSLA',
+        'MSFT': 'NASDAQ:MSFT', 'AMZN': 'NASDAQ:AMZN', 'META': 'NASDAQ:META',
+        'SPY': 'AMEX:SPY', 'QQQ': 'NASDAQ:QQQ',
+        'EUR/USD': 'FX:EURUSD', 'EURUSD': 'FX:EURUSD',
+        'GBP/USD': 'FX:GBPUSD', 'GBPUSD': 'FX:GBPUSD',
+        'AUD/USD': 'FX:AUDUSD', 'AUDUSD': 'FX:AUDUSD',
+        'USD/JPY': 'FX:USDJPY', 'USDJPY': 'FX:USDJPY',
+        'XAU/USD': 'OANDA:XAUUSD', 'XAUUSD': 'OANDA:XAUUSD',
+        'XAG/USD': 'OANDA:XAGUSD', 'XAGUSD': 'OANDA:XAGUSD',
+        'WTI': 'TVC:USOIL', 'USOIL': 'TVC:USOIL',
+        'SPX': 'SP:SPX', 'NDX': 'NASDAQ:NDX', 'ASX200': 'ASX:XJO'
+      };
+      if (map[s]) return map[s];
+      if (s.endsWith('-PERP')) return 'BINANCE:' + s.replace('-PERP', '') + '.P';
+      return 'BINANCE:' + s.replace('/', '');
+    };
+    const tvTfMap = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '1H': '60', '4h': '240', '4H': '240', '1d': 'D', '1D': 'D' };
+    const ENG_KEY = 'auraos_tbp_chart_engine_v3';
+    let tbpEngine = store.get(ENG_KEY, 'tv') || 'tv';
+    const tvBuildUrl = () => {
+      const sym = window.auraTvSymbol(state.symbol || 'BTCUSDT');
+      const iv = tvTfMap[state.tf || '15m'] || '15';
+      const th = (document.documentElement.getAttribute('data-theme') === 'light') ? 'light' : 'dark';
+      const tbg = th === 'light' ? 'f1f3f6' : '0f172a';
+      return `https://s.tradingview.com/widgetembed/?frameElementId=tbp-tv-frame&symbol=${encodeURIComponent(sym)}&interval=${encodeURIComponent(iv)}&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=${tbg}&studies=%5B%5D&theme=${th}&style=1&timezone=Australia%2FSydney&withdateranges=1&hide_top_toolbar=0&locale=en`;
+    };
+    window.auraGetTbpEngine = () => tbpEngine;
+    let __syncGuard = false;
+    const syncChartEngine = () => {
+      if (__syncGuard) return;
+      __syncGuard = true;
+      try {
+        const tvWrap = body.querySelector('#tbp-tv-wrap');
+        const tvFrame = body.querySelector('#tbp-tv-frame');
+        const tvOff = body.querySelector('#tbp-tv-offline');
+        const cv = body.querySelector('#tbp-canvas');
+        state.chartEngine = (tbpEngine === 'tv') ? 'tradingview' : 'builtin';
+        const __tbpRootEl = body.querySelector('.tbp-root');
+        if (__tbpRootEl) __tbpRootEl.classList.toggle('tbp-mode-tv-active', tbpEngine === 'tv');
+        body.querySelectorAll('.tbp-eng-btn').forEach(b => b.classList.toggle('active', b.dataset.eng === tbpEngine));
+        const isOnline = (typeof navigator === 'undefined') ? true : (navigator.onLine !== false);
+        if (tbpEngine === 'tv') {
+          if (!isOnline) {
+            if (tvWrap) tvWrap.style.display = 'none';
+            if (tvFrame) tvFrame.style.display = 'none';
+            if (tvOff) tvOff.style.display = 'flex';
+            if (cv) { cv.style.display = 'none'; cv.style.visibility = 'hidden'; }
+          } else {
+            if (tvOff) tvOff.style.display = 'none';
+            if (tvWrap) tvWrap.style.display = 'block';
+            if (tvFrame) {
+              tvFrame.style.display = 'block';
+              const nextUrl = tvBuildUrl();
+              if (tvFrame.getAttribute('src') !== nextUrl) tvFrame.setAttribute('src', nextUrl);
+            }
+            if (cv) { cv.style.display = 'none'; cv.style.visibility = 'hidden'; }
+          }
+        } else {
+          if (tvWrap) tvWrap.style.display = 'none';
+          if (tvFrame) tvFrame.style.display = 'none';
+          if (tvOff) tvOff.style.display = 'none';
+          if (cv) { cv.style.display = 'block'; cv.style.visibility = 'visible'; }
+          if (typeof drawChart === 'function') drawChart();
+        }
+      } finally {
+        __syncGuard = false;
+      }
+    };
+    window.auraSyncTbpChartEngine = syncChartEngine;
+    body.querySelectorAll('.tbp-eng-btn').forEach(b => b.addEventListener('click', () => {
+      tbpEngine = b.dataset.eng;
+      store.set(ENG_KEY, tbpEngine);
+      syncChartEngine();
+    }));
+    body.querySelector('#tbp-tv-fallback-btn')?.addEventListener('click', () => {
+      tbpEngine = 'builtin'; store.set(ENG_KEY, 'builtin'); syncChartEngine();
+    });
+    body.querySelector('#tbp-tv-ext')?.addEventListener('click', () => {
+      const sym = window.auraTvSymbol(state.symbol || 'BTCUSDT');
+      const url = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(sym)}`;
+      if (window.AuraNative && typeof window.AuraNative.openInApp === 'function') window.AuraNative.openInApp(url);
+      else window.open(url, '_blank', 'noopener');
+    });
+    body.querySelectorAll('.tbp-tf').forEach(b => b.addEventListener('click', () => {
+      setTimeout(() => { if (tbpEngine === 'tv') syncChartEngine(); }, 40);
+    }));
+    const themeObs = new MutationObserver(() => { if (tbpEngine === 'tv') syncChartEngine(); });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    syncChartEngine();
+    
+    window.auraOpenTbpChart = () => {
+      const cw = body.querySelector('#tbp-chart-wrap');
+      if (!cw) return;
+      if (typeof syncChartEngine === 'function') syncChartEngine();
+      cw.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      cw.classList.add('tbp-chart-flash');
+      setTimeout(() => cw.classList.remove('tbp-chart-flash'), 900);
+      setTimeout(() => { if (typeof drawChart === 'function') drawChart(); }, 120);
+    };
+    const topChartBtn = body.querySelector('#tbp-top-chart');
+    if (topChartBtn) topChartBtn.addEventListener('click', () => window.auraOpenTbpChart());
+    try { const __tbpR = body.querySelector('.tbp-root'); if (__tbpR) __tbpR.scrollTop = 0; } catch(_){}
+    if (typeof syncChartEngine === 'function') syncChartEngine();
+    if (typeof drawChart === 'function') drawChart();
+    setTimeout(() => { if (typeof syncChartEngine === 'function') syncChartEngine(); if (typeof drawChart === 'function') drawChart(); }, 250);
+    
+    /* ===== v6.6.0 PRO BRACKET ORDER, R:R ENGINE & DAILY RISK GUARD ===== */
+    const ORD_KEY = 'auraos_tbp_orders_v1';
+    const RG_KEY = 'auraos_tbp_risk_guard';
+    const getOrders = () => store.get(ORD_KEY, []) || [];
+    const saveOrders = (arr) => store.set(ORD_KEY, arr);
+    const getRg = () => store.get(RG_KEY, { maxLoss: 50, dailyPnl: 0 }) || { maxLoss: 50, dailyPnl: 0 };
+    const saveRg = (o) => store.set(RG_KEY, o);
+
+    const refPriceNow = () => {
+      const sym = state.symbol || 'BTCUSDT';
+      const a = window.AURA_ASSETS.find(x => x.sym === sym);
+      return (state.tickers[sym] && Number(state.tickers[sym].price)) || (a && Number(a.price)) || 95240.5;
+    };
+    const fmtPx = (v) => {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '0.00';
+      return n < 2 ? n.toFixed(4) : n.toFixed(2);
+    };
+    const computeRr = () => {
+      const box = body.querySelector('#bx-rr-box');
+      if (!box) return { rr: 0, estProfit: 0, estLoss: 0, bePx: 0 };
+      const mid = refPriceNow();
+      const entry = Number(body.querySelector('#bx-tr-price')?.value) || mid;
+      const cost = Math.max(0, Number(body.querySelector('#bx-tr-cost')?.value) || 0);
+      const tp = Number(body.querySelector('#bx-tp-inp')?.value) || 0;
+      const sl = Number(body.querySelector('#bx-sl-inp')?.value) || 0;
+      const isBuy = bxSide === 'BUY';
+      const qty = entry > 0 ? cost / entry : 0;
+      const tpDiff = tp > 0 ? (isBuy ? tp - entry : entry - tp) : 0;
+      const slDiff = sl > 0 ? (isBuy ? entry - sl : sl - entry) : 0;
+      const estProfit = tp > 0 ? tpDiff * qty : 0;
+      const estLoss = sl > 0 ? slDiff * qty : 0;
+      const rr = (estLoss > 0 && estProfit > 0) ? (estProfit / estLoss) : 0;
+      const bePx = isBuy ? entry * 1.001 : entry * 0.999;
+      const rrCls = rr >= 2 ? 'good' : rr >= 1 ? 'mid' : 'bad';
+      const safeRr = Number.isFinite(rr) && rr > 0 ? `1 : ${rr.toFixed(2)}` : '—';
+      const safeP = Number.isFinite(estProfit) ? estProfit : 0;
+      const safeL = Number.isFinite(estLoss) ? estLoss : 0;
+      box.innerHTML = `
+        <div class="bx-rr-row"><span>Est. Profit (TP)</span><strong style="color:#0ecb81;">+$${safeP.toFixed(2)} (~A$${(safeP*1.54).toFixed(2)})</strong></div>
+        <div class="bx-rr-row"><span>Est. Loss (SL)</span><strong style="color:#f6465d;">-$${safeL.toFixed(2)} (~A$${(safeL*1.54).toFixed(2)})</strong></div>
+        <div class="bx-rr-row"><span>Risk / Reward</span><span class="bx-rr-badge ${rrCls}">${safeRr}</span></div>
+        <div class="bx-rr-row"><span>Break-Even (0.1% fee)</span><strong>$${fmtPx(bePx)}</strong></div>
+      `;
+      return { rr, estProfit: safeP, estLoss: safeL, bePx, entry, tp, sl, cost };
+    };
+
+    const syncRiskGuard = () => {
+      const rg = getRg();
+      const maxL = Math.max(5, Number(rg.maxLoss) || 50);
+      const pnl = Number(rg.dailyPnl) || 0;
+      const usedLoss = pnl < 0 ? Math.abs(pnl) : 0;
+      const ratio = usedLoss / maxL;
+      const status = ratio >= 1 ? 'COOLDOWN WARNING' : ratio >= 0.7 ? 'CAUTION' : 'SAFE';
+      const cls = ratio >= 1 ? 'breach' : ratio >= 0.7 ? 'warn' : '';
+      ['#bx-tr-rg-pill', '#bx-rg-badge'].forEach(sel => {
+        const el = body.querySelector(sel);
+        if (el) { el.textContent = status; el.className = 'bx-rg-pill ' + cls; }
+      });
+      const st = body.querySelector('#bx-rg-stats');
+      if (st) st.textContent = `Daily PnL: ${pnl >= 0 ? '+' : '-'}$${Math.abs(pnl).toFixed(2)} / Max Loss: $${maxL.toFixed(2)}`;
+      const lim = body.querySelector('#bx-rg-limit');
+      if (lim && document.activeElement !== lim) lim.value = String(maxL);
+    };
+
+    const renderBxPositions = () => {
+      const listEl = body.querySelector('#bx-pos-list');
+      const cntEl = body.querySelector('#bx-pos-cnt');
+      const arr = getOrders();
+      if (cntEl) cntEl.textContent = String(arr.length);
+      if (!listEl) return;
+      if (!arr.length) {
+        listEl.innerHTML = '<div style="color:#7e8794;font-size:10.5px;padding:6px 2px;">No open bracket orders yet.</div>';
+        return;
+      }
+      listEl.innerHTML = arr.map((o, i) => {
+        const livePx = (state.tickers[o.sym] && Number(state.tickers[o.sym].price)) || Number(o.entry) || 100;
+        const qty = o.entry > 0 ? o.amount / o.entry : 0;
+        const rawPnl = o.side === 'BUY' ? (livePx - o.entry) * qty : (o.entry - livePx) * qty;
+        const pnl = Number.isFinite(rawPnl) ? rawPnl : 0;
+        return `<div class="bx-pos-card" data-oi="${i}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span><strong>${escapeHtml(o.sym)}</strong> <span style="font-weight:800;color:${o.side==='BUY'?'#0ecb81':'#f6465d'};">${o.side}</span> <span style="color:#8c96a4;">${o.type}</span></span>
+            <strong style="color:${pnl>=0?'#0ecb81':'#f6465d'};">${pnl>=0?'+':''}$${pnl.toFixed(2)} (~A$${(pnl*1.54).toFixed(2)})</strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:9.5px;color:#94a3b8;">
+            <span>Entry: <b>$${fmtPx(o.entry)}</b></span>
+            <span>Amt: <b>$${Number(o.amount).toFixed(2)}</b></span>
+            ${o.tp ? `<span>TP: <b style="color:#0ecb81;">$${fmtPx(o.tp)}</b></span>` : ''}
+            ${o.sl ? `<span>SL: <b style="color:#f6465d;">$${fmtPx(o.sl)}</b></span>` : ''}
+            ${o.autoBe ? '<span style="color:#f0b90b;font-weight:800;">Auto BE</span>' : ''}
+            ${o.trail ? `<span style="color:#38bdf8;font-weight:800;">Trail ${o.trail}%</span>` : ''}
+          </div>
+          <div class="bx-pos-act">
+            <button type="button" data-pclose="0.25" data-i="${i}">25%</button>
+            <button type="button" data-pclose="0.5" data-i="${i}">50%</button>
+            <button type="button" data-pclose="1" data-i="${i}">100%</button>
+            <button type="button" data-edit="${i}">Edit TP/SL</button>
+            <button type="button" data-del="${i}" style="color:#f6465d;margin-left:auto;">Cancel</button>
+          </div>
+        </div>`;
+      }).join('');
+      listEl.querySelectorAll('[data-pclose]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.i);
+        const frac = Number(btn.dataset.pclose);
+        const orders = getOrders();
+        const o = orders[idx];
+        if (!o) return;
+        const rg = getRg();
+        const livePx = (state.tickers[o.sym] && Number(state.tickers[o.sym].price)) || Number(o.entry) || 100;
+        const closedAmt = o.amount * frac;
+        const qty = o.entry > 0 ? closedAmt / o.entry : 0;
+        const pnl = o.side === 'BUY' ? (livePx - o.entry) * qty : (o.entry - livePx) * qty;
+        rg.dailyPnl = Number(((rg.dailyPnl || 0) + (Number.isFinite(pnl) ? pnl : 0)).toFixed(2));
+        saveRg(rg);
+        if (frac >= 1 || o.amount - closedAmt < 0.5) orders.splice(idx, 1);
+        else o.amount = Number((o.amount - closedAmt).toFixed(2));
+        saveOrders(orders); renderBxPositions(); syncRiskGuard();
+        toast(`Closed ${Math.round(frac*100)}% of ${o.sym}`, 1600);
+      }));
+      listEl.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.edit);
+        const orders = getOrders();
+        const o = orders[idx];
+        if (!o) return;
+        const ntp = prompt(`New TP for ${o.sym} (current ${o.tp || 'none'}):`, o.tp || '');
+        const nsl = prompt(`New SL for ${o.sym} (current ${o.sl || 'none'}):`, o.sl || '');
+        if (ntp !== null) o.tp = Number(ntp) || 0;
+        if (nsl !== null) o.sl = Number(nsl) || 0;
+        saveOrders(orders); renderBxPositions(); toast('Updated TP/SL', 1500);
+      }));
+      listEl.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+        const orders = getOrders();
+        orders.splice(Number(btn.dataset.del), 1);
+        saveOrders(orders); renderBxPositions(); toast('Order cancelled', 1400);
+      }));
+    };
+
+    // Offset chips (-0.5% | -0.2% | BBO | +0.2%)
+    body.querySelectorAll('.bx-off-btn').forEach(btn => btn.addEventListener('click', () => {
+      const offPct = Number(btn.dataset.off) || 0;
+      const mid = refPriceNow();
+      const target = mid * (1 + offPct / 100);
+      const tpEl = body.querySelector('#bx-tr-type');
+      const inp = body.querySelector('#bx-tr-price');
+      if (tpEl) tpEl.value = 'LIMIT';
+      if (inp) { inp.disabled = false; inp.placeholder = 'Limit Price (USDT)'; inp.value = fmtPx(target); }
+      computeRr();
+    }));
+
+    // Smart TP & SL quick chips (side-aware!)
+    body.querySelectorAll('.bx-tp-chip').forEach(btn => btn.addEventListener('click', () => {
+      const pct = Number(btn.dataset.tp) || 2;
+      const entry = Number(body.querySelector('#bx-tr-price')?.value) || refPriceNow();
+      const isBuy = bxSide === 'BUY';
+      const tp = entry * (isBuy ? (1 + pct / 100) : (1 - pct / 100));
+      const el = body.querySelector('#bx-tp-inp');
+      if (el) el.value = fmtPx(tp);
+      computeRr();
+    }));
+    body.querySelectorAll('.bx-sl-chip').forEach(btn => btn.addEventListener('click', () => {
+      const pct = Number(btn.dataset.sl) || 2;
+      const entry = Number(body.querySelector('#bx-tr-price')?.value) || refPriceNow();
+      const isBuy = bxSide === 'BUY';
+      const sl = entry * (isBuy ? (1 - pct / 100) : (1 + pct / 100));
+      const el = body.querySelector('#bx-sl-inp');
+      if (el) el.value = fmtPx(sl);
+      computeRr();
+    }));
+    ['#bx-tr-price', '#bx-tr-cost', '#bx-tp-inp', '#bx-sl-inp'].forEach(sel => {
+      body.querySelector(sel)?.addEventListener('input', computeRr);
+    });
+    body.querySelector('#bx-rg-limit')?.addEventListener('change', (e) => {
+      const rg = getRg(); rg.maxLoss = Math.max(5, Number(e.target.value) || 50); saveRg(rg); syncRiskGuard();
+    });
+    body.querySelector('#bx-rg-reset')?.addEventListener('click', () => {
+      const rg = getRg(); rg.dailyPnl = 0; saveRg(rg); syncRiskGuard(); toast('Daily Risk Guard reset', 1500);
+    });
+
+    // Checklist ready counter inside confirm modal
+    document.querySelectorAll('#tbp-cm-chklist .tbp-cm-chk').forEach(ch => ch.addEventListener('change', () => {
+      const n = document.querySelectorAll('#tbp-cm-chklist .tbp-cm-chk:checked').length;
+      const rd = document.getElementById('tbp-cm-ready');
+      if (rd) { rd.textContent = `${n} / 3 Ready`; rd.style.color = n === 3 ? '#0ecb81' : '#f0b90b'; }
+    }));
+
+    // Replace #bx-tr-submit handler with full bracket summary + checklist + save order
+    const oldSubBtn = body.querySelector('#bx-tr-submit');
+    if (oldSubBtn) {
+      const newSubBtn = oldSubBtn.cloneNode(true);
+      oldSubBtn.parentNode.replaceChild(newSubBtn, oldSubBtn);
+      newSubBtn.addEventListener('click', () => {
+        const sym = state.symbol || 'BTCUSDT';
+        const tpType = body.querySelector('#bx-tr-type')?.value || 'MARKET';
+        const calc = computeRr();
+        const val = calc.cost || Number(body.querySelector('#bx-tr-cost')?.value || 0);
+        const entry = calc.entry || refPriceNow();
+        const autoBe = !!body.querySelector('#bx-autobe-chk')?.checked;
+        const trail = Number(body.querySelector('#bx-trail-inp')?.value) || 0;
+        const isSpot = window.auraIsSpotSymbol(sym);
+        const modal = document.getElementById('tbp-confirm-modal');
+        const sumEl = document.getElementById('tbp-cm-summary');
+        if (!modal || !sumEl) return;
+        document.querySelectorAll('#tbp-cm-chklist .tbp-cm-chk').forEach(c => { c.checked = false; });
+        const rd = document.getElementById('tbp-cm-ready');
+        if (rd) { rd.textContent = '0 / 3 Ready'; rd.style.color = '#f0b90b'; }
+        sumEl.innerHTML = `
+          <div class="tbp-cm-row"><span>Symbol</span><strong>${escapeHtml(sym)} ${isSpot ? '(TESTNET DEMO)' : '(PAPER / SIM ONLY)'}</strong></div>
+          <div class="tbp-cm-row"><span>Side / Type</span><strong style="color:${bxSide==='BUY'?'#0ecb81':'#f6465d'};">${bxSide} • ${tpType}</strong></div>
+          <div class="tbp-cm-row"><span>Entry Price</span><strong>$${fmtPx(entry)}</strong></div>
+          <div class="tbp-cm-row"><span>Amount</span><strong>$${(Number.isFinite(val)?val:0).toFixed(2)} (~A$${((Number.isFinite(val)?val:0)*1.54).toFixed(2)})</strong></div>
+          ${calc.tp ? `<div class="tbp-cm-row"><span>TP Trigger</span><strong style="color:#0ecb81;">$${fmtPx(calc.tp)}</strong></div>` : ''}
+          ${calc.sl ? `<div class="tbp-cm-row"><span>SL Trigger</span><strong style="color:#f6465d;">$${fmtPx(calc.sl)}</strong></div>` : ''}
+          ${calc.rr > 0 ? `<div class="tbp-cm-row"><span>Est. R:R</span><strong>1 : ${calc.rr.toFixed(2)}</strong></div>` : ''}
+          ${(autoBe || trail) ? `<div class="tbp-cm-row"><span>Protection</span><strong>${autoBe?'Auto BE @ +1R':''}${autoBe&&trail?' • ':''}${trail?`Trail ${trail}%`:''}</strong></div>` : ''}
+        `;
+        modal.style.display = 'flex';
+        document.getElementById('tbp-cm-cancel').onclick = () => { modal.style.display = 'none'; };
+        document.getElementById('tbp-cm-confirm').onclick = () => {
+          modal.style.display = 'none';
+          const orders = getOrders();
+          orders.unshift({ sym, side: bxSide, type: tpType, entry, amount: val, tp: calc.tp || 0, sl: calc.sl || 0, autoBe, trail, at: new Date().toLocaleTimeString() });
+          saveOrders(orders);
+          renderBxPositions();
+          syncRiskGuard();
+          toast(`${isSpot ? 'Testnet Bracket Saved' : 'Simulated Order Saved'}: ${bxSide} ${sym}`, 2200);
+        };
+      });
+    }
+    window.auraBxV660Sync = () => { computeRr(); renderBxPositions(); syncRiskGuard(); };
+    setTimeout(() => window.auraBxV660Sync(), 120);
     const topBridgeBtn = body.querySelector('#tbp-top-bridge');
     if (topBridgeBtn) topBridgeBtn.addEventListener('click', () => {
       state.bottomTab = 'bridge';
@@ -21300,7 +23808,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '6.2.1';
+    window.AURA_VERSION = '6.6.5';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
