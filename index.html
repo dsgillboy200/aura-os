@@ -5770,6 +5770,76 @@
     background: rgba(254,243,199,0.92);
     color: #78350f;
   }
+
+  /* ===== v6.9.1 REAL VIDEO UPLOAD FIX (WIDESCREEN 16:9 DEFAULT + OBJECT-FIT CONTAIN) ===== */
+  .vs-preview-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 440px !important;
+    margin: 0 auto !important;
+  }
+  .vs-preview-wrap[data-ar="16x9"] {
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 440px !important;
+    margin: 0 auto !important;
+  }
+  .vs-preview-wrap video,
+  .vs-preview-wrap canvas.vs-canvas,
+  .vs-preview-wrap > canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* ===== v6.9.2 EXACT VIDEO-FRAME OVERLAY ANCHORING (#vs-gk-stage) ===== */
+  #vs-gk-stage,
+  .vs-gk-stage {
+    position: absolute !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    z-index: 16 !important;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box !important;
+  }
+  #vs-gk-stage > .vs-gk-ov-hook {
+    top: 10px;
+    left: 10px;
+    transform: none !important;
+    max-width: calc(100% - 110px) !important;
+  }
+  #vs-gk-stage > .vs-gk-ov-wm {
+    top: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px) !important;
+  }
+  #vs-gk-stage > .vs-gk-ov-cap {
+    left: 5% !important;
+    right: 5% !important;
+    bottom: 18% !important;
+  }
+  #vs-gk-stage > .vs-gk-ov-sub {
+    left: 50% !important;
+    bottom: 10px !important;
+    width: 90% !important;
+    max-width: min(340px, 92%) !important;
+    transform: translateX(-50%) !important;
+  }
+  #vs-gk-stage > .vs-gk-ov-safezone {
+    inset: 0 !important;
+  }
+
+  /* ===== v6.9.3 4:5 ASPECT RATIO SUPPORT ===== */
+  .vs-preview-wrap[data-ar="4x5"] {
+    aspect-ratio: 4 / 5 !important;
+    max-width: 340px !important;
+    margin: 0 auto !important;
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -6055,7 +6125,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.9.0</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.9.3</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -6325,12 +6395,15 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v6.9.0)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v6.9.3)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
-  <div class="wn-item"><strong>v6.9.0 — Video Studio Pro: Multi-Clip Sequencer &amp; AI Auto-Merge (2026-12-31):</strong> Added 100% local multi-clip merge queue (<code>+ Add Clips</code> &amp; <code>+ Add Demo Clips</code>) with per-clip Trim Start/End, Speed (<code>0.5×–2×</code>), Mute, <code>↑/↓</code> reorder, <code>Cut/Crossfade/Fade Black/Zoom Punch</code> transitions, one-tap <strong>AI Auto-Merge</strong> (auto-orders Hook → Action → Outro, picks transitions, Shorts <code>60s</code> auto-trim, plus <code>Undo AI</code>), sequential <strong>Preview Merged</strong>, <strong>Merge &amp; Export .webm</strong> with live progress bar, and <strong>AI Auto-Trailer Generator</strong> (<code>5s / 8s / 12s</code> cold-open teaser with 3 hype cuts, <code>1.25×</code> punch speed, <code>Zoom Punch</code> transition &amp; 1-tap <code>Add Trailer to Front</code>).</div>
+  <div class="wn-item"><strong>v6.9.3 — Video Studio Deep Engineering Audit &amp; Repair (2026-12-31):</strong> Deep static &amp; interactive repair across all 12 tabs: (1) fixed <code>applyS5Variant()</code> using <code>state.aspect</code> instead of <code>state.ratio</code> and dead <code>updateCanvasSize()</code> instead of <code>applyCanvasSize()</code>; (2) unified <code>applyCanvasSize()</code> to sync <code>.vs-preview-wrap[data-ar]</code>, <code>#vs-gk-ar-btns</code>, and <code>window.vsSyncStageOverlays()</code> with <code>16:9</code> default fallback; (3) added full <code>4:5</code> ratio support inside <code>#vs-gk-stage</code> CSS &amp; sync math; (4) hardened <code>syncTrimBounds()</code> against <code>NaN/Infinity</code> metadata durations.</div>
+        <div class="wn-item"><strong>v6.9.2 — Exact Video-Frame Overlay Anchoring (2026-12-31):</strong> Added <code>#vs-gk-stage</code> powered by <code>window.vsSyncStageOverlays()</code> using exact <code>object-fit: contain</code> math so <code>@Gillroka</code> watermark, Hook badges, Pop Captions, Sub Goal End-Card, and Safe Zone guides stay <strong>100% locked inside the painted video pixels</strong> (never floating in black pillarbox/letterbox bars) while still clearing the Zoom Toolbar.</div>
+        <div class="wn-item"><strong>v6.9.1 — Real Video Upload Fix (2026-12-31):</strong> Fixed 3 real-video upload bugs: (1) defaulted preview ratio to widescreen <code>16:9</code> with automatic <code>videoWidth × videoHeight</code> orientation detection and <code>object-fit: contain</code> so uploaded landscape videos never squeeze into a vertical strip; (2) defaulted Pop Captions &amp; Sub Goal End-Card to <code>OFF</code> for clean playback until toggled on; (3) fixed <code>ReferenceError</code> on <code>updateTrimUI/renderSegs</code> inside <code>loadedmetadata</code> (now calls <code>syncTrimBounds()</code> &amp; <code>renderSegments()</code>) so Trim <code>Out</code> and segments populate immediately.</div>
+        <div class="wn-item"><strong>v6.9.0 — Video Studio Pro: Multi-Clip Sequencer &amp; AI Auto-Merge (2026-12-31):</strong> Added 100% local multi-clip merge queue (<code>+ Add Clips</code> &amp; <code>+ Add Demo Clips</code>) with per-clip Trim Start/End, Speed (<code>0.5×–2×</code>), Mute, <code>↑/↓</code> reorder, <code>Cut/Crossfade/Fade Black/Zoom Punch</code> transitions, one-tap <strong>AI Auto-Merge</strong> (auto-orders Hook → Action → Outro, picks transitions, Shorts <code>60s</code> auto-trim, plus <code>Undo AI</code>), sequential <strong>Preview Merged</strong>, <strong>Merge &amp; Export .webm</strong> with live progress bar, and <strong>AI Auto-Trailer Generator</strong> (<code>5s / 8s / 12s</code> cold-open teaser with 3 hype cuts, <code>1.25×</code> punch speed, <code>Zoom Punch</code> transition &amp; 1-tap <code>Add Trailer to Front</code>).</div>
         <div class="wn-item"><strong>v6.8.3 — Video Studio Un-Clip Fix (2026-12-31):</strong> Fixed squished <code>.vs-panel</code> (<code>20px</code> → full height) and <code>.vs-v51-deck</code> (<code>9px</code> → full height so <code>Short #1: Hook Breakdown</code> and <code>Auto-Apply</code> render completely unclipped above <code>@Gillroka Creator Edition</code>) inside <code>.vs-inspector</code>, plus removed tight <code>.vs-timeline</code> height caps so all 4 multi-track lanes (<code>Video</code>, <code>Audio</code>, <code>Text/Caps</code>, <code>FX/Overlays</code>) stay 100% visible below the transport bar on DeX, Fold, and Phone.</div>
         <div class="wn-item"><strong>v6.8.2 — Aspect Ratio Bar Full Visibility &amp; Zero Clipping (2026-12-31):</strong> Upgraded <code>#vs-gk-ar-btns</code> and all <code>.vs-gk-chip</code> buttons from cramped <code>20px</code> slivers to crisp tap-friendly <code>≥30px</code> height with <code>flex: 0 0 auto; overflow: visible; padding: 6px 8px; gap: 6px;</code> so 100% of every button (<code>16:9 YouTube</code>, <code>9:16 Shorts</code>, <code>1:1 Square</code>, <code>Safe Zone</code>, hooks &amp; presets) is fully visible across DeX, Fold &amp; Phone.</div>
           <div class="wn-item"><strong>v6.8.1 — Video Studio Pro Zero-Overlap Polish (2026-12-31):</strong> Fixed <code>9:16 Shorts</code> narrow-frame squeezing (<code>163px → 280×440px</code>) that caused <b>Pop Captions</b> vs <b>1K Sub End-Card</b> overlap (<code>cap_sub: false</code> across all 3 aspect ratios on DeX, Fold &amp; Phone), kept captions clear of the right-side <code>SHORTS UI</code> safe zone, and locked all Video Studio toolbars with <code>flex: 0 0 auto; min-height: max-content; flex-wrap: wrap;</code>.</div>
@@ -11245,7 +11318,7 @@
       muted: false,
       musicVol: 0.35,
       musicFade: true,
-      ratio: '9:16',
+      ratio: '16:9',
       fillMode: 'blur', // 'crop' | 'blur'
       zoomFit: 'fit',   // 'fit' | 'zoom'
       trimStart: 0,
@@ -11540,10 +11613,18 @@
     }
 
     function applyCanvasSize() {
-      const [w, h] = RATIOS[state.ratio] || RATIOS['9:16'];
+      const safeRatio = RATIOS[state.ratio] ? state.ratio : '16:9';
+      const [w, h] = RATIOS[safeRatio];
       canvas.width = w;
       canvas.height = h;
       canvas.style.transform = state.zoomFit === 'zoom' ? 'scale(1.18)' : 'none';
+      const arAttr = safeRatio.replace(':', 'x');
+      const pw = body.querySelector('.vs-preview-wrap');
+      if (pw) {
+        pw.setAttribute('data-ar', arAttr);
+        body.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip').forEach(b => b.classList.toggle('active', b.dataset.ar === arAttr));
+        if (typeof window.vsSyncStageOverlays === 'function') window.vsSyncStageOverlays(pw);
+      }
       renderFrame();
     }
 
@@ -11981,14 +12062,19 @@
     }
 
     function syncTrimBounds() {
-      const dur = state.duration || 0;
-      scrub.max = String(dur || 100);
-      trimIn.max = String(dur || 100);
-      trimOut.max = String(dur || 100);
-      trimIn.value = String(state.trimStart);
-      trimOut.value = String(state.trimEnd);
-      trimInLbl.textContent = state.trimStart.toFixed(1) + 's';
-      trimOutLbl.textContent = state.trimEnd.toFixed(1) + 's';
+      const dur = (Number.isFinite(state.duration) && state.duration > 0) ? state.duration : 0;
+      const tIn = (Number.isFinite(state.trimStart) && state.trimStart >= 0) ? Math.min(state.trimStart, dur || state.trimStart) : 0;
+      const tOut = (Number.isFinite(state.trimEnd) && state.trimEnd >= 0) ? Math.min(state.trimEnd, dur || state.trimEnd) : dur;
+      state.trimStart = tIn;
+      state.trimEnd = tOut;
+      const maxStr = String(dur > 0 ? dur : 100);
+      scrub.max = maxStr;
+      trimIn.max = maxStr;
+      trimOut.max = maxStr;
+      trimIn.value = String(tIn);
+      trimOut.value = String(tOut);
+      trimInLbl.textContent = tIn.toFixed(1) + 's';
+      trimOutLbl.textContent = tOut.toFixed(1) + 's';
     }
 
     function getEnabledClips() {
@@ -12021,7 +12107,15 @@
         state.activeSegIdx = 0;
         videoEl.currentTime = state.trimStart;
         if (emptyDrop) emptyDrop.style.display = 'none';
-        updateTrimUI(); renderSegs(); renderFrame(); updateTimeUI(); renderInspector();
+        if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+          const isLand = videoEl.videoWidth >= videoEl.videoHeight;
+          state.ratio = isLand ? '16:9' : '9:16';
+          const pw = body.querySelector('.vs-preview-wrap');
+          if (pw) pw.setAttribute('data-ar', isLand ? '16x9' : '9x16');
+          const arBtns = body.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip');
+          arBtns.forEach(b => b.classList.toggle('active', b.dataset.ar === (isLand ? '16x9' : '9x16')));
+        }
+        syncTrimBounds(); renderSegments(); renderFrame(); updateTimeUI(); renderInspector();
         if (autoPlay) { videoEl.play().catch(() => {}); state.playing = true; playBtn.textContent = 'Pause'; }
       };
     }
@@ -12079,7 +12173,7 @@
           clip.trimmedNote = saved > 0.15 ? `Trimmed ${saved.toFixed(1)}s dead air` : 'Already tight';
           if (state.clipQueue[state.activeClipIdx] && state.clipQueue[state.activeClipIdx].id === clip.id) {
             state.trimStart = clip.trimStart; state.trimEnd = clip.trimEnd;
-            updateTrimUI();
+            syncTrimBounds();
           }
           return saved;
         }
@@ -12111,6 +12205,14 @@
         videoEl.volume = state.vol;
         videoEl.muted = state.muted;
         videoEl.currentTime = 0;
+        if (videoEl.videoWidth > 0 && videoEl.videoHeight > 0) {
+          const isLand = videoEl.videoWidth >= videoEl.videoHeight;
+          state.ratio = isLand ? '16:9' : '9:16';
+          const pw = body.querySelector('.vs-preview-wrap');
+          if (pw) pw.setAttribute('data-ar', isLand ? '16x9' : '9x16');
+          const arBtns = body.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip');
+          arBtns.forEach(b => b.classList.toggle('active', b.dataset.ar === (isLand ? '16x9' : '9x16')));
+        }
         syncTrimBounds();
         renderSegments();
         renderFrame();
@@ -12690,7 +12792,7 @@
         const d = JSON.parse(jsonStr);
         Object.assign(state, d);
         if (d.filters) state.filters = { ...state.filters, ...d.filters };
-        applyCanvasSize(); renderSegs(); renderInspector();
+        applyCanvasSize(); renderSegments(); renderInspector();
       } catch {}
     }
     function pushUndo() {
@@ -12908,7 +13010,7 @@
         id: Date.now() + 999, kind: 'text', text: state.reelPreset === 'viral' ? 'WAIT FOR THE END!' : 'PRO TIP',
         x: 50, y: 17, size: 52, color: '#fde047', font: 'display', bgPill: true, outline: true, start: 0, end: Math.min(4, state.duration)
       }];
-      applyCanvasSize(); renderSegs(); renderInspector();
+      applyCanvasSize(); renderSegments(); renderInspector();
       toast(`Auto-Built ${target}s 9:16 Reel (${segs.length} cuts, Punch-In & Karaoke)!`, 'success');
     }
 
@@ -13792,7 +13894,7 @@
         const applyShortVariant = (v, opts = {}) => {
           if (!v) return;
           state.s5SelectedId = v.id;
-          state.aspect = '9:16';
+          state.ratio = '9:16';
           state.trimStart = v.trimStart;
           state.trimEnd = v.trimEnd;
           state.captionStyle = v.captionStyle;
@@ -13811,7 +13913,7 @@
           if (v.hookText && (!state.captions || !state.captions.length || opts.replaceHook)) {
             state.captions = [{ start: v.trimStart, end: Math.min(v.trimEnd, v.trimStart + 3.2), text: v.hookText }];
           }
-          if (typeof updateCanvasSize === 'function') { try { updateCanvasSize(); } catch {} }
+          if (typeof applyCanvasSize === 'function') { try { applyCanvasSize(); } catch {} }
           renderFrame();
           renderInspector();
           if (opts.play && state.hasVideo) {
@@ -24596,7 +24698,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '6.9.0';
+    window.AURA_VERSION = '6.9.3';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -28531,7 +28633,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     };
 
     const defaultCaps = {
-      enabled: true,
+      enabled: false,
       style: 'yellow', // yellow | blue | white
       text: 'GTA 6 CHAPTER 1 IS INSANE ON PS5 PRO',
       activeIdx: 2,
@@ -28539,7 +28641,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const defaultGk = {
       hook: '',
       watermark: '@Gillroka', // @GillForge | @Gillroka | Off
-      subCard: true,
+      subCard: false,
       subs: 913,
       goal: 1000,
       trimThreshold: 0.8,
@@ -28555,26 +28657,25 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       let lastTrimBackup = null;
       let sampleGaps = [1.2, 0.4, 1.6, 0.9, 0.5, 1.4]; // deterministic demo silence markers (seconds)
 
-      // Inject live preview overlays into .vs-preview-wrap
-      let ovHook = null, ovWm = null, ovCap = null, ovSub = null;
-      if (previewWrap && !previewWrap.querySelector('#vs-gk-ov-hook')) {
-        ovHook = document.createElement('div');
-        ovHook.className = 'vs-gk-ov-hook'; ovHook.id = 'vs-gk-ov-hook';
-        ovWm = document.createElement('div');
-        ovWm.className = 'vs-gk-ov-wm'; ovWm.id = 'vs-gk-ov-wm';
-        ovCap = document.createElement('div');
-        ovCap.className = 'vs-gk-ov-cap'; ovCap.id = 'vs-gk-ov-cap';
-        ovSub = document.createElement('div');
-        ovSub.className = 'vs-gk-ov-sub'; ovSub.id = 'vs-gk-ov-sub';
-        previewWrap.appendChild(ovHook);
-        previewWrap.appendChild(ovWm);
-        previewWrap.appendChild(ovCap);
-        previewWrap.appendChild(ovSub);
-      } else if (previewWrap) {
-        ovHook = previewWrap.querySelector('#vs-gk-ov-hook');
-        ovWm = previewWrap.querySelector('#vs-gk-ov-wm');
-        ovCap = previewWrap.querySelector('#vs-gk-ov-cap');
-        ovSub = previewWrap.querySelector('#vs-gk-ov-sub');
+      // Inject #vs-gk-stage inner video-frame overlay container inside .vs-preview-wrap
+      let stageEl = null, ovHook = null, ovWm = null, ovCap = null, ovSub = null;
+      if (previewWrap) {
+        stageEl = previewWrap.querySelector('#vs-gk-stage');
+        if (!stageEl) {
+          stageEl = document.createElement('div');
+          stageEl.id = 'vs-gk-stage';
+          stageEl.className = 'vs-gk-stage';
+          previewWrap.appendChild(stageEl);
+        }
+        ovHook = stageEl.querySelector('#vs-gk-ov-hook') || previewWrap.querySelector('#vs-gk-ov-hook');
+        if (!ovHook) { ovHook = document.createElement('div'); ovHook.className = 'vs-gk-ov-hook'; ovHook.id = 'vs-gk-ov-hook'; }
+        ovWm = stageEl.querySelector('#vs-gk-ov-wm') || previewWrap.querySelector('#vs-gk-ov-wm');
+        if (!ovWm) { ovWm = document.createElement('div'); ovWm.className = 'vs-gk-ov-wm'; ovWm.id = 'vs-gk-ov-wm'; }
+        ovCap = stageEl.querySelector('#vs-gk-ov-cap') || previewWrap.querySelector('#vs-gk-ov-cap');
+        if (!ovCap) { ovCap = document.createElement('div'); ovCap.className = 'vs-gk-ov-cap'; ovCap.id = 'vs-gk-ov-cap'; }
+        ovSub = stageEl.querySelector('#vs-gk-ov-sub') || previewWrap.querySelector('#vs-gk-ov-sub');
+        if (!ovSub) { ovSub = document.createElement('div'); ovSub.className = 'vs-gk-ov-sub'; ovSub.id = 'vs-gk-ov-sub'; }
+        [ovHook, ovWm, ovCap, ovSub].forEach(el => { if (el.parentElement !== stageEl) stageEl.appendChild(el); });
       }
 
       // Inject Creator Edition panel inside .vs-inspector
@@ -28588,7 +28689,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
             <label style="display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#94a3b8;cursor:pointer;">
               <input type="checkbox" id="vs-gk-prev-empty" /> Preview on Empty
             </label>
-            <span style="font-size:9.5px;color:#0ecb81;">v6.9.0</span>
+            <span style="font-size:9.5px;color:#0ecb81;">v6.9.3</span>
           </div>
         </div>
 
@@ -28842,8 +28943,9 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         ovSz.className = 'vs-gk-ov-safezone';
         ovSz.id = 'vs-gk-ov-safezone';
         ovSz.innerHTML = '<div class="vs-gk-sz-right">SHORTS UI</div><div class="vs-gk-sz-bottom">TITLE &amp; CAPTION SAFE AREA</div>';
-        previewWrap.appendChild(ovSz);
+        (stageEl || previewWrap).appendChild(ovSz);
       }
+      if (previewWrap && !previewWrap.getAttribute('data-ar')) previewWrap.setAttribute('data-ar', '16x9');
       const setAspect = (ar) => {
         if (previewWrap) previewWrap.setAttribute('data-ar', ar);
         panel.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip').forEach(b => b.classList.toggle('active', b.dataset.ar === ar));
@@ -29004,7 +29106,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       panel.innerHTML = `
         <div class="vs-mg-head">
           <div class="vs-mg-title"><span>🎞️ Multi-Clip Sequencer &amp; AI Merge</span></div>
-          <span class="vs-mg-ver">v6.9.0</span>
+          <span class="vs-mg-ver">v6.9.3</span>
         </div>
         <div class="vs-mg-row">
           <input type="file" id="vs-merge-file-inp" accept="video/*" multiple style="display:none;" />
@@ -29630,6 +29732,119 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const obs = new MutationObserver(() => scanAll());
     obs.observe(document.body, { childList: true, subtree: true });
     window.auraMergeScan = scanAll;
+  })();
+
+
+  /* ===== v6.9.2 EXACT VIDEO-FRAME OVERLAY SYNC (object-fit: contain math) ===== */
+  window.vsSyncStageOverlays = function (optWrap) {
+    try {
+      const wraps = optWrap ? [optWrap] : [...document.querySelectorAll('.vs-preview-wrap')];
+      wraps.forEach((pw) => {
+        const stage = pw.querySelector('#vs-gk-stage');
+        if (!stage) return;
+        const boxW = pw.clientWidth;
+        const boxH = pw.clientHeight;
+        if (boxW < 2 || boxH < 2) return;
+
+        // Also keep any stray overlays moved inside #vs-gk-stage
+        ['#vs-gk-ov-hook', '#vs-gk-ov-wm', '#vs-gk-ov-cap', '#vs-gk-ov-sub', '#vs-gk-ov-safezone'].forEach(sel => {
+          const el = pw.querySelector(sel);
+          if (el && el.parentElement !== stage) stage.appendChild(el);
+        });
+
+        const vid = pw.querySelector('video:not(.vs-mg-preview-vid)');
+        let natRatio = 16 / 9;
+        const arAttr = pw.getAttribute('data-ar') || '16x9';
+        if (arAttr === '9x16') natRatio = 9 / 16;
+        else if (arAttr === '1x1') natRatio = 1;
+        else if (arAttr === '4x5') natRatio = 4 / 5;
+        else natRatio = 16 / 9;
+
+        if (vid && vid.videoWidth > 0 && vid.videoHeight > 0) {
+          natRatio = vid.videoWidth / vid.videoHeight;
+        } else if (pw.dataset.mockNatW && pw.dataset.mockNatH) {
+          const mw = Number(pw.dataset.mockNatW), mh = Number(pw.dataset.mockNatH);
+          if (mw > 0 && mh > 0) natRatio = mw / mh;
+        }
+
+        const boxRatio = boxW / boxH;
+        let vw = boxW, vh = boxH, vx = 0, vy = 0;
+        if (natRatio > boxRatio) {
+          // Letterboxed (bars top & bottom)
+          vw = boxW;
+          vh = boxW / natRatio;
+          vx = 0;
+          vy = (boxH - vh) / 2;
+        } else {
+          // Pillarboxed (bars left & right)
+          vh = boxH;
+          vw = boxH * natRatio;
+          vy = 0;
+          vx = (boxW - vw) / 2;
+        }
+
+        stage.style.left = Math.round(vx) + 'px';
+        stage.style.top = Math.round(vy) + 'px';
+        stage.style.width = Math.round(vw) + 'px';
+        stage.style.height = Math.round(vh) + 'px';
+
+        // Ensure watermark & hook inside #vs-gk-stage always clear the Zoom Toolbar
+        const zb = pw.querySelector('.vs-zoom-bar');
+        const wm = stage.querySelector('#vs-gk-ov-wm');
+        const hk = stage.querySelector('#vs-gk-ov-hook');
+        const stageRect = stage.getBoundingClientRect();
+        const defaultTop = 10;
+        if (zb && stageRect.width > 0 && stageRect.height > 0) {
+          const zbr = zb.getBoundingClientRect();
+          if (wm) {
+            const overlapsX = zbr.left < stageRect.right - 2 && zbr.right > stageRect.left + stageRect.width * 0.45;
+            const overlapsY = zbr.bottom > stageRect.top + defaultTop && zbr.top < stageRect.top + defaultTop + 26;
+            wm.style.top = (overlapsX && overlapsY)
+              ? Math.max(defaultTop, Math.ceil(zbr.bottom - stageRect.top + 6)) + 'px'
+              : defaultTop + 'px';
+          }
+          if (hk) {
+            const overlapsHX = zbr.left < stageRect.left + Math.min(220, stageRect.width * 0.55) && zbr.right > stageRect.left + 8;
+            const overlapsHY = zbr.bottom > stageRect.top + defaultTop && zbr.top < stageRect.top + defaultTop + 30;
+            hk.style.top = (overlapsHX && overlapsHY)
+              ? Math.max(defaultTop, Math.ceil(zbr.bottom - stageRect.top + 6)) + 'px'
+              : defaultTop + 'px';
+          }
+        } else {
+          if (wm) wm.style.top = defaultTop + 'px';
+          if (hk) hk.style.top = defaultTop + 'px';
+        }
+      });
+    } catch (_) {}
+  };
+
+  (function wireStageOverlayObservers() {
+    let ro = null;
+    const observeAll = () => {
+      document.querySelectorAll('.vs-preview-wrap').forEach(pw => {
+        if (!pw.dataset.vsStageObserved) {
+          pw.dataset.vsStageObserved = '1';
+          if (typeof ResizeObserver !== 'undefined') {
+            if (!ro) ro = new ResizeObserver(() => window.vsSyncStageOverlays());
+            ro.observe(pw);
+          }
+          const arMo = new MutationObserver(() => window.vsSyncStageOverlays(pw));
+          arMo.observe(pw, { attributes: true, attributeFilter: ['data-ar', 'style', 'class'] });
+          const vid = pw.querySelector('video:not(.vs-mg-preview-vid)');
+          if (vid) vid.addEventListener('loadedmetadata', () => window.vsSyncStageOverlays(pw));
+          pw.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.vs-zoom-bar')) {
+              setTimeout(() => window.vsSyncStageOverlays(pw), 50);
+            }
+          });
+        }
+      });
+      window.vsSyncStageOverlays();
+    };
+    window.addEventListener('resize', () => window.vsSyncStageOverlays());
+    const bodyMo = new MutationObserver(() => observeAll());
+    bodyMo.observe(document.body, { childList: true, subtree: true });
+    observeAll();
   })();
 
 </script>
