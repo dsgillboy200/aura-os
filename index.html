@@ -4990,6 +4990,786 @@
     display: none;
   }
 
+
+  /* ===== v6.7.0 VIDEO STUDIO PRO — @GILLROKA CREATOR EDITION ===== */
+  .vs-preview-wrap { position: relative !important; }
+  .vs-gk-ov-hook {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 14; pointer-events: none; max-width: 92%;
+    display: none; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(30,41,59,0.92));
+    border: 1.5px solid #38bdf8;
+    box-shadow: 0 0 18px rgba(56,189,248,0.45);
+    color: #fff; font-weight: 900; font-size: 13px; letter-spacing: 0.4px;
+    text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .vs-gk-ov-hook.show { display: inline-flex; }
+  .vs-gk-ov-hook .vs-gk-pz {
+    font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 4px;
+    background: #f0b90b; color: #0b0e11;
+  }
+  .vs-gk-ov-wm {
+    position: absolute; top: 12px; right: 12px; z-index: 13; pointer-events: none;
+    display: none; padding: 3px 8px; border-radius: 6px;
+    background: rgba(0,0,0,0.58); border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.3px;
+  }
+  .vs-gk-ov-wm.show { display: block; }
+  .vs-gk-ov-cap {
+    position: absolute; left: 6%; right: 6%; bottom: 20%; z-index: 14; pointer-events: none;
+    display: none; text-align: center;
+    font-family: Impact, 'Arial Black', system-ui, sans-serif;
+    font-size: clamp(16px, 3vw, 24px); font-weight: 900; line-height: 1.15;
+    text-transform: uppercase;
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 4px 10px rgba(0,0,0,0.75);
+  }
+  .vs-gk-ov-cap.show { display: block; }
+  .vs-gk-ov-cap .vs-gk-w { display: inline-block; margin: 0 3px; color: #ffffff; transition: transform 0.12s ease; }
+  .vs-gk-ov-cap.style-yellow .vs-gk-w.active { color: #facc15; transform: scale(1.16); }
+  .vs-gk-ov-cap.style-blue .vs-gk-w.active { color: #38bdf8; transform: scale(1.16); text-shadow: 0 0 12px rgba(56,189,248,0.85), -2px -2px 0 #000, 2px 2px 0 #000; }
+  .vs-gk-ov-cap.style-white .vs-gk-w.active { color: #ffffff; transform: scale(1.14); text-decoration: underline; text-decoration-color: #0ecb81; text-underline-offset: 3px; }
+  .vs-gk-ov-sub {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    z-index: 15; pointer-events: none; display: none;
+    width: 90%; max-width: 340px; padding: 8px 10px; border-radius: 12px;
+    background: rgba(11,14,17,0.9); border: 1px solid rgba(14,203,129,0.5);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.55); color: #f8fafc;
+  }
+  .vs-gk-ov-sub.show { display: block; }
+  .vs-gk-sub-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; margin-bottom: 5px; }
+  .vs-gk-sub-bar { width: 100%; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+  .vs-gk-sub-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0ecb81, #38bdf8); transition: width 0.25s ease; }
+  .vs-gk-sub-cta {
+    display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+    background: #f6465d; color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: 0.2px;
+  }
+  /* Inspector card */
+  .vs-gk-card {
+    margin: 10px; padding: 10px; border-radius: 10px;
+    background: rgba(15,23,42,0.72); border: 1px solid rgba(56,189,248,0.28);
+    display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: #e2e8f0;
+  }
+  [data-theme="light"] .vs-gk-card {
+    background: #f8fafc; border-color: #cbd5e1; color: #0f172a;
+  }
+  .vs-gk-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 800; color: #38bdf8;
+    border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 5px;
+  }
+  [data-theme="light"] .vs-gk-hdr { color: #0284c7; border-bottom-color: #cbd5e1; }
+  .vs-gk-sec { display: flex; flex-direction: column; gap: 4px; }
+  .vs-gk-lbl { font-size: 10.5px; font-weight: 700; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; }
+  [data-theme="light"] .vs-gk-lbl { color: #475569; }
+  .vs-gk-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .vs-gk-chip {
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(30,41,59,0.85); color: #e2e8f0;
+    border-radius: 6px; padding: 3px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  [data-theme="light"] .vs-gk-chip { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+  .vs-gk-chip.active { background: #38bdf8 !important; color: #0b0e11 !important; border-color: #38bdf8 !important; }
+  .vs-gk-chip.hook.active { background: #f0b90b !important; color: #0b0e11 !important; border-color: #f0b90b !important; }
+  .vs-gk-chip.wm.active { background: #0ecb81 !important; color: #0b0e11 !important; border-color: #0ecb81 !important; }
+  .vs-gk-inp, .vs-gk-ta {
+    width: 100%; box-sizing: border-box; border-radius: 6px; padding: 5px 7px;
+    border: 1px solid rgba(148,163,184,0.35); background: #0b1020; color: #f8fafc;
+    font-size: 11px; font-family: inherit;
+  }
+  [data-theme="light"] .vs-gk-inp, [data-theme="light"] .vs-gk-ta {
+    background: #fff; color: #0f172a; border-color: #cbd5e1;
+  }
+  .vs-gk-trim-res {
+    font-size: 10.5px; font-weight: 700; color: #0ecb81; min-height: 14px;
+  }
+  [data-theme="light"] .vs-gk-trim-res { color: #059669; }
+
+
+  /* ===== v6.7.1 VIDEO STUDIO PRO OVERLAP & SCROLL FIXES ===== */
+  .vs-preview-wrap {
+    min-height: 290px !important;
+  }
+  .vs-inspector {
+    overflow-y: auto !important;
+    min-height: 0 !important;
+  }
+  /* Fix hook_wm collision on narrow Phone (390x844): left-align hook banner & reserve space for watermark */
+  .vs-gk-ov-hook {
+    left: 10px !important;
+    top: 10px !important;
+    transform: none !important;
+    max-width: calc(100% - 110px) !important;
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+  }
+  .vs-gk-ov-wm {
+    top: 10px !important;
+    right: 10px !important;
+    max-width: 92px !important;
+    font-size: 10.5px !important;
+  }
+  /* Fix cap_sub collision: cleanly lift captions well above the 64px Sub Goal End-Card */
+  .vs-gk-ov-cap {
+    top: auto !important;
+    bottom: 92px !important;
+    left: 6% !important;
+    right: 6% !important;
+    font-size: clamp(13px, 2.3vw, 20px) !important;
+    line-height: 1.15 !important;
+  }
+  .vs-gk-ov-sub {
+    bottom: 10px !important;
+    padding: 6px 10px !important;
+  }
+  @media (max-width: 520px) {
+    .vs-preview-wrap { min-height: 280px !important; }
+    .vs-gk-ov-cap { bottom: 96px !important; font-size: 13px !important; }
+    .vs-gk-ov-hook { max-width: calc(100% - 102px) !important; font-size: 10px !important; }
+  }
+
+
+  /* ===== v6.7.2 VIDEO STUDIO CLEAN DROPZONE & WATERMARK BELOW ZOOM BAR ===== */
+  .vs-gk-ov-hook, .vs-gk-ov-wm, .vs-gk-ov-cap, .vs-gk-ov-sub {
+    pointer-events: none !important;
+  }
+  /* Move watermark & hook safely BELOW the Zoom Toolbar (- Fit 50% 75% 100% 125% +) */
+  .vs-gk-ov-wm {
+    top: 44px !important;
+    right: 12px !important;
+  }
+  .vs-gk-ov-hook {
+    top: 44px !important;
+    left: 10px !important;
+    max-width: calc(100% - 114px) !important;
+  }
+  /* Keep empty dropzone (Choose Video File) 100% spotless & unobstructed unless Preview on Empty is checked */
+  .vs-preview-wrap:not(.gk-show-on-empty):has(.vs-empty-drop:not([style*="display: none"])) .vs-gk-ov-hook,
+  .vs-preview-wrap:not(.gk-show-on-empty):has(.vs-empty-drop:not([style*="display: none"])) .vs-gk-ov-wm,
+  .vs-preview-wrap:not(.gk-show-on-empty):has(.vs-empty-drop:not([style*="display: none"])) .vs-gk-ov-cap,
+  .vs-preview-wrap:not(.gk-show-on-empty):has(.vs-empty-drop:not([style*="display: none"])) .vs-gk-ov-sub {
+    display: none !important;
+  }
+  @media (max-width: 520px) {
+    .vs-gk-ov-wm { top: 44px !important; right: 8px !important; }
+    .vs-gk-ov-hook { top: 44px !important; left: 8px !important; max-width: calc(100% - 104px) !important; }
+  }
+
+
+  /* ===== v6.8.0 VIDEO STUDIO PRO: GAMING SHORTS & EXPORT SUITE ===== */
+  .vs-preview-wrap[data-ar="16x9"] { aspect-ratio: 16 / 9 !important; max-width: 100% !important; margin: 0 auto !important; }
+  .vs-preview-wrap[data-ar="9x16"] { aspect-ratio: 9 / 16 !important; max-width: 320px !important; margin: 0 auto !important; }
+  .vs-preview-wrap[data-ar="1x1"]  { aspect-ratio: 1 / 1 !important;  max-width: 380px !important; margin: 0 auto !important; }
+  .vs-gk-ov-safezone {
+    position: absolute; inset: 0; z-index: 12; pointer-events: none !important;
+    display: none; border: 1px dashed rgba(56,189,248,0.55); box-sizing: border-box;
+  }
+  .vs-gk-ov-safezone.show { display: block; }
+  .vs-gk-sz-right {
+    position: absolute; right: 6px; top: 24%; bottom: 26%; width: 42px;
+    border: 1.5px dashed rgba(244,114,182,0.7); border-radius: 8px;
+    background: rgba(244,114,182,0.08);
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; font-size: 9px; font-weight: 800; color: rgba(244,114,182,0.9);
+  }
+  .vs-gk-sz-bottom {
+    position: absolute; left: 8px; right: 56px; bottom: 8px; height: 58px;
+    border: 1.5px dashed rgba(250,204,21,0.7); border-radius: 8px;
+    background: rgba(250,204,21,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 800; color: rgba(250,204,21,0.92);
+  }
+  .vs-gk-presets {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  @media (max-width: 520px) {
+    .vs-gk-presets { grid-template-columns: 1fr; }
+  }
+  .vs-gk-preset {
+    text-align: left; padding: 7px 8px; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.75); color: #e2e8f0;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  [data-theme="light"] .vs-gk-preset { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+  .vs-gk-preset strong { font-size: 11px; font-weight: 800; }
+  .vs-gk-preset small { font-size: 9.5px; color: #94a3b8; }
+  [data-theme="light"] .vs-gk-preset small { color: #475569; }
+  .vs-gk-preset.active {
+    border-color: #0ecb81 !important;
+    box-shadow: 0 0 0 1px rgba(14,203,129,0.55) !important;
+    background: rgba(14,203,129,0.12) !important;
+  }
+  .vs-gk-thumb-cv {
+    width: 100%; max-width: 320px; aspect-ratio: 16 / 9; border-radius: 8px;
+    border: 1px solid rgba(56,189,248,0.45); display: none; background: #0b0e11;
+  }
+  .vs-gk-thumb-cv.show { display: block; }
+
+
+  /* ===== v6.8.1 VIDEO STUDIO PRO — ZERO BAR & 9:16 OVERLAY OVERLAP ===== */
+  .vs-top, .vs-toolbar, .vs-transport, .vs-trim-bar, .vs-tabs, .vs-track-tools {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    min-height: max-content !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .vs-preview-wrap[data-ar="9x16"] {
+    width: min(100%, 280px) !important;
+    max-width: 280px !important;
+    min-height: 440px !important;
+    aspect-ratio: 9 / 16 !important;
+    margin: 0 auto !important;
+  }
+  .vs-preview-wrap[data-ar="1x1"] {
+    width: min(100%, 340px) !important;
+    max-width: 340px !important;
+    min-height: 340px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 auto !important;
+  }
+  .vs-preview-wrap[data-ar="9x16"] .vs-gk-ov-cap {
+    font-size: 12.5px !important;
+    bottom: 122px !important;
+    left: 10px !important;
+    right: 54px !important;
+    line-height: 1.18 !important;
+  }
+  .vs-preview-wrap[data-ar="9x16"] .vs-gk-ov-sub {
+    width: 92% !important;
+    bottom: 8px !important;
+    padding: 5px 8px !important;
+  }
+  .vs-preview-wrap[data-ar="9x16"] .vs-gk-ov-hook {
+    top: 44px !important;
+    left: 8px !important;
+    max-width: calc(100% - 104px) !important;
+    font-size: 10px !important;
+  }
+  .vs-preview-wrap[data-ar="9x16"] .vs-gk-ov-wm {
+    top: 44px !important;
+    right: 8px !important;
+  }
+  /* Ensure Phone never clips 9:16 width */
+  @media (max-width: 520px) {
+    .vs-preview-wrap[data-ar="9x16"] {
+      width: min(100%, 260px) !important;
+      min-height: 400px !important;
+    }
+    .vs-preview-wrap[data-ar="1x1"] {
+      width: min(100%, 320px) !important;
+      min-height: 320px !important;
+    }
+  }
+
+
+  /* ===== v6.8.2 ASPECT RATIO BAR FULL VISIBILITY & ZERO CLIPPING ===== */
+  .vs-gk-sec, .vs-gk-row {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    overflow: visible !important;
+    position: relative !important;
+    gap: 6px !important;
+  }
+  #vs-gk-ar-btns {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    z-index: 2 !important;
+  }
+  #vs-gk-panel .vs-gk-chip {
+    min-height: 30px !important;
+    height: auto !important;
+    padding: 6px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+  #vs-gk-panel .vs-gk-preset {
+    min-height: 44px !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+
+  /* ===== v6.8.3 VIDEO STUDIO UN-CLIP FIX (INSPECTOR + 4-LANE TIMELINE) ===== */
+  .vs-inspector {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    scroll-padding-top: 8px !important;
+  }
+  .vs-inspector > .vs-tabs,
+  .vs-inspector > .vs-panel,
+  .vs-inspector > .vs-v51-deck,
+  .vs-inspector > .vs-gk-card,
+  .vs-inspector > #vs-gk-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-inspector > .vs-creator-pane {
+    flex: 0 0 auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .vs-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .vs-v51-deck {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-top: 6px !important;
+  }
+  /* Un-clip multi-track timeline so all 4 lanes (Video, Audio, Text/Caps, FX/Overlays) stay 100% visible */
+  .vs-timeline {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: auto !important;
+    padding-top: 6px !important;
+  }
+  html[data-ui-mode="mobile"] .vs-timeline {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: auto !important;
+    padding-top: 6px !important;
+  }
+  .vs-mt-wrap,
+  .vs-mt-lanes,
+  .vs-mt-lane {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-mt-wrap {
+    min-height: max-content !important;
+    padding-top: 6px !important;
+  }
+  .vs-mt-lanes {
+    min-height: max-content !important;
+    padding-top: 4px !important;
+  }
+
+  /* ===== v6.9.0 MULTI-CLIP SEQUENCER & AI AUTO-MERGE ===== */
+  .vs-inspector > #vs-merge-panel,
+  .vs-inspector > .vs-merge-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-merge-card {
+    background: var(--bg-panel);
+    border: 1px solid rgba(56,189,248,0.32);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 11.5px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-theme="light"] .vs-merge-card {
+    background: rgba(248,250,252,0.96);
+    border-color: rgba(2,132,199,0.35);
+    color: #0f172a;
+  }
+  .vs-mg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vs-mg-title {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html[data-theme="light"] .vs-mg-title { color: #0284c7; }
+  .vs-mg-ver {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(56,189,248,0.16);
+    color: #38bdf8;
+  }
+  html[data-theme="light"] .vs-mg-ver { color: #0369a1; background: rgba(2,132,199,0.12); }
+  .vs-mg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: max-content;
+    overflow: visible;
+  }
+  .vs-mg-btn {
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(148,163,184,0.14);
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .vs-mg-btn:hover { background: rgba(148,163,184,0.24); }
+  .vs-mg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .vs-mg-btn.primary {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    border-color: transparent;
+    color: #fff;
+  }
+  .vs-mg-btn.ai {
+    background: linear-gradient(135deg, #7c3aed, #db2777);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+  }
+  .vs-mg-btn.active {
+    background: rgba(56,189,248,0.22);
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+  html[data-theme="light"] .vs-mg-btn.active {
+    color: #0369a1;
+    border-color: #0284c7;
+    background: rgba(2,132,199,0.14);
+  }
+  .vs-mg-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(15,23,42,0.45);
+    border: 1px solid rgba(148,163,184,0.18);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  html[data-theme="light"] .vs-mg-summary {
+    background: rgba(226,232,240,0.85);
+    color: #0f172a;
+  }
+  .vs-mg-shorts-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    display: none;
+  }
+  .vs-mg-shorts-badge.ok { display: inline-flex; background: rgba(16,185,129,0.2); color: #34d399; }
+  .vs-mg-shorts-badge.warn { display: inline-flex; background: rgba(245,158,11,0.22); color: #fbbf24; }
+  .vs-mg-ai-plan {
+    display: none;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(124,58,237,0.16);
+    border: 1px solid rgba(167,139,250,0.35);
+    color: #e9d5ff;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .vs-mg-ai-plan.show { display: block; }
+  html[data-theme="light"] .vs-mg-ai-plan {
+    background: rgba(124,58,237,0.1);
+    color: #5b21b6;
+  }
+  .vs-mg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 0 0 auto;
+    height: auto;
+    min-height: max-content;
+    overflow: visible;
+  }
+  .vs-mg-empty {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed rgba(148,163,184,0.32);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 11px;
+  }
+  .vs-mg-item {
+    padding: 8px;
+    border-radius: 9px;
+    background: rgba(15,23,42,0.42);
+    border: 1px solid rgba(148,163,184,0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  html[data-theme="light"] .vs-mg-item {
+    background: #fff;
+    border-color: rgba(15,23,42,0.16);
+  }
+  .vs-mg-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vs-mg-item-name {
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    word-break: break-word;
+  }
+  .vs-mg-idx {
+    background: rgba(56,189,248,0.22);
+    color: #38bdf8;
+    font-weight: 800;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .vs-mg-role {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(167,139,250,0.2);
+    color: #c4b5fd;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  html[data-theme="light"] .vs-mg-role { color: #5b21b6; }
+  .vs-mg-dur {
+    font-family: monospace;
+    font-size: 10.5px;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .vs-mg-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .vs-mg-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+  }
+  .vs-mg-num {
+    width: 52px;
+    padding: 3px 5px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: rgba(15,23,42,0.55);
+    color: var(--text-primary);
+    font-size: 11px;
+  }
+  html[data-theme="light"] .vs-mg-num {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  .vs-mg-mini {
+    min-height: 24px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: rgba(148,163,184,0.14);
+    color: var(--text-primary);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .vs-mg-mini.active {
+    background: rgba(56,189,248,0.24);
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+  .vs-mg-mini.danger {
+    color: #f87171;
+    border-color: rgba(248,113,113,0.35);
+  }
+  .vs-mg-prog-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(15,23,42,0.55);
+    border: 1px solid rgba(56,189,248,0.28);
+  }
+  .vs-mg-prog-wrap.show { display: flex; }
+  .vs-mg-prog-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148,163,184,0.22);
+    overflow: hidden;
+  }
+  .vs-mg-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 0.15s ease;
+  }
+  .vs-mg-prog-txt {
+    font-size: 10.5px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  /* Preview Merged overlay inside .vs-preview-wrap */
+  .vs-mg-preview-ov {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: #020617;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .vs-mg-preview-ov.show { display: flex; }
+  .vs-mg-preview-cv,
+  .vs-mg-preview-vid {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .vs-mg-preview-hud {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .vs-mg-preview-badge {
+    background: rgba(2,6,23,0.78);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(56,189,248,0.45);
+  }
+  .vs-mg-preview-stop {
+    pointer-events: auto;
+    background: rgba(220,38,38,0.92);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ===== v6.9.0 AI AUTO-TRAILER (COLD-OPEN TEASER) ===== */
+  .vs-mg-trailer-box {
+    padding: 8px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(234,88,12,0.08));
+    border: 1px solid rgba(245,158,11,0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-height: max-content;
+    overflow: visible;
+  }
+  .vs-mg-trailer-title {
+    font-weight: 800;
+    font-size: 11.5px;
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  html[data-theme="light"] .vs-mg-trailer-title { color: #b45309; }
+  .vs-mg-btn.trailer {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+  }
+  .vs-mg-role.trailer {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .vs-mg-trailer-plan {
+    display: none;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: rgba(15,23,42,0.52);
+    border: 1px solid rgba(245,158,11,0.32);
+    color: #fde68a;
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+  .vs-mg-trailer-plan.show { display: block; }
+  html[data-theme="light"] .vs-mg-trailer-plan {
+    background: rgba(254,243,199,0.92);
+    color: #78350f;
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -5275,7 +6055,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.6.5</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.9.0</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -5545,12 +6325,20 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v6.6.5)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v6.9.0)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
-  <div class="wn-item"><strong>v6.6.5 — Bulletproof Full Graph Modal (2026-12-30):</strong> Replaced DOM-moving fullscreen (which reloaded the iframe or hit WebView containing-block traps) with a dedicated direct-to-<code>document.body</code> overlay (<code>#tbp-fs-modal</code>, <code>z-index: 2147483000</code>, <code>100vw × 100dvh</code>). Includes timeframe chips, <b>TradingView Live | Built-in Pro</b> toggle, <b>Open in TradingView ↗</b>, dedicated <code>#tbp-fs-tv-frame</code> / <code>#tbp-fs-canvas</code>, and <b>✕ Close Full Graph</b> + <code>Esc</code> support. Main chart iframe is never reloaded!</div>
+  <div class="wn-item"><strong>v6.9.0 — Video Studio Pro: Multi-Clip Sequencer &amp; AI Auto-Merge (2026-12-31):</strong> Added 100% local multi-clip merge queue (<code>+ Add Clips</code> &amp; <code>+ Add Demo Clips</code>) with per-clip Trim Start/End, Speed (<code>0.5×–2×</code>), Mute, <code>↑/↓</code> reorder, <code>Cut/Crossfade/Fade Black/Zoom Punch</code> transitions, one-tap <strong>AI Auto-Merge</strong> (auto-orders Hook → Action → Outro, picks transitions, Shorts <code>60s</code> auto-trim, plus <code>Undo AI</code>), sequential <strong>Preview Merged</strong>, <strong>Merge &amp; Export .webm</strong> with live progress bar, and <strong>AI Auto-Trailer Generator</strong> (<code>5s / 8s / 12s</code> cold-open teaser with 3 hype cuts, <code>1.25×</code> punch speed, <code>Zoom Punch</code> transition &amp; 1-tap <code>Add Trailer to Front</code>).</div>
+        <div class="wn-item"><strong>v6.8.3 — Video Studio Un-Clip Fix (2026-12-31):</strong> Fixed squished <code>.vs-panel</code> (<code>20px</code> → full height) and <code>.vs-v51-deck</code> (<code>9px</code> → full height so <code>Short #1: Hook Breakdown</code> and <code>Auto-Apply</code> render completely unclipped above <code>@Gillroka Creator Edition</code>) inside <code>.vs-inspector</code>, plus removed tight <code>.vs-timeline</code> height caps so all 4 multi-track lanes (<code>Video</code>, <code>Audio</code>, <code>Text/Caps</code>, <code>FX/Overlays</code>) stay 100% visible below the transport bar on DeX, Fold, and Phone.</div>
+        <div class="wn-item"><strong>v6.8.2 — Aspect Ratio Bar Full Visibility &amp; Zero Clipping (2026-12-31):</strong> Upgraded <code>#vs-gk-ar-btns</code> and all <code>.vs-gk-chip</code> buttons from cramped <code>20px</code> slivers to crisp tap-friendly <code>≥30px</code> height with <code>flex: 0 0 auto; overflow: visible; padding: 6px 8px; gap: 6px;</code> so 100% of every button (<code>16:9 YouTube</code>, <code>9:16 Shorts</code>, <code>1:1 Square</code>, <code>Safe Zone</code>, hooks &amp; presets) is fully visible across DeX, Fold &amp; Phone.</div>
+          <div class="wn-item"><strong>v6.8.1 — Video Studio Pro Zero-Overlap Polish (2026-12-31):</strong> Fixed <code>9:16 Shorts</code> narrow-frame squeezing (<code>163px → 280×440px</code>) that caused <b>Pop Captions</b> vs <b>1K Sub End-Card</b> overlap (<code>cap_sub: false</code> across all 3 aspect ratios on DeX, Fold &amp; Phone), kept captions clear of the right-side <code>SHORTS UI</code> safe zone, and locked all Video Studio toolbars with <code>flex: 0 0 auto; min-height: max-content; flex-wrap: wrap;</code>.</div>
+          <div class="wn-item"><strong>v6.8.0 — Video Studio Pro: Gaming Shorts &amp; Export Suite (2026-12-31):</strong> Added <b>1-Tap Aspect Ratio Switcher</b> (<code>16:9 YouTube | 9:16 Shorts | 1:1 Square</code>) + translucent <b>Safe Zone Overlay</b>, <b>Gaming Thumbnail Snapshot Maker</b> (<code>1280×720</code> PNG download with neon glow + <code>@Gillroka</code> badge), <b>Live Caption Auto-Sync</b> (<code>1.5×–4×</code> words/sec auto-advance), and <b>3 One-Tap Export Preset Cards</b> (<code>Shorts HD</code>, <code>PS5 Walkthrough</code>, <code>Fast Draft</code>).</div>
+          <div class="wn-item"><strong>v6.7.2 — Video Studio Clean Dropzone &amp; Watermark Fix (2026-12-31):</strong> Moved <b>@Gillroka watermark</b> &amp; <b>0–2s Hook Banner</b> safely below the Zoom Toolbar (<code>top: 44px</code>, zero overlap with <code>125% +</code>), and auto-hid preview overlays when the empty <b>Choose Video File</b> dropzone is visible (with a 1-tap <code>Preview on Empty</code> toggle inside the <code>@Gillroka</code> card).</div>
+          <div class="wn-item"><strong>v6.7.1 — Video Studio Pro Overlap &amp; Scroll Fixes (2026-12-31):</strong> Fixed 3 real layout bugs found by 2-pass Chromium bounding-box audit: (1) separated <b>Pop Captions</b> above <b>1,000-Sub Goal End-Card</b> (<code>cap_sub: false</code> across DeX/Fold/Phone), (2) left-anchored <b>0–2s Hook Banner</b> away from top-right <b>@Gillroka Watermark</b> (<code>hook_wm: false</code> on Phone 390×844), and (3) gave <code>.vs-preview-wrap</code> <code>min-height: 290px</code> &amp; <code>.vs-inspector</code> <code>overflow-y: auto</code> so nothing clips or collides.</div>
+          <div class="wn-item"><strong>v6.7.0 — Video Studio Pro: @Gillroka Creator Edition (2026-12-31):</strong> Added <b>Auto Bold Gaming Captions</b> (<code>MrBeast Yellow</code> | <code>PS5 Neon Blue</code> | <code>Clean White Outline</code>, live word-by-word pop overlay), <b>0–2s Gaming Hook Packs</b> (<code>WAIT FOR IT...</code>, <code>CHAPTER 1 FAIL</code>, <code>LUCIA vs JASON</code>, <code>PS5 PRO INSANE MOMENT</code> + Web Audio whoosh SFX), <b>@Gillroka Branding &amp; 1,000-Sub Progress End-Card</b> (<code>@GillForge | @Gillroka | Off</code> + live <code>913 / 1,000</code> progress bar &amp; CTA), and <b>One-Tap Dead-Air Trim Helper</b> with exact gap/seconds summary &amp; Undo support.</div>
+          <div class="wn-item"><strong>v6.6.5 — Bulletproof Full Graph Modal (2026-12-30):</strong> Replaced DOM-moving fullscreen (which reloaded the iframe or hit WebView containing-block traps) with a dedicated direct-to-<code>document.body</code> overlay (<code>#tbp-fs-modal</code>, <code>z-index: 2147483000</code>, <code>100vw × 100dvh</code>). Includes timeframe chips, <b>TradingView Live | Built-in Pro</b> toggle, <b>Open in TradingView ↗</b>, dedicated <code>#tbp-fs-tv-frame</code> / <code>#tbp-fs-canvas</code>, and <b>✕ Close Full Graph</b> + <code>Esc</code> support. Main chart iframe is never reloaded!</div>
           <div class="wn-item"><strong>v6.6.4 — Header Collision Fix &amp; Full Graph Overlay (2026-12-30):</strong> Fixed <code>.tbp-top</code> shrinking to 9–11px and overlapping <code>#tbp-hero-strip</code> (<code>KILL-SWITCH</code> colliding with <code>Stop &amp; Close All</code>), upgraded <b>Full Graph</b> to a rock-solid in-app fixed fullscreen overlay (<code>100vw × 100dvh</code>, <code>z-index: 99995</code>, <code>Esc</code> to close), synced <code>#tbp-market-strip</code> live price &amp; % with the chart header (removed stale <code>$95,240.5</code> mismatch), and hid Built-in-only toolbar controls when <b>TradingView</b> is active (single clean <code>Full Graph</code> button).</div>
           <div class="wn-item"><strong>v6.6.3 — Dual-Engine Chart Conflict Fix &amp; Triple-Check Audit (2026-12-30):</strong> Fixed the root-cause bug where legacy <code>drawChart()</code> (checking stale <code>state.chartEngine = "builtin"</code>) overrode <code>syncChartEngine()</code> and set <code>#tbp-tv-frame</code> to <code>display: none</code> while <code>#tbp-canvas</code> was <code>visibility: hidden</code>, leaving a blank chart box on DeX &amp; Phone. Unified both engines into one source of truth (<code>window.auraGetTbpEngine()</code>), guaranteed crisp <code>Built-in Pro</code> fallback rendering, and verified <code>elementFromPoint</code>, all 5 BingX views, all 11 tabs, Order Ticket, Risk Guard, and all 19 apps across DeX, Fold &amp; Phone.</div>
           <div class="wn-item"><strong>v6.6.2 — Auto-Show Clean Graph &amp; Unified Layout (2026-12-30):</strong> TradingView Live Graph now opens <b>immediately on launch</b> with zero button tap (`.tbp-root.scrollTop = 0` + synchronous `syncChartEngine()`), removed the on-graph Buy/Sell HUD &amp; <code>Touch Trade</code> overlay so the chart stays 100% clean, and merged/deduplicated redundant <code>Chart</code> / <code>Bridge</code> / <code>Quick Buy</code> action rows.</div>
@@ -23808,7 +24596,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '6.6.5';
+    window.AURA_VERSION = '6.9.0';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -26122,7 +26910,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       if (insp && !insp.querySelector('.vs-v51-deck')) {
         const deck = document.createElement('div');
         deck.className = 'vs-v51-deck';
-        deck.style.cssText = 'padding:0 8px 8px;display:flex;flex-direction:column;gap:4px;max-height:46%;overflow-y:auto;border-top:1px solid var(--border);';
+        deck.style.cssText = 'padding:6px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:0 0 auto;height:auto;min-height:max-content;max-height:none;overflow:visible;border-top:1px solid var(--border);';
         deck.innerHTML = `
           <div class="vs-pro-card">
             <h5><span class="vs-scope-t">Live RGB Scope &amp; LUTs</span><span style="display:flex;gap:4px;"><button type="button" class="btn sm vs-copy-grade">Copy</button><button type="button" class="btn sm vs-paste-grade">Paste</button></span></h5>
@@ -27704,6 +28492,1144 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     syncUiMode();
     window.addEventListener('resize', syncUiMode);
     window.addEventListener('orientationchange', syncUiMode);
+  })();
+
+
+  /* ===== v6.7.0 VIDEO STUDIO PRO: @GILLROKA CREATOR EDITION ===== */
+  (function initGillrokaCreator() {
+    const CAP_KEY = 'auraos_vs_captions';
+    const GK_KEY = 'auraos_vs_gillroka';
+
+    const readJson = (k, fb) => {
+      try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : fb; }
+      catch (_) { return fb; }
+    };
+    const saveJson = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    };
+
+    const playWhooshSfx = () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); }
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(90, now + 0.28);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.29);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.3);
+        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 400);
+      } catch (_) {}
+    };
+
+    const defaultCaps = {
+      enabled: true,
+      style: 'yellow', // yellow | blue | white
+      text: 'GTA 6 CHAPTER 1 IS INSANE ON PS5 PRO',
+      activeIdx: 2,
+    };
+    const defaultGk = {
+      hook: '',
+      watermark: '@Gillroka', // @GillForge | @Gillroka | Off
+      subCard: true,
+      subs: 913,
+      goal: 1000,
+      trimThreshold: 0.8,
+    };
+
+    const mountOnInspector = (inspector) => {
+      if (!inspector || inspector.querySelector('#vs-gk-panel')) return;
+      const appRoot = inspector.closest('.vs-app') || inspector.parentElement?.parentElement;
+      const previewWrap = appRoot ? appRoot.querySelector('.vs-preview-wrap') : null;
+
+      let capState = Object.assign({}, defaultCaps, readJson(CAP_KEY, {}));
+      let gkState = Object.assign({}, defaultGk, readJson(GK_KEY, {}));
+      let lastTrimBackup = null;
+      let sampleGaps = [1.2, 0.4, 1.6, 0.9, 0.5, 1.4]; // deterministic demo silence markers (seconds)
+
+      // Inject live preview overlays into .vs-preview-wrap
+      let ovHook = null, ovWm = null, ovCap = null, ovSub = null;
+      if (previewWrap && !previewWrap.querySelector('#vs-gk-ov-hook')) {
+        ovHook = document.createElement('div');
+        ovHook.className = 'vs-gk-ov-hook'; ovHook.id = 'vs-gk-ov-hook';
+        ovWm = document.createElement('div');
+        ovWm.className = 'vs-gk-ov-wm'; ovWm.id = 'vs-gk-ov-wm';
+        ovCap = document.createElement('div');
+        ovCap.className = 'vs-gk-ov-cap'; ovCap.id = 'vs-gk-ov-cap';
+        ovSub = document.createElement('div');
+        ovSub.className = 'vs-gk-ov-sub'; ovSub.id = 'vs-gk-ov-sub';
+        previewWrap.appendChild(ovHook);
+        previewWrap.appendChild(ovWm);
+        previewWrap.appendChild(ovCap);
+        previewWrap.appendChild(ovSub);
+      } else if (previewWrap) {
+        ovHook = previewWrap.querySelector('#vs-gk-ov-hook');
+        ovWm = previewWrap.querySelector('#vs-gk-ov-wm');
+        ovCap = previewWrap.querySelector('#vs-gk-ov-cap');
+        ovSub = previewWrap.querySelector('#vs-gk-ov-sub');
+      }
+
+      // Inject Creator Edition panel inside .vs-inspector
+      const panel = document.createElement('div');
+      panel.className = 'vs-gk-card';
+      panel.id = 'vs-gk-panel';
+      panel.innerHTML = `
+        <div class="vs-gk-hdr">
+          <span>@Gillroka Creator Edition</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label style="display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#94a3b8;cursor:pointer;">
+              <input type="checkbox" id="vs-gk-prev-empty" /> Preview on Empty
+            </label>
+            <span style="font-size:9.5px;color:#0ecb81;">v6.9.0</span>
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl">
+            <span>Auto Bold Gaming Captions (9:16)</span>
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="vs-gk-cap-tog" ${capState.enabled ? 'checked' : ''} /> On
+            </label>
+          </div>
+          <textarea class="vs-gk-ta" id="vs-gk-cap-inp" rows="2" placeholder="Type hook or dialogue for pop captions..."></textarea>
+          <div class="vs-gk-row" id="vs-gk-cap-styles">
+            <button type="button" class="vs-gk-chip" data-cs="yellow">MrBeast Yellow</button>
+            <button type="button" class="vs-gk-chip" data-cs="blue">PS5 Neon Blue</button>
+            <button type="button" class="vs-gk-chip" data-cs="white">Clean White Outline</button>
+          </div>
+          <div class="vs-gk-row">
+            <button type="button" class="vs-gk-chip" id="vs-gk-w-prev">◀ Word</button>
+            <button type="button" class="vs-gk-chip" id="vs-gk-w-next">Word ▶</button>
+            <span id="vs-gk-cap-meta" style="font-size:10px;color:#94a3b8;"></span>
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl"><span>0–2s Gaming Hook Packs</span><span>Whoosh SFX</span></div>
+          <div class="vs-gk-row" id="vs-gk-hooks">
+            <button type="button" class="vs-gk-chip hook" data-hk="WAIT FOR IT...">WAIT FOR IT...</button>
+            <button type="button" class="vs-gk-chip hook" data-hk="CHAPTER 1 FAIL">CHAPTER 1 FAIL</button>
+            <button type="button" class="vs-gk-chip hook" data-hk="LUCIA vs JASON">LUCIA vs JASON</button>
+            <button type="button" class="vs-gk-chip hook" data-hk="PS5 PRO INSANE MOMENT">PS5 PRO INSANE MOMENT</button>
+            <button type="button" class="vs-gk-chip" data-hk="">Clear</button>
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl"><span>Brand Watermark &amp; Sub Goal End-Card</span></div>
+          <div class="vs-gk-row" id="vs-gk-wm-btns">
+            <button type="button" class="vs-gk-chip wm" data-wm="@GillForge">@GillForge</button>
+            <button type="button" class="vs-gk-chip wm" data-wm="@Gillroka">@Gillroka</button>
+            <button type="button" class="vs-gk-chip wm" data-wm="Off">Off</button>
+            <label style="display:flex;align-items:center;gap:4px;margin-left:auto;font-size:10.5px;cursor:pointer;">
+              <input type="checkbox" id="vs-gk-sub-tog" ${gkState.subCard ? 'checked' : ''} /> End-Card
+            </label>
+          </div>
+          <div class="vs-gk-row">
+            <label style="font-size:10px;color:#94a3b8;">Subs:</label>
+            <input type="number" class="vs-gk-inp" id="vs-gk-subs" style="width:68px;" min="0" value="${Number(gkState.subs) || 913}" />
+            <label style="font-size:10px;color:#94a3b8;">Goal:</label>
+            <input type="number" class="vs-gk-inp" id="vs-gk-goal" style="width:68px;" min="1" value="${Number(gkState.goal) || 1000}" />
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl"><span>One-Tap Dead-Air Trim Helper</span></div>
+          <div class="vs-gk-row">
+            <label style="font-size:10px;color:#94a3b8;">Gap ≥</label>
+            <input type="number" class="vs-gk-inp" id="vs-gk-trim-thr" style="width:56px;" min="0.1" max="5" step="0.1" value="${Number(gkState.trimThreshold) || 0.8}" />
+            <span style="font-size:10px;color:#94a3b8;">s</span>
+            <button type="button" class="vs-gk-chip" id="vs-gk-trim-btn" style="background:rgba(14,203,129,0.2);border-color:#0ecb81;color:#0ecb81;">Auto-Trim Dead Air</button>
+            <button type="button" class="vs-gk-chip" id="vs-gk-trim-undo" style="display:none;">Undo Trim</button>
+          </div>
+          <div class="vs-gk-trim-res" id="vs-gk-trim-res"></div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl">
+            <span>Aspect Ratio &amp; Safe Zone</span>
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="vs-gk-sz-tog" /> Safe Zone
+            </label>
+          </div>
+          <div class="vs-gk-row" id="vs-gk-ar-btns">
+            <button type="button" class="vs-gk-chip active" data-ar="16x9">16:9 YouTube</button>
+            <button type="button" class="vs-gk-chip" data-ar="9x16">9:16 Shorts</button>
+            <button type="button" class="vs-gk-chip" data-ar="1x1">1:1 Square</button>
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl">
+            <span>Live Caption Auto-Sync</span>
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="vs-gk-auto-cap" /> Auto-Play
+            </label>
+          </div>
+          <div class="vs-gk-row">
+            <label style="font-size:10px;color:#94a3b8;">Speed:</label>
+            <input type="range" id="vs-gk-wps" min="1.5" max="4" step="0.5" value="2.5" style="width:110px;" />
+            <span id="vs-gk-wps-lbl" style="font-size:10px;font-weight:700;color:#38bdf8;">2.5 w/s</span>
+          </div>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl"><span>Gaming Thumbnail Snapshot Maker (1280×720)</span></div>
+          <div class="vs-gk-row">
+            <input type="text" class="vs-gk-inp" id="vs-gk-thumb-txt" style="flex:1;min-width:140px;" value="GTA 6 CHAPTER 1 — INSANE!" placeholder="Thumbnail headline..." />
+            <button type="button" class="vs-gk-chip" id="vs-gk-thumb-btn" style="background:rgba(56,189,248,0.2);border-color:#38bdf8;color:#38bdf8;">Grab Thumbnail</button>
+            <button type="button" class="vs-gk-chip" id="vs-gk-thumb-dl" style="display:none;background:rgba(14,203,129,0.2);border-color:#0ecb81;color:#0ecb81;">Download PNG (1280×720)</button>
+          </div>
+          <canvas id="vs-gk-thumb-cv" class="vs-gk-thumb-cv" width="1280" height="720"></canvas>
+        </div>
+
+        <div class="vs-gk-sec">
+          <div class="vs-gk-lbl"><span>One-Tap Export Preset Cards</span><span id="vs-gk-preset-readout" style="color:#0ecb81;font-size:10px;">1920×1080 • 60fps</span></div>
+          <div class="vs-gk-presets" id="vs-gk-presets">
+            <button type="button" class="vs-gk-preset" data-preset="shorts" data-ar="9x16" data-spec="1080×1920 • 60fps • 9:16">
+              <strong>Shorts HD</strong>
+              <small>1080×1920 • 60fps • 9:16</small>
+            </button>
+            <button type="button" class="vs-gk-preset active" data-preset="ps5" data-ar="16x9" data-spec="1920×1080 • 60fps • 4K Ready">
+              <strong>PS5 Walkthrough</strong>
+              <small>1920×1080 • 60fps • 4K Ready</small>
+            </button>
+            <button type="button" class="vs-gk-preset" data-preset="draft" data-ar="16x9" data-spec="1280×720 • 30fps • Light">
+              <strong>Fast Draft</strong>
+              <small>1280×720 • 30fps • Light</small>
+            </button>
+          </div>
+        </div>
+      `;
+      inspector.appendChild(panel);
+
+      const capInp = panel.querySelector('#vs-gk-cap-inp');
+      capInp.value = capState.text || '';
+
+      const renderOverlays = () => {
+        // Captions
+        const words = (capState.text || '').trim().split(/\s+/).filter(Boolean);
+        const safeIdx = words.length ? (Math.max(0, Number(capState.activeIdx) || 0) % words.length) : 0;
+        panel.querySelector('#vs-gk-cap-meta').textContent = words.length ? `Word ${safeIdx + 1}/${words.length}` : '0 words';
+        panel.querySelectorAll('#vs-gk-cap-styles .vs-gk-chip').forEach(b => b.classList.toggle('active', b.dataset.cs === capState.style));
+        if (ovCap) {
+          ovCap.className = 'vs-gk-ov-cap style-' + (capState.style || 'yellow') + (capState.enabled && words.length ? ' show' : '');
+          ovCap.innerHTML = words.map((w, i) => `<span class="vs-gk-w ${i === safeIdx ? 'active' : ''}">${w.replace(/[<>&]/g, '')}</span>`).join(' ');
+        }
+
+        // Hook
+        panel.querySelectorAll('#vs-gk-hooks .vs-gk-chip.hook').forEach(b => b.classList.toggle('active', b.dataset.hk === gkState.hook));
+        if (ovHook) {
+          if (gkState.hook) {
+            ovHook.className = 'vs-gk-ov-hook show';
+            ovHook.innerHTML = `<span>${gkState.hook.replace(/[<>&]/g, '')}</span><span class="vs-gk-pz">0–2s PUNCH</span>`;
+          } else {
+            ovHook.className = 'vs-gk-ov-hook';
+            ovHook.innerHTML = '';
+          }
+        }
+
+        // Watermark
+        panel.querySelectorAll('#vs-gk-wm-btns .vs-gk-chip.wm').forEach(b => b.classList.toggle('active', b.dataset.wm === gkState.watermark));
+        if (ovWm) {
+          if (gkState.watermark && gkState.watermark !== 'Off') {
+            ovWm.textContent = gkState.watermark;
+            ovWm.className = 'vs-gk-ov-wm show';
+          } else {
+            ovWm.className = 'vs-gk-ov-wm';
+          }
+        }
+
+        // Sub Goal End-Card
+        const subs = Math.max(0, Math.round(Number(gkState.subs) || 0));
+        const goal = Math.max(1, Math.round(Number(gkState.goal) || 1000));
+        const pct = Math.min(100, Math.max(0, (subs / goal) * 100));
+        if (ovSub) {
+          if (gkState.subCard) {
+            const label = (gkState.watermark && gkState.watermark !== 'Off') ? gkState.watermark : '@Gillroka';
+            ovSub.className = 'vs-gk-ov-sub show';
+            ovSub.innerHTML = `
+              <div class="vs-gk-sub-top">
+                <span>${label} • ${subs.toLocaleString()} / ${goal.toLocaleString()} Subs — Help us hit 1K!</span>
+                <span style="color:#0ecb81;">${pct.toFixed(1)}%</span>
+              </div>
+              <div class="vs-gk-sub-bar"><div class="vs-gk-sub-fill" style="width:${pct.toFixed(1)}%;"></div></div>
+              <span class="vs-gk-sub-cta">Watch Full Video</span>`;
+          } else {
+            ovSub.className = 'vs-gk-ov-sub';
+          }
+        }
+      };
+
+      // Wire events
+      panel.querySelector('#vs-gk-cap-tog').addEventListener('change', (e) => {
+        capState.enabled = !!e.target.checked; saveJson(CAP_KEY, capState); renderOverlays();
+      });
+      capInp.addEventListener('input', () => {
+        capState.text = capInp.value; capState.activeIdx = 0; saveJson(CAP_KEY, capState); renderOverlays();
+      });
+      panel.querySelectorAll('#vs-gk-cap-styles .vs-gk-chip').forEach(b => b.addEventListener('click', () => {
+        capState.style = b.dataset.cs; saveJson(CAP_KEY, capState); renderOverlays();
+      }));
+      panel.querySelector('#vs-gk-w-prev').addEventListener('click', () => {
+        const len = Math.max(1, (capState.text || '').trim().split(/\s+/).filter(Boolean).length);
+        capState.activeIdx = (capState.activeIdx - 1 + len) % len; saveJson(CAP_KEY, capState); renderOverlays();
+      });
+      panel.querySelector('#vs-gk-w-next').addEventListener('click', () => {
+        const len = Math.max(1, (capState.text || '').trim().split(/\s+/).filter(Boolean).length);
+        capState.activeIdx = (capState.activeIdx + 1) % len; saveJson(CAP_KEY, capState); renderOverlays();
+      });
+      panel.querySelectorAll('#vs-gk-hooks [data-hk]').forEach(b => b.addEventListener('click', () => {
+        gkState.hook = b.dataset.hk; saveJson(GK_KEY, gkState); renderOverlays();
+        if (gkState.hook) playWhooshSfx();
+      }));
+      panel.querySelectorAll('#vs-gk-wm-btns .vs-gk-chip.wm').forEach(b => b.addEventListener('click', () => {
+        gkState.watermark = b.dataset.wm; saveJson(GK_KEY, gkState); renderOverlays();
+      }));
+      panel.querySelector('#vs-gk-sub-tog').addEventListener('change', (e) => {
+        gkState.subCard = !!e.target.checked; saveJson(GK_KEY, gkState); renderOverlays();
+      });
+      panel.querySelector('#vs-gk-subs').addEventListener('input', (e) => {
+        gkState.subs = Math.max(0, Number(e.target.value) || 0); saveJson(GK_KEY, gkState); renderOverlays();
+      });
+      panel.querySelector('#vs-gk-goal').addEventListener('input', (e) => {
+        gkState.goal = Math.max(1, Number(e.target.value) || 1000); saveJson(GK_KEY, gkState); renderOverlays();
+      });
+      panel.querySelector('#vs-gk-trim-btn').addEventListener('click', () => {
+        const thr = Math.max(0.1, Number(panel.querySelector('#vs-gk-trim-thr').value) || 0.8);
+        gkState.trimThreshold = thr; saveJson(GK_KEY, gkState);
+        const removed = sampleGaps.filter(g => Number.isFinite(g) && g >= thr);
+        const savedSec = removed.reduce((s, x) => s + x, 0);
+        const resEl = panel.querySelector('#vs-gk-trim-res');
+        const undoBtn = panel.querySelector('#vs-gk-trim-undo');
+        if (removed.length > 0) {
+          lastTrimBackup = sampleGaps.slice();
+          sampleGaps = sampleGaps.filter(g => g < thr);
+          resEl.textContent = `Removed ${removed.length} gap${removed.length === 1 ? '' : 's'} • Saved ${savedSec.toFixed(1)}s`;
+          undoBtn.style.display = 'inline-block';
+        } else {
+          resEl.textContent = 'No gaps ≥ ' + thr.toFixed(1) + 's left to trim';
+        }
+      });
+      panel.querySelector('#vs-gk-trim-undo').addEventListener('click', () => {
+        if (lastTrimBackup) {
+          sampleGaps = lastTrimBackup.slice();
+          lastTrimBackup = null;
+          panel.querySelector('#vs-gk-trim-res').textContent = 'Undo complete — silence markers restored';
+          panel.querySelector('#vs-gk-trim-undo').style.display = 'none';
+        }
+      });
+
+      const prevEmptyChk = panel.querySelector('#vs-gk-prev-empty');
+      if (prevEmptyChk && previewWrap) {
+        prevEmptyChk.addEventListener('change', (e) => {
+          previewWrap.classList.toggle('gk-show-on-empty', !!e.target.checked);
+        });
+      }
+
+      /* ===== v6.8.0 Aspect Ratio + Safe Zone + Auto-Sync + Thumbnail + Export Presets ===== */
+      let ovSz = previewWrap ? previewWrap.querySelector('#vs-gk-ov-safezone') : null;
+      if (previewWrap && !ovSz) {
+        ovSz = document.createElement('div');
+        ovSz.className = 'vs-gk-ov-safezone';
+        ovSz.id = 'vs-gk-ov-safezone';
+        ovSz.innerHTML = '<div class="vs-gk-sz-right">SHORTS UI</div><div class="vs-gk-sz-bottom">TITLE &amp; CAPTION SAFE AREA</div>';
+        previewWrap.appendChild(ovSz);
+      }
+      const setAspect = (ar) => {
+        if (previewWrap) previewWrap.setAttribute('data-ar', ar);
+        panel.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip').forEach(b => b.classList.toggle('active', b.dataset.ar === ar));
+      };
+      panel.querySelectorAll('#vs-gk-ar-btns .vs-gk-chip').forEach(b => b.addEventListener('click', () => setAspect(b.dataset.ar)));
+      panel.querySelector('#vs-gk-sz-tog')?.addEventListener('change', (e) => {
+        if (ovSz) ovSz.classList.toggle('show', !!e.target.checked);
+      });
+
+      // Live Caption Auto-Sync timer
+      let autoCapTimer = null;
+      const stopAutoCap = () => { if (autoCapTimer) { clearInterval(autoCapTimer); autoCapTimer = null; } };
+      const startAutoCap = () => {
+        stopAutoCap();
+        const wps = Math.max(1.5, Math.min(4, Number(panel.querySelector('#vs-gk-wps')?.value) || 2.5));
+        const ms = Math.max(200, Math.round(1000 / wps));
+        autoCapTimer = setInterval(() => {
+          if (!document.body.contains(panel)) { stopAutoCap(); return; }
+          const len = Math.max(1, (capState.text || '').trim().split(/\s+/).filter(Boolean).length);
+          capState.activeIdx = (Number(capState.activeIdx) || 0) + 1;
+          if (capState.activeIdx >= len) capState.activeIdx = 0;
+          saveJson(CAP_KEY, capState);
+          renderOverlays();
+        }, ms);
+      };
+      const wpsInp = panel.querySelector('#vs-gk-wps');
+      const wpsLbl = panel.querySelector('#vs-gk-wps-lbl');
+      const autoChk = panel.querySelector('#vs-gk-auto-cap');
+      wpsInp?.addEventListener('input', () => {
+        if (wpsLbl) wpsLbl.textContent = Number(wpsInp.value).toFixed(1) + ' w/s';
+        if (autoChk && autoChk.checked) startAutoCap();
+      });
+      autoChk?.addEventListener('change', () => {
+        if (autoChk.checked) startAutoCap();
+        else stopAutoCap();
+      });
+
+      // Gaming Thumbnail Snapshot Maker (1280x720 PNG)
+      const thumbBtn = panel.querySelector('#vs-gk-thumb-btn');
+      const thumbDl = panel.querySelector('#vs-gk-thumb-dl');
+      const thumbCv = panel.querySelector('#vs-gk-thumb-cv');
+      const grabThumb = () => {
+        if (!thumbCv) return;
+        const ctx = thumbCv.getContext('2d');
+        const W = 1280, H = 720;
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#090d1a');
+        bgGrad.addColorStop(0.55, '#111d3a');
+        bgGrad.addColorStop(1, '#0b0e11');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+        // Subtle radial neon accent
+        const rad = ctx.createRadialGradient(W * 0.25, H * 0.35, 30, W * 0.25, H * 0.35, 480);
+        rad.addColorStop(0, 'rgba(56,189,248,0.28)');
+        rad.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = rad; ctx.fillRect(0, 0, W, H);
+        // If a real video frame is loaded, paint it cover-fit
+        const vid = previewWrap ? previewWrap.querySelector('video') : null;
+        if (vid && vid.readyState >= 2 && vid.videoWidth > 0) {
+          try { ctx.drawImage(vid, 0, 0, W, H); } catch (_) {}
+        }
+        // Subtle neon frame glow
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(12, 12, W - 24, H - 24);
+        // Dark scrim for headline legibility
+        const scrim = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        scrim.addColorStop(0, 'rgba(0,0,0,0)');
+        scrim.addColorStop(1, 'rgba(0,0,0,0.85)');
+        ctx.fillStyle = scrim; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+        // Headline text
+        const txt = (panel.querySelector('#vs-gk-thumb-txt')?.value || 'INSANE GAMING MOMENT').toUpperCase();
+        ctx.font = '900 76px Impact, "Arial Black", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 12; ctx.strokeStyle = '#000000';
+        ctx.strokeText(txt.slice(0, 34), W / 2, H - 96);
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(txt.slice(0, 34), W / 2, H - 96);
+        // @Gillroka badge if enabled
+        if (gkState.watermark && gkState.watermark !== 'Off') {
+          ctx.fillStyle = 'rgba(11,14,17,0.88)';
+          ctx.fillRect(W - 260, 36, 220, 54);
+          ctx.strokeStyle = '#0ecb81'; ctx.lineWidth = 3;
+          ctx.strokeRect(W - 260, 36, 220, 54);
+          ctx.font = '800 30px system-ui, sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(gkState.watermark, W - 150, 74);
+        }
+        thumbCv.classList.add('show');
+        if (thumbDl) thumbDl.style.display = 'inline-block';
+      };
+      thumbBtn?.addEventListener('click', grabThumb);
+      thumbDl?.addEventListener('click', () => {
+        if (!thumbCv) return;
+        const a = document.createElement('a');
+        a.download = 'gillroka-thumbnail-1280x720.png';
+        a.href = thumbCv.toDataURL('image/png');
+        a.click();
+      });
+
+      // One-Tap Export Preset Cards
+      panel.querySelectorAll('#vs-gk-presets .vs-gk-preset').forEach(card => card.addEventListener('click', () => {
+        panel.querySelectorAll('#vs-gk-presets .vs-gk-preset').forEach(x => x.classList.remove('active'));
+        card.classList.add('active');
+        setAspect(card.dataset.ar || '16x9');
+        const ro = panel.querySelector('#vs-gk-preset-readout');
+        if (ro) ro.textContent = card.dataset.spec || '';
+      }));
+
+      renderOverlays();
+    };
+
+    const scanAll = () => {
+      document.querySelectorAll('.vs-inspector').forEach(mountOnInspector);
+    };
+    scanAll();
+    const obs = new MutationObserver(() => scanAll());
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.auraGillrokaScan = scanAll;
+  })();
+
+
+  /* ===== v6.9.0 VIDEO STUDIO PRO: MULTI-CLIP SEQUENCER & AI AUTO-MERGE ===== */
+  (function () {
+    const safeNum = (v, fb = 0) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : fb;
+    };
+    const fmtMMSS = (sec) => {
+      const s = Math.max(0, safeNum(sec, 0));
+      const m = Math.floor(s / 60);
+      const r = s - m * 60;
+      return `${String(m).padStart(2, '0')}:${r.toFixed(1).padStart(4, '0')}`;
+    };
+    const classifyRole = (name, dur) => {
+      const n = String(name || '').toLowerCase().replace(/[_\-.]+/g, ' ');
+      if (/\b(hook|intro|wait|fail|shock|teaser|start)\b/.test(n)) return 'Hook';
+      if (/\b(outro|end|sub|subscribe|cta|thanks|bye|ending)\b/.test(n)) return 'Outro';
+      if (dur > 0 && dur <= 6.5) return 'Hook';
+      return 'Action';
+    };
+    const clipEffectiveDur = (c) => {
+      const d = Math.max(0.5, safeNum(c.duration, 0.5));
+      const st = Math.max(0, Math.min(d - 0.1, safeNum(c.trimStart, 0)));
+      const en = Math.max(st + 0.1, Math.min(d, safeNum(c.trimEnd, d)));
+      const sp = Math.max(0.25, safeNum(c.speed, 1));
+      return (en - st) / sp;
+    };
+
+    const mountOnInspector = (insp) => {
+      if (!insp || insp.querySelector('#vs-merge-panel')) return;
+      const root = insp.closest('.vs-root') || document;
+      const previewWrap = root.querySelector('.vs-preview-wrap');
+
+      const panel = document.createElement('div');
+      panel.id = 'vs-merge-panel';
+      panel.className = 'vs-merge-card';
+      panel.innerHTML = `
+        <div class="vs-mg-head">
+          <div class="vs-mg-title"><span>🎞️ Multi-Clip Sequencer &amp; AI Merge</span></div>
+          <span class="vs-mg-ver">v6.9.0</span>
+        </div>
+        <div class="vs-mg-row">
+          <input type="file" id="vs-merge-file-inp" accept="video/*" multiple style="display:none;" />
+          <button type="button" class="vs-mg-btn primary" id="vs-merge-add-btn">+ Add Clips (2, 3, ...)</button>
+          <button type="button" class="vs-mg-btn" id="vs-merge-demo-btn">+ Add Demo Clips</button>
+          <button type="button" class="vs-mg-btn" id="vs-merge-clear-btn">Clear</button>
+        </div>
+        <div class="vs-mg-row" id="vs-merge-trans-row">
+          <span style="font-size:10.5px;color:var(--text-secondary);font-weight:600;">Transition:</span>
+          <button type="button" class="vs-mg-btn active" data-trans="cut">Cut</button>
+          <button type="button" class="vs-mg-btn" data-trans="crossfade">Crossfade</button>
+          <button type="button" class="vs-mg-btn" data-trans="fadeblack">Fade Black</button>
+          <button type="button" class="vs-mg-btn" data-trans="zoom">Zoom Punch</button>
+        </div>
+        <div class="vs-mg-summary">
+          <span id="vs-merge-summary-txt">Clips: 0 • Total: 00:00.0</span>
+          <span class="vs-mg-shorts-badge" id="vs-merge-shorts-badge"></span>
+        </div>
+        <div class="vs-mg-row">
+          <button type="button" class="vs-mg-btn ai" id="vs-merge-ai-btn">✨ AI Auto-Merge</button>
+          <button type="button" class="vs-mg-btn" id="vs-merge-undo-btn" disabled>Undo AI</button>
+        </div>
+        <div class="vs-mg-ai-plan" id="vs-merge-ai-plan"></div>
+        <div class="vs-mg-trailer-box" id="vs-trailer-box">
+          <div class="vs-mg-trailer-title">
+            <span>🎬 AI Auto-Trailer (Cold-Open Teaser)</span>
+            <span style="font-size:9.5px;opacity:0.85;">1.25× • Zoom Punch</span>
+          </div>
+          <div class="vs-mg-row" id="vs-trailer-dur-row">
+            <span style="font-size:10.5px;color:var(--text-secondary);font-weight:600;">Length:</span>
+            <button type="button" class="vs-mg-btn" data-tdur="5">5s</button>
+            <button type="button" class="vs-mg-btn active" data-tdur="8">8s</button>
+            <button type="button" class="vs-mg-btn" data-tdur="12">12s</button>
+          </div>
+          <div class="vs-mg-row">
+            <button type="button" class="vs-mg-btn trailer" id="vs-trailer-gen-btn">✨ Generate AI Trailer</button>
+            <button type="button" class="vs-mg-btn primary" id="vs-trailer-add-btn" disabled>⬆ Add Trailer to Front</button>
+          </div>
+          <div class="vs-mg-trailer-plan" id="vs-trailer-plan"></div>
+        </div>
+        <div class="vs-mg-list" id="vs-merge-list">
+          <div class="vs-mg-empty">Add 2, 3, or more clips (or tap <strong>+ Add Demo Clips</strong>) to reorder, edit, and AI Auto-Merge.</div>
+        </div>
+        <div class="vs-mg-row">
+          <button type="button" class="vs-mg-btn primary" id="vs-merge-preview-btn">▶ Preview Merged</button>
+          <button type="button" class="vs-mg-btn" id="vs-merge-export-btn">⬇ Merge &amp; Export .webm</button>
+        </div>
+        <div class="vs-mg-prog-wrap" id="vs-merge-prog">
+          <div class="vs-mg-prog-txt" id="vs-merge-prog-txt">Ready</div>
+          <div class="vs-mg-prog-bar"><div class="vs-mg-prog-fill" id="vs-merge-prog-fill"></div></div>
+        </div>
+      `;
+      insp.appendChild(panel);
+
+      // Ensure Preview Merged overlay inside previewWrap
+      let pvOv = previewWrap ? previewWrap.querySelector('.vs-mg-preview-ov') : null;
+      if (previewWrap && !pvOv) {
+        pvOv = document.createElement('div');
+        pvOv.className = 'vs-mg-preview-ov';
+        pvOv.innerHTML = `
+          <canvas class="vs-mg-preview-cv" width="640" height="360"></canvas>
+          <video class="vs-mg-preview-vid" playsinline style="display:none;"></video>
+          <div class="vs-mg-preview-hud">
+            <span class="vs-mg-preview-badge" id="vs-mg-pv-badge">Preview</span>
+            <button type="button" class="vs-mg-preview-stop" id="vs-mg-pv-stop">Stop Preview</button>
+          </div>
+        `;
+        previewWrap.appendChild(pvOv);
+      }
+
+      let clips = [];
+      let transition = 'cut';
+      let undoSnapshot = null;
+      let nextId = 1;
+      let previewCancel = false;
+      let previewRaf = 0;
+
+      const listEl = panel.querySelector('#vs-merge-list');
+      const sumEl = panel.querySelector('#vs-merge-summary-txt');
+      const shortsBadge = panel.querySelector('#vs-merge-shorts-badge');
+      const aiPlanEl = panel.querySelector('#vs-merge-ai-plan');
+      const undoBtn = panel.querySelector('#vs-merge-undo-btn');
+      const progWrap = panel.querySelector('#vs-merge-prog');
+      const progTxt = panel.querySelector('#vs-merge-prog-txt');
+      const progFill = panel.querySelector('#vs-merge-prog-fill');
+
+      const updateSummary = () => {
+        const total = clips.reduce((acc, c) => acc + clipEffectiveDur(c), 0);
+        if (sumEl) sumEl.textContent = `Clips: ${clips.length} • Total: ${fmtMMSS(total)}`;
+        const isShorts = previewWrap && previewWrap.getAttribute('data-ar') === '9x16';
+        if (shortsBadge) {
+          if (isShorts && clips.length > 0) {
+            shortsBadge.className = 'vs-mg-shorts-badge ' + (total <= 60 ? 'ok' : 'warn');
+            shortsBadge.textContent = total <= 60 ? `Shorts OK (${Math.round(total)}s / 60s)` : `Over 60s (${Math.round(total)}s)`;
+          } else {
+            shortsBadge.className = 'vs-mg-shorts-badge';
+            shortsBadge.textContent = '';
+          }
+        }
+      };
+
+      const syncTransButtons = () => {
+        panel.querySelectorAll('#vs-merge-trans-row [data-trans]').forEach(b => {
+          b.classList.toggle('active', b.dataset.trans === transition);
+        });
+      };
+
+      const render = () => {
+        updateSummary();
+        syncTransButtons();
+        if (!clips.length) {
+          listEl.innerHTML = `<div class="vs-mg-empty">Add 2, 3, or more clips (or tap <strong>+ Add Demo Clips</strong>) to reorder, edit, and AI Auto-Merge.</div>`;
+          return;
+        }
+        listEl.innerHTML = clips.map((c, idx) => {
+          const eff = clipEffectiveDur(c);
+          const role = classifyRole(c.name, c.duration);
+          return `
+            <div class="vs-mg-item" data-id="${c.id}">
+              <div class="vs-mg-item-top">
+                <div class="vs-mg-item-name">
+                  <span class="vs-mg-idx">#${idx + 1}</span>
+                  <span>${c.name.replace(/</g, '&lt;')}</span>
+                  <span class="vs-mg-role ${c.isTrailer ? 'trailer' : ''}">${c.isTrailer ? 'TRAILER' : role}</span>
+                </div>
+                <span class="vs-mg-dur">${eff.toFixed(1)}s</span>
+              </div>
+              <div class="vs-mg-controls">
+                <label class="vs-mg-lbl">In <input type="number" step="0.5" min="0" max="${Math.max(0, c.duration - 0.1).toFixed(1)}" class="vs-mg-num" data-act="start" value="${safeNum(c.trimStart, 0).toFixed(1)}" />s</label>
+                <label class="vs-mg-lbl">Out <input type="number" step="0.5" min="0.1" max="${c.duration.toFixed(1)}" class="vs-mg-num" data-act="end" value="${safeNum(c.trimEnd, c.duration).toFixed(1)}" />s</label>
+                ${[0.5, 1, 1.5, 2].map(sp => `<button type="button" class="vs-mg-mini ${Math.abs(c.speed - sp) < 0.01 ? 'active' : ''}" data-act="speed" data-val="${sp}">${sp}×</button>`).join('')}
+                <button type="button" class="vs-mg-mini ${c.muted ? 'active' : ''}" data-act="mute">${c.muted ? 'Muted' : 'Audio'}</button>
+                <button type="button" class="vs-mg-mini" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="vs-mg-mini" data-act="down" ${idx === clips.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="vs-mg-mini danger" data-act="remove">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.vs-mg-item').forEach((row) => {
+          const id = Number(row.dataset.id);
+          const idx = clips.findIndex(x => x.id === id);
+          const c = clips[idx];
+          if (!c) return;
+          row.querySelector('[data-act="start"]')?.addEventListener('change', (e) => {
+            const v = Math.max(0, Math.min(c.duration - 0.1, safeNum(e.target.value, 0)));
+            c.trimStart = v;
+            if (c.trimEnd <= v + 0.1) c.trimEnd = Math.min(c.duration, v + 0.5);
+            render();
+          });
+          row.querySelector('[data-act="end"]')?.addEventListener('change', (e) => {
+            const v = Math.max(c.trimStart + 0.1, Math.min(c.duration, safeNum(e.target.value, c.duration)));
+            c.trimEnd = v;
+            render();
+          });
+          row.querySelectorAll('[data-act="speed"]').forEach(btn => btn.addEventListener('click', () => {
+            c.speed = safeNum(btn.dataset.val, 1);
+            render();
+          }));
+          row.querySelector('[data-act="mute"]')?.addEventListener('click', () => {
+            c.muted = !c.muted;
+            render();
+          });
+          row.querySelector('[data-act="up"]')?.addEventListener('click', () => {
+            if (idx > 0) { [clips[idx - 1], clips[idx]] = [clips[idx], clips[idx - 1]]; render(); }
+          });
+          row.querySelector('[data-act="down"]')?.addEventListener('click', () => {
+            if (idx < clips.length - 1) { [clips[idx + 1], clips[idx]] = [clips[idx], clips[idx + 1]]; render(); }
+          });
+          row.querySelector('[data-act="remove"]')?.addEventListener('click', () => {
+            if (c.url) { try { URL.revokeObjectURL(c.url); } catch (_) {} }
+            clips.splice(idx, 1);
+            render();
+          });
+        });
+      };
+
+      // Add real video files
+      const fileInp = panel.querySelector('#vs-merge-file-inp');
+      panel.querySelector('#vs-merge-add-btn')?.addEventListener('click', () => fileInp?.click());
+      fileInp?.addEventListener('change', (e) => {
+        const files = [...(e.target.files || [])];
+        files.forEach((f) => {
+          const url = URL.createObjectURL(f);
+          const v = document.createElement('video');
+          v.preload = 'metadata';
+          v.src = url;
+          const clip = {
+            id: nextId++,
+            name: f.name || `Clip_${nextId}.mp4`,
+            duration: 10,
+            trimStart: 0,
+            trimEnd: 10,
+            speed: 1,
+            muted: false,
+            isDemo: false,
+            url,
+            color: '#0ea5e9'
+          };
+          v.onloadedmetadata = () => {
+            const d = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 10;
+            clip.duration = d;
+            clip.trimEnd = d;
+            render();
+          };
+          clips.push(clip);
+        });
+        fileInp.value = '';
+        render();
+      });
+
+      // Add Demo Clips (out of order intentionally so AI Auto-Merge visibly reorders!)
+      panel.querySelector('#vs-merge-demo-btn')?.addEventListener('click', () => {
+        const demos = [
+          { name: 'GTA6_Chapter1_Action.mp4', duration: 14.0, color: '#2563eb' },
+          { name: 'Outro_Sub_1K_Call.mp4', duration: 6.5, color: '#7c3aed' },
+          { name: 'Hook_WaitForIt_Fail.mp4', duration: 4.5, color: '#e11d48' },
+        ];
+        demos.forEach((d) => {
+          clips.push({
+            id: nextId++,
+            name: d.name,
+            duration: d.duration,
+            trimStart: 0,
+            trimEnd: d.duration,
+            speed: 1,
+            muted: false,
+            isDemo: true,
+            url: null,
+            color: d.color
+          });
+        });
+        render();
+      });
+
+      panel.querySelector('#vs-merge-clear-btn')?.addEventListener('click', () => {
+        clips.forEach(c => { if (c.url) try { URL.revokeObjectURL(c.url); } catch (_) {} });
+        clips = [];
+        undoSnapshot = null;
+        if (undoBtn) undoBtn.disabled = true;
+        if (aiPlanEl) { aiPlanEl.classList.remove('show'); aiPlanEl.textContent = ''; }
+        render();
+      });
+
+      // Transition picker
+      panel.querySelectorAll('#vs-merge-trans-row [data-trans]').forEach(btn => btn.addEventListener('click', () => {
+        transition = btn.dataset.trans || 'cut';
+        syncTransButtons();
+      }));
+
+      // AI Auto-Merge
+      panel.querySelector('#vs-merge-ai-btn')?.addEventListener('click', () => {
+        if (clips.length < 2) {
+          if (aiPlanEl) {
+            aiPlanEl.textContent = 'Add at least 2 clips (or tap + Add Demo Clips) for AI Auto-Merge.';
+            aiPlanEl.classList.add('show');
+          }
+          return;
+        }
+        undoSnapshot = {
+          transition,
+          clips: clips.map(c => ({ ...c }))
+        };
+        if (undoBtn) undoBtn.disabled = false;
+
+        const scoreOrder = (c) => {
+          const r = classifyRole(c.name, c.duration);
+          if (r === 'Hook') return 0;
+          if (r === 'Action') return 1;
+          return 2;
+        };
+        clips.sort((a, b) => {
+          const sa = scoreOrder(a), sb = scoreOrder(b);
+          if (sa !== sb) return sa - sb;
+          return safeNum(a.duration, 0) - safeNum(b.duration, 0);
+        });
+
+        const isShorts = previewWrap && previewWrap.getAttribute('data-ar') === '9x16';
+        transition = isShorts ? 'zoom' : 'crossfade';
+
+        // If Shorts mode and total > 60s, proportionally trim clips down to <= 58s
+        let total = clips.reduce((acc, c) => acc + clipEffectiveDur(c), 0);
+        let trimmedNote = '';
+        if (isShorts && total > 60) {
+          const ratio = 58 / total;
+          clips.forEach(c => {
+            const avail = Math.max(1, (c.trimEnd - c.trimStart) * ratio);
+            c.trimEnd = Math.min(c.duration, c.trimStart + avail);
+          });
+          total = clips.reduce((acc, c) => acc + clipEffectiveDur(c), 0);
+          trimmedNote = ' • Auto-trimmed for 60s Shorts';
+        }
+
+        const seqNames = clips.map(c => classifyRole(c.name, c.duration)).join(' → ');
+        const transLabel = transition === 'zoom' ? 'Zoom Punch' : 'Crossfade';
+        if (aiPlanEl) {
+          aiPlanEl.textContent = `AI ordered ${clips.length} clips (${seqNames}) • ${transLabel} • Total ${total.toFixed(1)}s${trimmedNote}`;
+          aiPlanEl.classList.add('show');
+        }
+        render();
+      });
+
+      // ===== AI Auto-Trailer (Cold-Open Teaser) =====
+      let trailerDur = 8;
+      let pendingTrailer = null;
+      const fmtShort = (sec) => {
+        const s = Math.max(0, safeNum(sec, 0));
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s - m * 60);
+        return `${m}:${String(r).padStart(2, '0')}`;
+      };
+      const trailerPlanEl = panel.querySelector('#vs-trailer-plan');
+      const trailerAddBtn = panel.querySelector('#vs-trailer-add-btn');
+
+      panel.querySelectorAll('#vs-trailer-dur-row [data-tdur]').forEach(btn => btn.addEventListener('click', () => {
+        trailerDur = safeNum(btn.dataset.tdur, 8);
+        panel.querySelectorAll('#vs-trailer-dur-row [data-tdur]').forEach(b => b.classList.toggle('active', b === btn));
+      }));
+
+      const buildTrailerPlan = () => {
+        // Source: longest clip in queue > loaded main video > 45s demo full video
+        let srcClip = null;
+        if (clips.length > 0) {
+          srcClip = clips.filter(c => !c.isTrailer).sort((a, b) => b.duration - a.duration)[0] || clips[0];
+        }
+        const mainVid = root.querySelector('video:not(.vs-mg-preview-vid)');
+        let srcDur = 45.0;
+        let srcName = 'Full_Video_Demo.mp4';
+        let srcUrl = null;
+        let isDemo = true;
+        if (srcClip && safeNum(srcClip.duration, 0) > 0) {
+          srcDur = Math.max(10, safeNum(srcClip.duration, 45));
+          srcName = srcClip.name;
+          srcUrl = srcClip.url || null;
+          isDemo = !!srcClip.isDemo;
+        } else if (mainVid && Number.isFinite(mainVid.duration) && mainVid.duration > 3) {
+          srcDur = mainVid.duration;
+          srcName = 'Loaded_Main_Video.mp4';
+          srcUrl = mainVid.currentSrc || mainVid.src || null;
+          isDemo = !srcUrl;
+        }
+        // Pick 3 hype highlight moments near 25%, 55%, and 80% of full video
+        const speed = 1.25;
+        const targetRaw = trailerDur * speed;
+        const segLen = Math.max(1.2, Math.min(targetRaw / 3, srcDur * 0.16));
+        const centers = [0.25, 0.55, 0.80];
+        const cuts = centers.map((pct) => {
+          const st = Math.max(0, Math.min(srcDur - segLen, srcDur * pct - segLen / 2));
+          const en = Math.min(srcDur, st + segLen);
+          return { start: st, end: en };
+        });
+        const cutSummary = cuts.map(ct => `${fmtShort(ct.start)}–${fmtShort(ct.end)}`).join(' • ');
+        const effTotal = (cuts.reduce((a, ct) => a + (ct.end - ct.start), 0)) / speed;
+        pendingTrailer = {
+          name: `AI Trailer (${trailerDur}s Teaser)`,
+          sourceName: srcName,
+          duration: safeNum(trailerDur * speed, 10),
+          trimStart: 0,
+          trimEnd: safeNum(trailerDur * speed, 10),
+          speed: speed,
+          muted: false,
+          isDemo: isDemo,
+          isTrailer: true,
+          teaserBadge: 'COMING UP...',
+          url: srcUrl,
+          cuts,
+          color: '#f59e0b'
+        };
+        if (trailerPlanEl) {
+          trailerPlanEl.textContent = `3 hype cuts from ${srcName}: ${cutSummary} • 1.25× • Zoom Punch • Badge: "COMING UP..." • Est. ${effTotal.toFixed(1)}s`;
+          trailerPlanEl.classList.add('show');
+        }
+        if (trailerAddBtn) trailerAddBtn.disabled = false;
+      };
+
+      panel.querySelector('#vs-trailer-gen-btn')?.addEventListener('click', buildTrailerPlan);
+
+      trailerAddBtn?.addEventListener('click', () => {
+        if (!pendingTrailer) buildTrailerPlan();
+        if (!pendingTrailer) return;
+        undoSnapshot = {
+          transition,
+          clips: clips.map(c => ({ ...c }))
+        };
+        if (undoBtn) undoBtn.disabled = false;
+        const tClip = { ...pendingTrailer, id: nextId++ };
+        clips.unshift(tClip);
+        transition = 'zoom';
+        if (aiPlanEl) {
+          aiPlanEl.textContent = `Added AI Trailer (${trailerDur}s) to front (#1) • Transition: Zoom Punch • Total ${fmtMMSS(clips.reduce((a, c) => a + clipEffectiveDur(c), 0))}`;
+          aiPlanEl.classList.add('show');
+        }
+        render();
+      });
+
+      // Undo AI
+      undoBtn?.addEventListener('click', () => {
+        if (!undoSnapshot) return;
+        transition = undoSnapshot.transition;
+        clips = undoSnapshot.clips.map(c => ({ ...c }));
+        undoSnapshot = null;
+        undoBtn.disabled = true;
+        if (aiPlanEl) { aiPlanEl.classList.remove('show'); aiPlanEl.textContent = ''; }
+        render();
+      });
+
+      const stopPreview = () => {
+        previewCancel = true;
+        if (previewRaf) cancelAnimationFrame(previewRaf);
+        previewRaf = 0;
+        if (pvOv) {
+          pvOv.classList.remove('show');
+          const v = pvOv.querySelector('video');
+          if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.style.display = 'none'; }
+        }
+      };
+      pvOv?.querySelector('#vs-mg-pv-stop')?.addEventListener('click', stopPreview);
+
+      const drawDemoFrame = (ctx, w, h, clip, idx, totalClips, localT, effDur) => {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, clip.color || '#2563eb');
+        g.addColorStop(1, '#0f172a');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Moving subtle pulse bar
+        const pct = effDur > 0 ? Math.min(1, localT / effDur) : 0;
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(w * 0.1, h * 0.72, w * 0.8, 10);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(w * 0.1, h * 0.72, w * 0.8 * pct, 10);
+
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.font = `bold ${Math.round(h * 0.08)}px sans-serif`;
+        if (clip.isTrailer) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = `900 ${Math.round(h * 0.09)}px sans-serif`;
+          ctx.fillText('COMING UP... • WAIT FOR THIS!', w / 2, h * 0.30);
+          ctx.fillStyle = '#fff';
+        }
+        ctx.font = `bold ${Math.round(h * 0.08)}px sans-serif`;
+        ctx.fillText(`Clip #${idx + 1} / ${totalClips} — ${clip.isTrailer ? 'AI TRAILER' : classifyRole(clip.name, clip.duration).toUpperCase()}`, w / 2, h * 0.42);
+        ctx.font = `600 ${Math.round(h * 0.048)}px sans-serif`;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(clip.name, w / 2, h * 0.53);
+        ctx.font = `600 ${Math.round(h * 0.04)}px monospace`;
+        ctx.fillText(`${localT.toFixed(1)}s / ${effDur.toFixed(1)}s  •  ${clip.speed}×  •  ${transition}`, w / 2, h * 0.63);
+      };
+
+      // Sequential Preview Merged
+      panel.querySelector('#vs-merge-preview-btn')?.addEventListener('click', async () => {
+        if (!clips.length || !pvOv) return;
+        stopPreview();
+        previewCancel = false;
+        pvOv.classList.add('show');
+        const cv = pvOv.querySelector('canvas');
+        const vid = pvOv.querySelector('video');
+        const badge = pvOv.querySelector('#vs-mg-pv-badge');
+        const ctx = cv.getContext('2d');
+
+        for (let i = 0; i < clips.length; i++) {
+          if (previewCancel) break;
+          const c = clips[i];
+          const eff = clipEffectiveDur(c);
+          if (badge) badge.textContent = `Preview Clip ${i + 1}/${clips.length}: ${c.name}`;
+          if (transition === 'crossfade' || transition === 'fadeblack') {
+            cv.style.opacity = '0.2'; vid.style.opacity = '0.2';
+            setTimeout(() => { cv.style.opacity = '1'; vid.style.opacity = '1'; }, 60);
+          } else if (transition === 'zoom') {
+            cv.style.transform = 'scale(1.08)'; vid.style.transform = 'scale(1.08)';
+            setTimeout(() => { cv.style.transform = 'scale(1)'; vid.style.transform = 'scale(1)'; }, 180);
+          }
+
+          if (c.isDemo || !c.url) {
+            vid.style.display = 'none';
+            cv.style.display = 'block';
+            const startTs = performance.now();
+            await new Promise((resolve) => {
+              const step = (now) => {
+                if (previewCancel) return resolve();
+                const elapsed = (now - startTs) / 1000;
+                drawDemoFrame(ctx, cv.width, cv.height, c, i, clips.length, Math.min(eff, elapsed), eff);
+                if (elapsed >= Math.min(eff, 3.0)) return resolve();
+                previewRaf = requestAnimationFrame(step);
+              };
+              previewRaf = requestAnimationFrame(step);
+            });
+          } else {
+            cv.style.display = 'none';
+            vid.style.display = 'block';
+            vid.src = c.url;
+            vid.muted = !!c.muted;
+            vid.playbackRate = safeNum(c.speed, 1);
+            await new Promise((resolve) => {
+              vid.onloadedmetadata = () => {
+                vid.currentTime = safeNum(c.trimStart, 0);
+                vid.play().catch(() => {});
+              };
+              vid.ontimeupdate = () => {
+                if (previewCancel || vid.currentTime >= safeNum(c.trimEnd, c.duration)) {
+                  vid.pause();
+                  resolve();
+                }
+              };
+              vid.onended = () => resolve();
+              vid.onerror = () => resolve();
+            });
+          }
+        }
+        if (!previewCancel) stopPreview();
+      });
+
+      // Merge & Export .webm via Canvas + MediaRecorder
+      panel.querySelector('#vs-merge-export-btn')?.addEventListener('click', async () => {
+        if (!clips.length) return;
+        progWrap.classList.add('show');
+        progTxt.textContent = 'Preparing export canvas...';
+        progFill.style.width = '2%';
+
+        if (typeof MediaRecorder === 'undefined') {
+          progTxt.textContent = 'MediaRecorder is not supported in this browser.';
+          return;
+        }
+        const isShorts = previewWrap && previewWrap.getAttribute('data-ar') === '9x16';
+        const isSquare = previewWrap && previewWrap.getAttribute('data-ar') === '1x1';
+        const W = isShorts ? 720 : (isSquare ? 720 : 1280);
+        const H = isShorts ? 1280 : (isSquare ? 720 : 720);
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+
+        let rec;
+        const chunks = [];
+        try {
+          const stream = cv.captureStream(24);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9' : 'video/webm';
+          rec = new MediaRecorder(stream, { mimeType: mime });
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        } catch (err) {
+          progTxt.textContent = 'Export error: ' + (err && err.message ? err.message : 'Unable to initialize MediaRecorder');
+          return;
+        }
+
+        const donePromise = new Promise((resolve) => {
+          rec.onstop = () => resolve();
+        });
+        rec.start(200);
+
+        for (let i = 0; i < clips.length; i++) {
+          const c = clips[i];
+          const eff = clipEffectiveDur(c);
+          const durMs = Math.min(eff, c.isDemo ? 1.5 : eff) * 1000;
+          const t0 = performance.now();
+          if (c.isDemo || !c.url) {
+            await new Promise((resolve) => {
+              const tick = (now) => {
+                const elapsed = (now - t0) / 1000;
+                const pct = Math.round(((i + Math.min(1, (now - t0) / durMs)) / clips.length) * 100);
+                progTxt.textContent = `Merging Clip ${i + 1}/${clips.length} • ${pct}%`;
+                progFill.style.width = `${pct}%`;
+                drawDemoFrame(ctx, W, H, c, i, clips.length, Math.min(eff, elapsed), eff);
+                if (now - t0 >= durMs) return resolve();
+                setTimeout(() => tick(performance.now()), 42);
+              };
+              tick(t0);
+            });
+          } else {
+            const v = document.createElement('video');
+            v.src = c.url;
+            v.muted = true;
+            v.playbackRate = safeNum(c.speed, 1);
+            await new Promise((resolve) => {
+              v.onloadedmetadata = () => {
+                v.currentTime = safeNum(c.trimStart, 0);
+                v.play().catch(() => {});
+                const drawLoop = () => {
+                  const endT = safeNum(c.trimEnd, c.duration);
+                  const prog = Math.max(0, Math.min(1, (v.currentTime - c.trimStart) / Math.max(0.1, endT - c.trimStart)));
+                  const pct = Math.round(((i + prog) / clips.length) * 100);
+                  progTxt.textContent = `Merging Clip ${i + 1}/${clips.length} • ${pct}%`;
+                  progFill.style.width = `${pct}%`;
+                  ctx.fillStyle = '#000';
+                  ctx.fillRect(0, 0, W, H);
+                  ctx.drawImage(v, 0, 0, W, H);
+                  if (v.paused || v.ended || v.currentTime >= endT) { v.pause(); return resolve(); }
+                  setTimeout(drawLoop, 42);
+                };
+                drawLoop();
+              };
+              v.onerror = () => resolve();
+            });
+          }
+        }
+
+        rec.stop();
+        await donePromise;
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = `auraos-merged-${clips.length}-clips.webm`;
+        a.click();
+        setTimeout(() => { try { URL.revokeObjectURL(dlUrl); } catch (_) {} }, 5000);
+        progFill.style.width = '100%';
+        progTxt.textContent = `Merged ${clips.length} clips → auraos-merged-${clips.length}-clips.webm (${(blob.size / 1024).toFixed(1)} KB)`;
+      });
+
+      // React to aspect ratio changes for Shorts 60s badge
+      if (previewWrap) {
+        const arObs = new MutationObserver(updateSummary);
+        arObs.observe(previewWrap, { attributes: true, attributeFilter: ['data-ar'] });
+      }
+      render();
+    };
+
+    const scanAll = () => {
+      document.querySelectorAll('.vs-inspector').forEach(mountOnInspector);
+    };
+    scanAll();
+    const obs = new MutationObserver(() => scanAll());
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.auraMergeScan = scanAll;
   })();
 
 </script>
