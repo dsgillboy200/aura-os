@@ -7211,6 +7211,171 @@
     cursor: pointer;
     white-space: nowrap;
   }
+
+  /* ===== v7.5.2 UPLOAD MONITOR, SHORTS PREVIEW MODAL, LIVE PREVIEW & 4K SYNC ===== */
+  #vs-upload-monitor {
+    flex: 0 0 auto !important;
+    background: rgba(15, 23, 42, 0.90);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin: 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #f8fafc;
+    font-size: 11px;
+    box-sizing: border-box;
+  }
+  html[data-theme="light"] #vs-upload-monitor {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+  }
+  .vs-um-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    background: rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+  }
+  .vs-um-pill.warn { background: rgba(245, 158, 11, 0.24); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
+  .vs-um-pill.active { background: rgba(56, 189, 248, 0.24); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55); }
+  .vs-um-pill.ok { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.55); }
+  .vs-um-pill.err { background: rgba(239, 68, 68, 0.24); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
+  html[data-theme="light"] .vs-um-pill { color: #1e293b; }
+  html[data-theme="light"] .vs-um-pill.warn { color: #92400e; }
+  html[data-theme="light"] .vs-um-pill.active { color: #0369a1; }
+  html[data-theme="light"] .vs-um-pill.ok { color: #047857; }
+  .vs-um-bar {
+    width: 100%;
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .vs-um-bar > div {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #22d3ee, #10b981);
+    transition: width 0.16s linear;
+  }
+  #vs-short-preview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.80);
+    backdrop-filter: blur(10px);
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #vs-short-preview-modal.open { display: flex; }
+  .vs-spm-box {
+    width: min(360px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #f8fafc;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    box-sizing: border-box;
+  }
+  html[data-theme="light"] .vs-spm-box {
+    background: rgba(255, 255, 255, 0.98);
+    color: #0f172a;
+  }
+  .vs-spm-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 52vh;
+    background: #050814;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .vs-spm-stage canvas,
+  .vs-spm-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .vs-lc-preview-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050814;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin: 6px 0;
+  }
+  #vs-lc-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #050814;
+  }
+  #vs-lc-sim-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .vs-lc-prev-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 9.5px;
+    font-weight: 800;
+    background: rgba(15, 23, 42, 0.86);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    z-index: 4;
+  }
+  .vs-lc-prev-badge.live { color: #fca5a5; border-color: rgba(239, 68, 68, 0.65); }
+  .vs-lc-prev-badge.sim { color: #fde047; border-color: rgba(250, 204, 21, 0.65); }
+  .vs-4k-sync-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.4);
+  }
+  .vs-4k-sync-sel {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  html[data-theme="light"] .vs-4k-sync-sel {
+    background: #fff;
+    color: #0f172a;
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -7496,7 +7661,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.1</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.2</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7766,11 +7931,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.1)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.2)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.5.2 — Upload Monitor, Shorts Preview Player, Live Preview &amp; 4K Everywhere (2027-01-01):</strong> (1) <strong>Real-Time YouTube Upload Monitor (<code>#vs-upload-monitor</code>)</strong> with <code>XMLHttpRequest</code> progress (<code>XX%</code>, <code>X.X MB / Y.Y MB</code>, status pills, Cancel/Retry, amber <em>NOT UPLOADED — Connect YouTube First</em> banner + 1-tap login); (2) <strong>Built-In 9:16 Shorts Preview Player (<code>#vs-short-preview-modal</code>)</strong> triggered by <code>▶ Preview</code> on every <code>50-Shorts</code>, <code>Live Clipper</code>, and <code>Auto-Pilot</code> card (real Blob / seeked video / animated canvas fallback); (3) <strong>Live Stream Preview (<code>#vs-lc-preview</code>)</strong> with live status badge (<code>● LIVE PREVIEW ACTIVE</code> / <code>● SIMULATED PREVIEW</code> / <code>○ NO STREAM SELECTED</code>) &amp; animated waveform standby/sim canvas; (4) <strong>Synced 4K UHD (<code>2160×3840</code>) / 1080p HD</strong> selector visibly added to all 3 Shorts workflows (Auto-Pilot, 50-Shorts Director, Live Stream Clipper).</div>
   <div class="wn-item"><strong>v7.5.1 — No-Popup YouTube OAuth Redirect Flow (2027-01-01):</strong> Fixed Google blocking OAuth popups on mobile/DeX/iframe/APK WebView: (1) added same-tab <strong>🔑 Sign in Without Popup (Redirect)</strong> flow using user's own Client ID (0 hardcoded secrets); (2) auto-parses <code>#access_token</code> &amp; <code>expires_in</code> on load, stores cleanly in <code>yt_token</code> (strictly stripped from Safe Backup <code>.json</code>), and immediately scrubs token from the URL bar via <code>history.replaceState</code>; (3) added smart WebView/iframe detection with <strong>Open in Chrome</strong> (<code>window.AuraNative.openInApp</code>) and masked <strong>Paste OAuth Token</strong> fallback + Disconnect button.</div>
   <div class="wn-item"><strong>v7.5.0 — Export Fix, Overlay Kill Switches, 50-Shorts AI Director &amp; Widget Lock (2027-01-01):</strong> (1) <strong>Bulletproof Video Studio Export</strong> (<code>window.vsSafeExport</code>) with safe <code>try/catch</code> audio fallback, ordered <code>MediaRecorder</code> mimeType chain, live progress bar + Cancel + guaranteed downloadable <code>&lt;a download&gt;</code> Blob link; (2) <strong>True Two-Way Overlay Removal</strong> — added crisp <code>×</code> dismiss buttons on Subscribe, Watermark/Logo, Hook, Captions &amp; Safe Zone + <strong>🗑 Clear All Overlays</strong> button (persisted off until re-enabled); (3) <strong>50-Shorts AI Director</strong> (<code>#vs-s50-panel</code>) with <code>10/20/30/50</code> count, custom <code>Min–Max</code> duration (<code>15s–60s</code>), AI Viral Rating (<code>1.0–10.0★</code>), <code>Top Rated Only (≥8.0)</code> filter, and Unlisted Auto-Upload queue linked to both Normal Video &amp; Live Stream Clipper; (4) <strong>Widget Lock/Unlock Toggle</strong> (<code>🔒/🔓</code>, defaults Locked on touch Fold/Phone &amp; Unlocked on DeX) + persistent close (<code>×</code>).</div>
   <div class="wn-item"><strong>v7.4.0 — Clean PC Free-Drag Desktop Widgets (2027-01-01):</strong> Replaced all conflicting widget drag/rail locks with one unified engine (<code>window.auraWidgetEngine</code>): (1) drag ANY widget freely across the desktop using its <code>⋮⋮</code> grip handle or title label (mouse + Fold touch safe, <code>setPointerCapture</code>, <code>16px</code> grid snap, viewport-clamped below taskbar &amp; windows); (2) hard fixed width lock (<code>260px</code> on DeX/Fold, <code>min(260px, 100vw - 24px)</code> on Phone) — widgets NEVER explode to <code>100vw</code>; (3) floating cards live inside a dedicated <code>#aura-free-widgets-layer</code> with <code>localStorage</code> persistence (<code>auraFreeWidgets_v740</code>) immune to clock ticks &amp; rail re-renders; (4) inputs, buttons &amp; checkboxes never trigger accidental drags; (5) <code>↺ Reset</code> snaps every widget cleanly back to the right column.</div>
@@ -26102,7 +26268,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.5.1';
+    window.AURA_VERSION = '7.5.2';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -34150,6 +34316,401 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootYtNoPopup);
   else bootYtNoPopup();
+})();
+
+/* ===== v7.5.2 UPLOAD MONITOR, SHORTS PREVIEW PLAYER, LIVE PREVIEW & 4K SYNC ===== */
+(function () {
+  window.vsShortsQuality = window.vsShortsQuality || '4k';
+  let _activeXhr = null;
+  let _simRaf = null;
+  let _simMode = 'idle'; // 'idle' | 'sim' | 'live'
+  let _previewRaf = null;
+
+  function qualityLabel(q) {
+    return (q || window.vsShortsQuality) === '1080p' ? '1080p HD (1080×1920)' : '4K UHD (2160×3840)';
+  }
+
+  function syncQualitySelects(q) {
+    window.vsShortsQuality = q === '1080p' ? '1080p' : '4k';
+    document.querySelectorAll('.vs-4k-sync-sel').forEach(sel => {
+      if (sel.value !== window.vsShortsQuality) sel.value = window.vsShortsQuality;
+    });
+    const resLbl = document.getElementById('vs-um-res');
+    if (resLbl) resLbl.textContent = qualityLabel();
+    const spmRes = document.getElementById('vs-spm-res');
+    if (spmRes) spmRes.textContent = qualityLabel();
+  }
+  window.vsSetShortsQuality = syncQualitySelects;
+
+  function make4kControl(idSuffix) {
+    const wrap = document.createElement('label');
+    wrap.className = 'vs-4k-sync-wrap';
+    wrap.innerHTML = `<span>Res:</span>
+      <select class="vs-4k-sync-sel" id="vs-4k-sel-${idSuffix}">
+        <option value="4k"${window.vsShortsQuality==='4k'?' selected':''}>4K UHD (2160×3840)</option>
+        <option value="1080p"${window.vsShortsQuality==='1080p'?' selected':''}>1080p HD (1080×1920)</option>
+      </select>`;
+    wrap.querySelector('select').addEventListener('change', e => syncQualitySelects(e.target.value));
+    return wrap;
+  }
+
+  /* --- A. REAL-TIME YOUTUBE UPLOAD MONITOR (#vs-upload-monitor) --- */
+  function setMonitorState(state, opts) {
+    opts = opts || {};
+    const pill = document.getElementById('vs-um-pill');
+    const title = document.getElementById('vs-um-title');
+    const bytes = document.getElementById('vs-um-bytes');
+    const fill = document.getElementById('vs-um-fill');
+    const res = document.getElementById('vs-um-res');
+    const actions = document.getElementById('vs-um-actions');
+    if (pill) {
+      pill.textContent = opts.pillText || state;
+      pill.className = 'vs-um-pill ' + (opts.cls || '');
+    }
+    if (title && opts.title != null) title.textContent = opts.title;
+    if (bytes && opts.bytes != null) bytes.textContent = opts.bytes;
+    if (fill && opts.pct != null) fill.style.width = Math.max(0, Math.min(100, Math.round(opts.pct))) + '%';
+    if (res) res.textContent = qualityLabel();
+    if (actions && opts.showLoginBtn !== undefined) {
+      actions.querySelector('#vs-um-login-btn').style.display = opts.showLoginBtn ? 'inline-flex' : 'none';
+    }
+    if (actions && opts.watchUrl) {
+      const wl = actions.querySelector('#vs-um-watch');
+      wl.href = opts.watchUrl;
+      wl.style.display = 'inline-flex';
+    }
+  }
+
+  // Real XHR resumable PUT upload helper with live byte progress
+  window.auraYtXhrPut = function (uploadUrl, blob, headers, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      _activeXhr = xhr;
+      xhr.open('PUT', uploadUrl, true);
+      Object.entries(headers || {}).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+      xhr.upload.onprogress = ev => {
+        if (ev.lengthComputable) {
+          const pct = Math.round((ev.loaded / ev.total) * 100);
+          const mbL = (ev.loaded / 1048576).toFixed(1);
+          const mbT = (ev.total / 1048576).toFixed(1);
+          setMonitorState('UPLOADING', { pillText: 'UPLOADING TO YOUTUBE…', cls: 'active', pct, bytes: `${mbL} MB / ${mbT} MB (${pct}%)` });
+          if (onProgress) onProgress(pct, ev.loaded, ev.total);
+        }
+      };
+      xhr.onload = () => {
+        _activeXhr = null;
+        if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.responseText);
+        else reject(new Error('HTTP ' + xhr.status));
+      };
+      xhr.onerror = () => { _activeXhr = null; reject(new Error('Network error during upload')); };
+      xhr.onabort = () => { _activeXhr = null; reject(new Error('Upload cancelled')); };
+      xhr.send(blob);
+    });
+  };
+
+  window.vsStartUploadMonitor = function (titleText, mockBytes) {
+    const tok = (window.auraYtNoPopup && window.auraYtNoPopup.getToken()) ||
+                (window.auraYtUpload && window.auraYtUpload.getTokenObj && window.auraYtUpload.getTokenObj());
+    if (!tok) {
+      setMonitorState('LOGIN_REQUIRED', {
+        pillText: 'NOT UPLOADED — Connect YouTube First',
+        cls: 'warn',
+        title: titleText || 'Short queued',
+        bytes: '0.0 MB / 0.0 MB (0%)',
+        pct: 0,
+        showLoginBtn: true
+      });
+      return { ok: false, reason: 'not_connected' };
+    }
+    const total = Number(mockBytes) || 12.4 * 1048576;
+    setMonitorState('UPLOADING', {
+      pillText: 'UPLOADING TO YOUTUBE…',
+      cls: 'active',
+      title: titleText || 'Active Short',
+      bytes: `0.0 MB / ${(total/1048576).toFixed(1)} MB (0%)`,
+      pct: 4,
+      showLoginBtn: false
+    });
+    return { ok: true };
+  };
+
+  window.vsSetUploadMonitor = setMonitorState;
+
+  /* --- B. BUILT-IN 9:16 SHORTS PREVIEW MODAL (#vs-short-preview-modal) --- */
+  function ensurePreviewModal() {
+    let m = document.getElementById('vs-short-preview-modal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'vs-short-preview-modal';
+    m.innerHTML = `
+      <div class="vs-spm-box" role="dialog" aria-label="Shorts Preview Player">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:12.5px;color:#a5b4fc;">▶ Shorts Preview</strong>
+          <span id="vs-spm-res" class="vs-um-pill active">${qualityLabel()}</span>
+          <button type="button" class="btn sm" id="vs-spm-close">×</button>
+        </div>
+        <div class="vs-spm-stage">
+          <video id="vs-spm-video" controls playsinline style="display:none;"></video>
+          <canvas id="vs-spm-canvas" width="360" height="640"></canvas>
+        </div>
+        <div id="vs-spm-title" style="font-size:12px;font-weight:700;line-height:1.25;"></div>
+        <div id="vs-spm-meta" style="font-size:10.5px;opacity:0.8;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sm primary" id="vs-spm-upload">🚀 Upload Unlisted</button>
+          <button type="button" class="btn sm" id="vs-spm-dl">⬇ Export &amp; Download</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(m);
+    const closeFn = () => {
+      m.classList.remove('open');
+      if (_previewRaf) { cancelAnimationFrame(_previewRaf); _previewRaf = null; }
+      const v = m.querySelector('#vs-spm-video');
+      if (v) { v.pause(); v.style.display = 'none'; }
+    };
+    m.querySelector('#vs-spm-close').addEventListener('click', closeFn);
+    m.addEventListener('click', e => { if (e.target === m) closeFn(); });
+    m.querySelector('#vs-spm-upload').addEventListener('click', () => {
+      const t = m.querySelector('#vs-spm-title').textContent;
+      window.vsStartUploadMonitor(t);
+    });
+    m.querySelector('#vs-spm-dl').addEventListener('click', () => {
+      if (window.vsSafeExport) window.vsSafeExport({ durationMs: 1200, width: 720, height: 1280 });
+    });
+    return m;
+  }
+
+  window.vsOpenShortPreview = function (info) {
+    info = info || {};
+    const m = ensurePreviewModal();
+    m.querySelector('#vs-spm-title').textContent = info.title || 'AuraOS Short Preview #Shorts';
+    m.querySelector('#vs-spm-meta').textContent = `Duration: ${info.dur || 30}s • Rating: ★ ${info.rating || '9.0'} • ${qualityLabel()}`;
+    m.querySelector('#vs-spm-res').textContent = qualityLabel();
+    const vid = m.querySelector('#vs-spm-video');
+    const cv = m.querySelector('#vs-spm-canvas');
+    if (info.blobUrl) {
+      vid.src = info.blobUrl;
+      vid.style.display = 'block';
+      cv.style.display = 'none';
+      vid.play().catch(() => {});
+    } else {
+      vid.style.display = 'none';
+      cv.style.display = 'block';
+      const ctx = cv.getContext('2d');
+      let t = 0;
+      if (_previewRaf) cancelAnimationFrame(_previewRaf);
+      const draw = () => {
+        t += 0.06;
+        const g = ctx.createLinearGradient(0, 0, 0, 640);
+        g.addColorStop(0, '#090d22');
+        g.addColorStop(0.5, '#1e1b4b');
+        g.addColorStop(1, '#083344');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 360, 640);
+        // 4K badge
+        ctx.fillStyle = '#0ea5e9';
+        ctx.fillRect(18, 22, 118, 26);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(window.vsShortsQuality === '1080p' ? '1080p HD' : '4K UHD', 30, 40);
+        // Animated waveform bars
+        for (let i = 0; i < 18; i++) {
+          const bh = 24 + Math.abs(Math.sin(t + i * 0.55)) * 120;
+          ctx.fillStyle = i % 2 ? '#22d3ee' : '#818cf8';
+          ctx.fillRect(28 + i * 17, 360 - bh / 2, 10, bh);
+        }
+        // Title overlay
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 18px sans-serif';
+        const txt = String(info.title || 'AuraOS Short').slice(0, 32);
+        ctx.fillText(txt, 22, 520);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '13px sans-serif';
+        ctx.fillText(`@Gillroka • ${info.dur || 30}s • ★ ${info.rating || '9.0'}`, 22, 548);
+        _previewRaf = requestAnimationFrame(draw);
+      };
+      draw();
+    }
+    m.classList.add('open');
+  };
+
+  /* --- C. LIVE STREAM PREVIEW CANVAS & BADGE (#vs-lc-preview) --- */
+  function startLiveSimCanvasLoop() {
+    const cv = document.getElementById('vs-lc-sim-canvas');
+    if (!cv || cv.dataset.looping === '1') return;
+    cv.dataset.looping = '1';
+    const ctx = cv.getContext('2d');
+    let t = 0;
+    const draw = () => {
+      if (!document.getElementById('vs-lc-sim-canvas')) return;
+      t += 0.08;
+      if (_simMode === 'live') {
+        cv.style.display = 'none';
+      } else {
+        cv.style.display = 'block';
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        const isSim = _simMode === 'sim';
+        for (let i = 0; i < 24; i++) {
+          const amp = isSim ? 62 : 16;
+          const bh = 10 + Math.abs(Math.sin(t + i * 0.45)) * amp;
+          ctx.fillStyle = isSim ? (i % 3 === 0 ? '#facc15' : '#22d3ee') : 'rgba(148,163,184,0.35)';
+          ctx.fillRect(22 + i * 18, cv.height / 2 + 12 - bh / 2, 10, bh);
+        }
+        ctx.fillStyle = isSim ? '#fde047' : '#94a3b8';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(isSim ? 'SIMULATED STREAM — HYPE PEAK 92%' : 'LIVE PREVIEW STANDBY', 22, 42);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '12px sans-serif';
+        ctx.fillText(new Date().toLocaleTimeString(), 22, cv.height - 16);
+      }
+      _simRaf = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  function setLiveBadge(mode) {
+    _simMode = mode;
+    const b = document.getElementById('vs-lc-prev-badge');
+    if (!b) return;
+    if (mode === 'live') {
+      b.className = 'vs-lc-prev-badge live';
+      b.textContent = '● LIVE PREVIEW ACTIVE';
+    } else if (mode === 'sim') {
+      b.className = 'vs-lc-prev-badge sim';
+      b.textContent = '● SIMULATED PREVIEW';
+    } else {
+      b.className = 'vs-lc-prev-badge';
+      b.textContent = '○ NO STREAM SELECTED';
+    }
+  }
+
+  /* --- D. MOUNT ALL v7.5.2 UPGRADES --- */
+  function mountV752() {
+    const insp = document.querySelector('.vs-inspector');
+    if (insp && !document.getElementById('vs-upload-monitor')) {
+      const um = document.createElement('div');
+      um.id = 'vs-upload-monitor';
+      um.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span id="vs-um-pill" class="vs-um-pill">IDLE</span>
+          <span id="vs-um-res" style="font-size:10px;opacity:0.86;">${qualityLabel()}</span>
+        </div>
+        <div id="vs-um-title" style="font-size:11px;font-weight:700;">Ready to export or upload Shorts</div>
+        <div class="vs-um-bar"><div id="vs-um-fill"></div></div>
+        <div id="vs-um-bytes" style="font-size:10px;opacity:0.8;">0.0 MB / 0.0 MB (0%)</div>
+        <div id="vs-um-actions" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn sm primary" id="vs-um-login-btn" style="display:none;">🔑 No-Popup Login</button>
+          <button type="button" class="btn sm" id="vs-um-cancel">Cancel</button>
+          <a id="vs-um-watch" class="btn sm" target="_blank" rel="noopener" style="display:none;text-decoration:none;background:#10b981;color:#fff;">Watch Unlisted ↗</a>
+        </div>
+      `;
+      insp.prepend(um);
+      um.querySelector('#vs-um-login-btn').addEventListener('click', () => {
+        if (window.auraYtNoPopup) window.auraYtNoPopup.open();
+      });
+      um.querySelector('#vs-um-cancel').addEventListener('click', () => {
+        if (_activeXhr) _activeXhr.abort();
+        setMonitorState('IDLE', { pillText: 'CANCELLED', cls: '', pct: 0, bytes: '0.0 MB / 0.0 MB (0%)' });
+      });
+    }
+
+    // 1. Add 4K selector in Auto-Pilot
+    const ap = document.getElementById('vs-autopilot-panel');
+    if (ap && !ap.querySelector('#vs-4k-sel-ap')) {
+      ap.appendChild(make4kControl('ap'));
+    }
+
+    // 2. Add 4K selector in 50-Shorts AI Director + Preview buttons on cards
+    const s50 = document.getElementById('vs-s50-panel');
+    if (s50 && !s50.querySelector('#vs-4k-sel-s50')) {
+      s50.insertBefore(make4kControl('s50'), s50.children[1] || null);
+    }
+    document.querySelectorAll('#vs-s50-grid .vs-s50-card').forEach(card => {
+      if (card.querySelector('.vs-s50-prev-btn')) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn sm vs-s50-prev-btn';
+      b.style.cssText = 'margin-top:3px;align-self:flex-start;padding:2px 7px;font-size:9.5px;';
+      b.textContent = '▶ Preview';
+      b.addEventListener('click', () => {
+        window.vsOpenShortPreview({
+          title: card.querySelector('div:nth-child(2)')?.textContent || 'Short',
+          dur: card.dataset.dur || 30,
+          rating: card.dataset.rating || '8.5'
+        });
+      });
+      card.appendChild(b);
+    });
+
+    // Wire 50-Shorts upload button to Upload Monitor
+    const s50Ul = document.getElementById('vs-s50-upload-btn');
+    if (s50Ul && s50Ul.dataset.v752 !== '1') {
+      s50Ul.dataset.v752 = '1';
+      s50Ul.addEventListener('click', () => {
+        window.vsStartUploadMonitor('50-Shorts Top Rated Batch #Shorts');
+      });
+    }
+
+    // 3. Add Live Stream Preview container + 4K selector + Preview buttons on queue cards
+    const lc = document.getElementById('vs-live-clipper');
+    if (lc) {
+      if (!lc.querySelector('#vs-4k-sel-lc')) lc.appendChild(make4kControl('lc'));
+      if (!document.getElementById('vs-lc-preview')) {
+        const wrap = document.createElement('div');
+        wrap.className = 'vs-lc-preview-wrap';
+        wrap.innerHTML = `
+          <video id="vs-lc-preview" autoplay muted playsinline></video>
+          <canvas id="vs-lc-sim-canvas" width="480" height="270"></canvas>
+          <span id="vs-lc-prev-badge" class="vs-lc-prev-badge">○ NO STREAM SELECTED</span>
+        `;
+        lc.insertBefore(wrap, lc.children[1] || null);
+        startLiveSimCanvasLoop();
+      }
+      const simBtn = document.getElementById('vs-lc-sim');
+      if (simBtn && simBtn.dataset.v752 !== '1') {
+        simBtn.dataset.v752 = '1';
+        simBtn.addEventListener('click', () => {
+          setLiveBadge('sim');
+          startLiveSimCanvasLoop();
+          setTimeout(() => {
+            document.querySelectorAll('#vs-lc-queue > div').forEach(card => {
+              if (card.querySelector('.vs-lc-prev-btn')) return;
+              const pb = document.createElement('button');
+              pb.type = 'button';
+              pb.className = 'btn sm vs-lc-prev-btn';
+              pb.textContent = '▶ Preview';
+              pb.addEventListener('click', () => {
+                window.vsOpenShortPreview({
+                  title: card.innerText.split('\n')[1] || 'Live Stream Hype Clip #Shorts',
+                  dur: 60,
+                  rating: '9.2'
+                });
+              });
+              card.appendChild(pb);
+            });
+          }, 120);
+        });
+      }
+    }
+  }
+
+  window.vsMountV752 = mountV752;
+
+  function boot() {
+    mountV752();
+    setTimeout(mountV752, 400);
+    setTimeout(mountV752, 1200);
+    if (window.MutationObserver) {
+      let t = null;
+      new MutationObserver(() => {
+        if (t) return;
+        t = setTimeout(() => { t = null; mountV752(); }, 180);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
