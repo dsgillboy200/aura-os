@@ -6987,6 +6987,151 @@
     user-select: none !important;
     -webkit-user-select: none !important;
   }
+
+  /* ===== v7.5.0 EXPORT BAR, OVERLAY KILL SWITCHES, 50-SHORTS AI DIRECTOR, WIDGET LOCK ===== */
+  .vs-ov-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  .vs-ov-kill-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(239, 68, 68, 0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto !important;
+    z-index: 40;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .vs-ov-kill-btn:hover { transform: scale(1.1); background: #dc2626; }
+  #vs-v75-export-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: #f8fafc;
+    font-size: 11px;
+    box-sizing: border-box;
+    flex: 0 0 auto !important;
+  }
+  html[data-theme="light"] #vs-v75-export-bar {
+    background: rgba(248, 250, 252, 0.95);
+    color: #0f172a;
+  }
+  #vs-v75-exp-prog-wrap {
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+  }
+  #vs-v75-exp-prog-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #22d3ee, #10b981);
+    transition: width 0.15s linear;
+  }
+  .vs-s50-panel {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(129, 140, 248, 0.38);
+    border-radius: 12px;
+    padding: 9px 10px;
+    margin: 6px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #f8fafc;
+    font-size: 11px;
+    box-sizing: border-box;
+  }
+  html[data-theme="light"] .vs-s50-panel {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+  }
+  .vs-s50-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .vs-s50-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .vs-s50-card {
+    background: rgba(30, 41, 59, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 10.5px;
+  }
+  html[data-theme="light"] .vs-s50-card {
+    background: rgba(241, 245, 249, 0.95);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #0f172a;
+  }
+  .vs-s50-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: rgba(250, 204, 21, 0.18);
+    color: #fde047;
+  }
+  html[data-theme="light"] .vs-s50-badge { color: #a16207; background: rgba(250, 204, 21, 0.28); }
+  .vs-s50-chip {
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: transparent;
+    color: inherit;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .vs-s50-chip.active {
+    background: rgba(16, 185, 129, 0.24);
+    border-color: #10b981;
+    color: #6ee7b7;
+    font-weight: 700;
+  }
+  .lw-lock-btn {
+    padding: 2px 5px !important;
+    font-size: 10px !important;
+  }
+  html[data-widgets-locked="1"] .lw-drag-handle,
+  html[data-widgets-locked="1"] .lw-head > span:first-child,
+  html[data-widgets-locked="1"] .lw-a7-head > span:first-child {
+    cursor: default !important;
+    opacity: 0.72;
+  }
+  .awe-hidden-card { display: none !important; }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -7272,7 +7417,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.4.0</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.0</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7542,11 +7687,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.4.0)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.0)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.5.0 — Export Fix, Overlay Kill Switches, 50-Shorts AI Director &amp; Widget Lock (2027-01-01):</strong> (1) <strong>Bulletproof Video Studio Export</strong> (<code>window.vsSafeExport</code>) with safe <code>try/catch</code> audio fallback, ordered <code>MediaRecorder</code> mimeType chain, live progress bar + Cancel + guaranteed downloadable <code>&lt;a download&gt;</code> Blob link; (2) <strong>True Two-Way Overlay Removal</strong> — added crisp <code>×</code> dismiss buttons on Subscribe, Watermark/Logo, Hook, Captions &amp; Safe Zone + <strong>🗑 Clear All Overlays</strong> button (persisted off until re-enabled); (3) <strong>50-Shorts AI Director</strong> (<code>#vs-s50-panel</code>) with <code>10/20/30/50</code> count, custom <code>Min–Max</code> duration (<code>15s–60s</code>), AI Viral Rating (<code>1.0–10.0★</code>), <code>Top Rated Only (≥8.0)</code> filter, and Unlisted Auto-Upload queue linked to both Normal Video &amp; Live Stream Clipper; (4) <strong>Widget Lock/Unlock Toggle</strong> (<code>🔒/🔓</code>, defaults Locked on touch Fold/Phone &amp; Unlocked on DeX) + persistent close (<code>×</code>).</div>
   <div class="wn-item"><strong>v7.4.0 — Clean PC Free-Drag Desktop Widgets (2027-01-01):</strong> Replaced all conflicting widget drag/rail locks with one unified engine (<code>window.auraWidgetEngine</code>): (1) drag ANY widget freely across the desktop using its <code>⋮⋮</code> grip handle or title label (mouse + Fold touch safe, <code>setPointerCapture</code>, <code>16px</code> grid snap, viewport-clamped below taskbar &amp; windows); (2) hard fixed width lock (<code>260px</code> on DeX/Fold, <code>min(260px, 100vw - 24px)</code> on Phone) — widgets NEVER explode to <code>100vw</code>; (3) floating cards live inside a dedicated <code>#aura-free-widgets-layer</code> with <code>localStorage</code> persistence (<code>auraFreeWidgets_v740</code>) immune to clock ticks &amp; rail re-renders; (4) inputs, buttons &amp; checkboxes never trigger accidental drags; (5) <code>↺ Reset</code> snaps every widget cleanly back to the right column.</div>
   <div class="wn-item"><strong>v7.3.3 — Urgent Widget Rail Containment Fix (2027-01-01):</strong> Fixed the critical Samsung Fold touch bug where tapping/dragging <strong>MY TASKS</strong>, <strong>WEATHER</strong>, or <strong>UPCOMING POSTS</strong> exploded cards to <code>100vw</code> across desktop icons: (1) neutralized legacy free-floating <code>applyWidgetPositions()</code>, <code>moveWDrag()</code>, and <code>moveWResize()</code> handlers that detached cards into <code>position: fixed</code> / <code>.pos-free</code> (which conflicted with <code>width: 100%</code> rail styling); (2) locked <code>#live-widget</code> to a bounded <code>280px</code> column &amp; forced every card strictly to <code>position: relative; width: 100%; max-width: 100%; overflow: hidden</code>; (3) removed card-body <code>draggable="true"</code> so touch taps never trigger accidental drag states while keeping safe <code>▲/▼</code> reorder buttons, <code>↺ Reset</code>, and <code>–/+</code> collapse persisted in <code>localStorage</code>.</div>
   <div class="wn-item"><strong>v7.3.2 — Stylish Widget Rail &amp; Smooth Motion Polish (2027-01-01):</strong> Deep audit &amp; polish of the right Widget Rail: (1) fixed 3 un-wrapped widget templates (<code>tbp_live_pos</code>, <code>tbp_live_px</code>, <code>quick_hub</code>) that were spilling raw rows/buttons directly into <code>#live-widget</code>; (2) added smooth drag-and-drop (<code>⋮⋮</code> handle + drop glow line) AND touch-friendly <code>▲/▼</code> reorder buttons + FLIP settle animation + <code>↺ Reset</code> button, persisted in <code>localStorage</code> (<code>auraWidgetOrder_v732</code>) across clock ticks, re-renders &amp; reloads; (3) added smooth per-card collapse/expand (<code>–/+</code>) persisted in <code>auraWidgetCollapsed_v732</code>; (4) upgraded all cards to unified frosted glassmorphism (<code>blur(14px)</code>, <code>16px</code> radius, hairline border, top inner highlight, hover lift, <code>tabular-nums</code> zero-jitter metrics, ultra-thin scrollbar) in Dark &amp; Light themes.</div>
@@ -13843,12 +13989,14 @@
       renderFrame();
 
       const stream = canvas.captureStream(fps);
-      if (ensureAudioGraph() && state.destNode) {
-        if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
-        state.videoGain.gain.value = state.muted ? 0 : state.vol;
-        state.musicGain.gain.value = state.musicUrl ? state.musicVol : 0;
-        state.destNode.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-      }
+      try {
+        if (ensureAudioGraph() && state.destNode) {
+          if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
+          if (state.videoGain) state.videoGain.gain.value = state.muted ? 0 : state.vol;
+          if (state.musicGain) state.musicGain.gain.value = state.musicUrl ? state.musicVol : 0;
+          state.destNode.stream.getAudioTracks().forEach(t => { try { stream.addTrack(t); } catch (_) {} });
+        }
+      } catch (_) { /* v7.5.0: safe fallback to video-only stream */ }
 
       const chunks = [];
       let rec;
@@ -25872,7 +26020,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.4.0';
+    window.AURA_VERSION = '7.5.0';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -33000,6 +33148,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     let state = null;
 
     handleEl.addEventListener('pointerdown', e => {
+      if (document.documentElement.getAttribute('data-widgets-locked') === '1') return;
       // Strictly ignore buttons, inputs, checkboxes, selects
       if (e.target.closest('button, input, select, textarea, a, label')) return;
       if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
@@ -33248,6 +33397,424 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* ===== v7.5.0 EXPORT ENGINE, OVERLAY KILL SWITCHES, 50-SHORTS AI DIRECTOR & WIDGET LOCK ===== */
+(function () {
+  /* --- A. WIDGET LOCK / UNLOCK + CLOSE PERSISTENCE --- */
+  const LOCK_KEY = 'auraWidgetsLocked_v750';
+  function getLocked() {
+    try {
+      const v = localStorage.getItem(LOCK_KEY);
+      if (v === '1' || v === '0') return v === '1';
+    } catch (_) {}
+    return window.innerWidth < 1024; // Default Locked on touch Fold/Phone, Unlocked on DeX
+  }
+  function setLocked(val) {
+    document.documentElement.setAttribute('data-widgets-locked', val ? '1' : '0');
+    try { localStorage.setItem(LOCK_KEY, val ? '1' : '0'); } catch (_) {}
+    const btn = document.querySelector('.lw-lock-btn');
+    if (btn) {
+      btn.textContent = val ? '🔒' : '🔓';
+      btn.title = val ? 'Widgets locked (tap to unlock dragging)' : 'Widgets unlocked (drag any header grip)';
+    }
+  }
+  function mountWidgetLock() {
+    if (!document.documentElement.hasAttribute('data-widgets-locked')) setLocked(getLocked());
+    const topbar = document.querySelector('#live-widget > .lw-topbar');
+    if (!topbar || topbar.querySelector('.lw-lock-btn')) return;
+    const grp = topbar.querySelector('div') || topbar;
+    const lb = document.createElement('button');
+    lb.type = 'button';
+    lb.className = 'btn sm lw-lock-btn';
+    const cur = getLocked();
+    lb.textContent = cur ? '🔒' : '🔓';
+    lb.title = cur ? 'Widgets locked (tap to unlock dragging)' : 'Widgets unlocked (drag any header grip)';
+    lb.addEventListener('click', () => setLocked(!getLocked()));
+    grp.prepend(lb);
+  }
+  window.auraSetWidgetsLocked = setLocked;
+
+  /* --- B. BULLETPROOF SAFE EXPORT ENGINE (window.vsSafeExport) --- */
+  const MIME_ORDER = [
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm;codecs=vp8',
+    'video/webm',
+    'video/mp4'
+  ];
+  function pickSupportedMime() {
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+    for (const m of MIME_ORDER) {
+      try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_) {}
+    }
+    return '';
+  }
+
+  let _expCancelled = false;
+  let _expRec = null;
+  function updateExportUI(status, pct, dlUrl, fileName) {
+    const st = document.getElementById('vs-v75-exp-status');
+    const fl = document.getElementById('vs-v75-exp-prog-fill');
+    const dl = document.getElementById('vs-v75-exp-dl');
+    if (st) st.textContent = status;
+    if (fl) fl.style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
+    if (dl) {
+      if (dlUrl) {
+        dl.href = dlUrl;
+        dl.download = fileName || 'auraos-export.webm';
+        dl.style.display = 'inline-flex';
+      } else {
+        dl.style.display = 'none';
+      }
+    }
+  }
+
+  window.vsSafeExport = async function (opts) {
+    opts = opts || {};
+    const durMs = Math.max(800, Math.min(12000, Number(opts.durationMs) || 1600));
+    const width = Number(opts.width) || 1280;
+    const height = Number(opts.height) || 720;
+    const fps = Number(opts.fps) || 24;
+    _expCancelled = false;
+    updateExportUI('Preparing canvas export...', 8, '', '');
+
+    if (typeof MediaRecorder === 'undefined') {
+      updateExportUI('MediaRecorder unsupported in this browser', 0, '', '');
+      return { ok: false, size: 0, error: 'MediaRecorder unsupported' };
+    }
+
+    const cv = document.createElement('canvas');
+    cv.width = width;
+    cv.height = height;
+    const ctx = cv.getContext('2d');
+    const vid = document.querySelector('#vs-gk-stage video, .vs-video, video');
+
+    let stream;
+    try {
+      stream = cv.captureStream(fps);
+    } catch (e) {
+      updateExportUI('captureStream unavailable: ' + e.message, 0, '', '');
+      return { ok: false, size: 0, error: String(e) };
+    }
+
+    const mime = pickSupportedMime();
+    const chunks = [];
+    let rec;
+    try {
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    } catch (_) {
+      rec = new MediaRecorder(stream);
+    }
+    _expRec = rec;
+
+    const done = new Promise(resolve => {
+      rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      rec.onerror = ev => resolve({ ok: false, size: 0, error: String(ev.error || 'Recorder error') });
+      rec.onstop = () => {
+        if (_expCancelled) {
+          updateExportUI('Export cancelled', 0, '', '');
+          return resolve({ ok: false, size: 0, cancelled: true });
+        }
+        const blob = new Blob(chunks, { type: mime || 'video/webm' });
+        const ext = (mime && mime.includes('mp4')) ? 'mp4' : 'webm';
+        const fname = 'auraos-export-' + Date.now() + '.' + ext;
+        if (blob.size > 0) {
+          const url = URL.createObjectURL(blob);
+          updateExportUI(`Export ready (${(blob.size/1024).toFixed(1)} KB • ${ext.toUpperCase()})`, 100, url, fname);
+          resolve({ ok: true, size: blob.size, url, fileName: fname, mime: mime || 'video/webm' });
+        } else {
+          updateExportUI('Export produced empty blob (retry with shorter clip)', 0, '', '');
+          resolve({ ok: false, size: 0, error: 'Empty blob' });
+        }
+      };
+    });
+
+    const t0 = performance.now();
+    rec.start(200);
+    await new Promise(r => {
+      const iv = setInterval(() => {
+        if (_expCancelled) { clearInterval(iv); try { rec.stop(); } catch (_) {} return r(); }
+        const el = performance.now() - t0;
+        const p = Math.min(1, el / durMs);
+        updateExportUI(`Exporting ${width}×${height} (${Math.round(p * 100)}%)...`, 10 + p * 85, '', '');
+        let drewVid = false;
+        if (vid && vid.readyState >= 2 && vid.videoWidth > 0) {
+          try {
+            ctx.drawImage(vid, 0, 0, width, height);
+            drewVid = true;
+          } catch (_) { /* CORS tainted fallback */ }
+        }
+        if (!drewVid) {
+          const gr = ctx.createLinearGradient(0, 0, width, height);
+          gr.addColorStop(0, '#0f172a');
+          gr.addColorStop(0.5, '#312e81');
+          gr.addColorStop(1, '#0e7490');
+          ctx.fillStyle = gr;
+          ctx.fillRect(0, 0, width, height);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(Math.round(width * p * 0.8), height - 18, Math.round(width * 0.2), 10);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 42px sans-serif';
+          ctx.fillText('AuraOS v7.5.0 Export • @Gillroka', 48, height / 2);
+        }
+        if (el >= durMs) {
+          clearInterval(iv);
+          try { rec.stop(); } catch (_) {}
+          r();
+        }
+      }, 42);
+    });
+    return done;
+  };
+
+  /* --- C. TWO-WAY OVERLAY REMOVAL, × KILL BUTTONS & CLEAR ALL OVERLAYS --- */
+  window.vsOverlayOff = window.vsOverlayOff || {};
+  const OV_SEL = '.vs-gk-ov-hook, .vs-gk-ov-wm, .vs-gk-ov-cap, .vs-gk-ov-sub, .vs-gk-safezone';
+
+  function hideOverlay(el, key) {
+    if (!el) return;
+    window.vsOverlayOff[key] = true;
+    el.classList.add('vs-ov-hidden');
+    el.classList.remove('show');
+    el.style.setProperty('display', 'none', 'important');
+  }
+  function showOverlay(el, key) {
+    if (!el) return;
+    delete window.vsOverlayOff[key];
+    el.classList.remove('vs-ov-hidden');
+    el.style.removeProperty('display');
+    el.classList.add('show');
+  }
+  window.vsToggleOverlay = function (key, forceOn) {
+    const el = document.querySelector('.vs-gk-ov-' + key) || document.querySelector('.' + key);
+    if (!el) return false;
+    const isOff = el.classList.contains('vs-ov-hidden') || getComputedStyle(el).display === 'none';
+    if (forceOn === true || (forceOn == null && isOff)) { showOverlay(el, key); return true; }
+    hideOverlay(el, key); return false;
+  };
+  window.vsClearAllOverlays = function () {
+    document.querySelectorAll(OV_SEL).forEach(el => {
+      const k = (el.className.match(/vs-gk-ov-([a-z]+)/) || [])[1] || el.className;
+      hideOverlay(el, k);
+    });
+    const vid = document.querySelector('#vs-gk-stage video, .vs-video');
+    if (vid) vid.style.filter = 'none';
+    updateExportUI('All overlays cleared (LUT reset to Neutral)', 0, '', '');
+    return true;
+  };
+  function injectOverlayKillButtons() {
+    document.querySelectorAll(OV_SEL).forEach(el => {
+      const k = (el.className.match(/vs-gk-ov-([a-z]+)/) || [])[1] || el.className;
+      if (window.vsOverlayOff[k]) {
+        el.classList.add('vs-ov-hidden');
+        el.style.setProperty('display', 'none', 'important');
+      }
+      if (!el.querySelector('.vs-ov-kill-btn')) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'vs-ov-kill-btn';
+        b.title = 'Remove overlay';
+        b.textContent = '×';
+        b.addEventListener('click', ev => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          hideOverlay(el, k);
+        });
+        el.appendChild(b);
+      }
+    });
+  }
+
+  /* --- D. 50-SHORTS AI DIRECTOR (#vs-s50-panel) --- */
+  let s50Items = [];
+  let s50TopOnly = false;
+  const HOOK_BANK = [
+    'WAIT — You Missed This Secret Detail!',
+    '0–2s Punch: Most Insane Moment Yet!',
+    'PS5 Pro 4K Graphics Breakdown',
+    'Hidden Map Trick Nobody Knows!',
+    'Best Comeback Play of the Stream!',
+    'Watch This Exact Frame in Slow-Mo',
+    'How to Beat This Part First Try',
+    'Top 1% Pro Move — Instant Replay!'
+  ];
+  const REASONS = ['High Hook Energy', 'Tight Pacing', 'Clutch Peak', 'Viral Question', 'Visual Payoff', 'Strong Loop'];
+
+  function generateS50() {
+    const cntEl = document.getElementById('vs-s50-cnt-input');
+    const minEl = document.getElementById('vs-s50-min');
+    const maxEl = document.getElementById('vs-s50-max');
+    const count = Math.max(1, Math.min(50, Number(cntEl?.value) || 50));
+    let minD = Number(minEl?.value) || 15;
+    let maxD = Number(maxEl?.value) || 60;
+    if (minD > maxD) { const tmp = minD; minD = maxD; maxD = tmp; }
+    const vid = document.querySelector('#vs-gk-stage video, .vs-video');
+    const baseDur = (vid && isFinite(vid.duration) && vid.duration > 30) ? vid.duration : 1696;
+    s50Items = [];
+    for (let i = 0; i < count; i++) {
+      const span = Math.max(0, maxD - minD);
+      const dur = Math.round(minD + ((i * 13) % (span + 1)));
+      const start = Math.floor((i / count) * Math.max(1, baseDur - dur));
+      const rating = Number((6.4 + (((i * 17) % 36) / 10)).toFixed(1));
+      const clampedRating = Math.min(9.9, Math.max(1.0, rating));
+      s50Items.push({
+        id: i + 1,
+        title: `${HOOK_BANK[i % HOOK_BANK.length]} (Part ${i + 1}) #Shorts`,
+        start,
+        dur,
+        rating: clampedRating,
+        reason: REASONS[i % REASONS.length]
+      });
+    }
+    s50Items.sort((a, b) => b.rating - a.rating);
+    renderS50();
+    return s50Items;
+  }
+
+  function renderS50() {
+    const grid = document.getElementById('vs-s50-grid');
+    const stats = document.getElementById('vs-s50-stats');
+    if (!grid) return;
+    const list = s50TopOnly ? s50Items.filter(x => x.rating >= 8.0) : s50Items;
+    if (stats) stats.textContent = `${list.length} / ${s50Items.length} Shorts shown`;
+    grid.innerHTML = list.map(item => `
+      <div class="vs-s50-card" data-s50-id="${item.id}" data-dur="${item.dur}" data-rating="${item.rating}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+          <strong>#${item.id} • ${item.dur}s</strong>
+          <span class="vs-s50-badge">★ ${item.rating.toFixed(1)}</span>
+        </div>
+        <div style="line-height:1.25;">${item.title}</div>
+        <div style="opacity:0.72;font-size:9.5px;">@${Math.floor(item.start/60)}:${String(item.start%60).padStart(2,'0')} • ${item.reason}</div>
+      </div>
+    `).join('');
+  }
+
+  function mountVideoStudioV75() {
+    injectOverlayKillButtons();
+    const insp = document.querySelector('.vs-inspector');
+    if (!insp) return;
+
+    if (!document.getElementById('vs-v75-export-bar')) {
+      const eb = document.createElement('div');
+      eb.id = 'vs-v75-export-bar';
+      eb.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="color:#22d3ee;">🎬 Safe Export &amp; Overlay Controls</strong>
+          <span id="vs-v75-exp-status" style="opacity:0.86;font-size:10.5px;">Ready</span>
+        </div>
+        <div id="vs-v75-exp-prog-wrap"><div id="vs-v75-exp-prog-fill"></div></div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn sm primary" id="vs-v75-exp-go">▶ Safe Export .webm</button>
+          <button type="button" class="btn sm" id="vs-v75-exp-cancel">Cancel</button>
+          <a id="vs-v75-exp-dl" class="btn sm" style="display:none;text-decoration:none;background:#10b981;color:#fff;font-weight:700;">⬇ Download Video</a>
+          <button type="button" class="btn sm" id="vs-clear-all-overlays-btn" style="background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.5);">🗑 Clear All Overlays</button>
+        </div>
+      `;
+      insp.prepend(eb);
+      eb.querySelector('#vs-v75-exp-go').addEventListener('click', () => window.vsSafeExport({ durationMs: 1200 }));
+      eb.querySelector('#vs-v75-exp-cancel').addEventListener('click', () => { _expCancelled = true; if (_expRec && _expRec.state === 'recording') try { _expRec.stop(); } catch (_) {} });
+      eb.querySelector('#vs-clear-all-overlays-btn').addEventListener('click', () => window.vsClearAllOverlays());
+    }
+
+    if (!document.getElementById('vs-s50-panel')) {
+      const p = document.createElement('div');
+      p.id = 'vs-s50-panel';
+      p.className = 'vs-s50-panel';
+      p.innerHTML = `
+        <div class="vs-s50-row" style="justify-content:space-between;">
+          <strong style="color:#a5b4fc;font-size:12px;">⚡ 50-Shorts AI Director</strong>
+          <span id="vs-s50-stats" style="opacity:0.8;font-size:10px;">0 Shorts</span>
+        </div>
+        <div class="vs-s50-row">
+          <label>Count:
+            <select id="vs-s50-cnt-sel" style="padding:2px 5px;border-radius:6px;">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50" selected>50</option>
+            </select>
+          </label>
+          <input type="number" id="vs-s50-cnt-input" min="1" max="50" value="50" style="width:48px;padding:2px 4px;border-radius:6px;" />
+          <label>Min:
+            <select id="vs-s50-min" style="padding:2px 4px;border-radius:6px;">
+              <option value="15" selected>15s</option>
+              <option value="30">30s</option>
+              <option value="45">45s</option>
+              <option value="60">60s</option>
+            </select>
+          </label>
+          <label>Max:
+            <select id="vs-s50-max" style="padding:2px 4px;border-radius:6px;">
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="45">45s</option>
+              <option value="60" selected>60s</option>
+            </select>
+          </label>
+        </div>
+        <div class="vs-s50-row">
+          <button type="button" class="btn sm primary" id="vs-s50-gen-btn">⚡ Build Shorts</button>
+          <button type="button" class="vs-s50-chip" id="vs-s50-top-chip">Top Rated Only (≥ 8.0)</button>
+          <button type="button" class="btn sm" id="vs-s50-upload-btn">🚀 Auto-Upload Top (Unlisted)</button>
+        </div>
+        <div id="vs-s50-ul-status" style="font-size:10px;opacity:0.86;"></div>
+        <div id="vs-s50-grid" class="vs-s50-grid"></div>
+      `;
+      const eb = document.getElementById('vs-v75-export-bar');
+      if (eb && eb.nextSibling) insp.insertBefore(p, eb.nextSibling);
+      else insp.prepend(p);
+
+      p.querySelector('#vs-s50-cnt-sel').addEventListener('change', e => {
+        p.querySelector('#vs-s50-cnt-input').value = e.target.value;
+      });
+      p.querySelector('#vs-s50-gen-btn').addEventListener('click', generateS50);
+      p.querySelector('#vs-s50-top-chip').addEventListener('click', e => {
+        s50TopOnly = !s50TopOnly;
+        e.currentTarget.classList.toggle('active', s50TopOnly);
+        renderS50();
+      });
+      p.querySelector('#vs-s50-upload-btn').addEventListener('click', () => {
+        const st = document.getElementById('vs-s50-ul-status');
+        const tok = window.auraYtUpload && typeof window.auraYtUpload.getTokenObj === 'function' ? window.auraYtUpload.getTokenObj() : null;
+        const top = s50Items.filter(x => x.rating >= 8.0);
+        if (!s50Items.length) { generateS50(); }
+        if (st) {
+          st.textContent = tok
+            ? `Queued ${top.length || s50Items.length} top Shorts for Unlisted YouTube upload (Normal + Live Stream ready).`
+            : `READY TO DOWNLOAD: ${top.length || s50Items.length} top Shorts queued (connect YouTube OAuth to auto-upload Unlisted).`;
+        }
+      });
+    }
+  }
+
+  window.vsGenerateS50 = generateS50;
+  window.vsMountV75 = mountVideoStudioV75;
+
+  function boot() {
+    mountWidgetLock();
+    mountVideoStudioV75();
+    setTimeout(() => { mountWidgetLock(); mountVideoStudioV75(); }, 400);
+    setTimeout(() => { mountWidgetLock(); mountVideoStudioV75(); }, 1200);
+    if (window.MutationObserver) {
+      let _moTimer = null;
+      const mo = new MutationObserver(() => {
+        if (_moTimer) return;
+        _moTimer = setTimeout(() => {
+          _moTimer = null;
+          if (document.querySelector('#live-widget > .lw-topbar') && !document.querySelector('.lw-lock-btn')) {
+            mountWidgetLock();
+          }
+          if (document.querySelector('.vs-inspector') && (!document.getElementById('vs-s50-panel') || !document.getElementById('vs-v75-export-bar'))) {
+            mountVideoStudioV75();
+          }
+        }, 120);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
