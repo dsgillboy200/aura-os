@@ -7132,6 +7132,85 @@
     opacity: 0.72;
   }
   .awe-hidden-card { display: none !important; }
+
+  /* ===== v7.5.1 NO-POPUP YOUTUBE OAUTH REDIRECT ===== */
+  #yt-nopopup-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #yt-nopopup-modal.open { display: flex; }
+  .yt-np-card {
+    width: min(440px, 100%);
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    border-radius: 16px;
+    padding: 16px 18px;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+  }
+  html[data-theme="light"] .yt-np-card {
+    background: rgba(255, 255, 255, 0.98);
+    color: #0f172a;
+  }
+  .yt-np-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
+  }
+  .yt-np-badge.ok {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+  }
+  html[data-theme="light"] .yt-np-badge.ok { color: #047857; }
+  #yt-np-toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: none;
+    padding: 9px 16px;
+    border-radius: 99px;
+    background: #059669;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  .yt-np-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    background: rgba(34, 211, 238, 0.14);
+    color: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -7417,7 +7496,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.0</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.1</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7687,11 +7766,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.0)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.1)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.5.1 — No-Popup YouTube OAuth Redirect Flow (2027-01-01):</strong> Fixed Google blocking OAuth popups on mobile/DeX/iframe/APK WebView: (1) added same-tab <strong>🔑 Sign in Without Popup (Redirect)</strong> flow using user's own Client ID (0 hardcoded secrets); (2) auto-parses <code>#access_token</code> &amp; <code>expires_in</code> on load, stores cleanly in <code>yt_token</code> (strictly stripped from Safe Backup <code>.json</code>), and immediately scrubs token from the URL bar via <code>history.replaceState</code>; (3) added smart WebView/iframe detection with <strong>Open in Chrome</strong> (<code>window.AuraNative.openInApp</code>) and masked <strong>Paste OAuth Token</strong> fallback + Disconnect button.</div>
   <div class="wn-item"><strong>v7.5.0 — Export Fix, Overlay Kill Switches, 50-Shorts AI Director &amp; Widget Lock (2027-01-01):</strong> (1) <strong>Bulletproof Video Studio Export</strong> (<code>window.vsSafeExport</code>) with safe <code>try/catch</code> audio fallback, ordered <code>MediaRecorder</code> mimeType chain, live progress bar + Cancel + guaranteed downloadable <code>&lt;a download&gt;</code> Blob link; (2) <strong>True Two-Way Overlay Removal</strong> — added crisp <code>×</code> dismiss buttons on Subscribe, Watermark/Logo, Hook, Captions &amp; Safe Zone + <strong>🗑 Clear All Overlays</strong> button (persisted off until re-enabled); (3) <strong>50-Shorts AI Director</strong> (<code>#vs-s50-panel</code>) with <code>10/20/30/50</code> count, custom <code>Min–Max</code> duration (<code>15s–60s</code>), AI Viral Rating (<code>1.0–10.0★</code>), <code>Top Rated Only (≥8.0)</code> filter, and Unlisted Auto-Upload queue linked to both Normal Video &amp; Live Stream Clipper; (4) <strong>Widget Lock/Unlock Toggle</strong> (<code>🔒/🔓</code>, defaults Locked on touch Fold/Phone &amp; Unlocked on DeX) + persistent close (<code>×</code>).</div>
   <div class="wn-item"><strong>v7.4.0 — Clean PC Free-Drag Desktop Widgets (2027-01-01):</strong> Replaced all conflicting widget drag/rail locks with one unified engine (<code>window.auraWidgetEngine</code>): (1) drag ANY widget freely across the desktop using its <code>⋮⋮</code> grip handle or title label (mouse + Fold touch safe, <code>setPointerCapture</code>, <code>16px</code> grid snap, viewport-clamped below taskbar &amp; windows); (2) hard fixed width lock (<code>260px</code> on DeX/Fold, <code>min(260px, 100vw - 24px)</code> on Phone) — widgets NEVER explode to <code>100vw</code>; (3) floating cards live inside a dedicated <code>#aura-free-widgets-layer</code> with <code>localStorage</code> persistence (<code>auraFreeWidgets_v740</code>) immune to clock ticks &amp; rail re-renders; (4) inputs, buttons &amp; checkboxes never trigger accidental drags; (5) <code>↺ Reset</code> snaps every widget cleanly back to the right column.</div>
   <div class="wn-item"><strong>v7.3.3 — Urgent Widget Rail Containment Fix (2027-01-01):</strong> Fixed the critical Samsung Fold touch bug where tapping/dragging <strong>MY TASKS</strong>, <strong>WEATHER</strong>, or <strong>UPCOMING POSTS</strong> exploded cards to <code>100vw</code> across desktop icons: (1) neutralized legacy free-floating <code>applyWidgetPositions()</code>, <code>moveWDrag()</code>, and <code>moveWResize()</code> handlers that detached cards into <code>position: fixed</code> / <code>.pos-free</code> (which conflicted with <code>width: 100%</code> rail styling); (2) locked <code>#live-widget</code> to a bounded <code>280px</code> column &amp; forced every card strictly to <code>position: relative; width: 100%; max-width: 100%; overflow: hidden</code>; (3) removed card-body <code>draggable="true"</code> so touch taps never trigger accidental drag states while keeping safe <code>▲/▼</code> reorder buttons, <code>↺ Reset</code>, and <code>–/+</code> collapse persisted in <code>localStorage</code>.</div>
@@ -17263,7 +17343,7 @@
     const getTokenObj = () => {
       if (memToken && memToken.access_token && Date.now() < memToken.expires_at) return memToken;
       try {
-        const raw = sessionStorage.getItem(TOK_KEY);
+        const raw = sessionStorage.getItem(TOK_KEY) || localStorage.getItem(TOK_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.access_token && Date.now() < parsed.expires_at) {
@@ -17271,6 +17351,7 @@
             return parsed;
           }
           sessionStorage.removeItem(TOK_KEY);
+          localStorage.removeItem(TOK_KEY);
         }
       } catch {}
       memToken = null;
@@ -17280,6 +17361,7 @@
       const expAt = Date.now() + Math.max(60, Number(expiresInSec || 3500) - 60) * 1000;
       memToken = { access_token: token, expires_at: expAt };
       try { sessionStorage.setItem(TOK_KEY, JSON.stringify(memToken)); } catch {}
+      try { localStorage.setItem(TOK_KEY, JSON.stringify(memToken)); } catch {}
     };
     const disconnect = () => {
       memToken = null;
@@ -26020,7 +26102,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.5.0';
+    window.AURA_VERSION = '7.5.1';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -33815,6 +33897,259 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+/* ===== v7.5.1 NO-POPUP YOUTUBE OAUTH REDIRECT FLOW ===== */
+(function () {
+  const TOK_KEY = 'yt_token';
+  const CFG_KEY = 'auraos_yt_cfg';
+  const SCOPE = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
+
+  function getClientId() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.clientId) return String(parsed.clientId).trim();
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function saveClientId(cid) {
+    try { localStorage.setItem(CFG_KEY, JSON.stringify({ clientId: String(cid || '').trim() })); } catch (_) {}
+  }
+
+  function saveToken(tok, expiresInSec) {
+    if (!tok) return false;
+    const expAt = Date.now() + Math.max(60, Number(expiresInSec || 3500) - 60) * 1000;
+    const obj = { access_token: String(tok).trim(), expires_at: expAt };
+    try { sessionStorage.setItem(TOK_KEY, JSON.stringify(obj)); } catch (_) {}
+    try { localStorage.setItem(TOK_KEY, JSON.stringify(obj)); } catch (_) {}
+    return true;
+  }
+
+  function clearToken() {
+    try { sessionStorage.removeItem(TOK_KEY); } catch (_) {}
+    try { localStorage.removeItem(TOK_KEY); } catch (_) {}
+    if (window.auraYtUpload && typeof window.auraYtUpload.disconnect === 'function') {
+      try { window.auraYtUpload.disconnect(); } catch (_) {}
+    }
+  }
+
+  function getToken() {
+    try {
+      const raw = sessionStorage.getItem(TOK_KEY) || localStorage.getItem(TOK_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.access_token && Date.now() < p.expires_at) return p;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function showToast(msg) {
+    let t = document.getElementById('yt-np-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'yt-np-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3800);
+  }
+
+  function envFlags() {
+    const ua = navigator.userAgent || '';
+    const isWebView = /;\s*wv\)/i.test(ua) || /\bVersion\/\d+\.\d+.*Chrome/i.test(ua);
+    let isIframe = false;
+    try { isIframe = window.self !== window.top; } catch (_) { isIframe = true; }
+    const isHttps = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+    return { isWebView, isIframe, isHttps };
+  }
+
+  function buildOAuthUrl(clientId) {
+    const redirectUri = window.location.origin + window.location.pathname;
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      response_type: 'token',
+      scope: SCOPE,
+      prompt: 'consent',
+      include_granted_scopes: 'true'
+    });
+    return 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+  }
+
+  function parseOAuthHash() {
+    const hash = window.location.hash || '';
+    if (!hash.includes('access_token=')) return false;
+    const params = new URLSearchParams(hash.replace(/^#/, ''));
+    const tok = params.get('access_token');
+    const exp = params.get('expires_in') || '3600';
+    if (!tok) return false;
+    saveToken(tok, exp);
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (_) {}
+    showToast('YouTube Connected (Unlisted Ready)!');
+    updateModalStatus();
+    return true;
+  }
+
+  function updateModalStatus() {
+    const badge = document.getElementById('yt-np-status-badge');
+    const tok = getToken();
+    if (badge) {
+      if (tok) {
+        badge.className = 'yt-np-badge ok';
+        badge.textContent = '● YouTube Connected (Unlisted Ready)';
+      } else {
+        badge.className = 'yt-np-badge';
+        badge.textContent = '○ Not Connected';
+      }
+    }
+  }
+
+  function ensureModal() {
+    let m = document.getElementById('yt-nopopup-modal');
+    if (m) return m;
+    const env = envFlags();
+    const note = env.isWebView
+      ? 'Android WebView detected: Google blocks popups here. Tap "Open in Chrome" or paste a token below.'
+      : env.isIframe
+        ? 'Preview iframe detected: open your hosted HTTPS URL in a real browser tab for Redirect Login, or paste a token below.'
+        : 'Same-tab Redirect Login avoids ALL popup blockers on mobile Chrome, Safari, and DeX.';
+
+    m = document.createElement('div');
+    m.id = 'yt-nopopup-modal';
+    m.innerHTML = `
+      <div class="yt-np-card" role="dialog" aria-label="No-Popup YouTube Login">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13.5px;color:#22d3ee;">🔑 YouTube Login (No Popup)</strong>
+          <button type="button" class="btn sm" id="yt-np-close">×</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span id="yt-np-status-badge" class="yt-np-badge">○ Not Connected</span>
+        </div>
+        <div style="font-size:11px;opacity:0.86;line-height:1.35;">${note}</div>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;">
+          <span>Your Google OAuth Client ID (stored locally):</span>
+          <input type="text" id="yt-np-cid" class="a7-input" placeholder="123456-abc.apps.googleusercontent.com" style="padding:6px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.5);color:inherit;" />
+        </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sm primary" id="yt-np-redirect-btn">🔑 Sign in Without Popup (Redirect)</button>
+          <button type="button" class="btn sm" id="yt-np-chrome-btn">🌐 Open in Chrome</button>
+        </div>
+        <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:8px;display:flex;flex-direction:column;gap:5px;">
+          <span style="font-size:10.5px;opacity:0.8;">Manual Fallback — Paste OAuth Token (masked):</span>
+          <div style="display:flex;gap:5px;">
+            <input type="password" id="yt-np-paste-tok" placeholder="Paste ya29... access token" autocomplete="off" style="flex:1;padding:5px 8px;border-radius:8px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.5);color:inherit;font-size:11px;" />
+            <button type="button" class="btn sm" id="yt-np-save-tok">Save</button>
+            <button type="button" class="btn sm" id="yt-np-clear-tok" style="background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.5);">Clear</button>
+          </div>
+        </div>
+        <div id="yt-np-msg" style="font-size:10.5px;opacity:0.9;"></div>
+      </div>
+    `;
+    document.body.appendChild(m);
+    const cidInp = m.querySelector('#yt-np-cid');
+    cidInp.value = getClientId();
+    m.querySelector('#yt-np-close').addEventListener('click', () => m.classList.remove('open'));
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+    m.querySelector('#yt-np-redirect-btn').addEventListener('click', () => {
+      const cid = cidInp.value.trim();
+      const msg = m.querySelector('#yt-np-msg');
+      if (!cid) { msg.textContent = 'Enter your Google OAuth Client ID first.'; return; }
+      saveClientId(cid);
+      const url = buildOAuthUrl(cid);
+      if (env.isHttps && !env.isIframe) {
+        window.location.assign(url);
+      } else {
+        msg.textContent = 'Open AuraOS on your HTTPS URL (e.g. GitHub Pages) to use same-tab redirect, or paste a token above.';
+      }
+    });
+    m.querySelector('#yt-np-chrome-btn').addEventListener('click', () => {
+      const url = window.location.href;
+      if (window.AuraNative && typeof window.AuraNative.openInApp === 'function') {
+        try { window.AuraNative.openInApp(url); return; } catch (_) {}
+      }
+      window.open(url, '_blank', 'noopener');
+    });
+    m.querySelector('#yt-np-save-tok').addEventListener('click', () => {
+      const inp = m.querySelector('#yt-np-paste-tok');
+      const v = inp.value.trim();
+      if (!v) return;
+      saveToken(v, 3600);
+      inp.value = '';
+      updateModalStatus();
+      showToast('YouTube Connected (Unlisted Ready)!');
+      m.querySelector('#yt-np-msg').textContent = 'Token saved locally (masked & excluded from backups).';
+    });
+    m.querySelector('#yt-np-clear-tok').addEventListener('click', () => {
+      clearToken();
+      updateModalStatus();
+      m.querySelector('#yt-np-msg').textContent = 'YouTube disconnected & token cleared.';
+    });
+    updateModalStatus();
+    return m;
+  }
+
+  function openNoPopupModal() {
+    const m = ensureModal();
+    const cidInp = m.querySelector('#yt-np-cid');
+    if (cidInp && !cidInp.value) cidInp.value = getClientId();
+    updateModalStatus();
+    m.classList.add('open');
+  }
+
+  function mountTriggers() {
+    const ap = document.getElementById('vs-autopilot-panel');
+    if (ap && !ap.querySelector('.yt-np-trigger')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'yt-np-trigger';
+      b.textContent = '🔑 No-Popup YouTube Login';
+      b.addEventListener('click', openNoPopupModal);
+      ap.appendChild(b);
+    }
+    const lc = document.getElementById('vs-live-clipper');
+    if (lc && !lc.querySelector('.yt-np-trigger')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'yt-np-trigger';
+      b.textContent = '🔑 No-Popup Login';
+      b.addEventListener('click', openNoPopupModal);
+      lc.appendChild(b);
+    }
+  }
+
+  window.auraYtNoPopup = {
+    open: openNoPopupModal,
+    buildOAuthUrl,
+    parseOAuthHash,
+    getToken,
+    clearToken,
+    envFlags
+  };
+
+  function bootYtNoPopup() {
+    parseOAuthHash();
+    mountTriggers();
+    setTimeout(mountTriggers, 450);
+    setTimeout(mountTriggers, 1400);
+    if (window.MutationObserver) {
+      let t = null;
+      new MutationObserver(() => {
+        if (t) return;
+        t = setTimeout(() => { t = null; mountTriggers(); }, 180);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootYtNoPopup);
+  else bootYtNoPopup();
 })();
 </script>
 </body>
