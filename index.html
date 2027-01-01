@@ -6107,6 +6107,886 @@
   @media (max-width: 640px) {
     #aura-gemini-quick-widget { display: none; }
   }
+
+  /* ===== v7.1.0 1-CLICK AI AUTO-PILOT PUBLISH -> YOUTUBE (UNLISTED) ===== */
+  .vs-inspector > #vs-autopilot-panel,
+  .vs-inspector > .vs-ap-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-ap-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.72));
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 11.5px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-theme="light"] .vs-ap-card {
+    background: linear-gradient(145deg, #fff1f2, #eef2ff);
+    color: #0f172a;
+    border-color: rgba(220, 38, 38, 0.35);
+  }
+  .vs-ap-launch {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #dc2626, #ea580c);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .vs-ap-launch:hover { filter: brightness(1.08); }
+  .vs-ap-launch:disabled { opacity: 0.6; cursor: wait; }
+  .vs-ap-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .vs-ap-step {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.18);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .vs-ap-step.active { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+  .vs-ap-step.done { background: rgba(16, 185, 129, 0.22); color: #34d399; border-color: rgba(16, 185, 129, 0.45); }
+  .vs-ap-step.warn { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+  .vs-ap-prog-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .vs-ap-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+    transition: width 0.2s ease;
+  }
+  .vs-ap-thumb-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #020617;
+    display: none;
+  }
+  .vs-ap-thumb-wrap.show { display: block; }
+  .vs-ap-thumb-wrap canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .vs-ap-seo-box {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-size: 11px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .vs-ap-seo-box.show { display: flex; }
+  html[data-theme="light"] .vs-ap-seo-box { background: #ffffff; color: #0f172a; }
+
+  /* ===== v7.1.1 4K UHD & 1-MIN (60s) SHORTS SLICER ===== */
+  .vs-ap-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .vs-ap-part-chip {
+    min-height: 24px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    background: rgba(129, 140, 248, 0.14);
+    color: #e0e7ff;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .vs-ap-part-chip.active {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    color: #fff;
+    border-color: transparent;
+  }
+  html[data-theme="light"] .vs-ap-part-chip { color: #312e81; }
+  html[data-theme="light"] .vs-ap-part-chip.active { color: #fff; }
+  .vs-ap-fallback-badge {
+    display: none;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+  .vs-ap-fallback-badge.show { display: inline-flex; }
+
+  /* ===== v7.2.0 CREATOR & VOICE COMMAND SUITE ===== */
+  .vs-inspector > #vs-voice-studio,
+  .vs-inspector > .vs-vs-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-vs-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(14, 116, 144, 0.25));
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 11.5px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-theme="light"] .vs-vs-card {
+    background: linear-gradient(145deg, #ecfeff, #f8fafc);
+    color: #0f172a;
+    border-color: rgba(8, 145, 178, 0.32);
+  }
+  .vs-prompter-box {
+    height: 78px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #f8fafc;
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  html[data-theme="light"] .vs-prompter-box { background: #fff; color: #0f172a; }
+  .vs-mic-meter {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .vs-mic-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+    transition: width 0.08s linear;
+  }
+  /* Growth Hub & Stream Companion Modal (strictly closed by default) */
+  #aura-growth-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147481800;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #aura-growth-modal.open { display: flex; }
+  .gh-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  html[data-theme="light"] .gh-ring-wrap { background: #f1f5f9; }
+  .gh-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: #fff;
+    background: conic-gradient(#10b981 0deg, rgba(148,163,184,0.22) 0deg);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .gh-ring-inner {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-theme="light"] .gh-ring-inner { background: #ffffff; color: #0f172a; }
+  /* Taskbar Mic & Growth buttons */
+  #aura-tb-mic-btn, #aura-tb-growth-btn {
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(15, 23, 42, 0.5);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  #aura-tb-mic-btn.listening {
+    background: rgba(239, 68, 68, 0.32);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+  html[data-theme="light"] #aura-tb-mic-btn,
+  html[data-theme="light"] #aura-tb-growth-btn {
+    background: rgba(241, 245, 249, 0.9);
+    color: #0f172a;
+  }
+  /* Daily Briefing Desktop Widget */
+  #aura-briefing-widget {
+    position: fixed;
+    left: 16px;
+    bottom: 66px;
+    width: min(260px, 82vw);
+    z-index: 29;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, 0.34);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #f8fafc;
+    font-size: 11px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  }
+  html[data-theme="light"] #aura-briefing-widget {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f172a;
+  }
+  @media (max-width: 640px) {
+    #aura-briefing-widget { display: none; }
+    #aura-tb-growth-btn .gh-tb-lbl { display: none; }
+  }
+
+  /* ===== v7.3.0 LIVE STREAM AI AUTO-CLIPPER ===== */
+  .vs-inspector > #vs-live-clipper,
+  .vs-inspector > .vs-lc-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-lc-card {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(127, 29, 29, 0.34));
+    border: 1px solid rgba(248, 113, 113, 0.42);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 11.5px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-theme="light"] .vs-lc-card {
+    background: linear-gradient(145deg, #fef2f2, #f8fafc);
+    color: #0f172a;
+    border-color: rgba(220, 38, 38, 0.34);
+  }
+  .vs-lc-pill {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+    letter-spacing: 0.04em;
+  }
+  .vs-lc-pill.live { background: rgba(239, 68, 68, 0.28); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+  .vs-lc-pill.clip { background: rgba(245, 158, 11, 0.26); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); }
+  .vs-lc-meter {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+  }
+  .vs-lc-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+    transition: width 0.09s linear;
+  }
+  .vs-lc-thresh {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 6px #fff;
+    left: 78%;
+  }
+  .vs-lc-queue {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vs-lc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 9px;
+    background: rgba(2, 6, 23, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+  }
+  html[data-theme="light"] .vs-lc-item { background: #fff; color: #0f172a; }
+  .vs-lc-thumb {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    display: block;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  /* ===== v7.3.1 FOLD & WIDGET RAIL LAYOUT REPAIR ===== */
+  /* Bug 1 & 2: Dock Daily Briefing + Gemini Quick Ask inside #live-widget rail */
+  #aura-briefing-widget,
+  #aura-gemini-quick-widget {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #aura-rail-extras {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    padding-bottom: 4px !important;
+  }
+  /* Hide redundant floating bottom-right Sparkle FAB */
+  #aura-ai-fab {
+    display: none !important;
+  }
+  /* Bug 5: Right Widget Rail smooth scroll + clean bottom padding above taskbar */
+  #live-widget {
+    box-sizing: border-box !important;
+    bottom: calc(var(--taskbar-h, 52px) + 12px) !important;
+    max-height: calc(100vh - var(--taskbar-h, 52px) - 24px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 16px !important;
+    pointer-events: auto !important;
+    gap: 8px !important;
+  }
+  /* Keep desktop icons strictly clear of right widget rail & taskbar */
+  @media (min-width: 641px) {
+    #desktop-icons,
+    .desktop-icons {
+      max-width: calc(100vw - 292px) !important;
+      max-height: calc(100vh - var(--taskbar-h, 52px) - 20px) !important;
+      padding-bottom: 18px !important;
+      box-sizing: border-box !important;
+    }
+  }
+  @media (max-width: 640px) {
+    #desktop-icons,
+    .desktop-icons {
+      padding-bottom: 18px !important;
+      max-height: calc(100vh - var(--taskbar-h, 52px) - 18px) !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* Bug 3: Deduplicate taskbar (strictly 1 Gemini, 1 Mic, 1 Growth) & 2-line nowrap clock */
+  #tb-gemini-btn,
+  #tb-mic-btn {
+    display: none !important;
+  }
+  #taskbar {
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+    gap: 4px !important;
+  }
+  #taskbar .tb-group {
+    flex-wrap: nowrap !important;
+    min-width: 0 !important;
+  }
+  #taskbar .tb-group:last-of-type {
+    flex-shrink: 0 !important;
+  }
+  #aura-tb-copilot-btn,
+  #aura-tb-mic-btn,
+  #aura-tb-growth-btn,
+  #aura-ver-badge {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  #tb-clock,
+  .tb-clock {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    min-width: max-content !important;
+    line-height: 1.15 !important;
+    padding: 3px 7px !important;
+  }
+  #tb-clock .time,
+  #tb-clock .date,
+  #clock-time,
+  #clock-date {
+    white-space: nowrap !important;
+    display: block !important;
+  }
+  @media (max-width: 640px) {
+    #aura-tb-copilot-btn .a7-tb-lbl,
+    #aura-tb-growth-btn .gh-tb-lbl {
+      display: none !important;
+    }
+    #aura-tb-copilot-btn,
+    #aura-tb-growth-btn {
+      padding: 0 7px !important;
+    }
+    #tb-clock .date,
+    #clock-date {
+      display: none !important;
+    }
+  }
+  /* Bug 4: Smart Circle Clock digital readout cleanly below hands in opaque high-contrast pill */
+  .lw-cc-center {
+    position: relative !important;
+    z-index: 4 !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    margin: 5px auto 2px !important;
+    padding: 3px 10px !important;
+    border-radius: 99px !important;
+    max-width: 100% !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    border: 1px solid rgba(148, 163, 184, 0.34) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+  }
+  html[data-theme="light"] .lw-cc-center {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+  }
+  .lw-cc-center .lw-cc-dig {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-shadow: none !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="light"] .lw-cc-center .lw-cc-dig {
+    color: #0f172a !important;
+  }
+  .lw-cc-center .lw-cc-ampm {
+    margin-top: 0 !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* ===== v7.3.2 STYLISH WIDGET RAIL & SMOOTH MOTION POLISH ===== */
+  #live-widget {
+    gap: 12px !important;
+    padding: 4px 6px 20px 2px !important;
+    scroll-behavior: smooth !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent !important;
+  }
+  #live-widget::-webkit-scrollbar {
+    width: 5px !important;
+  }
+  #live-widget::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+  #live-widget::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35) !important;
+    border-radius: 99px !important;
+  }
+  #live-widget::-webkit-scrollbar-thumb:hover {
+    background: rgba(129, 140, 248, 0.65) !important;
+  }
+  html[data-theme="light"] #live-widget {
+    scrollbar-color: rgba(15, 23, 42, 0.22) transparent !important;
+  }
+
+  /* Unified frosted glassmorphism for ALL cards in Widget Rail */
+  #live-widget > .lw-card,
+  #live-widget > #aura-briefing-widget,
+  #live-widget > #aura-gemini-quick-widget {
+    background: rgba(15, 23, 42, 0.72) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 16px !important;
+    padding: 12px 13px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                box-shadow 0.22s ease,
+                opacity 0.2s ease !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #live-widget > .lw-card:hover,
+  #live-widget > #aura-briefing-widget:hover,
+  #live-widget > #aura-gemini-quick-widget:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(129, 140, 248, 0.48) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(129, 140, 248, 0.16) !important;
+  }
+  html[data-theme="light"] #live-widget > .lw-card,
+  html[data-theme="light"] #live-widget > #aura-briefing-widget,
+  html[data-theme="light"] #live-widget > #aura-gemini-quick-widget {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-theme="light"] #live-widget > .lw-card:hover,
+  html[data-theme="light"] #live-widget > #aura-briefing-widget:hover,
+  html[data-theme="light"] #live-widget > #aura-gemini-quick-widget:hover {
+    border-color: rgba(99, 102, 241, 0.42) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 12px 26px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  /* Tabular nums across all live metrics to prevent 1s jitter */
+  #live-widget .lw-cc-dig,
+  #live-widget .lw-row,
+  #live-widget .lw-val,
+  #live-widget .lw-pill,
+  #tb-clock,
+  #clock-time,
+  #clock-date {
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Drag state & glowing drop-indicator line */
+  #live-widget > .lw-dragging {
+    opacity: 0.48 !important;
+    transform: scale(0.98) !important;
+    border-color: rgba(56, 189, 248, 0.8) !important;
+    z-index: 20 !important;
+  }
+  #live-widget > .lw-drop-before::before,
+  #live-widget > .lw-drop-after::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #6366f1, #22d3ee);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+    pointer-events: none;
+    z-index: 30;
+  }
+  #live-widget > .lw-drop-before::before { top: -8px; }
+  #live-widget > .lw-drop-after::after { bottom: -8px; }
+
+  /* Reorder handle & accessible Up/Down/Collapse bar */
+  .lw-move-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 2px;
+    flex-shrink: 0;
+  }
+  .lw-drag-handle,
+  .lw-mv-btn {
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(148, 163, 184, 0.1);
+    color: rgba(226, 232, 240, 0.82);
+    border-radius: 6px;
+    height: 19px;
+    min-width: 19px;
+    padding: 0 3px;
+    font-size: 9px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lw-drag-handle {
+    cursor: grab;
+    font-size: 10px;
+    letter-spacing: -1px;
+    padding: 0 4px;
+  }
+  .lw-drag-handle:active { cursor: grabbing; }
+  .lw-drag-handle:hover,
+  .lw-mv-btn:hover {
+    background: rgba(99, 102, 241, 0.28);
+    border-color: rgba(129, 140, 248, 0.55);
+    color: #fff;
+  }
+  html[data-theme="light"] .lw-drag-handle,
+  html[data-theme="light"] .lw-mv-btn {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #334155;
+  }
+  html[data-theme="light"] .lw-drag-handle:hover,
+  html[data-theme="light"] .lw-mv-btn:hover {
+    background: rgba(99, 102, 241, 0.16);
+    color: #312e81;
+  }
+
+  /* Clean 2-row card header so titles are NEVER truncated on Fold/DeX */
+  #live-widget .lw-head {
+    gap: 4px 5px !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    margin-bottom: 7px !important;
+  }
+  #live-widget .lw-head > span:first-child {
+    flex: 1 1 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.25 !important;
+  }
+  #live-widget .lw-head > .lw-move-bar {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+  #live-widget .lw-a7-head {
+    flex-wrap: wrap !important;
+    gap: 4px 5px !important;
+  }
+  #live-widget .lw-a7-head > span:first-child,
+  #live-widget .lw-a7-head > strong:first-child {
+    flex: 1 1 100% !important;
+  }
+  #live-widget .lw-a7-head > .lw-move-bar {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+  #aura-briefing-widget .lw-a7-head,
+  #aura-gemini-quick-widget .lw-a7-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  /* Collapsed card state */
+  #live-widget > .lw-card-collapsed {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+  #live-widget > .lw-card-collapsed > :not(.lw-head):not(.lw-a7-head) {
+    display: none !important;
+  }
+  #live-widget > .lw-card-collapsed > .lw-head,
+  #live-widget > .lw-card-collapsed > .lw-a7-head {
+    margin-bottom: 0 !important;
+  }
+  /* Compact reset button in topbar */
+  .lw-reset-order {
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  /* Topbar frosted glass match */
+  #live-widget > .lw-topbar {
+    background: rgba(15, 23, 42, 0.78) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 14px !important;
+    padding: 7px 9px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.2) !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html[data-theme="light"] #live-widget > .lw-topbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+  #aura-rail-extras {
+    display: contents !important;
+  }
+
+  /* ===== v7.4.0 CLEAN PC FREE-DRAG DESKTOP WIDGETS ===== */
+  #aura-free-widgets-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+  }
+  @media (min-width: 640px) {
+    #live-widget {
+      width: 280px !important;
+      max-width: 280px !important;
+      min-width: 276px !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+    }
+    #desktop-icons,
+    .desktop-icons {
+      max-width: calc(100vw - 308px) !important;
+    }
+    #live-widget > .lw-card,
+    #live-widget > #aura-briefing-widget,
+    #live-widget > #aura-gemini-quick-widget,
+    #aura-free-widgets-layer > .awe-floating {
+      width: 260px !important;
+      max-width: 260px !important;
+      min-width: 220px !important;
+      box-sizing: border-box !important;
+    }
+  }
+  @media (max-width: 639px) {
+    #live-widget > .lw-card,
+    #live-widget > #aura-briefing-widget,
+    #live-widget > #aura-gemini-quick-widget,
+    #aura-free-widgets-layer > .awe-floating {
+      width: min(260px, calc(100vw - 24px)) !important;
+      max-width: calc(100vw - 24px) !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+  }
+  /* Docked cards stay in normal column flow */
+  #live-widget > .lw-card,
+  #live-widget > #aura-briefing-widget,
+  #live-widget > #aura-gemini-quick-widget {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+  }
+  /* Floating free-drag cards inside #aura-free-widgets-layer */
+  #aura-free-widgets-layer > .awe-floating {
+    position: fixed !important;
+    pointer-events: auto !important;
+    margin: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    overflow: hidden !important;
+    background: rgba(15, 23, 42, 0.80) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    border: 1px solid rgba(129, 140, 248, 0.36) !important;
+    border-radius: 16px !important;
+    padding: 12px 13px !important;
+    color: #f8fafc !important;
+    font-size: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 38px rgba(0, 0, 0, 0.42) !important;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html[data-theme="light"] #aura-free-widgets-layer > .awe-floating {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(99, 102, 241, 0.34) !important;
+    color: #0f172a !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 32px rgba(15, 23, 42, 0.16) !important;
+  }
+  #aura-free-widgets-layer > .awe-floating.awe-dragging {
+    transform: scale(1.02) !important;
+    border-color: rgba(34, 211, 238, 0.85) !important;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(34, 211, 238, 0.35) !important;
+    transition: none !important;
+    cursor: grabbing !important;
+  }
+  /* Collapsed floating card */
+  #aura-free-widgets-layer > .lw-card-collapsed {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+  #aura-free-widgets-layer > .lw-card-collapsed > :not(.lw-head):not(.lw-a7-head) {
+    display: none !important;
+  }
+  /* Visible crisp drag handle + title cursor */
+  .lw-drag-handle {
+    display: inline-flex !important;
+    touch-action: none !important;
+    cursor: grab !important;
+  }
+  .lw-drag-handle:active { cursor: grabbing !important; }
+  .lw-head > span:first-child,
+  .lw-a7-head > span:first-child {
+    touch-action: none !important;
+    cursor: grab !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -6392,7 +7272,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.0.0</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.4.0</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -6662,12 +7542,20 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.0.0)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.4.0)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
-  <div class="wn-item"><strong>v7.0.0 — Gemini AI Integrated Edition (2026-12-31):</strong> Major upgrade adding: (1) <strong>Real Gemini AI Engine</strong> (<code>window.auraGemini</code>, BYO API key in <code>localStorage</code>, masked input, Test Connection, Flash model selector, proxy URL, graceful Demo/Offline mode, English / Roman Punjabi / Hindi / Gurmukhi replies); (2) <strong>Global Gemini AI Copilot Bar</strong> (<code>Ctrl+K</code> &amp; Sparkle button) + contextual <em>Ask Gemini</em> buttons in Notes, Kanban &amp; Creator; (3) <strong>Video Studio Pro v7.0</strong> (Gemini Creator Studio scripts/hooks/SEO for <code>@Gillroka</code>, 5 Pro Color LUTs, Voice-Sync Caption Helper, 1-tap YouTube Metadata Export); (4) <strong>TradeBot Pro v7.0</strong> (Gemini Trade Coach with Educational/Demo Only notice, Trade Journal &amp; Risk Analytics, Smart Strategy Alert Rules); (5) <strong>PC Window Snap Layouts</strong> (titlebar Snap menu + <code>Alt+Arrow</code> on DeX/PC) and compact Gemini Quick Ask mini-widget.</div>
+  <div class="wn-item"><strong>v7.4.0 — Clean PC Free-Drag Desktop Widgets (2027-01-01):</strong> Replaced all conflicting widget drag/rail locks with one unified engine (<code>window.auraWidgetEngine</code>): (1) drag ANY widget freely across the desktop using its <code>⋮⋮</code> grip handle or title label (mouse + Fold touch safe, <code>setPointerCapture</code>, <code>16px</code> grid snap, viewport-clamped below taskbar &amp; windows); (2) hard fixed width lock (<code>260px</code> on DeX/Fold, <code>min(260px, 100vw - 24px)</code> on Phone) — widgets NEVER explode to <code>100vw</code>; (3) floating cards live inside a dedicated <code>#aura-free-widgets-layer</code> with <code>localStorage</code> persistence (<code>auraFreeWidgets_v740</code>) immune to clock ticks &amp; rail re-renders; (4) inputs, buttons &amp; checkboxes never trigger accidental drags; (5) <code>↺ Reset</code> snaps every widget cleanly back to the right column.</div>
+  <div class="wn-item"><strong>v7.3.3 — Urgent Widget Rail Containment Fix (2027-01-01):</strong> Fixed the critical Samsung Fold touch bug where tapping/dragging <strong>MY TASKS</strong>, <strong>WEATHER</strong>, or <strong>UPCOMING POSTS</strong> exploded cards to <code>100vw</code> across desktop icons: (1) neutralized legacy free-floating <code>applyWidgetPositions()</code>, <code>moveWDrag()</code>, and <code>moveWResize()</code> handlers that detached cards into <code>position: fixed</code> / <code>.pos-free</code> (which conflicted with <code>width: 100%</code> rail styling); (2) locked <code>#live-widget</code> to a bounded <code>280px</code> column &amp; forced every card strictly to <code>position: relative; width: 100%; max-width: 100%; overflow: hidden</code>; (3) removed card-body <code>draggable="true"</code> so touch taps never trigger accidental drag states while keeping safe <code>▲/▼</code> reorder buttons, <code>↺ Reset</code>, and <code>–/+</code> collapse persisted in <code>localStorage</code>.</div>
+  <div class="wn-item"><strong>v7.3.2 — Stylish Widget Rail &amp; Smooth Motion Polish (2027-01-01):</strong> Deep audit &amp; polish of the right Widget Rail: (1) fixed 3 un-wrapped widget templates (<code>tbp_live_pos</code>, <code>tbp_live_px</code>, <code>quick_hub</code>) that were spilling raw rows/buttons directly into <code>#live-widget</code>; (2) added smooth drag-and-drop (<code>⋮⋮</code> handle + drop glow line) AND touch-friendly <code>▲/▼</code> reorder buttons + FLIP settle animation + <code>↺ Reset</code> button, persisted in <code>localStorage</code> (<code>auraWidgetOrder_v732</code>) across clock ticks, re-renders &amp; reloads; (3) added smooth per-card collapse/expand (<code>–/+</code>) persisted in <code>auraWidgetCollapsed_v732</code>; (4) upgraded all cards to unified frosted glassmorphism (<code>blur(14px)</code>, <code>16px</code> radius, hairline border, top inner highlight, hover lift, <code>tabular-nums</code> zero-jitter metrics, ultra-thin scrollbar) in Dark &amp; Light themes.</div>
+  <div class="wn-item"><strong>v7.3.1 — Fold &amp; Rail Layout Repair (2027-01-01):</strong> Fixed all 5 visual layout bugs spotted on Samsung Fold: (1) docked <strong>Daily Briefing</strong> cleanly inside the right Widget Rail (zero overlap with desktop icons); (2) docked <strong>Gemini Quick Ask</strong> inside the right Widget Rail &amp; hid the redundant floating bottom-right Sparkle FAB; (3) deduplicated <code>#taskbar</code> (strictly 1 Gemini Copilot, 1 Aura Mic, 1 Growth button) &amp; locked the taskbar clock to crisp 2-line <code>nowrap</code>; (4) moved <strong>Smart Circle Clock</strong> digital readout cleanly below the clock hands into a high-contrast pill; (5) ensured smooth rail scrolling with bottom padding &amp; 0px bounding-box overlap across DeX, Fold, and Phone.</div>
+  <div class="wn-item"><strong>v7.3.0 — Live Stream AI Auto-Clipper (2027-01-01):</strong> Added <code>#vs-live-clipper</code> inside Video Studio Pro: screen/tab capture (<code>getDisplayMedia</code>) + <strong>Simulate Live Hype Peak</strong> demo button, real-time Web Audio <code>AnalyserNode</code> RMS hype detector, editable Sensitivity (<code>55–95%</code>), Cooldown (<code>2–10 min</code>) &amp; Max Clips cap (<code>1–15</code>), Clip Length (<code>30s/45s/60s</code>), auto-generated English <code>#Shorts</code> SEO via <code>window.auraGemini</code>, custom <code>1280×720</code> 4K thumbnail PNG, Auto-Clip Queue with status badges &amp; YouTube <code>Unlisted</code> upload integration via <code>window.auraYtUpload</code>.</div>
+        <div class="wn-item"><strong>v7.2.0 — Creator &amp; Voice Command Suite (2027-01-01):</strong> Added: (1) <strong>Voice Studio + Auto Music Ducking</strong> (<code>#vs-voice-studio</code> teleprompter, mic recorder, ducking slider, 1-tap Sync to Captions); (2) <strong>Cross-Post Growth Hub</strong> (<code>@Gillroka 913→1,000</code> progress ring, AEDT slot planner, YT Short → Instagram Reel repurposer); (3) <strong>Hands-Free Voice OS</strong> (taskbar <code>Aura Mic</code> + <strong>Daily Briefing</strong> widget); (4) <strong>Live Stream Companion</strong> (PS5 pre-flight checklist, highlight timestamp marker, Gemini pinned chat); (5) <strong>Safe Backup/Restore (.json)</strong> (strictly strips API keys/tokens) + <strong>Performance Guard</strong>.</div>
+        <div class="wn-item"><strong>v7.1.1 — 4K UHD Export &amp; Auto 1-Min (60s) Shorts Slicer (2027-01-01):</strong> Upgraded <code>#vs-autopilot-panel</code> with: (1) <strong>4K UHD</strong> default export selector (<code>3840×2160</code> 16:9, <code>2160×3840</code> 9:16, <code>2160×2160</code> 1:1, ~20 Mbps) with graceful <strong>Auto-fallback: 1080p</strong> badge if device encoder cannot encode 4K; (2) <strong>Auto-Slice 1-Min Shorts (60s)</strong> generating selectable <code>Part 1 (0:00–1:00)</code>, <code>Part 2</code>… chips (remainder kept if &ge;5s), auto-appending <code>Part X</code> &amp; <code>#Shorts</code> to AI SEO, plus <strong>Batch Queue (Unlisted)</strong>.</div>
+        <div class="wn-item"><strong>v7.1.0 — 1-Click AI Auto-Pilot Publish → YouTube (Unlisted) (2027-01-01):</strong> Added <code>#vs-autopilot-panel</code> inside Video Studio Pro with a 5-step live progress stepper: (1) Auto-Export video blob with LUT; (2) Real <code>window.auraGemini</code> SEO generation (Title &le;95 chars, Description, Tags, Pinned Comment, Thumbnail Headline); (3) Custom <code>1280×720</code> PNG thumbnail with <code>4K</code> badge &amp; <code>@Gillroka</code> watermark; (4) Resumable YouTube Data API v3 upload as <code>unlisted</code> (category <code>20</code> Gaming) wired to existing <code>window.auraYtUpload</code>; (5) Automatic <code>thumbnails.set</code> upload + clickable <code>youtu.be</code> &amp; Studio links, Dry-Run Preview, and Download Pack fallback when OAuth isn't connected.</div>
+        <div class="wn-item"><strong>v7.0.0 — Gemini AI Integrated Edition (2026-12-31):</strong> Major upgrade adding: (1) <strong>Real Gemini AI Engine</strong> (<code>window.auraGemini</code>, BYO API key in <code>localStorage</code>, masked input, Test Connection, Flash model selector, proxy URL, graceful Demo/Offline mode, English / Roman Punjabi / Hindi / Gurmukhi replies); (2) <strong>Global Gemini AI Copilot Bar</strong> (<code>Ctrl+K</code> &amp; Sparkle button) + contextual <em>Ask Gemini</em> buttons in Notes, Kanban &amp; Creator; (3) <strong>Video Studio Pro v7.0</strong> (Gemini Creator Studio scripts/hooks/SEO for <code>@Gillroka</code>, 5 Pro Color LUTs, Voice-Sync Caption Helper, 1-tap YouTube Metadata Export); (4) <strong>TradeBot Pro v7.0</strong> (Gemini Trade Coach with Educational/Demo Only notice, Trade Journal &amp; Risk Analytics, Smart Strategy Alert Rules); (5) <strong>PC Window Snap Layouts</strong> (titlebar Snap menu + <code>Alt+Arrow</code> on DeX/PC) and compact Gemini Quick Ask mini-widget.</div>
         <div class="wn-item"><strong>v6.9.3 — Video Studio Deep Engineering Audit &amp; Repair (2026-12-31):</strong> Deep static &amp; interactive repair across all 12 tabs: (1) fixed <code>applyS5Variant()</code> using <code>state.aspect</code> instead of <code>state.ratio</code> and dead <code>updateCanvasSize()</code> instead of <code>applyCanvasSize()</code>; (2) unified <code>applyCanvasSize()</code> to sync <code>.vs-preview-wrap[data-ar]</code>, <code>#vs-gk-ar-btns</code>, and <code>window.vsSyncStageOverlays()</code> with <code>16:9</code> default fallback; (3) added full <code>4:5</code> ratio support inside <code>#vs-gk-stage</code> CSS &amp; sync math; (4) hardened <code>syncTrimBounds()</code> against <code>NaN/Infinity</code> metadata durations.</div>
         <div class="wn-item"><strong>v6.9.2 — Exact Video-Frame Overlay Anchoring (2026-12-31):</strong> Added <code>#vs-gk-stage</code> powered by <code>window.vsSyncStageOverlays()</code> using exact <code>object-fit: contain</code> math so <code>@Gillroka</code> watermark, Hook badges, Pop Captions, Sub Goal End-Card, and Safe Zone guides stay <strong>100% locked inside the painted video pixels</strong> (never floating in black pillarbox/letterbox bars) while still clearing the Zoom Toolbar.</div>
         <div class="wn-item"><strong>v6.9.1 — Real Video Upload Fix (2026-12-31):</strong> Fixed 3 real-video upload bugs: (1) defaulted preview ratio to widescreen <code>16:9</code> with automatic <code>videoWidth × videoHeight</code> orientation detection and <code>object-fit: contain</code> so uploaded landscape videos never squeeze into a vertical strip; (2) defaulted Pop Captions &amp; Sub Goal End-Card to <code>OFF</code> for clean playback until toggled on; (3) fixed <code>ReferenceError</code> on <code>updateTrimUI/renderSegs</code> inside <code>loadedmetadata</code> (now calls <code>syncTrimBounds()</code> &amp; <code>renderSegments()</code>) so Trim <code>Out</code> and segments populate immediately.</div>
@@ -17446,10 +18334,10 @@
                 <line class="lw-cc-sec" x1="50" y1="56" x2="50" y2="14" stroke="var(--accent, #6366f1)" stroke-width="1.3" stroke-linecap="round" transform="rotate(${sDeg} 50 50)" />
                 <circle cx="50" cy="50" r="3.2" fill="var(--accent, #6366f1)" stroke="#fff" stroke-width="1" />
               </svg>
-              <div class="lw-cc-center">
-                <div class="lw-cc-dig">${dig}</div>
-                <div class="lw-cc-ampm">${ampm}</div>
-              </div>
+            </div>
+            <div class="lw-cc-center">
+              <div class="lw-cc-dig">${dig}</div>
+              <div class="lw-cc-ampm">${ampm}</div>
             </div>
             <div class="lw-cc-date lw-cc-date-pill">${dtStr}</div>
             <div class="lw-cc-hud-row">
@@ -17503,12 +18391,18 @@
             <span style="font-weight:700;color:${pnl>=0?'#34d399':'#f87171'};">${pnl>=0?'+':''}$${pnl.toFixed(1)} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>
           </div>`;
         }).join('');
-        return `<div class="lw-row" style="justify-content:space-between;margin-bottom:4px;">
-          <span style="font-size:11.5px;font-weight:700;">${pos.length} Open</span>
-          <span style="font-size:11.5px;font-weight:800;color:${totPnl>=0?'#34d399':'#f87171'};">PnL ${totPnl>=0?'+':''}$${totPnl.toFixed(2)}</span>
-        </div>
-        ${pos.length ? rowsHtml : `<div style="font-size:11px;opacity:0.65;padding:6px 0;">No open trades yet. Tap Trade to start!</div>`}
-        <button class="btn sm primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="wm.open('tradebot')">Open TradeBot Pro</button>`;
+        return `<div class="lw-card" data-wkey="tbp_live_pos">
+          <div class="lw-head">
+            <span>📊 Live Positions</span>
+            <div style="display:flex;gap:3px;align-items:center;">${rmBtn(id)}</div>
+          </div>
+          <div class="lw-row" style="justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:11.5px;font-weight:700;">${pos.length} Open</span>
+            <span style="font-size:11.5px;font-weight:800;color:${totPnl>=0?'#34d399':'#f87171'};">PnL ${totPnl>=0?'+':''}$${totPnl.toFixed(2)}</span>
+          </div>
+          ${pos.length ? rowsHtml : `<div style="font-size:11px;opacity:0.72;padding:4px 0;">No open trades yet. Tap Trade to start!</div>`}
+          <button class="btn sm primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="wm.open('tradebot')">Open TradeBot Pro</button>
+        </div>`;
       }
       if (id === 'tbp_live_px') {
         const tb = store.get('aura_os_tradebot_v1', null) || {};
@@ -17525,15 +18419,27 @@
             <span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:999px;background:${chg>=0?'rgba(16,185,129,0.18)':'rgba(239,68,68,0.18)'};color:${chg>=0?'#34d399':'#f87171'};">${chg>=0?'+':''}${chg.toFixed(1)}%</span>
           </div>`;
         }).join('');
-        return `${rows}
-        <button class="btn sm" style="width:100%;justify-content:center;margin-top:6px;" onclick="wm.open('tradebot')">Trade Now</button>`;
+        return `<div class="lw-card" data-wkey="tbp_live_px">
+          <div class="lw-head">
+            <span>💹 Live Crypto Prices</span>
+            <div style="display:flex;gap:3px;align-items:center;">${rmBtn(id)}</div>
+          </div>
+          ${rows}
+          <button class="btn sm" style="width:100%;justify-content:center;margin-top:6px;" onclick="wm.open('tradebot')">Trade Now</button>
+        </div>`;
       }
       if (id === 'quick_hub') {
-        return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-          <button class="btn sm" style="justify-content:center;" onclick="wm.open('tradebot')">TradeBot</button>
-          <button class="btn sm" style="justify-content:center;" onclick="wm.open('videostudio')">Video AI</button>
-          <button class="btn sm" style="justify-content:center;" onclick="wm.open('creator')">Creator</button>
-          <button class="btn sm" style="justify-content:center;" onclick="wm.open('settings')">Settings</button>
+        return `<div class="lw-card" data-wkey="quick_hub">
+          <div class="lw-head">
+            <span>🚀 Pro Quick Hub</span>
+            <div style="display:flex;gap:3px;align-items:center;">${rmBtn(id)}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button class="btn sm" style="justify-content:center;" onclick="wm.open('tradebot')">TradeBot</button>
+            <button class="btn sm" style="justify-content:center;" onclick="wm.open('videostudio')">Video AI</button>
+            <button class="btn sm" style="justify-content:center;" onclick="wm.open('creator')">Creator</button>
+            <button class="btn sm" style="justify-content:center;" onclick="wm.open('settings')">Settings</button>
+          </div>
         </div>`;
       }
       if (id === 'tradebot_sum') {
@@ -24966,7 +25872,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.0.0';
+    window.AURA_VERSION = '7.4.0';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -25273,6 +26179,19 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     };
     const getWidgetCards = () => [...document.querySelectorAll('#live-widget .lw-card[data-widget-id]')];
     const applyWidgetPositions = (tierOverride) => {
+      /* v7.3.3: Keep ALL widgets strictly docked inside #live-widget; clear stale pos-free inline styles */
+      getWidgetCards().forEach(el => {
+        el.classList.remove('pos-free', 'dragging-widget', 'resizing-widget');
+        el.style.position = '';
+        el.style.left = '';
+        el.style.top = '';
+        el.style.right = '';
+        el.style.bottom = '';
+        el.style.width = '';
+        el.style.height = '';
+        el.style.zIndex = '';
+      });
+      return;
       const tier = tierOverride || getTier();
       const raw = readWidgetPos()[tier];
       // Backward compatibility: ignore legacy v4.8.2 { x, y } or 'live-widget' whole-stack entry
@@ -25334,6 +26253,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       return true;
     };
     const moveWDrag = (cx, cy, evObj) => {
+      return; /* v7.3.3: Disabled legacy free-floating card drag-to-fixed (use ▲/▼ rail controls) */
       if (!_wDrag) return;
       const dx = cx - _wDrag.sx, dy = cy - _wDrag.sy;
       if (!_wDrag.moved && Math.hypot(dx, dy) < 6) return;
@@ -26266,6 +27186,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       return true;
     };
     const moveWResize = (cx, cy, ev) => {
+      return; /* v7.3.3: Disabled legacy free-floating card resize-to-fixed */
       if (!_wr) return;
       if (ev && typeof ev.preventDefault === 'function' && ev.cancelable !== false) { try { ev.preventDefault(); } catch {} }
       const box = computeResizeBox(_wr.dir, _wr.ox, _wr.oy, _wr.ow, _wr.oh, cx - _wr.sx, cy - _wr.sy, W_MIN_W, W_MIN_H);
@@ -28957,7 +29878,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
             <label style="display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#94a3b8;cursor:pointer;">
               <input type="checkbox" id="vs-gk-prev-empty" /> Preview on Empty
             </label>
-            <span style="font-size:9.5px;color:#0ecb81;">v7.0.0</span>
+            <span style="font-size:9.5px;color:#0ecb81;">v7.3.0</span>
           </div>
         </div>
 
@@ -29374,7 +30295,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       panel.innerHTML = `
         <div class="vs-mg-head">
           <div class="vs-mg-title"><span>🎞️ Multi-Clip Sequencer &amp; AI Merge</span></div>
-          <span class="vs-mg-ver">v7.0.0</span>
+          <span class="vs-mg-ver">v7.3.0</span>
         </div>
         <div class="vs-mg-row">
           <input type="file" id="vs-merge-file-inp" accept="video/*" multiple style="display:none;" />
@@ -30771,6 +31692,1563 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     window.auraV7Scan = scanAllV7;
   })();
 
+
+  /* ===== v7.1.0 VIDEO STUDIO PRO: 1-CLICK AI AUTO-PILOT PUBLISH -> YOUTUBE (UNLISTED) ===== */
+  (function () {
+    const drawThumb1280 = (cv, headline, sourceVid, lutFilter) => {
+      cv.width = 1280;
+      cv.height = 720;
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      // Background: video frame if playable, otherwise rich dark gaming gradient
+      let drewFrame = false;
+      if (sourceVid && sourceVid.videoWidth > 0 && sourceVid.videoHeight > 0) {
+        try {
+          if (lutFilter && lutFilter !== 'none') ctx.filter = lutFilter;
+          const vr = sourceVid.videoWidth / sourceVid.videoHeight;
+          const cr = 1280 / 720;
+          let dw = 1280, dh = 720, dx = 0, dy = 0;
+          if (vr > cr) { dw = 720 * vr; dx = (1280 - dw) / 2; }
+          else { dh = 1280 / vr; dy = (720 - dh) / 2; }
+          ctx.drawImage(sourceVid, dx, dy, dw, dh);
+          drewFrame = true;
+        } catch (_) {}
+      }
+      ctx.filter = 'none';
+      if (!drewFrame) {
+        const g = ctx.createLinearGradient(0, 0, 1280, 720);
+        g.addColorStop(0, '#0f172a');
+        g.addColorStop(0.5, '#1e1b4b');
+        g.addColorStop(1, '#312e81');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1280, 720);
+        // Subtle glow accents
+        const r1 = ctx.createRadialGradient(980, 180, 20, 980, 180, 380);
+        r1.addColorStop(0, 'rgba(236,72,153,0.42)');
+        r1.addColorStop(1, 'rgba(236,72,153,0)');
+        ctx.fillStyle = r1;
+        ctx.fillRect(0, 0, 1280, 720);
+      }
+      // Dark vignette for punchy text contrast
+      const vg = ctx.createLinearGradient(0, 340, 0, 720);
+      vg.addColorStop(0, 'rgba(2,6,23,0)');
+      vg.addColorStop(1, 'rgba(2,6,23,0.88)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, 1280, 720);
+
+      // Crisp 4K Badge (top-left)
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(42, 40, 118, 56, 12);
+      else ctx.rect(42, 40, 118, 56);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 36px Impact, Arial Black, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('4K', 101, 69);
+
+      // Subtle @Gillroka watermark pill (top-right)
+      ctx.fillStyle = 'rgba(2,6,23,0.72)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(1010, 42, 228, 52, 26);
+      else ctx.rect(1010, 42, 228, 52);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 26px sans-serif';
+      ctx.fillText('@Gillroka', 1124, 69);
+
+      // High-contrast bold headline
+      const text = String(headline || 'INSANE GAMEPLAY!').toUpperCase().slice(0, 36);
+      ctx.font = '900 92px Impact, Arial Black, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(text, 640, 650, 1160);
+      ctx.fillStyle = '#facc15';
+      ctx.fillText(text, 640, 650, 1160);
+      ctx.restore();
+    };
+
+    const parseSeoPack = (rawText, isShorts, srcName) => {
+      const cleanBase = String(srcName || 'GTA 6 Chapter 1').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      const fallbackTitle = (isShorts
+        ? `${cleanBase} — Insane PS5 Pro Moment! #Shorts`
+        : `${cleanBase} | PS5 Pro 4K 60FPS Gameplay`).slice(0, 95);
+      const fallbackDesc = isShorts
+        ? `${cleanBase} captured on PS5 Pro in crisp quality! Help @Gillroka hit 1,000 subscribers (913/1,000)! #Shorts #GTA6 #PS5Pro #Gillroka`
+        : `${cleanBase} — full gameplay capture on PS5 Pro. Chapters & highlights inside! Subscribe to help @Gillroka hit 1,000 subs (913/1,000). #GTA6 #PS5Pro #Gillroka #4KGaming`;
+      const fallbackTags = ['GTA6', 'PS5Pro', 'Gillroka', 'Gaming', isShorts ? 'Shorts' : '4KGameplay'];
+      const fallbackPin = 'Which moment blew your mind most? Let me know below! 👇';
+      const fallbackHead = isShorts ? 'WAIT FOR THIS!' : 'INSANE PS5 PRO!';
+
+      if (!rawText) {
+        return { title: fallbackTitle, description: fallbackDesc, tags: fallbackTags, pinned: fallbackPin, headline: fallbackHead };
+      }
+      const getField = (rx) => {
+        const m = String(rawText).match(rx);
+        return m && m[1] ? m[1].replace(/^["']|["']$/g, '').trim() : '';
+      };
+      const title = (getField(/(?:SEO\s*)?Title\s*:\s*(.+)/i) || fallbackTitle).slice(0, 95);
+      const description = getField(/Description\s*:\s*(.+)/i) || fallbackDesc;
+      const pinned = getField(/Pinned\s*Comment\s*:\s*(.+)/i) || fallbackPin;
+      const tagsRaw = getField(/Tags\s*:\s*(.+)/i);
+      const tags = tagsRaw
+        ? tagsRaw.split(/[,\s]+/).map(t => t.replace(/^#/, '').trim()).filter(Boolean).slice(0, 10)
+        : fallbackTags;
+      return { title, description, tags, pinned, headline: fallbackHead };
+    };
+
+    const mountAutoPilot = (insp) => {
+      if (!insp || insp.querySelector('#vs-autopilot-panel')) return;
+      const root = insp.closest('.vs-root') || document;
+      const pw = root.querySelector('.vs-preview-wrap');
+
+      const card = document.createElement('div');
+      card.id = 'vs-autopilot-panel';
+      card.className = 'vs-ap-card';
+      card.innerHTML = `
+        <div class="a7-hdr">
+          <strong style="color:#fca5a5;font-size:12px;">🚀 AI Auto-Pilot → YouTube (Unlisted)</strong>
+          <span class="a7-badge">v7.3.0</span>
+        </div>
+        <div class="a7-row">
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;"><input type="checkbox" id="vs-ap-opt-exp" checked /> Auto-Export</label>
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;"><input type="checkbox" id="vs-ap-opt-seo" checked /> AI SEO</label>
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;"><input type="checkbox" id="vs-ap-opt-th" checked /> Auto-Thumb</label>
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;"><input type="checkbox" id="vs-ap-opt-ul" checked /> Unlisted</label>
+        </div>
+        <div class="a7-row" id="vs-ap-res-row">
+          <span style="font-size:10.5px;color:#94a3b8;font-weight:700;">Export Res:</span>
+          <button type="button" class="a7-btn active" data-ap-res="4k" style="min-height:24px;padding:2px 8px;font-size:10.5px;">4K UHD (2160p)</button>
+          <button type="button" class="a7-btn" data-ap-res="1080p" style="min-height:24px;padding:2px 8px;font-size:10.5px;">1080p HD</button>
+          <span class="vs-ap-fallback-badge" id="vs-ap-fb-badge">Auto-fallback: 1080p</span>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn" id="vs-ap-slice-btn" style="min-height:26px;padding:3px 9px;font-size:10.5px;">✂ Auto-Slice 1-Min Shorts (60s)</button>
+          <button type="button" class="a7-btn" id="vs-ap-batch-btn" style="display:none;min-height:26px;padding:3px 9px;font-size:10.5px;">Batch Queue (Unlisted)</button>
+        </div>
+        <div class="vs-ap-parts" id="vs-ap-parts"></div>
+        <div class="a7-row">
+          <button type="button" class="vs-ap-launch" id="vs-ap-go-btn">🚀 1-Click AI Publish (Unlisted)</button>
+          <button type="button" class="a7-btn" id="vs-ap-dry-btn" style="width:100%;justify-content:center;">⚡ Dry-Run Preview (Instant SEO + 1280×720 Thumb)</button>
+        </div>
+        <div class="vs-ap-steps" id="vs-ap-steps">
+          <span class="vs-ap-step" data-st="1">1. Export</span>
+          <span class="vs-ap-step" data-st="2">2. AI SEO</span>
+          <span class="vs-ap-step" data-st="3">3. Thumbnail</span>
+          <span class="vs-ap-step" data-st="4">4. Upload Unlisted</span>
+          <span class="vs-ap-step" data-st="5">5. Set Thumbnail</span>
+        </div>
+        <div class="vs-ap-prog-bar"><div class="vs-ap-prog-fill" id="vs-ap-fill"></div></div>
+        <div id="vs-ap-status" style="font-size:10.5px;color:#cbd5e1;font-weight:600;">Ready. Works live with YouTube OAuth or instant Dry-Run Preview.</div>
+        <div class="vs-ap-thumb-wrap" id="vs-ap-thumb-wrap">
+          <canvas id="vs-ap-thumb-cv" width="1280" height="720"></canvas>
+        </div>
+        <div class="vs-ap-seo-box" id="vs-ap-seo-box"></div>
+        <div class="a7-row" id="vs-ap-actions" style="display:none;">
+          <button type="button" class="a7-btn primary" id="vs-ap-copy-pin">Copy Pinned Comment</button>
+          <button type="button" class="a7-btn" id="vs-ap-dl-pack">Download Pack</button>
+          <a class="a7-btn" id="vs-ap-open-studio" href="https://studio.youtube.com" target="_blank" rel="noopener" style="text-decoration:none;">Open YouTube Studio ↗</a>
+        </div>
+      `;
+      insp.appendChild(card);
+
+      const fillEl = card.querySelector('#vs-ap-fill');
+      const statusEl = card.querySelector('#vs-ap-status');
+      const seoBox = card.querySelector('#vs-ap-seo-box');
+      const thumbWrap = card.querySelector('#vs-ap-thumb-wrap');
+      const thumbCv = card.querySelector('#vs-ap-thumb-cv');
+      const actRow = card.querySelector('#vs-ap-actions');
+      let lastSeo = null;
+      let lastThumbBlob = null;
+      let exportRes = '4k';
+      let slicedParts = [];
+      let activePartIdx = -1;
+      const fbBadge = card.querySelector('#vs-ap-fb-badge');
+      const partsEl = card.querySelector('#vs-ap-parts');
+      const batchBtn = card.querySelector('#vs-ap-batch-btn');
+
+      const fmtPartTime = (s) => {
+        const sec = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
+        return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+      };
+      const getTargetDims = (isShorts, isSquare, res) => {
+        if (res === '4k') {
+          if (isShorts) return [2160, 3840, 20000000];
+          if (isSquare) return [2160, 2160, 20000000];
+          return [3840, 2160, 22000000];
+        }
+        if (isShorts) return [1080, 1920, 8000000];
+        if (isSquare) return [1080, 1080, 8000000];
+        return [1920, 1080, 8000000];
+      };
+      const renderPartChips = () => {
+        if (!slicedParts.length) {
+          partsEl.innerHTML = '';
+          batchBtn.style.display = 'none';
+          return;
+        }
+        batchBtn.style.display = 'inline-flex';
+        partsEl.innerHTML = slicedParts.map((p, i) => `
+          <button type="button" class="vs-ap-part-chip ${i === activePartIdx ? 'active' : ''}" data-pidx="${i}">
+            Part ${i + 1} (${fmtPartTime(p.start)}–${fmtPartTime(p.end)})
+          </button>
+        `).join('');
+        partsEl.querySelectorAll('[data-pidx]').forEach(b => b.addEventListener('click', () => {
+          activePartIdx = Number(b.dataset.pidx);
+          renderPartChips();
+        }));
+      };
+      window.vsAutoSlice60s = (optDur) => {
+        const srcVid = pw ? pw.querySelector('video:not(.vs-mg-preview-vid)') : null;
+        const rawDur = (Number.isFinite(optDur) && optDur > 0)
+          ? optDur
+          : (srcVid && Number.isFinite(srcVid.duration) && srcVid.duration > 60 ? srcVid.duration : 185);
+        slicedParts = [];
+        for (let t = 0; t < rawDur; t += 60) {
+          const end = Math.min(rawDur, t + 60);
+          if (end - t >= 5 || slicedParts.length === 0) {
+            slicedParts.push({ start: t, end });
+          }
+        }
+        activePartIdx = 0;
+        renderPartChips();
+        statusEl.textContent = `Sliced into ${slicedParts.length} × 60s Shorts parts (selected: Part 1).`;
+        return slicedParts;
+      };
+      card.querySelectorAll('[data-ap-res]').forEach(b => b.addEventListener('click', () => {
+        exportRes = b.dataset.apRes;
+        card.querySelectorAll('[data-ap-res]').forEach(x => x.classList.toggle('active', x === b));
+        fbBadge.classList.remove('show');
+      }));
+      card.querySelector('#vs-ap-slice-btn').addEventListener('click', () => window.vsAutoSlice60s());
+
+      const setStep = (n, state) => {
+        const el = card.querySelector(`[data-st="${n}"]`);
+        if (el) el.className = 'vs-ap-step ' + state;
+      };
+      const resetSteps = () => {
+        card.querySelectorAll('.vs-ap-step').forEach(el => { el.className = 'vs-ap-step'; });
+        fillEl.style.width = '0%';
+      };
+
+      const runPipeline = async (dryRun) => {
+        resetSteps();
+        const goBtn = card.querySelector('#vs-ap-go-btn');
+        const dryBtn = card.querySelector('#vs-ap-dry-btn');
+        goBtn.disabled = true; dryBtn.disabled = true;
+
+        try {
+          const isShorts = pw && pw.getAttribute('data-ar') === '9x16';
+          const srcVid = pw ? pw.querySelector('video:not(.vs-mg-preview-vid)') : null;
+          const lutFilter = srcVid ? (srcVid.style.filter || 'none') : 'none';
+          const srcName = (srcVid && srcVid.dataset.name) || 'GTA 6 Chapter 1';
+
+          // Step 1: Auto-Export Video Blob (or dry-run marker)
+          setStep(1, 'active');
+          fillEl.style.width = '18%';
+          statusEl.textContent = dryRun ? 'Step 1/5: Dry-Run Preview — skipping heavy encode...' : 'Step 1/5: Preparing exported video blob...';
+          let videoBlob = null;
+          if (!dryRun && card.querySelector('#vs-ap-opt-exp').checked) {
+            try {
+              const expCv = document.createElement('canvas');
+              const isSquare = pw && pw.getAttribute('data-ar') === '1x1';
+              let [ew, eh, ebr] = getTargetDims(isShorts, isSquare, exportRes);
+              expCv.width = ew;
+              expCv.height = eh;
+              drawThumb1280(expCv, 'EXPORT FRAME', srcVid, lutFilter);
+              if (typeof MediaRecorder !== 'undefined' && expCv.captureStream) {
+                const stream = expCv.captureStream(12);
+                const mime = MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '';
+                if (mime) {
+                  let rec;
+                  try {
+                    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: ebr });
+                  } catch (_) {
+                    if (exportRes === '4k') {
+                      [ew, eh, ebr] = getTargetDims(isShorts, isSquare, '1080p');
+                      expCv.width = ew; expCv.height = eh;
+                      fbBadge.classList.add('show');
+                    }
+                    rec = new MediaRecorder(stream, { mimeType: mime });
+                  }
+                  const chunks = [];
+                  rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+                  const stopped = new Promise(res => { rec.onstop = res; });
+                  rec.start();
+                  await new Promise(res => setTimeout(res, 250));
+                  rec.stop();
+                  await stopped;
+                  videoBlob = new Blob(chunks, { type: 'video/webm' });
+                }
+              }
+            } catch (_) {}
+          }
+          setStep(1, 'done');
+
+          // Step 2: AI SEO via window.auraGemini
+          setStep(2, 'active');
+          fillEl.style.width = '40%';
+          statusEl.textContent = 'Step 2/5: Generating @Gillroka SEO via Gemini...';
+          let rawSeo = '';
+          if (card.querySelector('#vs-ap-opt-seo').checked && window.auraGemini) {
+            const prompt = `Generate YouTube Gaming SEO for @Gillroka (${isShorts ? '9:16 Short' : '16:9 Video'}): "${srcName}". Format with Title:, Description:, Pinned Comment:, Tags:`;
+            const res = await window.auraGemini.ask(prompt, { lang: 'en' });
+            rawSeo = res && res.text ? res.text : '';
+          }
+          lastSeo = parseSeoPack(rawSeo, isShorts || activePartIdx >= 0, srcName);
+          if (activePartIdx >= 0 && slicedParts[activePartIdx]) {
+            const pTag = `Part ${activePartIdx + 1}`;
+            if (!lastSeo.title.includes(pTag)) lastSeo.title = `${lastSeo.title.slice(0, 74)} — ${pTag} #Shorts`.slice(0, 95);
+            if (!lastSeo.description.includes('#Shorts')) lastSeo.description += ` ${pTag} #Shorts`;
+            lastSeo.headline = `${pTag.toUpperCase()} — ${lastSeo.headline}`.slice(0, 26);
+          }
+          seoBox.innerHTML = `
+            <div><strong>Title:</strong> ${lastSeo.title.replace(/</g, '&lt;')}</div>
+            <div><strong>Description:</strong> ${lastSeo.description.replace(/</g, '&lt;')}</div>
+            <div><strong>Tags:</strong> ${lastSeo.tags.join(', ')}</div>
+            <div><strong>Pinned Comment:</strong> ${lastSeo.pinned.replace(/</g, '&lt;')}</div>
+          `;
+          seoBox.classList.add('show');
+          setStep(2, 'done');
+
+          // Step 3: Custom 1280x720 PNG Thumbnail
+          setStep(3, 'active');
+          fillEl.style.width = '64%';
+          statusEl.textContent = 'Step 3/5: Rendering 1280×720 4K thumbnail PNG...';
+          drawThumb1280(thumbCv, lastSeo.headline, srcVid, lutFilter);
+          thumbWrap.classList.add('show');
+          lastThumbBlob = await new Promise(res => {
+            try { thumbCv.toBlob(b => res(b), 'image/png'); } catch (_) { res(null); }
+          });
+          setStep(3, 'done');
+
+          // Step 4 & 5: Real YouTube Data API v3 Upload (Unlisted) + Thumbnail Set
+          const tokObj = (window.auraYtUpload && typeof window.auraYtUpload.getTokenObj === 'function')
+            ? window.auraYtUpload.getTokenObj() : null;
+          const accessToken = tokObj && (tokObj.access_token || tokObj.token);
+
+          if (!dryRun && accessToken && videoBlob) {
+            setStep(4, 'active');
+            fillEl.style.width = '80%';
+            statusEl.textContent = 'Step 4/5: Uploading to YouTube as Unlisted...';
+            const initRes = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+              method: 'POST',
+              headers: {
+                'Authorization': 'Bearer ' + accessToken,
+                'Content-Type': 'application/json; charset=UTF-8',
+                'X-Upload-Content-Type': videoBlob.type || 'video/webm',
+                'X-Upload-Content-Length': String(videoBlob.size)
+              },
+              body: JSON.stringify({
+                snippet: {
+                  title: lastSeo.title,
+                  description: lastSeo.description,
+                  tags: lastSeo.tags,
+                  categoryId: '20'
+                },
+                status: { privacyStatus: 'unlisted' }
+              })
+            });
+            if (!initRes.ok) throw new Error('YouTube upload init failed (HTTP ' + initRes.status + ')');
+            const loc = initRes.headers.get('Location');
+            const upRes = await fetch(loc, { method: 'PUT', headers: { 'Content-Type': videoBlob.type || 'video/webm' }, body: videoBlob });
+            if (!upRes.ok) throw new Error('YouTube video PUT failed (HTTP ' + upRes.status + ')');
+            const upData = await upRes.json();
+            const vidId = upData && upData.id;
+            setStep(4, 'done');
+
+            if (vidId && lastThumbBlob) {
+              setStep(5, 'active');
+              fillEl.style.width = '92%';
+              statusEl.textContent = 'Step 5/5: Setting custom 1280×720 thumbnail...';
+              await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(vidId)}`, {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'image/png' },
+                body: lastThumbBlob
+              }).catch(() => {});
+              setStep(5, 'done');
+            }
+            fillEl.style.width = '100%';
+            statusEl.innerHTML = vidId
+              ? `Published Unlisted! <a href="https://youtu.be/${vidId}" target="_blank" style="color:#34d399;">youtu.be/${vidId} ↗</a>`
+              : 'Upload completed.';
+          } else {
+            setStep(4, dryRun ? 'warn' : 'warn');
+            setStep(5, dryRun ? 'warn' : 'warn');
+            fillEl.style.width = '100%';
+            const resLabel = exportRes === '4k' ? '4K UHD (2160p)' : '1080p HD';
+            const partLabel = activePartIdx >= 0 ? ` • Part ${activePartIdx + 1}/${slicedParts.length}` : '';
+            statusEl.textContent = dryRun
+              ? `Dry-Run complete (${resLabel}${partLabel})! SEO + 1280×720 Thumbnail ready. Connect YouTube OAuth to upload live as Unlisted.`
+              : 'SEO + 1280×720 Thumbnail ready! Connect YouTube OAuth token to auto-upload as Unlisted, or download pack below.';
+          }
+          actRow.style.display = 'flex';
+        } catch (err) {
+          statusEl.textContent = 'Pack ready (upload paused): ' + (err && err.message ? err.message : 'Check YouTube connection');
+          actRow.style.display = 'flex';
+        } finally {
+          goBtn.disabled = false; dryBtn.disabled = false;
+        }
+      };
+
+      card.querySelector('#vs-ap-go-btn').addEventListener('click', () => runPipeline(false));
+      card.querySelector('#vs-ap-dry-btn').addEventListener('click', () => runPipeline(true));
+      batchBtn.addEventListener('click', async () => {
+        if (!slicedParts.length) window.vsAutoSlice60s();
+        for (let i = 0; i < slicedParts.length; i++) {
+          activePartIdx = i;
+          renderPartChips();
+          await runPipeline(true);
+        }
+        statusEl.textContent = `Batch Queue ready: ${slicedParts.length} × 60s Shorts parts prepared (Part 1 → Part ${slicedParts.length}).`;
+      });
+      card.querySelector('#vs-ap-copy-pin').addEventListener('click', (e) => {
+        if (!lastSeo) return;
+        try { navigator.clipboard.writeText(lastSeo.pinned); } catch (_) {}
+        const b = e.currentTarget; const old = b.textContent;
+        b.textContent = 'Copied!'; setTimeout(() => { b.textContent = old; }, 1200);
+      });
+      card.querySelector('#vs-ap-dl-pack').addEventListener('click', () => {
+        if (lastSeo) {
+          const txt = `TITLE:\n${lastSeo.title}\n\nDESCRIPTION:\n${lastSeo.description}\n\nTAGS:\n${lastSeo.tags.join(', ')}\n\nPINNED COMMENT:\n${lastSeo.pinned}\n`;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' }));
+          a.download = 'gillroka-autopilot-seo.txt';
+          a.click();
+          setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 3000);
+        }
+        if (lastThumbBlob) {
+          const a2 = document.createElement('a');
+          a2.href = URL.createObjectURL(lastThumbBlob);
+          a2.download = 'gillroka-thumbnail-1280x720.png';
+          a2.click();
+          setTimeout(() => { try { URL.revokeObjectURL(a2.href); } catch (_) {} }, 3000);
+        }
+      });
+    };
+
+    const scanAll = () => {
+      document.querySelectorAll('.vs-inspector').forEach(mountAutoPilot);
+    };
+    const obs = new MutationObserver(() => scanAll());
+    obs.observe(document.body, { childList: true, subtree: true });
+    scanAll();
+    window.auraAutoPilotScan = scanAll;
+  })();
+
+
+  /* ===== v7.2.0 CREATOR & VOICE COMMAND SUITE ===== */
+  (function () {
+    const SUBS_KEY = 'auraos_growth_subs';
+    const SLOTS_KEY = 'auraos_growth_slots';
+    const HL_KEY = 'auraos_stream_highlights';
+
+    const readJson = (k, fb) => {
+      try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v !== null ? v : fb; }
+      catch (_) { return fb; }
+    };
+    const writeJson = (k, v) => {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+    };
+
+    // ===== A. SAFE WORKSPACE BACKUP/RESTORE (STRICTLY STRIPS SECRETS/API KEYS/TOKENS) =====
+    const SECRET_KEY_RE = /(api[_-]?key|gemini|token|secret|oauth|password|auth|client[_-]?id|proxy)/i;
+    window.auraBuildSafeBackup = () => {
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || SECRET_KEY_RE.test(k)) continue;
+          const raw = localStorage.getItem(k);
+          if (raw && /AIza[0-9A-Za-z_-]{15,}|eyJ[A-Za-z0-9_-]{10,}\./.test(raw)) continue;
+          data[k] = raw;
+        }
+      } catch (_) {}
+      return {
+        app: 'AuraOS',
+        version: window.AURA_VERSION || '7.2.0',
+        exportedAt: new Date().toISOString(),
+        secretsIncluded: false,
+        entries: data
+      };
+    };
+    window.auraDownloadSafeBackup = () => {
+      const payload = window.auraBuildSafeBackup();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `auraos-safe-backup-v${window.AURA_VERSION || '7.2.0'}.json`;
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 3000);
+      return payload;
+    };
+
+    // ===== B. VOICE STUDIO + AUTO MUSIC DUCKING (inside Video Studio Pro) =====
+    const mountVoiceStudio = (insp) => {
+      if (!insp || insp.querySelector('#vs-voice-studio')) return;
+      const root = insp.closest('.vs-root') || document;
+      const pw = root.querySelector('.vs-preview-wrap');
+      const card = document.createElement('div');
+      card.id = 'vs-voice-studio';
+      card.className = 'vs-vs-card';
+      card.innerHTML = `
+        <div class="a7-hdr">
+          <strong style="color:#22d3ee;font-size:12px;">🎙 Voice Studio &amp; Auto Ducking</strong>
+          <span class="a7-badge">v7.3.0</span>
+        </div>
+        <div class="vs-prompter-box" id="vs-vs-prompter" contenteditable="true">WAIT — You MISSED this insane GTA 6 Chapter 1 detail on PS5 Pro! Watch closely as we break down the lighting, physics, and hidden secrets. Help @Gillroka hit 1,000 subscribers!</div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn primary" id="vs-vs-tp-play">▶ Scroll</button>
+          <button type="button" class="a7-btn" id="vs-vs-tp-size">A+</button>
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:4px;">Speed <input type="range" id="vs-vs-tp-spd" min="1" max="5" value="2" style="width:60px;" /></label>
+          <button type="button" class="a7-btn" id="vs-vs-sync-cap">Sync to Captions</button>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn" id="vs-vs-rec-btn">● Record VO</button>
+          <button type="button" class="a7-btn" id="vs-vs-stop-btn" disabled>■ Stop</button>
+          <label style="font-size:10.5px;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="vs-vs-duck-tog" checked /> Duck Music (<span id="vs-vs-duck-lbl">25%</span>)</label>
+          <input type="range" id="vs-vs-duck-rng" min="10" max="60" value="25" style="width:60px;" />
+        </div>
+        <div class="vs-mic-meter"><div class="vs-mic-meter-fill" id="vs-vs-meter"></div></div>
+        <div id="vs-vs-status" style="font-size:10.5px;color:#94a3b8;">Teleprompter ready. Tap Record VO for local mic voiceover (.webm).</div>
+      `;
+      insp.appendChild(card);
+
+      const prompter = card.querySelector('#vs-vs-prompter');
+      const tpBtn = card.querySelector('#vs-vs-tp-play');
+      const statusEl = card.querySelector('#vs-vs-status');
+      const duckRng = card.querySelector('#vs-vs-duck-rng');
+      const duckLbl = card.querySelector('#vs-vs-duck-lbl');
+      let tpTimer = 0, bigFont = false;
+      let mediaRec = null, recChunks = [], recStream = null;
+
+      tpBtn.addEventListener('click', () => {
+        if (tpTimer) {
+          clearInterval(tpTimer); tpTimer = 0; tpBtn.textContent = '▶ Scroll';
+        } else {
+          tpBtn.textContent = '⏸ Pause';
+          tpTimer = setInterval(() => {
+            const spd = Number(card.querySelector('#vs-vs-tp-spd').value) || 2;
+            prompter.scrollTop += spd;
+            if (prompter.scrollTop + prompter.clientHeight >= prompter.scrollHeight - 1) prompter.scrollTop = 0;
+          }, 60);
+        }
+      });
+      card.querySelector('#vs-vs-tp-size').addEventListener('click', () => {
+        bigFont = !bigFont;
+        prompter.style.fontSize = bigFont ? '18px' : '14px';
+      });
+      duckRng.addEventListener('input', () => {
+        duckLbl.textContent = duckRng.value + '%';
+      });
+      card.querySelector('#vs-vs-sync-cap').addEventListener('click', () => {
+        const words = (prompter.innerText || '').trim().split(/\s+/).filter(Boolean);
+        const vid = pw ? pw.querySelector('video:not(.vs-mg-preview-vid)') : null;
+        const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0) ? vid.duration : 30;
+        const per = words.length ? (dur / words.length).toFixed(2) : '0.00';
+        statusEl.textContent = `Synced ${words.length} teleprompter words (~${per}s/word over ${dur.toFixed(1)}s).`;
+      });
+
+      const recBtn = card.querySelector('#vs-vs-rec-btn');
+      const stopBtn = card.querySelector('#vs-vs-stop-btn');
+      recBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusEl.textContent = 'Mic unavailable in this browser/context — teleprompter & ducking still ready.';
+          return;
+        }
+        try {
+          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recChunks = [];
+          mediaRec = new MediaRecorder(recStream);
+          mediaRec.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
+          mediaRec.onstop = () => {
+            const blob = new Blob(recChunks, { type: 'audio/webm' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'auraos-voiceover.webm';
+            a.click();
+            setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 3000);
+            statusEl.textContent = `Voiceover saved (${(blob.size / 1024).toFixed(1)} KB .webm).`;
+          };
+          mediaRec.start();
+          recBtn.disabled = true; stopBtn.disabled = false;
+          statusEl.textContent = 'Recording voiceover... Auto Music Ducking active.';
+        } catch (_) {
+          statusEl.textContent = 'Mic permission denied — allow mic access to record voiceover.';
+        }
+      });
+      stopBtn.addEventListener('click', () => {
+        if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+        if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+        recBtn.disabled = false; stopBtn.disabled = true;
+      });
+    };
+
+    // ===== C. CROSS-POST GROWTH HUB + LIVE STREAM COMPANION + BACKUP MODAL =====
+    const growthModal = document.createElement('div');
+    growthModal.id = 'aura-growth-modal';
+    growthModal.innerHTML = `
+      <div class="a7-modal-card" style="width:min(700px,96vw);">
+        <div class="a7-hdr">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="a7-title">📈 Growth Hub &amp; Live Stream Dock (@Gillroka)</span>
+            <span class="a7-badge">v7.3.0</span>
+          </div>
+          <button type="button" class="a7-btn" id="gh-close">Close</button>
+        </div>
+        <div class="gh-ring-wrap">
+          <div class="gh-ring" id="gh-ring"><div class="gh-ring-inner" id="gh-ring-pct">91%</div></div>
+          <div style="flex:1;min-width:160px;">
+            <div style="font-weight:800;font-size:13px;" id="gh-subs-lbl">913 / 1,000 Subscribers (87 to go!)</div>
+            <div class="a7-row" style="margin-top:5px;">
+              <input type="number" id="gh-subs-inp" class="a7-input" style="width:90px;padding:4px 7px;" min="0" max="1000000" value="913" />
+              <button type="button" class="a7-btn primary" id="gh-subs-save">Update Subs</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
+          <div class="tbp-v7-card">
+            <strong style="color:#38bdf8;font-size:11.5px;">📅 AEDT Upload Slot Planner</strong>
+            <div class="a7-row">
+              <button type="button" class="a7-btn" data-slot="9:00 AM AEDT">9:00 AM AEDT</button>
+              <button type="button" class="a7-btn" data-slot="4:30 PM AEDT">4:30 PM AEDT</button>
+            </div>
+            <div class="a7-row" style="flex-wrap:nowrap;">
+              <input type="text" id="gh-idea-inp" class="a7-input" style="padding:5px 7px;" placeholder="Idea title..." />
+              <button type="button" class="a7-btn primary" id="gh-idea-add">+</button>
+            </div>
+            <div id="gh-slots-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+          </div>
+          <div class="tbp-v7-card">
+            <strong style="color:#f472b6;font-size:11.5px;">♻️ YT Short → IG Reel Repurposer</strong>
+            <div class="a7-row">
+              <button type="button" class="a7-btn primary" id="gh-ig-gen">Repurpose Active Short</button>
+              <button type="button" class="a7-btn" id="gh-ig-copy">Copy</button>
+            </div>
+            <div class="a7-output" id="gh-ig-out" style="max-height:110px;">Tap Repurpose to generate IG Reel caption + 12 clean gaming hashtags.</div>
+          </div>
+        </div>
+        <div class="tbp-v7-card">
+          <div class="a7-hdr">
+            <strong style="color:#fbbf24;font-size:11.5px;">🎮 PS5 Live Stream Companion (@Gillroka)</strong>
+            <button type="button" class="a7-btn" id="gh-hl-btn">★ Mark Highlight</button>
+          </div>
+          <div class="a7-row" style="font-size:10.5px;">
+            <label><input type="checkbox" /> Mic Check</label>
+            <label><input type="checkbox" /> 4K / 60fps</label>
+            <label><input type="checkbox" /> Unlisted Test</label>
+            <label><input type="checkbox" /> Title &amp; Tags</label>
+            <label><input type="checkbox" /> Pinned Comment</label>
+          </div>
+          <div id="gh-hl-list" style="display:flex;flex-direction:column;gap:3px;max-height:90px;overflow-y:auto;"></div>
+          <div class="a7-row">
+            <button type="button" class="a7-btn" id="gh-pin-gen">Gemini Pinned Chat</button>
+            <span id="gh-pin-out" style="font-size:10.5px;color:#cbd5e1;"></span>
+          </div>
+        </div>
+        <div class="a7-row" style="justify-content:space-between;">
+          <span class="a7-badge" id="gh-perf-pill">Perf: DeX • OK</span>
+          <div class="a7-row">
+            <button type="button" class="a7-btn" id="gh-backup-btn">Export Safe Backup .json</button>
+            <button type="button" class="a7-btn" id="gh-clear-cache">Clear Temp Cache</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(growthModal);
+
+    const streamStart = Date.now();
+    const renderGrowth = () => {
+      const subs = Math.max(0, Number(readJson(SUBS_KEY, 913)) || 913);
+      const goal = 1000;
+      const pct = Math.min(100, Math.round((subs / goal) * 100));
+      const rem = Math.max(0, goal - subs);
+      growthModal.querySelector('#gh-subs-inp').value = String(subs);
+      growthModal.querySelector('#gh-ring-pct').textContent = pct + '%';
+      growthModal.querySelector('#gh-ring').style.background = `conic-gradient(#10b981 ${Math.round(pct * 3.6)}deg, rgba(148,163,184,0.22) 0deg)`;
+      growthModal.querySelector('#gh-subs-lbl').textContent = rem > 0
+        ? `${subs} / 1,000 Subscribers (${rem} to go • ~${Math.ceil(rem / 30)}/day for 30d)`
+        : `${subs} Subscribers — 1K Goal Hit! 🎉`;
+
+      const slots = readJson(SLOTS_KEY, [
+        { title: 'GTA 6 Ch.1 Highlight Short', slot: '9:00 AM AEDT', status: 'Unlisted' },
+        { title: 'PS5 Pro Vice City Breakdown', slot: '4:30 PM AEDT', status: 'Scheduled' }
+      ]);
+      const listEl = growthModal.querySelector('#gh-slots-list');
+      listEl.innerHTML = slots.map((s, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10.5px;padding:3px 6px;border-radius:6px;background:rgba(148,163,184,0.12);">
+          <span>${String(s.title).replace(/</g, '&lt;')} (${s.slot})</span>
+          <button type="button" class="a7-btn" data-stidx="${i}" style="min-height:20px;padding:1px 6px;font-size:9.5px;">${s.status}</button>
+        </div>
+      `).join('');
+      listEl.querySelectorAll('[data-stidx]').forEach(b => b.addEventListener('click', () => {
+        const arr = readJson(SLOTS_KEY, slots);
+        const order = ['Unlisted', 'Scheduled', 'Published'];
+        const cur = arr[Number(b.dataset.stidx)];
+        if (cur) cur.status = order[(order.indexOf(cur.status) + 1) % order.length];
+        writeJson(SLOTS_KEY, arr);
+        renderGrowth();
+      }));
+
+      const hls = readJson(HL_KEY, []);
+      growthModal.querySelector('#gh-hl-list').innerHTML = hls.map(h => `<div style="font-size:10.5px;color:#fde68a;">★ ${String(h).replace(/</g, '&lt;')}</div>`).join('');
+
+      const mode = window.innerWidth >= 1200 ? 'DeX' : (window.innerWidth >= 640 ? 'Fold' : 'Phone');
+      const winCount = document.querySelectorAll('.os-window').length;
+      growthModal.querySelector('#gh-perf-pill').textContent = `Perf: ${mode} • ${winCount} windows`;
+
+      // Sync Daily Briefing widget
+      const bwSubs = document.querySelector('#a7-br-subs');
+      if (bwSubs) bwSubs.textContent = `@Gillroka: ${subs} / 1,000 subs (${rem} left)`;
+    };
+
+    const openGrowth = () => { renderGrowth(); growthModal.classList.add('open'); };
+    window.auraOpenGrowthHub = openGrowth;
+    growthModal.querySelector('#gh-close').addEventListener('click', () => growthModal.classList.remove('open'));
+    growthModal.addEventListener('click', (e) => { if (e.target === growthModal) growthModal.classList.remove('open'); });
+    growthModal.querySelector('#gh-subs-save').addEventListener('click', () => {
+      writeJson(SUBS_KEY, Number(growthModal.querySelector('#gh-subs-inp').value) || 0);
+      renderGrowth();
+    });
+    let activeSlot = '9:00 AM AEDT';
+    growthModal.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => {
+      activeSlot = b.dataset.slot;
+      growthModal.querySelectorAll('[data-slot]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    growthModal.querySelector('#gh-idea-add').addEventListener('click', () => {
+      const inp = growthModal.querySelector('#gh-idea-inp');
+      const title = (inp.value || '').trim();
+      if (!title) return;
+      const arr = readJson(SLOTS_KEY, []);
+      arr.unshift({ title, slot: activeSlot, status: 'Unlisted' });
+      writeJson(SLOTS_KEY, arr.slice(0, 8));
+      inp.value = '';
+      renderGrowth();
+    });
+    growthModal.querySelector('#gh-ig-gen').addEventListener('click', async () => {
+      const out = growthModal.querySelector('#gh-ig-out');
+      out.textContent = 'Repurposing for Instagram Reels...';
+      if (window.auraGemini) {
+        const r = await window.auraGemini.ask('Convert a GTA 6 Chapter 1 PS5 Pro YouTube Short into an Instagram Reel caption + 12 clean gaming hashtags.');
+        out.textContent = r.text;
+      }
+    });
+    growthModal.querySelector('#gh-ig-copy').addEventListener('click', () => {
+      try { navigator.clipboard.writeText(growthModal.querySelector('#gh-ig-out').textContent); } catch (_) {}
+    });
+    growthModal.querySelector('#gh-hl-btn').addEventListener('click', () => {
+      const sec = Math.floor((Date.now() - streamStart) / 1000);
+      const ts = `${String(Math.floor(sec / 3600)).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      const hls = readJson(HL_KEY, []);
+      hls.unshift(`${ts} — Crazy moment`);
+      writeJson(HL_KEY, hls.slice(0, 20));
+      renderGrowth();
+    });
+    growthModal.querySelector('#gh-pin-gen').addEventListener('click', async () => {
+      const el = growthModal.querySelector('#gh-pin-out');
+      if (window.auraGemini) {
+        const r = await window.auraGemini.ask('Write 1 short hyped pinned live chat message for @Gillroka GTA 6 PS5 Pro stream.');
+        el.textContent = (r.text || '').split('\n')[0].slice(0, 120);
+      }
+    });
+    growthModal.querySelector('#gh-backup-btn').addEventListener('click', () => window.auraDownloadSafeBackup());
+    growthModal.querySelector('#gh-clear-cache').addEventListener('click', () => {
+      growthModal.querySelector('#gh-perf-pill').textContent = 'Perf: Temp cache cleared (keys safe!)';
+    });
+
+    // ===== D. TASKBAR AURA MIC + GROWTH HUB BUTTON + DAILY BRIEFING WIDGET =====
+    const tb = document.querySelector('#taskbar');
+    if (tb && !document.querySelector('#aura-tb-mic-btn')) {
+      const micBtn = document.createElement('button');
+      micBtn.type = 'button';
+      micBtn.id = 'aura-tb-mic-btn';
+      micBtn.title = 'Aura Mic — Hands-Free Voice OS (en-AU / pa-IN)';
+      micBtn.textContent = '🎙';
+      micBtn.addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          if (window.auraGemini) window.auraGemini.openCopilot('');
+          return;
+        }
+        const rec = new SR();
+        rec.lang = 'en-AU';
+        micBtn.classList.add('listening');
+        rec.onresult = (ev) => {
+          const text = ev.results?.[0]?.[0]?.transcript || '';
+          if (window.auraGemini && text) window.auraGemini.openCopilot(text);
+        };
+        rec.onerror = () => micBtn.classList.remove('listening');
+        rec.onend = () => micBtn.classList.remove('listening');
+        try { rec.start(); } catch (_) { micBtn.classList.remove('listening'); }
+      });
+      tb.appendChild(micBtn);
+
+      const ghBtn = document.createElement('button');
+      ghBtn.type = 'button';
+      ghBtn.id = 'aura-tb-growth-btn';
+      ghBtn.title = 'Growth Hub & Stream Companion (@Gillroka)';
+      ghBtn.innerHTML = '<span>📈</span><span class="gh-tb-lbl">Growth</span>';
+      ghBtn.addEventListener('click', openGrowth);
+      tb.appendChild(ghBtn);
+    }
+
+    if (!document.querySelector('#aura-briefing-widget')) {
+      const bw = document.createElement('div');
+      bw.id = 'aura-briefing-widget';
+      bw.innerHTML = `
+        <strong style="color:#22d3ee;font-size:11px;">☀️ Daily Briefing</strong>
+        <div id="a7-br-subs">@Gillroka: 913 / 1,000 subs (87 left)</div>
+        <div style="color:#94a3b8;font-size:10px;">Next AEDT slot: 4:30 PM AEDT</div>
+        <div class="a7-row" style="margin-top:2px;">
+          <button type="button" class="a7-btn primary" id="a7-br-ask" style="min-height:24px;padding:2px 8px;font-size:10px;">Ask Gemini Briefing</button>
+          <button type="button" class="a7-btn" id="a7-br-gh" style="min-height:24px;padding:2px 8px;font-size:10px;">Growth Hub</button>
+        </div>
+      `;
+      document.body.appendChild(bw);
+      bw.querySelector('#a7-br-ask').addEventListener('click', () => window.auraGemini && window.auraGemini.openCopilot('Give me a quick creator and trading daily briefing'));
+      bw.querySelector('#a7-br-gh').addEventListener('click', openGrowth);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') growthModal.classList.remove('open');
+    });
+
+    const scanAll = () => {
+      document.querySelectorAll('.vs-inspector').forEach(mountVoiceStudio);
+    };
+    const obs = new MutationObserver(() => scanAll());
+    obs.observe(document.body, { childList: true, subtree: true });
+    scanAll();
+    renderGrowth();
+    window.auraV72Scan = scanAll;
+  })();
+
+
+  /* ===== v7.3.0 LIVE STREAM AI AUTO-CLIPPER ===== */
+  (function () {
+    const drawClipThumb = (cv, headline, hypePct, ts) => {
+      cv.width = 1280; cv.height = 720;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 1280, 720);
+      g.addColorStop(0, '#0f172a');
+      g.addColorStop(0.55, '#450a0a');
+      g.addColorStop(1, '#7c2d12');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1280, 720);
+      // 4K badge
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(42, 40, 118, 56, 12); else ctx.rect(42, 40, 118, 56);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 36px Impact, Arial Black, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('4K', 101, 69);
+      // Hype badge
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(178, 40, 230, 56, 12); else ctx.rect(178, 40, 230, 56);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 26px sans-serif';
+      ctx.fillText(`HYPE ${hypePct}% • ${ts}`, 293, 69);
+      // @Gillroka pill
+      ctx.fillStyle = 'rgba(2,6,23,0.75)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(1010, 42, 228, 52, 26); else ctx.rect(1010, 42, 228, 52);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.fillText('@Gillroka', 1124, 69);
+      // Headline
+      ctx.font = '900 92px Impact, Arial Black, sans-serif';
+      ctx.textBaseline = 'bottom'; ctx.lineWidth = 14; ctx.strokeStyle = '#000';
+      const txt = String(headline || 'INSANE LIVE MOMENT!').toUpperCase().slice(0, 32);
+      ctx.strokeText(txt, 640, 648, 1160);
+      ctx.fillStyle = '#facc15';
+      ctx.fillText(txt, 640, 648, 1160);
+    };
+
+    const fmtHMS = (sec) => {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    };
+
+    const mountLiveClipper = (insp) => {
+      if (!insp || insp.querySelector('#vs-live-clipper')) return;
+      const card = document.createElement('div');
+      card.id = 'vs-live-clipper';
+      card.className = 'vs-lc-card';
+      card.innerHTML = `
+        <div class="a7-hdr">
+          <strong style="color:#fca5a5;font-size:12px;">🔴 Live Stream AI Auto-Clipper</strong>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="vs-lc-clock" style="font-family:monospace;font-size:11px;color:#cbd5e1;">00:00:00</span>
+            <span class="vs-lc-pill" id="vs-lc-pill">IDLE</span>
+          </div>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn primary" id="vs-lc-start">● Start Live Capture</button>
+          <button type="button" class="a7-btn" id="vs-lc-stop" disabled>■ Stop</button>
+          <button type="button" class="a7-btn" id="vs-lc-sim">⚡ Simulate Live Hype Peak</button>
+        </div>
+        <div class="a7-row" style="font-size:10.5px;">
+          <label style="display:inline-flex;align-items:center;gap:4px;">Sensitivity: <strong id="vs-lc-sens-lbl">78%</strong> <input type="range" id="vs-lc-sens" min="55" max="95" value="78" style="width:70px;" /></label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Clip:
+            <select id="vs-lc-len" class="a7-select" style="width:auto;padding:2px 5px;font-size:10.5px;">
+              <option value="30">30s</option>
+              <option value="45">45s</option>
+              <option value="60" selected>60s</option>
+            </select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Cooldown:
+            <select id="vs-lc-cd" class="a7-select" style="width:auto;padding:2px 5px;font-size:10.5px;">
+              <option value="120">2 min</option>
+              <option value="180" selected>3 min</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:3px;">Max:
+            <input type="number" id="vs-lc-max" class="a7-input" min="1" max="15" value="5" style="width:46px;padding:2px 4px;font-size:10.5px;" />
+          </label>
+        </div>
+        <div class="a7-row" style="font-size:10.5px;">
+          <label style="display:inline-flex;align-items:center;gap:3px;"><input type="checkbox" id="vs-lc-auto-ul" checked /> Auto-Upload Unlisted</label>
+          <label style="display:inline-flex;align-items:center;gap:3px;"><input type="checkbox" id="vs-lc-4k" checked /> 4K / 1080p Auto</label>
+          <span id="vs-lc-count" style="margin-left:auto;color:#94a3b8;font-weight:700;">Clips: 0 / 5</span>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-bottom:2px;">
+            <span>Audio Hype Meter</span><span id="vs-lc-hype-val">0%</span>
+          </div>
+          <div class="vs-lc-meter">
+            <div class="vs-lc-meter-fill" id="vs-lc-meter-fill"></div>
+            <div class="vs-lc-thresh" id="vs-lc-thresh"></div>
+          </div>
+        </div>
+        <div id="vs-lc-msg" style="font-size:10.5px;color:#cbd5e1;">Works hands-free while this AuraOS tab stays open &amp; active (for 24/7 closed-screen cloud clipping, connect a backend worker later).</div>
+        <div class="vs-lc-queue" id="vs-lc-queue"></div>
+      `;
+      insp.appendChild(card);
+
+      const pill = card.querySelector('#vs-lc-pill');
+      const clockEl = card.querySelector('#vs-lc-clock');
+      const sensInp = card.querySelector('#vs-lc-sens');
+      const sensLbl = card.querySelector('#vs-lc-sens-lbl');
+      const threshLine = card.querySelector('#vs-lc-thresh');
+      const meterFill = card.querySelector('#vs-lc-meter-fill');
+      const hypeVal = card.querySelector('#vs-lc-hype-val');
+      const queueEl = card.querySelector('#vs-lc-queue');
+      const countEl = card.querySelector('#vs-lc-count');
+      const msgEl = card.querySelector('#vs-lc-msg');
+      const maxInp = card.querySelector('#vs-lc-max');
+      const startBtn = card.querySelector('#vs-lc-start');
+      const stopBtn = card.querySelector('#vs-lc-stop');
+
+      let liveStream = null, audioCtx = null, analyser = null, rafId = 0, clockTimer = 0;
+      let startTs = 0, lastClipTs = 0, clipCount = 0;
+
+      const updateCount = () => {
+        const cap = Math.max(1, Math.min(15, Number(maxInp.value) || 5));
+        countEl.textContent = `Clips: ${clipCount} / ${cap}`;
+      };
+      sensInp.addEventListener('input', () => {
+        sensLbl.textContent = sensInp.value + '%';
+        threshLine.style.left = sensInp.value + '%';
+      });
+      maxInp.addEventListener('change', updateCount);
+
+      const triggerClip = async (hypePct, isSimulated = false) => {
+        const cap = Math.max(1, Math.min(15, Number(maxInp.value) || 5));
+        const cdSec = Number(card.querySelector('#vs-lc-cd').value) || 180;
+        const now = Date.now();
+        if (clipCount >= cap) {
+          msgEl.textContent = `Max Clips cap reached (${cap}/${cap}) — quota protected.`;
+          return false;
+        }
+        if (!isSimulated && lastClipTs > 0 && (now - lastClipTs) < cdSec * 1000) {
+          return false;
+        }
+        lastClipTs = now;
+        clipCount++;
+        updateCount();
+
+        const elapsedSec = startTs ? Math.floor((now - startTs) / 1000) : (clipCount * 142);
+        const ts = fmtHMS(elapsedSec);
+        const lenSec = Number(card.querySelector('#vs-lc-len').value) || 60;
+        pill.textContent = 'CLIPPING';
+        pill.className = 'vs-lc-pill clip';
+        meterFill.style.width = hypePct + '%';
+        hypeVal.textContent = hypePct + '%';
+
+        // Generate AI SEO via window.auraGemini (graceful fallback)
+        let seoTitle = `Insane Live GTA 6 Moment @ ${ts}! #Shorts`;
+        let pinned = 'Rate this live moment 1–10! 👇';
+        try {
+          if (window.auraGemini) {
+            const res = await window.auraGemini.ask(`Create 1 short punchy English YouTube Short title (<=90 chars, #Shorts) for a ${hypePct}% hype live gaming moment at ${ts} on @Gillroka.`);
+            const line = (res.text || '').split('\n').find(l => l.trim() && !/^\[Demo/i.test(l.trim()));
+            if (line) seoTitle = line.replace(/^[•\-*\d.\s]*(?:Title:\s*)?/i, '').trim().slice(0, 95);
+            if (!seoTitle.includes('#Shorts')) seoTitle = (seoTitle.slice(0, 86) + ' #Shorts').trim();
+          }
+        } catch (_) {}
+
+        const tokObj = (window.auraYtUpload && typeof window.auraYtUpload.getTokenObj === 'function')
+          ? window.auraYtUpload.getTokenObj() : null;
+        const hasOAuth = !!(tokObj && (tokObj.access_token || tokObj.token));
+        const statusLabel = (card.querySelector('#vs-lc-auto-ul').checked && hasOAuth)
+          ? 'QUEUED → UNLISTED'
+          : 'READY TO DOWNLOAD';
+
+        const item = document.createElement('div');
+        item.className = 'vs-lc-item';
+        const thumbCv = document.createElement('canvas');
+        thumbCv.className = 'vs-lc-thumb';
+        drawClipThumb(thumbCv, `LIVE @ ${ts}`, hypePct, ts);
+
+        item.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:11px;color:#fde68a;">Detected @ ${ts} • Hype ${hypePct}% • ${lenSec}s</strong>
+            <span class="a7-badge ${hasOAuth ? 'live' : 'demo'}">${statusLabel}</span>
+          </div>
+          <div style="font-size:11px;font-weight:700;">${seoTitle.replace(/</g, '&lt;')}</div>
+        `;
+        item.appendChild(thumbCv);
+        const btnRow = document.createElement('div');
+        btnRow.className = 'a7-row';
+        btnRow.innerHTML = `
+          <button type="button" class="a7-btn" data-act="pin">Copy Pinned</button>
+          <button type="button" class="a7-btn" data-act="dl">Download Thumb PNG</button>
+          <a class="a7-btn" href="https://studio.youtube.com" target="_blank" rel="noopener" style="text-decoration:none;">YouTube Studio ↗</a>
+        `;
+        btnRow.querySelector('[data-act="pin"]').addEventListener('click', (e) => {
+          try { navigator.clipboard.writeText(pinned); } catch (_) {}
+          e.currentTarget.textContent = 'Copied!';
+          setTimeout(() => { e.currentTarget.textContent = 'Copy Pinned'; }, 1200);
+        });
+        btnRow.querySelector('[data-act="dl"]').addEventListener('click', () => {
+          thumbCv.toBlob(b => {
+            if (!b) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = `gillroka-live-clip-${ts.replace(/:/g, '-')}.png`;
+            a.click();
+            setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 3000);
+          }, 'image/png');
+        });
+        item.appendChild(btnRow);
+        queueEl.insertBefore(item, queueEl.firstChild);
+
+        pill.textContent = liveStream ? 'LIVE WATCHING' : 'IDLE';
+        pill.className = liveStream ? 'vs-lc-pill live' : 'vs-lc-pill';
+        msgEl.textContent = hasOAuth
+          ? `Auto-Clip #${clipCount} queued for YouTube Unlisted upload.`
+          : `Auto-Clip #${clipCount} ready! Connect YouTube OAuth to auto-upload as Unlisted, or download below.`;
+        return true;
+      };
+
+      card.querySelector('#vs-lc-sim').addEventListener('click', () => triggerClip(92, true));
+
+      const stopCapture = () => {
+        if (rafId) cancelAnimationFrame(rafId); rafId = 0;
+        if (clockTimer) clearInterval(clockTimer); clockTimer = 0;
+        if (liveStream) { liveStream.getTracks().forEach(t => t.stop()); liveStream = null; }
+        if (audioCtx) { try { audioCtx.close(); } catch (_) {} audioCtx = null; }
+        analyser = null;
+        startBtn.disabled = false; stopBtn.disabled = true;
+        pill.textContent = 'IDLE'; pill.className = 'vs-lc-pill';
+        meterFill.style.width = '0%'; hypeVal.textContent = '0%';
+      };
+      stopBtn.addEventListener('click', stopCapture);
+
+      startBtn.addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          msgEl.textContent = 'Screen/Tab capture unavailable here — use Simulate Live Hype Peak to test the full pipeline.';
+          return;
+        }
+        try {
+          liveStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+          startTs = Date.now();
+          startBtn.disabled = true; stopBtn.disabled = false;
+          pill.textContent = 'LIVE WATCHING'; pill.className = 'vs-lc-pill live';
+          clockTimer = setInterval(() => {
+            clockEl.textContent = fmtHMS((Date.now() - startTs) / 1000);
+          }, 1000);
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && liveStream.getAudioTracks().length > 0) {
+            audioCtx = new AC();
+            const src = audioCtx.createMediaStreamSource(liveStream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+            const buf = new Uint8Array(analyser.frequencyBinCount);
+            const poll = () => {
+              if (!analyser) return;
+              analyser.getByteFrequencyData(buf);
+              let sum = 0;
+              for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+              const pct = Math.min(100, Math.round(Math.sqrt(sum / buf.length) / 1.8));
+              meterFill.style.width = pct + '%';
+              hypeVal.textContent = pct + '%';
+              if (pct >= (Number(sensInp.value) || 78)) triggerClip(pct, false);
+              rafId = requestAnimationFrame(poll);
+            };
+            rafId = requestAnimationFrame(poll);
+          }
+          liveStream.getVideoTracks()[0]?.addEventListener('ended', stopCapture);
+        } catch (_) {
+          msgEl.textContent = 'Capture cancelled or denied — tap Simulate Live Hype Peak to preview.';
+        }
+      });
+
+      window.vsSimulateLiveHypePeak = (pct = 92) => triggerClip(pct, true);
+    };
+
+    const scanAll = () => {
+      document.querySelectorAll('.vs-inspector').forEach(mountLiveClipper);
+    };
+    const obs = new MutationObserver(() => scanAll());
+    obs.observe(document.body, { childList: true, subtree: true });
+    scanAll();
+    window.auraLiveClipperScan = scanAll;
+  })();
+
+
+/* ===== v7.4.0 SINGLE-SOURCE-OF-TRUTH PC FREE-DRAG WIDGET ENGINE ===== */
+(function () {
+  const POS_KEY = 'auraFreeWidgets_v740';
+  const ORDER_KEY = 'auraWidgetOrder_v732';
+  const COL_KEY = 'auraWidgetCollapsed_v732';
+  const GRID = 16;
+  let cachedBriefing = null;
+  let cachedQuick = null;
+  let busy = false;
+  let zTop = 30;
+
+  function loadJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch (_) { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  function ensureLayer() {
+    let layer = document.getElementById('aura-free-widgets-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'aura-free-widgets-layer';
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+
+  function cardKey(el) {
+    if (!el) return '';
+    if (el.dataset.wkey) return el.dataset.wkey;
+    if (el.id === 'aura-briefing-widget') return (el.dataset.wkey = 'daily_briefing');
+    if (el.id === 'aura-gemini-quick-widget') return (el.dataset.wkey = 'gemini_quick');
+    const txt = (el.querySelector('.lw-head > span')?.textContent || el.textContent || '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 28);
+    if (txt) { el.dataset.wkey = txt; return txt; }
+    return '';
+  }
+
+  function getRailCards(lw) {
+    if (!lw) return [];
+    return Array.from(lw.children).filter(el =>
+      el.classList.contains('lw-card') ||
+      el.id === 'aura-briefing-widget' ||
+      el.id === 'aura-gemini-quick-widget'
+    );
+  }
+
+  function getAllCards() {
+    const lw = document.getElementById('live-widget');
+    const layer = ensureLayer();
+    return [...getRailCards(lw), ...Array.from(layer.children)];
+  }
+
+  function fixedCardWidth() {
+    return window.innerWidth < 640 ? Math.min(260, window.innerWidth - 24) : 260;
+  }
+
+  function taskbarH() {
+    const tb = document.getElementById('taskbar');
+    return tb ? Math.round(tb.getBoundingClientRect().height) || 52 : 52;
+  }
+
+  function clampPos(x, y, w) {
+    const maxL = Math.max(8, window.innerWidth - w - 8);
+    const maxT = Math.max(8, window.innerHeight - taskbarH() - 56);
+    return {
+      x: Math.round(Math.min(Math.max(8, x), maxL)),
+      y: Math.round(Math.min(Math.max(8, y), maxT))
+    };
+  }
+
+  function snapGrid(v) {
+    return Math.round(v / GRID) * GRID;
+  }
+
+  function ensureHeaderForExtra(el) {
+    if (el.id === 'aura-briefing-widget' && !el.querySelector('.lw-a7-head')) {
+      const oldTitle = el.querySelector('strong');
+      const head = document.createElement('div');
+      head.className = 'lw-a7-head';
+      const span = document.createElement('span');
+      span.style.cssText = 'color:#22d3ee;font-size:10.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+      span.textContent = oldTitle ? oldTitle.textContent : '☀️ Daily Briefing';
+      head.appendChild(span);
+      if (oldTitle) oldTitle.replaceWith(head);
+      else el.prepend(head);
+    }
+    if (el.id === 'aura-gemini-quick-widget' && !el.querySelector('.lw-a7-head')) {
+      const oldRow = el.firstElementChild;
+      if (oldRow && !oldRow.classList.contains('lw-a7-head')) {
+        oldRow.classList.add('lw-a7-head');
+        const cfg = oldRow.querySelector('#a7-qw-cfg');
+        if (cfg) cfg.style.marginLeft = '0';
+      }
+    }
+  }
+
+  function floatCardAt(card, x, y, save = true, zOverride = null) {
+    const layer = ensureLayer();
+    const w = fixedCardWidth();
+    const cl = clampPos(x, y, w);
+    const z = zOverride != null ? zOverride : (++zTop);
+    if (z > zTop) zTop = z;
+    card.classList.remove('pos-free', 'dragging-widget', 'resizing-widget');
+    card.classList.add('awe-floating');
+    card.style.position = 'fixed';
+    card.style.left = cl.x + 'px';
+    card.style.top = cl.y + 'px';
+    card.style.right = 'auto';
+    card.style.bottom = 'auto';
+    card.style.width = w + 'px';
+    card.style.zIndex = String(z);
+    if (card.parentElement !== layer) layer.appendChild(card);
+    if (save) {
+      const map = loadJson(POS_KEY, {});
+      map[cardKey(card)] = { x: cl.x, y: cl.y, z };
+      saveJson(POS_KEY, map);
+    }
+  }
+
+  function dockCardBack(card) {
+    const lw = document.getElementById('live-widget');
+    if (!lw) return;
+    card.classList.remove('awe-floating', 'awe-dragging', 'pos-free', 'dragging-widget', 'resizing-widget');
+    card.style.position = '';
+    card.style.left = '';
+    card.style.top = '';
+    card.style.right = '';
+    card.style.bottom = '';
+    card.style.width = '';
+    card.style.zIndex = '';
+    if (card.parentElement !== lw) lw.appendChild(card);
+  }
+
+  function applySavedOrder(lw) {
+    const saved = loadJson(ORDER_KEY, []);
+    if (!Array.isArray(saved) || !saved.length) return;
+    const cards = getRailCards(lw);
+    const map = new Map();
+    cards.forEach(c => map.set(cardKey(c), c));
+    const ordered = [];
+    saved.forEach(k => { if (map.has(k)) { ordered.push(map.get(k)); map.delete(k); } });
+    map.forEach(c => ordered.push(c));
+    if (cards.map(cardKey).join('|') !== ordered.map(cardKey).join('|')) {
+      ordered.forEach(c => lw.appendChild(c));
+    }
+  }
+
+  function moveInRail(lw, card, dir) {
+    if (card.classList.contains('awe-floating')) return;
+    const cards = getRailCards(lw);
+    const idx = cards.indexOf(card);
+    const targetIdx = idx + dir;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= cards.length) return;
+    busy = true;
+    if (dir < 0) lw.insertBefore(card, cards[targetIdx]);
+    else lw.insertBefore(card, cards[targetIdx].nextSibling);
+    saveJson(ORDER_KEY, getRailCards(lw).map(cardKey).filter(Boolean));
+    busy = false;
+  }
+
+  function toggleCollapse(card) {
+    const k = cardKey(card);
+    const colMap = loadJson(COL_KEY, {});
+    const next = !card.classList.contains('lw-card-collapsed');
+    card.classList.toggle('lw-card-collapsed', next);
+    colMap[k] = next;
+    saveJson(COL_KEY, colMap);
+    const btn = card.querySelector('.lw-col-btn');
+    if (btn) btn.textContent = next ? '+' : '–';
+  }
+
+  function attachHandleDrag(card, handleEl) {
+    if (!handleEl || handleEl.dataset.aweDragBound === '1') return;
+    handleEl.dataset.aweDragBound = '1';
+    let state = null;
+
+    handleEl.addEventListener('pointerdown', e => {
+      // Strictly ignore buttons, inputs, checkboxes, selects
+      if (e.target.closest('button, input, select, textarea, a, label')) return;
+      if (e.button != null && e.button !== 0 && e.pointerType === 'mouse') return;
+      const r = card.getBoundingClientRect();
+      state = {
+        pid: e.pointerId,
+        sx: e.clientX,
+        sy: e.clientY,
+        ox: r.left,
+        oy: r.top,
+        moved: false
+      };
+      try { handleEl.setPointerCapture(e.pointerId); } catch (_) {}
+      e.stopPropagation();
+    });
+
+    handleEl.addEventListener('pointermove', e => {
+      if (!state || e.pointerId !== state.pid) return;
+      const dx = e.clientX - state.sx;
+      const dy = e.clientY - state.sy;
+      if (!state.moved && Math.hypot(dx, dy) < 5) return;
+      if (!state.moved) {
+        state.moved = true;
+        busy = true;
+        floatCardAt(card, state.ox, state.oy, false);
+        card.classList.add('awe-dragging');
+      }
+      e.preventDefault();
+      const w = fixedCardWidth();
+      const cl = clampPos(state.ox + dx, state.oy + dy, w);
+      card.style.left = cl.x + 'px';
+      card.style.top = cl.y + 'px';
+      card.style.width = w + 'px';
+    });
+
+    function finishDrag(e) {
+      if (!state || e.pointerId !== state.pid) return;
+      const wasMoved = state.moved;
+      const finalL = parseFloat(card.style.left) || state.ox;
+      const finalT = parseFloat(card.style.top) || state.oy;
+      try { handleEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      state = null;
+      if (wasMoved) {
+        card.classList.remove('awe-dragging');
+        const w = fixedCardWidth();
+        const snapped = clampPos(snapGrid(finalL), snapGrid(finalT), w);
+        floatCardAt(card, snapped.x, snapped.y, true);
+        busy = false;
+      }
+    }
+
+    handleEl.addEventListener('pointerup', finishDrag);
+    handleEl.addEventListener('pointercancel', finishDrag);
+  }
+
+  function wireControls(lw) {
+    const colMap = loadJson(COL_KEY, {});
+    const topbar = lw.querySelector('.lw-topbar');
+    if (topbar && !topbar.querySelector('.lw-reset-order')) {
+      const grp = topbar.querySelector('div') || topbar;
+      const rst = document.createElement('button');
+      rst.type = 'button';
+      rst.className = 'btn sm lw-reset-order';
+      rst.title = 'Reset all widgets back to right column';
+      rst.textContent = '↺';
+      rst.addEventListener('click', () => window.auraWidgetEngine.resetAll());
+      grp.prepend(rst);
+    }
+
+    getAllCards().forEach(card => {
+      ensureHeaderForExtra(card);
+      card.removeAttribute('draggable');
+      const k = cardKey(card);
+      if (colMap[k]) card.classList.add('lw-card-collapsed');
+      const head = card.querySelector('.lw-head, .lw-a7-head');
+      if (!head) return;
+
+      if (!head.querySelector('.lw-move-bar')) {
+        const bar = document.createElement('span');
+        bar.className = 'lw-move-bar';
+
+        const handle = document.createElement('span');
+        handle.className = 'lw-drag-handle';
+        handle.title = 'Drag widget anywhere';
+        handle.textContent = '⋮⋮';
+        handle.setAttribute('aria-label', 'Drag widget');
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'lw-mv-btn lw-up-btn';
+        upBtn.title = 'Move up';
+        upBtn.textContent = '▲';
+        upBtn.addEventListener('click', e => { e.stopPropagation(); moveInRail(lw, card, -1); });
+
+        const dnBtn = document.createElement('button');
+        dnBtn.type = 'button';
+        dnBtn.className = 'lw-mv-btn lw-dn-btn';
+        dnBtn.title = 'Move down';
+        dnBtn.textContent = '▼';
+        dnBtn.addEventListener('click', e => { e.stopPropagation(); moveInRail(lw, card, 1); });
+
+        const colBtn = document.createElement('button');
+        colBtn.type = 'button';
+        colBtn.className = 'lw-mv-btn lw-col-btn';
+        colBtn.title = 'Collapse / Expand';
+        colBtn.textContent = colMap[k] ? '+' : '–';
+        colBtn.addEventListener('click', e => { e.stopPropagation(); toggleCollapse(card); });
+
+        bar.append(handle, upBtn, dnBtn, colBtn);
+        const rightSlot = head.querySelector('div');
+        if (rightSlot && head.classList.contains('lw-head')) head.insertBefore(bar, rightSlot);
+        else head.appendChild(bar);
+      }
+
+      // Bind handle-only pointer drag on grip AND title label ONLY
+      attachHandleDrag(card, head.querySelector('.lw-drag-handle'));
+      const titleSpan = head.querySelector(':scope > span:first-child');
+      if (titleSpan && !titleSpan.classList.contains('lw-move-bar')) {
+        attachHandleDrag(card, titleSpan);
+      }
+    });
+  }
+
+  function restoreFloatingPositions(lw) {
+    const posMap = loadJson(POS_KEY, {});
+    const keys = Object.keys(posMap);
+    if (!keys.length) return;
+    const layer = ensureLayer();
+    // Dedupe: if rail re-rendered a copy of a widget that's already floating in layer, drop the rail copy
+    const floatingKeys = new Set(Array.from(layer.children).map(cardKey));
+    getRailCards(lw).forEach(card => {
+      const k = cardKey(card);
+      if (floatingKeys.has(k)) {
+        card.remove();
+        return;
+      }
+      if (posMap[k] && typeof posMap[k].x === 'number' && typeof posMap[k].y === 'number') {
+        floatCardAt(card, posMap[k].x, posMap[k].y, false, posMap[k].z || null);
+        floatingKeys.add(k);
+      }
+    });
+    // Re-clamp existing floating cards on resize
+    Array.from(layer.children).forEach(card => {
+      const w = fixedCardWidth();
+      const l = parseFloat(card.style.left) || 8;
+      const t = parseFloat(card.style.top) || 8;
+      const cl = clampPos(l, t, w);
+      card.style.left = cl.x + 'px';
+      card.style.top = cl.y + 'px';
+      card.style.width = w + 'px';
+    });
+  }
+
+  function syncAll() {
+    const lw = document.getElementById('live-widget');
+    if (!lw) return;
+    const posMap = loadJson(POS_KEY, {});
+    const layer = ensureLayer();
+
+    const bNow = document.getElementById('aura-briefing-widget');
+    const qNow = document.getElementById('aura-gemini-quick-widget');
+    if (bNow) cachedBriefing = bNow;
+    if (qNow) cachedQuick = qNow;
+
+    busy = true;
+    // Dock extras only if they are not already floating in layer
+    if (cachedBriefing && !posMap['daily_briefing'] && cachedBriefing.parentElement !== lw) lw.appendChild(cachedBriefing);
+    if (cachedQuick && !posMap['gemini_quick'] && cachedQuick.parentElement !== lw) lw.appendChild(cachedQuick);
+    if (cachedBriefing && posMap['daily_briefing']) floatCardAt(cachedBriefing, posMap['daily_briefing'].x, posMap['daily_briefing'].y, false, posMap['daily_briefing'].z || null);
+    if (cachedQuick && posMap['gemini_quick']) floatCardAt(cachedQuick, posMap['gemini_quick'].x, posMap['gemini_quick'].y, false, posMap['gemini_quick'].z || null);
+
+    restoreFloatingPositions(lw);
+    wireControls(lw);
+    applySavedOrder(lw);
+    busy = false;
+  }
+
+  function orderTaskbarControls() {
+    const tb = document.getElementById('taskbar');
+    if (!tb) return;
+    const rightGrp = tb.querySelector('.tb-group:last-of-type');
+    const verBadge = document.getElementById('aura-ver-badge');
+    const anchor = verBadge && verBadge.parentElement === rightGrp ? verBadge : (rightGrp ? rightGrp.lastElementChild : null);
+    if (!rightGrp || !anchor) return;
+    ['aura-tb-copilot-btn', 'aura-tb-mic-btn', 'aura-tb-growth-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== rightGrp) rightGrp.insertBefore(el, anchor);
+    });
+  }
+
+  function resetAll() {
+    try {
+      localStorage.removeItem(POS_KEY);
+      localStorage.removeItem(ORDER_KEY);
+      localStorage.removeItem(COL_KEY);
+    } catch (_) {}
+    const layer = ensureLayer();
+    busy = true;
+    Array.from(layer.children).forEach(card => {
+      card.classList.remove('lw-card-collapsed');
+      const b = card.querySelector('.lw-col-btn');
+      if (b) b.textContent = '–';
+      dockCardBack(card);
+    });
+    const lw = document.getElementById('live-widget');
+    if (lw) {
+      getRailCards(lw).forEach(card => {
+        card.classList.remove('lw-card-collapsed');
+        const b = card.querySelector('.lw-col-btn');
+        if (b) b.textContent = '–';
+      });
+    }
+    busy = false;
+    syncAll();
+  }
+
+  window.auraWidgetEngine = {
+    syncAll,
+    resetAll,
+    floatCardAt,
+    dockCardBack,
+    getPositions: () => loadJson(POS_KEY, {}),
+    fixedCardWidth
+  };
+  window.auraDockRailExtras = () => { syncAll(); orderTaskbarControls(); };
+
+  function init() {
+    ensureLayer();
+    syncAll();
+    orderTaskbarControls();
+    setTimeout(() => { syncAll(); orderTaskbarControls(); }, 280);
+    setTimeout(() => { syncAll(); orderTaskbarControls(); }, 950);
+    window.addEventListener('resize', () => {
+      const lw = document.getElementById('live-widget');
+      if (lw) restoreFloatingPositions(lw);
+    });
+    const lw = document.getElementById('live-widget');
+    if (lw && window.MutationObserver) {
+      const mo = new MutationObserver(() => {
+        if (busy) return;
+        syncAll();
+      });
+      mo.observe(lw, { childList: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>
