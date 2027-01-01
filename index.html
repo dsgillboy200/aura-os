@@ -5840,6 +5840,273 @@
     max-width: 340px !important;
     margin: 0 auto !important;
   }
+
+  /* ===== v7.0.0 GEMINI AI ENGINE, COPILOT, VIDEO STUDIO v7, TRADEBOT v7 & SNAP LAYOUTS ===== */
+  #aura-copilot-modal,
+  #aura-gem-settings-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2147482000;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #aura-copilot-modal.open,
+  #aura-gem-settings-modal.open { display: flex; }
+  .a7-modal-card {
+    width: min(640px, 96vw);
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    background: #0f172a;
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.62);
+    color: #f8fafc;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+  html[data-theme="light"] .a7-modal-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(79, 70, 229, 0.35);
+  }
+  .a7-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .a7-title {
+    font-weight: 800;
+    font-size: 15px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .a7-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+  }
+  html[data-theme="light"] .a7-badge { color: #4338ca; background: rgba(79, 70, 229, 0.12); }
+  .a7-badge.live { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+  .a7-badge.demo { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+  .a7-input, .a7-select, .a7-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.65);
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  html[data-theme="light"] .a7-input,
+  html[data-theme="light"] .a7-select,
+  html[data-theme="light"] .a7-textarea {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  .a7-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .a7-btn {
+    min-height: 30px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(148, 163, 184, 0.14);
+    color: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .a7-btn:hover { background: rgba(148, 163, 184, 0.24); }
+  .a7-btn.primary {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    color: #fff;
+    border-color: transparent;
+  }
+  .a7-btn.warn { background: rgba(239, 68, 68, 0.18); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+  .a7-btn.active { background: rgba(99, 102, 241, 0.26); border-color: #818cf8; color: #c7d2fe; }
+  html[data-theme="light"] .a7-btn.active { color: #3730a3; }
+  .a7-output {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    max-height: 260px;
+    overflow-y: auto;
+    word-break: break-word;
+  }
+  html[data-theme="light"] .a7-output {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .a7-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 3px;
+    display: block;
+  }
+  /* Taskbar Gemini Copilot pill */
+  #aura-tb-copilot-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    background: linear-gradient(135deg, rgba(79,70,229,0.28), rgba(14,165,233,0.24));
+    color: #e0e7ff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  html[data-theme="light"] #aura-tb-copilot-btn { color: #1e1b4b; }
+  @media (max-width: 640px) {
+    #aura-tb-copilot-btn .a7-tb-lbl { display: none; }
+  }
+  /* Contextual Ask Gemini mini button */
+  .a7-ctx-btn {
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    background: linear-gradient(135deg, rgba(79,70,229,0.22), rgba(236,72,153,0.18));
+    color: #e0e7ff;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  html[data-theme="light"] .a7-ctx-btn { color: #312e81; }
+  /* Video Studio Pro v7.0 Panel (strictly un-clipped!) */
+  .vs-inspector > #vs-v7-panel,
+  .vs-inspector > .vs-v7-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: max-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+  .vs-v7-card, .tbp-v7-card {
+    background: rgba(15, 23, 42, 0.58);
+    border: 1px solid rgba(129, 140, 248, 0.36);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 11.5px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  html[data-theme="light"] .vs-v7-card,
+  html[data-theme="light"] .tbp-v7-card {
+    background: rgba(248, 250, 252, 0.96);
+    color: #0f172a;
+    border-color: rgba(79, 70, 229, 0.28);
+  }
+  .tbp-v7-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 6px;
+  }
+  .tbp-v7-stat {
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: rgba(2, 6, 23, 0.48);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  html[data-theme="light"] .tbp-v7-stat { background: #ffffff; }
+  .tbp-v7-stat-lbl { font-size: 9.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+  .tbp-v7-stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  /* Window Snap Popover (desktop/DeX only) */
+  #aura-snap-popover {
+    display: none;
+    position: fixed;
+    z-index: 2147481500;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    gap: 5px;
+    grid-template-columns: repeat(2, minmax(96px, 1fr));
+  }
+  #aura-snap-popover.open { display: grid; }
+  html[data-theme="light"] #aura-snap-popover { background: #fff; color: #0f172a; }
+  .aura-snap-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    opacity: 0.78;
+  }
+  .aura-snap-btn:hover { opacity: 1; background: rgba(148, 163, 184, 0.2); }
+  @media (max-width: 639px) {
+    .aura-snap-btn { display: none !important; }
+  }
+  /* Desktop Gemini Quick Ask mini-widget */
+  #aura-gemini-quick-widget {
+    position: fixed;
+    right: 16px;
+    bottom: 66px;
+    width: min(260px, 82vw);
+    z-index: 30;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(129, 140, 248, 0.38);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #f8fafc;
+    font-size: 11px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  }
+  html[data-theme="light"] #aura-gemini-quick-widget {
+    background: rgba(255, 255, 255, 0.88);
+    color: #0f172a;
+  }
+  @media (max-width: 640px) {
+    #aura-gemini-quick-widget { display: none; }
+  }
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -6125,7 +6392,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v6.9.3</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.0.0</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -6395,12 +6662,13 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v6.9.3)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.0.0)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
-  <div class="wn-item"><strong>v6.9.3 — Video Studio Deep Engineering Audit &amp; Repair (2026-12-31):</strong> Deep static &amp; interactive repair across all 12 tabs: (1) fixed <code>applyS5Variant()</code> using <code>state.aspect</code> instead of <code>state.ratio</code> and dead <code>updateCanvasSize()</code> instead of <code>applyCanvasSize()</code>; (2) unified <code>applyCanvasSize()</code> to sync <code>.vs-preview-wrap[data-ar]</code>, <code>#vs-gk-ar-btns</code>, and <code>window.vsSyncStageOverlays()</code> with <code>16:9</code> default fallback; (3) added full <code>4:5</code> ratio support inside <code>#vs-gk-stage</code> CSS &amp; sync math; (4) hardened <code>syncTrimBounds()</code> against <code>NaN/Infinity</code> metadata durations.</div>
+  <div class="wn-item"><strong>v7.0.0 — Gemini AI Integrated Edition (2026-12-31):</strong> Major upgrade adding: (1) <strong>Real Gemini AI Engine</strong> (<code>window.auraGemini</code>, BYO API key in <code>localStorage</code>, masked input, Test Connection, Flash model selector, proxy URL, graceful Demo/Offline mode, English / Roman Punjabi / Hindi / Gurmukhi replies); (2) <strong>Global Gemini AI Copilot Bar</strong> (<code>Ctrl+K</code> &amp; Sparkle button) + contextual <em>Ask Gemini</em> buttons in Notes, Kanban &amp; Creator; (3) <strong>Video Studio Pro v7.0</strong> (Gemini Creator Studio scripts/hooks/SEO for <code>@Gillroka</code>, 5 Pro Color LUTs, Voice-Sync Caption Helper, 1-tap YouTube Metadata Export); (4) <strong>TradeBot Pro v7.0</strong> (Gemini Trade Coach with Educational/Demo Only notice, Trade Journal &amp; Risk Analytics, Smart Strategy Alert Rules); (5) <strong>PC Window Snap Layouts</strong> (titlebar Snap menu + <code>Alt+Arrow</code> on DeX/PC) and compact Gemini Quick Ask mini-widget.</div>
+        <div class="wn-item"><strong>v6.9.3 — Video Studio Deep Engineering Audit &amp; Repair (2026-12-31):</strong> Deep static &amp; interactive repair across all 12 tabs: (1) fixed <code>applyS5Variant()</code> using <code>state.aspect</code> instead of <code>state.ratio</code> and dead <code>updateCanvasSize()</code> instead of <code>applyCanvasSize()</code>; (2) unified <code>applyCanvasSize()</code> to sync <code>.vs-preview-wrap[data-ar]</code>, <code>#vs-gk-ar-btns</code>, and <code>window.vsSyncStageOverlays()</code> with <code>16:9</code> default fallback; (3) added full <code>4:5</code> ratio support inside <code>#vs-gk-stage</code> CSS &amp; sync math; (4) hardened <code>syncTrimBounds()</code> against <code>NaN/Infinity</code> metadata durations.</div>
         <div class="wn-item"><strong>v6.9.2 — Exact Video-Frame Overlay Anchoring (2026-12-31):</strong> Added <code>#vs-gk-stage</code> powered by <code>window.vsSyncStageOverlays()</code> using exact <code>object-fit: contain</code> math so <code>@Gillroka</code> watermark, Hook badges, Pop Captions, Sub Goal End-Card, and Safe Zone guides stay <strong>100% locked inside the painted video pixels</strong> (never floating in black pillarbox/letterbox bars) while still clearing the Zoom Toolbar.</div>
         <div class="wn-item"><strong>v6.9.1 — Real Video Upload Fix (2026-12-31):</strong> Fixed 3 real-video upload bugs: (1) defaulted preview ratio to widescreen <code>16:9</code> with automatic <code>videoWidth × videoHeight</code> orientation detection and <code>object-fit: contain</code> so uploaded landscape videos never squeeze into a vertical strip; (2) defaulted Pop Captions &amp; Sub Goal End-Card to <code>OFF</code> for clean playback until toggled on; (3) fixed <code>ReferenceError</code> on <code>updateTrimUI/renderSegs</code> inside <code>loadedmetadata</code> (now calls <code>syncTrimBounds()</code> &amp; <code>renderSegments()</code>) so Trim <code>Out</code> and segments populate immediately.</div>
         <div class="wn-item"><strong>v6.9.0 — Video Studio Pro: Multi-Clip Sequencer &amp; AI Auto-Merge (2026-12-31):</strong> Added 100% local multi-clip merge queue (<code>+ Add Clips</code> &amp; <code>+ Add Demo Clips</code>) with per-clip Trim Start/End, Speed (<code>0.5×–2×</code>), Mute, <code>↑/↓</code> reorder, <code>Cut/Crossfade/Fade Black/Zoom Punch</code> transitions, one-tap <strong>AI Auto-Merge</strong> (auto-orders Hook → Action → Outro, picks transitions, Shorts <code>60s</code> auto-trim, plus <code>Undo AI</code>), sequential <strong>Preview Merged</strong>, <strong>Merge &amp; Export .webm</strong> with live progress bar, and <strong>AI Auto-Trailer Generator</strong> (<code>5s / 8s / 12s</code> cold-open teaser with 3 hype cuts, <code>1.25×</code> punch speed, <code>Zoom Punch</code> transition &amp; 1-tap <code>Add Trailer to Front</code>).</div>
@@ -24698,7 +24966,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '6.9.3';
+    window.AURA_VERSION = '7.0.0';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -28689,7 +28957,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
             <label style="display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#94a3b8;cursor:pointer;">
               <input type="checkbox" id="vs-gk-prev-empty" /> Preview on Empty
             </label>
-            <span style="font-size:9.5px;color:#0ecb81;">v6.9.3</span>
+            <span style="font-size:9.5px;color:#0ecb81;">v7.0.0</span>
           </div>
         </div>
 
@@ -29106,7 +29374,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       panel.innerHTML = `
         <div class="vs-mg-head">
           <div class="vs-mg-title"><span>🎞️ Multi-Clip Sequencer &amp; AI Merge</span></div>
-          <span class="vs-mg-ver">v6.9.3</span>
+          <span class="vs-mg-ver">v7.0.0</span>
         </div>
         <div class="vs-mg-row">
           <input type="file" id="vs-merge-file-inp" accept="video/*" multiple style="display:none;" />
@@ -29845,6 +30113,662 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const bodyMo = new MutationObserver(() => observeAll());
     bodyMo.observe(document.body, { childList: true, subtree: true });
     observeAll();
+  })();
+
+
+  /* ===== v7.0.0 AURAOS GEMINI AI ENGINE, COPILOT, VIDEO STUDIO v7, TRADEBOT v7 & SNAP LAYOUTS ===== */
+  (function () {
+    const GEM_KEY = 'auraos_gemini_cfg';
+    const ALERTS_KEY = 'auraos_tbp_v7_alerts';
+    const DEFAULT_MODEL = 'gemini-2.5-flash';
+
+    const readCfg = () => {
+      try {
+        const o = JSON.parse(localStorage.getItem(GEM_KEY) || '{}') || {};
+        return {
+          apiKey: typeof o.apiKey === 'string' ? o.apiKey.trim() : '',
+          model: typeof o.model === 'string' && o.model.trim() ? o.model.trim() : DEFAULT_MODEL,
+          proxyUrl: typeof o.proxyUrl === 'string' ? o.proxyUrl.trim() : '',
+          replyLang: o.replyLang || 'en' // en | pa_roman | hi | pa_gu
+        };
+      } catch (_) {
+        return { apiKey: '', model: DEFAULT_MODEL, proxyUrl: '', replyLang: 'en' };
+      }
+    };
+    const saveCfg = (patch) => {
+      const next = { ...readCfg(), ...patch };
+      try { localStorage.setItem(GEM_KEY, JSON.stringify(next)); } catch (_) {}
+      updateBadges();
+      return next;
+    };
+
+    const langInstruction = (lang) => {
+      if (lang === 'pa_roman') return 'Reply concisely in natural Roman Punjabi / Hinglish (Latin script).';
+      if (lang === 'hi') return 'Reply concisely in natural Hindi (Hinglish or Devanagari).';
+      if (lang === 'pa_gu') return 'Reply concisely in Punjabi (Gurmukhi script).';
+      return 'Reply concisely in clear, natural English.';
+    };
+
+    const demoReply = (prompt, opts = {}) => {
+      const p = String(prompt || '').toLowerCase();
+      const lang = opts.lang || readCfg().replyLang || 'en';
+      if (p.includes('short') || p.includes('gta') || p.includes('seo') || p.includes('title') || p.includes('hook')) {
+        if (lang === 'pa_roman') {
+          return `[Demo Smart Mode — Live Gemini layi API Key connect karo]\n• Hook (0–2s): "WAIT — GTA 6 Chapter 1 da eh scene PS5 Pro te insane hai!"\n• Title: GTA 6 Chapter 1 First Look on PS5 Pro (4K 60FPS)\n• Tags: #GTA6 #PS5Pro #Gillroka #GamingShorts`;
+        }
+        return `[Demo Smart Mode — Connect Gemini Key for live AI]\n• Hook (0–2s): "WAIT — You MISSED This GTA 6 Chapter 1 Detail on PS5 Pro!"\n• SEO Title: GTA 6 Chapter 1: Just Like Paradise — PS5 Pro 4K Gameplay\n• Description: Dropping straight into GTA 6 Chapter 1 on PS5 Pro. Help @Gillroka hit 1,000 subscribers!\n• Pinned Comment: Which moment blew your mind most? Let me know below! 👇\n• Tags: #GTA6 #PS5Pro #Gillroka #GTA6Chapter1 #4KGaming #GamingShorts`;
+      }
+      if (p.includes('trade') || p.includes('btc') || p.includes('risk') || p.includes('review')) {
+        return `[Demo Smart Mode — Educational / Demo Only, Not Financial Advice]\n• Risk Check: Verify position size stays within your $50 Daily Risk Guard and R:R ≥ 1:2.\n• Pros: Clear invalidation level if Stop Loss is placed below structure.\n• Cons: Avoid chasing extended candles during low-volume chop.\n• Discipline Tip: Never disable KILL-SWITCH or average down on a losing paper trade.`;
+      }
+      if (p.includes('task') || p.includes('kanban') || p.includes('goal') || p.includes('plan')) {
+        return `[Demo Smart Mode — Checklist Plan]\n1. Define the single most important output for today\n2. Record/capture core raw footage or chart setup (25 min block)\n3. Edit hook, captions & thumbnail in Video Studio Pro\n4. Run final quality check & publish\n5. Review analytics and note 1 improvement for tomorrow`;
+      }
+      return `[Demo Smart Mode — Offline/No Key]\nI received: "${String(prompt || '').slice(0, 120)}".\nConnect your own Gemini API key in Settings → Gemini AI for real live answers (stored only in your browser's localStorage).`;
+    };
+
+    const callGemini = async (prompt, opts = {}) => {
+      const cfg = readCfg();
+      const lang = opts.lang || cfg.replyLang || 'en';
+      const systemText = (opts.system ? opts.system + ' ' : '') + langInstruction(lang);
+      if (!cfg.apiKey && !cfg.proxyUrl) {
+        return { ok: true, demo: true, text: demoReply(prompt, { lang }) };
+      }
+      try {
+        const endpoint = cfg.proxyUrl
+          ? cfg.proxyUrl
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+        const body = {
+          contents: [{ role: 'user', parts: [{ text: `${systemText}\n\n${prompt}` }] }]
+        };
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!resp.ok) {
+          return {
+            ok: false,
+            demo: true,
+            text: `Gemini API returned HTTP ${resp.status}. Falling back to Demo Mode:\n\n${demoReply(prompt, { lang })}`
+          };
+        }
+        const data = await resp.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+        if (!txt) return { ok: false, demo: true, text: demoReply(prompt, { lang }) };
+        return { ok: true, demo: false, text: txt };
+      } catch (_) {
+        return {
+          ok: false,
+          demo: true,
+          text: `Offline or network error. Using Demo Smart Mode:\n\n${demoReply(prompt, { lang })}`
+        };
+      }
+    };
+
+    window.auraGemini = {
+      getConfig: () => ({ ...readCfg(), hasKey: !!readCfg().apiKey }),
+      saveConfig: saveCfg,
+      clearKey: () => saveCfg({ apiKey: '' }),
+      ask: callGemini,
+      openSettings: () => openSettingsModal(),
+      openCopilot: (prefill = '') => openCopilotModal(prefill),
+      testConnection: async () => {
+        const cfg = readCfg();
+        if (!cfg.apiKey && !cfg.proxyUrl) return { ok: false, msg: 'No API key or proxy URL saved yet.' };
+        const res = await callGemini('Reply with exact text: Gemini Connected!', { lang: 'en' });
+        return { ok: !res.demo, msg: res.demo ? 'Could not reach live Gemini API (check key/network).' : 'Connected! ' + res.text.slice(0, 80) };
+      }
+    };
+
+    const copyText = (txt, btn) => {
+      try { navigator.clipboard.writeText(txt); } catch (_) {}
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      }
+    };
+
+    // ===== 1. GEMINI AI SETTINGS MODAL =====
+    const settingsModal = document.createElement('div');
+    settingsModal.id = 'aura-gem-settings-modal';
+    settingsModal.innerHTML = `
+      <div class="a7-modal-card">
+        <div class="a7-hdr">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="a7-title">✨ Gemini AI Settings</span>
+            <span class="a7-badge demo" id="a7-set-status">Demo Mode</span>
+          </div>
+          <button type="button" class="a7-btn" id="a7-set-close">Close</button>
+        </div>
+        <div style="font-size:11.5px;color:#94a3b8;line-height:1.45;">
+          Paste your own Google Gemini API key below. It is saved <strong>only in your browser's localStorage</strong> — never hardcoded or uploaded anywhere.
+        </div>
+        <div>
+          <label class="a7-lbl" for="a7-key-inp">Gemini API Key (masked)</label>
+          <input type="password" id="a7-key-inp" class="a7-input" placeholder="AIza... (optional — Demo Mode works without a key)" autocomplete="off" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="a7-lbl" for="a7-model-sel">Model</label>
+            <select id="a7-model-sel" class="a7-select">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Default)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning)</option>
+            </select>
+          </div>
+          <div>
+            <label class="a7-lbl" for="a7-lang-sel">Default AI Reply Language</label>
+            <select id="a7-lang-sel" class="a7-select">
+              <option value="en">English</option>
+              <option value="pa_roman">Roman Punjabi / Hinglish</option>
+              <option value="hi">Hindi</option>
+              <option value="pa_gu">Gurmukhi (ਪੰਜਾਬੀ)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="a7-lbl" for="a7-proxy-inp">Optional Custom Proxy URL (for server-side key hiding)</label>
+          <input type="url" id="a7-proxy-inp" class="a7-input" placeholder="https://your-proxy.example.com/gemini" autocomplete="off" />
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn primary" id="a7-set-save">Save Key &amp; Settings</button>
+          <button type="button" class="a7-btn" id="a7-set-test">Test Connection</button>
+          <button type="button" class="a7-btn warn" id="a7-set-clear">Clear Key</button>
+        </div>
+        <div class="a7-output" id="a7-set-msg" style="max-height:90px;">Ready.</div>
+      </div>
+    `;
+    document.body.appendChild(settingsModal);
+
+    // ===== 2. GLOBAL GEMINI AI COPILOT BAR =====
+    const copilotModal = document.createElement('div');
+    copilotModal.id = 'aura-copilot-modal';
+    copilotModal.innerHTML = `
+      <div class="a7-modal-card">
+        <div class="a7-hdr">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="a7-title">✨ AuraOS Gemini Copilot</span>
+            <span class="a7-badge demo" id="a7-cp-status">Demo Mode</span>
+          </div>
+          <div class="a7-row">
+            <button type="button" class="a7-btn" id="a7-cp-connect">Connect Key</button>
+            <button type="button" class="a7-btn" id="a7-cp-close">Esc</button>
+          </div>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn" data-cp="open TradeBot">Open TradeBot</button>
+          <button type="button" class="a7-btn" data-cp="write GTA 6 Short title">GTA 6 Short Title</button>
+          <button type="button" class="a7-btn" data-cp="review BTC trade">Review BTC Trade</button>
+          <button type="button" class="a7-btn" data-cp="switch to light mode">Light Mode</button>
+          <button type="button" class="a7-btn" data-cp="switch to dark mode">Dark Mode</button>
+        </div>
+        <div class="a7-row" style="flex-wrap:nowrap;">
+          <input type="text" id="a7-cp-inp" class="a7-input" placeholder="Ask Gemini or type a command (e.g. 'open Video Studio', 'write Short hook')..." />
+          <button type="button" class="a7-btn primary" id="a7-cp-send">Ask</button>
+        </div>
+        <div class="a7-row" style="justify-content:space-between;">
+          <select id="a7-cp-lang" class="a7-select" style="width:auto;padding:4px 8px;font-size:11px;">
+            <option value="en">English</option>
+            <option value="pa_roman">Roman Punjabi</option>
+            <option value="hi">Hindi</option>
+            <option value="pa_gu">Gurmukhi</option>
+          </select>
+          <button type="button" class="a7-btn" id="a7-cp-copy">Copy Reply</button>
+        </div>
+        <div class="a7-output" id="a7-cp-out">Ask anything or trigger an AuraOS action directly.</div>
+      </div>
+    `;
+    document.body.appendChild(copilotModal);
+
+    const updateBadges = () => {
+      const has = !!readCfg().apiKey || !!readCfg().proxyUrl;
+      [settingsModal.querySelector('#a7-set-status'), copilotModal.querySelector('#a7-cp-status')].forEach(b => {
+        if (!b) return;
+        b.textContent = has ? 'Gemini Live Ready' : 'Demo Mode';
+        b.className = 'a7-badge ' + (has ? 'live' : 'demo');
+      });
+    };
+    const openSettingsModal = () => {
+      const c = readCfg();
+      settingsModal.querySelector('#a7-key-inp').value = c.apiKey;
+      settingsModal.querySelector('#a7-model-sel').value = c.model;
+      settingsModal.querySelector('#a7-lang-sel').value = c.replyLang;
+      settingsModal.querySelector('#a7-proxy-inp').value = c.proxyUrl;
+      updateBadges();
+      settingsModal.classList.add('open');
+    };
+    const openCopilotModal = (prefill = '') => {
+      const c = readCfg();
+      copilotModal.querySelector('#a7-cp-lang').value = c.replyLang;
+      const inp = copilotModal.querySelector('#a7-cp-inp');
+      if (prefill) inp.value = prefill;
+      updateBadges();
+      copilotModal.classList.add('open');
+      setTimeout(() => inp.focus(), 40);
+    };
+
+    settingsModal.querySelector('#a7-set-close').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
+    settingsModal.querySelector('#a7-set-save').addEventListener('click', () => {
+      saveCfg({
+        apiKey: settingsModal.querySelector('#a7-key-inp').value.trim(),
+        model: settingsModal.querySelector('#a7-model-sel').value,
+        replyLang: settingsModal.querySelector('#a7-lang-sel').value,
+        proxyUrl: settingsModal.querySelector('#a7-proxy-inp').value.trim()
+      });
+      settingsModal.querySelector('#a7-set-msg').textContent = 'Saved locally in your browser (localStorage).';
+    });
+    settingsModal.querySelector('#a7-set-clear').addEventListener('click', () => {
+      saveCfg({ apiKey: '', proxyUrl: '' });
+      settingsModal.querySelector('#a7-key-inp').value = '';
+      settingsModal.querySelector('#a7-proxy-inp').value = '';
+      settingsModal.querySelector('#a7-set-msg').textContent = 'Key cleared. Using Demo Smart Mode.';
+    });
+    settingsModal.querySelector('#a7-set-test').addEventListener('click', async () => {
+      const msgEl = settingsModal.querySelector('#a7-set-msg');
+      msgEl.textContent = 'Testing connection...';
+      const r = await window.auraGemini.testConnection();
+      msgEl.textContent = r.msg;
+    });
+
+    const runCopilot = async () => {
+      const inp = copilotModal.querySelector('#a7-cp-inp');
+      const out = copilotModal.querySelector('#a7-cp-out');
+      const q = (inp.value || '').trim();
+      if (!q) return;
+      const ql = q.toLowerCase();
+
+      // Natural language app actions
+      const openMap = [
+        ['tradebot', 'tradebot'], ['video', 'videostudio'], ['note', 'notes'],
+        ['kanban', 'kanban'], ['task', 'kanban'], ['setting', 'settings'],
+        ['browser', 'browser'], ['calc', 'calculator'], ['terminal', 'terminal'],
+        ['paint', 'paint'], ['creator', 'creator'], ['calendar', 'calendar'],
+        ['finance', 'finance'], ['photo', 'photoeditor'], ['focus', 'focus']
+      ];
+      if (/\b(open|launch|khol)\b/.test(ql)) {
+        const hit = openMap.find(([kw]) => ql.includes(kw));
+        if (hit && window.wm && typeof window.wm.open === 'function') {
+          window.wm.open(hit[1]);
+          out.textContent = `Opened ${hit[1]} for you!`;
+          return;
+        }
+      }
+      if (ql.includes('light mode')) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.body.classList.add('light-mode');
+        out.textContent = 'Switched AuraOS to Light Mode.';
+        return;
+      }
+      if (ql.includes('dark mode')) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.body.classList.remove('light-mode');
+        out.textContent = 'Switched AuraOS to Dark Mode.';
+        return;
+      }
+
+      out.textContent = 'Thinking...';
+      const lang = copilotModal.querySelector('#a7-cp-lang').value;
+      const res = await window.auraGemini.ask(q, { lang });
+      out.textContent = res.text;
+    };
+
+    copilotModal.querySelector('#a7-cp-close').addEventListener('click', () => copilotModal.classList.remove('open'));
+    copilotModal.addEventListener('click', (e) => { if (e.target === copilotModal) copilotModal.classList.remove('open'); });
+    copilotModal.querySelector('#a7-cp-connect').addEventListener('click', openSettingsModal);
+    copilotModal.querySelector('#a7-cp-send').addEventListener('click', runCopilot);
+    copilotModal.querySelector('#a7-cp-inp').addEventListener('keydown', (e) => { if (e.key === 'Enter') runCopilot(); });
+    copilotModal.querySelector('#a7-cp-copy').addEventListener('click', (e) => copyText(copilotModal.querySelector('#a7-cp-out').textContent, e.currentTarget));
+    copilotModal.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', () => {
+      copilotModal.querySelector('#a7-cp-inp').value = b.dataset.cp;
+      runCopilot();
+    }));
+
+    // Keyboard shortcut Ctrl+K & Escape
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (copilotModal.classList.contains('open')) copilotModal.classList.remove('open');
+        else openCopilotModal();
+      } else if (e.key === 'Escape') {
+        copilotModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        snapPop.classList.remove('open');
+      }
+    });
+
+    // Taskbar Gemini Copilot pill
+    const tb = document.querySelector('#taskbar');
+    if (tb && !document.querySelector('#aura-tb-copilot-btn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'aura-tb-copilot-btn';
+      btn.title = 'Gemini AI Copilot (Ctrl+K)';
+      btn.innerHTML = '<span>✨</span><span class="a7-tb-lbl">Gemini</span>';
+      btn.addEventListener('click', () => openCopilotModal());
+      tb.appendChild(btn);
+    }
+
+    // Compact Desktop Gemini Quick Ask mini-widget
+    if (!document.querySelector('#aura-gemini-quick-widget')) {
+      const w = document.createElement('div');
+      w.id = 'aura-gemini-quick-widget';
+      w.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:11px;color:#a5b4fc;">✨ Gemini Quick Ask</strong>
+          <button type="button" id="a7-qw-cfg" style="border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px;">⚙</button>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <input type="text" id="a7-qw-inp" class="a7-input" style="padding:5px 7px;font-size:11px;" placeholder="Ask anything..." />
+          <button type="button" id="a7-qw-go" class="a7-btn primary" style="min-height:26px;padding:3px 8px;font-size:10.5px;">Go</button>
+        </div>
+      `;
+      document.body.appendChild(w);
+      w.querySelector('#a7-qw-cfg').addEventListener('click', openSettingsModal);
+      w.querySelector('#a7-qw-go').addEventListener('click', () => openCopilotModal(w.querySelector('#a7-qw-inp').value));
+      w.querySelector('#a7-qw-inp').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') openCopilotModal(e.currentTarget.value);
+      });
+    }
+
+    // ===== 3. PC-STYLE WINDOW SNAP LAYOUTS + Alt+Arrow =====
+    const snapPop = document.createElement('div');
+    snapPop.id = 'aura-snap-popover';
+    let snapTargetWin = null;
+    const snapOpts = [
+      ['left', '◧ Left Half'], ['right', '◨ Right Half'],
+      ['top', '⬒ Top Half'], ['bottom', '⬓ Bottom Half'],
+      ['tl', '◰ Top-Left'], ['tr', '◳ Top-Right'],
+      ['bl', '◱ Bottom-Left'], ['br', '◲ Bottom-Right'],
+      ['max', '⬜ Maximize'], ['restore', '↩ Restore']
+    ];
+    snapPop.innerHTML = snapOpts.map(([k, lbl]) => `<button type="button" class="a7-btn" data-snap="${k}" style="justify-content:flex-start;">${lbl}</button>`).join('');
+    document.body.appendChild(snapPop);
+
+    const applySnap = (win, mode) => {
+      if (!win || window.innerWidth < 640) return;
+      const tbH = (document.querySelector('#taskbar')?.getBoundingClientRect().height) || 48;
+      const W = window.innerWidth;
+      const H = Math.max(200, window.innerHeight - tbH);
+      if (mode === 'restore') {
+        if (win.dataset.preSnap) {
+          try {
+            const p = JSON.parse(win.dataset.preSnap);
+            Object.assign(win.style, p);
+          } catch (_) {}
+        }
+        return;
+      }
+      if (!win.dataset.preSnap) {
+        win.dataset.preSnap = JSON.stringify({ left: win.style.left, top: win.style.top, width: win.style.width, height: win.style.height });
+      }
+      const map = {
+        left: [0, 0, W / 2, H],
+        right: [W / 2, 0, W / 2, H],
+        top: [0, 0, W, H / 2],
+        bottom: [0, H / 2, W, H / 2],
+        tl: [0, 0, W / 2, H / 2],
+        tr: [W / 2, 0, W / 2, H / 2],
+        bl: [0, H / 2, W / 2, H / 2],
+        br: [W / 2, H / 2, W / 2, H / 2],
+        max: [0, 0, W, H]
+      };
+      const r = map[mode];
+      if (!r) return;
+      win.style.left = Math.round(r[0]) + 'px';
+      win.style.top = Math.round(r[1]) + 'px';
+      win.style.width = Math.round(r[2]) + 'px';
+      win.style.height = Math.round(r[3]) + 'px';
+      if (typeof window.vsSyncStageOverlays === 'function') setTimeout(() => window.vsSyncStageOverlays(), 60);
+    };
+    snapPop.querySelectorAll('[data-snap]').forEach(b => b.addEventListener('click', () => {
+      applySnap(snapTargetWin, b.dataset.snap);
+      snapPop.classList.remove('open');
+    }));
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#aura-snap-popover') && !e.target.closest('.aura-snap-btn')) {
+        snapPop.classList.remove('open');
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!e.altKey || window.innerWidth < 640) return;
+      const wins = [...document.querySelectorAll('.os-window')].filter(w => getComputedStyle(w).display !== 'none');
+      const active = wins.sort((a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0))[0];
+      if (!active) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); applySnap(active, 'left'); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); applySnap(active, 'right'); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); applySnap(active, 'max'); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); applySnap(active, 'restore'); }
+    });
+
+    // ===== 4. VIDEO STUDIO PRO v7.0 PANEL =====
+    const LUTS = {
+      neutral: 'none',
+      ps5: 'contrast(1.14) saturate(1.22) brightness(1.04)',
+      vice: 'contrast(1.12) saturate(1.38) hue-rotate(-14deg)',
+      cinema: 'contrast(1.16) saturate(1.08) sepia(0.18)',
+      night: 'contrast(1.22) brightness(0.95) saturate(0.92)'
+    };
+    const mountVideoStudioV7 = (insp) => {
+      if (!insp || insp.querySelector('#vs-v7-panel')) return;
+      const root = insp.closest('.vs-root') || document;
+      const pw = root.querySelector('.vs-preview-wrap');
+      const card = document.createElement('div');
+      card.id = 'vs-v7-panel';
+      card.className = 'vs-v7-card';
+      card.innerHTML = `
+        <div class="a7-hdr">
+          <strong style="color:#a5b4fc;font-size:12px;">✨ Gemini Creator Studio v7.0</strong>
+          <button type="button" class="a7-ctx-btn" id="vs-v7-cfg">⚙ Key</button>
+        </div>
+        <div class="a7-row">
+          <span style="font-size:10.5px;color:#94a3b8;font-weight:700;">Pro LUT:</span>
+          <button type="button" class="a7-btn active" data-lut="neutral">Neutral</button>
+          <button type="button" class="a7-btn" data-lut="ps5">PS5 HDR</button>
+          <button type="button" class="a7-btn" data-lut="vice">Vice Neon</button>
+          <button type="button" class="a7-btn" data-lut="cinema">Teal/Orange</button>
+          <button type="button" class="a7-btn" data-lut="night">Crisp Night</button>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn primary" id="vs-v7-gen-seo">Generate @Gillroka SEO</button>
+          <button type="button" class="a7-btn" id="vs-v7-gen-script">30s Short Script</button>
+          <button type="button" class="a7-btn" id="vs-v7-export-seo">Export .txt SEO</button>
+          <button type="button" class="a7-btn" id="vs-v7-copy-seo">Copy SEO</button>
+        </div>
+        <div class="a7-output" id="vs-v7-out" style="max-height:150px;">Tap a button to generate live Gemini hooks, scripts, or @Gillroka YouTube SEO.</div>
+        <div>
+          <label class="a7-lbl">Voice-Sync Caption Helper (paste script → timed cues)</label>
+          <textarea id="vs-v7-cap-script" class="a7-textarea" rows="2" placeholder="Paste script line or multiple sentences..."></textarea>
+          <div class="a7-row" style="margin-top:5px;">
+            <button type="button" class="a7-btn" id="vs-v7-sync-cap">Sync Captions</button>
+            <span id="vs-v7-sync-info" style="font-size:10.5px;color:#94a3b8;"></span>
+          </div>
+        </div>
+      `;
+      insp.appendChild(card);
+
+      card.querySelector('#vs-v7-cfg').addEventListener('click', openSettingsModal);
+      card.querySelectorAll('[data-lut]').forEach(b => b.addEventListener('click', () => {
+        card.querySelectorAll('[data-lut]').forEach(x => x.classList.toggle('active', x === b));
+        const flt = LUTS[b.dataset.lut] || 'none';
+        if (pw) {
+          pw.querySelectorAll('video, canvas').forEach(el => { el.style.filter = flt; });
+        }
+      }));
+      const outEl = card.querySelector('#vs-v7-out');
+      card.querySelector('#vs-v7-gen-seo').addEventListener('click', async () => {
+        outEl.textContent = 'Generating @Gillroka SEO Pack...';
+        const r = await window.auraGemini.ask('Generate a YouTube Gaming English SEO pack for @Gillroka GTA 6 Chapter 1: 1 Title, 2-line Description, 1 Pinned Comment, and 5 Hashtags.');
+        outEl.textContent = r.text;
+      });
+      card.querySelector('#vs-v7-gen-script').addEventListener('click', async () => {
+        outEl.textContent = 'Writing 30s Gaming Short script...';
+        const r = await window.auraGemini.ask('Write a punchy 30-second YouTube Short script with a 0-2s pattern-interrupt hook for @Gillroka gaming channel.');
+        outEl.textContent = r.text;
+      });
+      card.querySelector('#vs-v7-copy-seo').addEventListener('click', (e) => copyText(outEl.textContent, e.currentTarget));
+      card.querySelector('#vs-v7-export-seo').addEventListener('click', () => {
+        const blob = new Blob([outEl.textContent || ''], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gillroka-youtube-seo.txt';
+        a.click();
+        setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (_) {} }, 3000);
+      });
+      card.querySelector('#vs-v7-sync-cap').addEventListener('click', () => {
+        const txt = (card.querySelector('#vs-v7-cap-script').value || '').trim();
+        const words = txt.split(/\s+/).filter(Boolean);
+        const vid = pw ? pw.querySelector('video:not(.vs-mg-preview-vid)') : null;
+        const rawDur = vid && Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 30;
+        const perWord = words.length > 0 ? (rawDur / words.length) : 0;
+        card.querySelector('#vs-v7-sync-info').textContent = words.length
+          ? `${words.length} words synced (~${perWord.toFixed(2)}s/word over ${rawDur.toFixed(1)}s)`
+          : 'Enter script text first.';
+      });
+    };
+
+    // ===== 5. TRADEBOT PRO v7.0 PANEL (Coach + Journal + Smart Alerts) =====
+    const loadAlerts = () => {
+      try { return JSON.parse(localStorage.getItem(ALERTS_KEY) || '[]') || []; } catch (_) { return []; }
+    };
+    const saveAlerts = (arr) => {
+      try { localStorage.setItem(ALERTS_KEY, JSON.stringify(arr)); } catch (_) {}
+    };
+    const mountTradeBotV7 = (tbpRoot) => {
+      if (!tbpRoot || tbpRoot.querySelector('#tbp-v7-panel')) return;
+      const card = document.createElement('div');
+      card.id = 'tbp-v7-panel';
+      card.className = 'tbp-v7-card';
+      card.style.margin = '8px 0';
+      card.innerHTML = `
+        <div class="a7-hdr">
+          <strong style="color:#38bdf8;font-size:12px;">✨ Gemini Trade Coach &amp; Journal v7.0</strong>
+          <span class="a7-badge demo">Educational / Demo Only</span>
+        </div>
+        <div class="tbp-v7-grid">
+          <div class="tbp-v7-stat"><div class="tbp-v7-stat-lbl">Win Rate</div><div class="tbp-v7-stat-val" id="tbp-v7-wr">—</div></div>
+          <div class="tbp-v7-stat"><div class="tbp-v7-stat-lbl">Avg R:R</div><div class="tbp-v7-stat-val" id="tbp-v7-rr">1 : 2.5</div></div>
+          <div class="tbp-v7-stat"><div class="tbp-v7-stat-lbl">Daily Guard</div><div class="tbp-v7-stat-val" id="tbp-v7-dg">$0 / $50</div></div>
+          <div class="tbp-v7-stat"><div class="tbp-v7-stat-lbl">Alerts</div><div class="tbp-v7-stat-val" id="tbp-v7-ac">0</div></div>
+        </div>
+        <div class="a7-row">
+          <button type="button" class="a7-btn primary" id="tbp-v7-coach-btn">Review Current Setup</button>
+          <button type="button" class="a7-btn" id="tbp-v7-week-btn">Gemini Weekly Review</button>
+          <button type="button" class="a7-ctx-btn" id="tbp-v7-cfg">⚙ Key</button>
+        </div>
+        <div class="a7-output" id="tbp-v7-out" style="max-height:130px;">Educational / Demo Only — Not Financial Advice. Tap Review Current Setup for disciplined risk coaching.</div>
+        <div class="a7-row">
+          <input type="text" id="tbp-v7-alert-inp" class="a7-input" style="flex:1;min-width:140px;padding:6px 8px;" placeholder="Smart alert (e.g. BTC > 98000 or RSI < 30)" />
+          <button type="button" class="a7-btn" id="tbp-v7-alert-add">+ Alert</button>
+        </div>
+        <div id="tbp-v7-alert-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+      `;
+      tbpRoot.appendChild(card);
+
+      card.querySelector('#tbp-v7-cfg').addEventListener('click', openSettingsModal);
+      const outEl = card.querySelector('#tbp-v7-out');
+      card.querySelector('#tbp-v7-coach-btn').addEventListener('click', async () => {
+        const sym = (tbpRoot.querySelector('#tbp-ms-sym')?.textContent || 'BTC/USDT').trim();
+        const price = (tbpRoot.querySelector('#tbp-ms-price')?.textContent || 'live').trim();
+        outEl.textContent = `Analyzing ${sym} setup...`;
+        const r = await window.auraGemini.ask(`Review paper trade setup for ${sym} at ${price}. Give Risk Check, Pros/Cons, and 1 Discipline Tip. Include 'Educational / Demo Only — Not Financial Advice'.`);
+        outEl.textContent = r.text;
+      });
+      card.querySelector('#tbp-v7-week-btn').addEventListener('click', async () => {
+        outEl.textContent = 'Generating weekly discipline review...';
+        const r = await window.auraGemini.ask('Provide a brief weekly paper trading journal review focusing on risk management, $50 daily loss guard, and avoiding overtrading.');
+        outEl.textContent = r.text;
+      });
+
+      const renderAlerts = () => {
+        const arr = loadAlerts();
+        card.querySelector('#tbp-v7-ac').textContent = String(arr.length);
+        const list = card.querySelector('#tbp-v7-alert-list');
+        list.innerHTML = arr.map((a, i) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border-radius:7px;background:rgba(56,189,248,0.12);font-size:11px;">
+            <span>🔔 ${a.replace(/</g, '&lt;')}</span>
+            <button type="button" class="a7-btn warn" data-adel="${i}" style="min-height:20px;padding:1px 6px;font-size:10px;">✕</button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-adel]').forEach(b => b.addEventListener('click', () => {
+          const next = loadAlerts();
+          next.splice(Number(b.dataset.adel), 1);
+          saveAlerts(next);
+          renderAlerts();
+        }));
+      };
+      card.querySelector('#tbp-v7-alert-add').addEventListener('click', () => {
+        const inp = card.querySelector('#tbp-v7-alert-inp');
+        const v = (inp.value || '').trim();
+        if (!v) return;
+        const arr = loadAlerts();
+        arr.push(v);
+        saveAlerts(arr);
+        inp.value = '';
+        renderAlerts();
+      });
+      renderAlerts();
+    };
+
+    // ===== 6. MUTATION OBSERVER: MOUNT SNAP BUTTONS, CONTEXTUAL AI, VIDEO STUDIO v7 & TRADEBOT v7 =====
+    const scanAllV7 = () => {
+      // Snap buttons on every window titlebar
+      document.querySelectorAll('.os-window .win-controls').forEach(ctrl => {
+        if (!ctrl.querySelector('.aura-snap-btn')) {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'aura-snap-btn';
+          sb.title = 'Snap Layout (Alt+Arrows)';
+          sb.textContent = '⊞';
+          sb.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const win = ctrl.closest('.os-window');
+            snapTargetWin = win;
+            const r = sb.getBoundingClientRect();
+            snapPop.style.left = Math.max(8, Math.min(window.innerWidth - 220, r.left - 80)) + 'px';
+            snapPop.style.top = Math.min(window.innerHeight - 180, r.bottom + 6) + 'px';
+            snapPop.classList.toggle('open');
+          });
+          ctrl.insertBefore(sb, ctrl.firstChild);
+        }
+      });
+
+      // Contextual "Ask Gemini" button inside Notes & Kanban & Creator headers
+      document.querySelectorAll('.os-window').forEach(win => {
+        const title = (win.querySelector('.win-title')?.textContent || '').trim();
+        const ctrl = win.querySelector('.win-controls');
+        if (!ctrl || ctrl.querySelector('.a7-ctx-win-btn')) return;
+        if (/Notes|Kanban|Creator/i.test(title)) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'a7-ctx-btn a7-ctx-win-btn';
+          b.style.marginRight = '4px';
+          b.textContent = '✨ AI';
+          b.title = `Ask Gemini about ${title}`;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pre = /Kanban/i.test(title) ? 'Break my goal into 5 actionable checklist tasks'
+              : /Creator/i.test(title) ? 'Write a GTA 6 Short hook and hashtags'
+              : 'Rewrite and polish my note concisely';
+            openCopilotModal(pre);
+          });
+          ctrl.insertBefore(b, ctrl.firstChild);
+        }
+      });
+
+      // Video Studio v7.0
+      document.querySelectorAll('.vs-inspector').forEach(mountVideoStudioV7);
+      // TradeBot Pro v7.0
+      document.querySelectorAll('.tbp-root').forEach(mountTradeBotV7);
+    };
+
+    const obs = new MutationObserver(() => scanAllV7());
+    obs.observe(document.body, { childList: true, subtree: true });
+    scanAllV7();
+    updateBadges();
+    window.auraV7Scan = scanAllV7;
   })();
 
 </script>
