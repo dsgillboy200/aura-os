@@ -9807,9 +9807,13 @@ body.light-mode .vs-v76-chip,
   color: #fff;
 }
 .vs-v76-range {
-  width: 68px;
+  width: 78px !important;
+  max-width: 96px !important;
+  flex: 0 0 78px !important;
+  display: inline-block !important;
   vertical-align: middle;
   accent-color: #38bdf8;
+  margin: 0 !important;
 }
 .vs-v76-meta {
   font-family: var(--font-mono, monospace);
@@ -33836,105 +33840,239 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   window.vsSafeExport = async function (opts) {
     opts = opts || {};
-    const durMs = Math.max(800, Math.min(12000, Number(opts.durationMs) || 1600));
-    const width = Number(opts.width) || 1280;
-    const height = Number(opts.height) || 720;
-    const fps = Number(opts.fps) || 24;
     _expCancelled = false;
-    updateExportUI('Preparing canvas export...', 8, '', '');
+
+    const showErr = msg => {
+      updateExportUI(msg, 0, '', '');
+      if (typeof window.vsShowDebugError === 'function') window.vsShowDebugError(msg);
+    };
 
     if (typeof MediaRecorder === 'undefined') {
-      updateExportUI('MediaRecorder unsupported in this browser', 0, '', '');
+      showErr('MediaRecorder unsupported in this browser');
       return { ok: false, size: 0, error: 'MediaRecorder unsupported' };
     }
+
+    // Resolve real loaded video URL (NEVER substitute a fake gradient!)
+    const allVids = Array.from(document.querySelectorAll('video')).filter(v => v.id !== 'vs-sp-video' && v.id !== 'vs-lc-preview');
+    const domVid = allVids.find(v => (v.currentSrc || v.src) && v.readyState >= 1) || allVids.find(v => (v.currentSrc || v.src));
+    const realSrc = opts.src || (domVid && (domVid.currentSrc || domVid.src)) || window.vsLastLoadedVideoUrl || '';
+    if (!realSrc) {
+      showErr('No real video loaded — import an MP4/WebM first before exporting.');
+      return { ok: false, size: 0, error: 'No video loaded' };
+    }
+
+    updateExportUI('Loading real video for export…', 4, '', '');
+
+    // Dedicated offscreen export <video> so we never fight the preview player
+    const expVid = document.createElement('video');
+    expVid.playsInline = true;
+    expVid.setAttribute('playsinline', '');
+    expVid.setAttribute('webkit-playsinline', '');
+    expVid.preload = 'auto';
+    if (/^https?:/i.test(realSrc)) expVid.crossOrigin = 'anonymous';
+    // Keep muted on video element when capturing canvas frames so mobile Chrome allows programmatic play()
+    expVid.muted = true;
+    expVid.volume = 1;
+    expVid.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;';
+    document.body.appendChild(expVid);
+
+    const cleanupVid = () => {
+      try { expVid.pause(); } catch (_) {}
+      try { expVid.removeAttribute('src'); expVid.load(); } catch (_) {}
+      try { if (expVid.parentNode) expVid.parentNode.removeChild(expVid); } catch (_) {}
+    };
+
+    try {
+      await new Promise((resolve, reject) => {
+        const to = setTimeout(() => reject(new Error('Timed out loading video metadata for export')), 10000);
+        expVid.onloadedmetadata = () => { clearTimeout(to); resolve(); };
+        expVid.onerror = () => { clearTimeout(to); reject(new Error('Cannot decode video file (code ' + (expVid.error ? expVid.error.code : '?') + ')')); };
+        expVid.src = realSrc;
+        expVid.load();
+        if (expVid.readyState >= 1) { clearTimeout(to); resolve(); }
+      });
+    } catch (err) {
+      cleanupVid();
+      showErr(String(err.message || err));
+      return { ok: false, size: 0, error: String(err.message || err) };
+    }
+
+    const totalDur = (isFinite(expVid.duration) && expVid.duration > 0) ? expVid.duration : 0;
+    const startSec = Math.max(0, Math.min(totalDur > 0.2 ? totalDur - 0.2 : 0, Number(opts.startSec) || 0));
+    let endSec;
+    if (opts.endSec != null && Number(opts.endSec) > startSec) {
+      endSec = totalDur > 0 ? Math.min(totalDur, Number(opts.endSec)) : Number(opts.endSec);
+    } else if (opts.durationMs != null && Number(opts.durationMs) > 0) {
+      const req = Number(opts.durationMs) / 1000;
+      endSec = totalDur > 0 ? Math.min(totalDur, startSec + req) : (startSec + req);
+    } else {
+      endSec = totalDur > 0 ? Math.min(totalDur, startSec + 30) : (startSec + 10);
+    }
+    const _isShortCap = !!opts.vertical || (window.vsV76State && window.vsV76State.preset === 'gaming_short_9_16_4k');
+    let segDurSec = Math.max(0.5, endSec - startSec);
+    if (_isShortCap && segDurSec > 59) { segDurSec = 59; endSec = startSec + 59; }
+    const segDurMs = segDurSec * 1000;
+
+    // Seek to startSec and wait for 'seeked' + 'canplay' BEFORE starting MediaRecorder
+    await new Promise(resolve => {
+      let doneSeek = false;
+      const fin = () => { if (!doneSeek) { doneSeek = true; resolve(); } };
+      const to = setTimeout(fin, 4000);
+      const onSeek = () => { clearTimeout(to); fin(); };
+      expVid.addEventListener('seeked', onSeek, { once: true });
+      if (startSec > 0.01) {
+        try { expVid.currentTime = startSec; } catch (_) { clearTimeout(to); fin(); }
+      } else {
+        if (expVid.readyState >= 2) { clearTimeout(to); fin(); }
+        else expVid.addEventListener('canplay', onSeek, { once: true });
+      }
+    });
+
+    const isShort = !!opts.vertical || (window.vsV76State && window.vsV76State.preset === 'gaming_short_9_16_4k');
+    const width = Number(opts.width) || (isShort ? 1080 : (expVid.videoWidth ? Math.min(1280, expVid.videoWidth) : 1280));
+    const height = Number(opts.height) || (isShort ? 1920 : (expVid.videoHeight ? Math.min(720, expVid.videoHeight) : 720));
+    const fps = Number(opts.fps) || 30;
 
     const cv = document.createElement('canvas');
     cv.width = width;
     cv.height = height;
     const ctx = cv.getContext('2d');
-    const vid = document.querySelector('#vs-gk-stage video, .vs-video, video');
+
+    const drawRealFrame = () => {
+      if (expVid.readyState < 2 || !expVid.videoWidth) return false;
+      try {
+        if (typeof window.vsDrawReframedFrame === 'function') {
+          return window.vsDrawReframedFrame(ctx, expVid, width, height);
+        }
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(expVid, 0, 0, width, height);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+
+    // Start playback (fallback to muted if mobile browser blocks unmuted autoplay)
+    try {
+      await expVid.play();
+    } catch (_) {
+      expVid.muted = true;
+      try {
+        await expVid.play();
+      } catch (playErr) {
+        cleanupVid();
+        showErr('Browser blocked video playback during export: ' + (playErr && playErr.message || playErr));
+        return { ok: false, size: 0, error: 'Playback blocked' };
+      }
+    }
+
+    // Paint first REAL decoded frame before starting recorder
+    if (!drawRealFrame()) {
+      await new Promise(r => setTimeout(r, 120));
+      drawRealFrame();
+    }
 
     let stream;
     try {
       stream = cv.captureStream(fps);
     } catch (e) {
-      updateExportUI('captureStream unavailable: ' + e.message, 0, '', '');
+      cleanupVid();
+      showErr('captureStream unavailable: ' + e.message);
       return { ok: false, size: 0, error: String(e) };
     }
+
+    // Optional real audio track capture (safe try/catch fallback to video-only)
+    try {
+      const vidStream = expVid.captureStream ? expVid.captureStream() : (expVid.mozCaptureStream ? expVid.mozCaptureStream() : null);
+      if (vidStream) {
+        vidStream.getAudioTracks().forEach(tr => { try { stream.addTrack(tr); } catch (_) {} });
+      }
+    } catch (_) { /* audio capture unsupported or blocked — proceed with real video track */ }
 
     const mime = pickSupportedMime();
     const chunks = [];
     let rec;
     try {
-      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: isShort ? 3500000 : 4500000 }) : new MediaRecorder(stream);
     } catch (_) {
-      rec = new MediaRecorder(stream);
+      try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+      catch (__) { rec = new MediaRecorder(stream); }
     }
     _expRec = rec;
 
     const done = new Promise(resolve => {
       rec.ondataavailable = ev => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-      rec.onerror = ev => resolve({ ok: false, size: 0, error: String(ev.error || 'Recorder error') });
+      rec.onerror = ev => {
+        cleanupVid();
+        const msg = 'Export recorder error: ' + (ev && ev.error ? (ev.error.message || ev.error) : 'unknown');
+        showErr(msg);
+        resolve({ ok: false, size: 0, error: msg });
+      };
       rec.onstop = () => {
+        cleanupVid();
         if (_expCancelled) {
           updateExportUI('Export cancelled', 0, '', '');
           return resolve({ ok: false, size: 0, cancelled: true });
         }
         const blob = new Blob(chunks, { type: mime || 'video/webm' });
         const ext = (mime && mime.includes('mp4')) ? 'mp4' : 'webm';
-        const fname = 'auraos-export-' + Date.now() + '.' + ext;
+        const fname = 'auraos-real-export-' + Date.now() + '.' + ext;
         if (blob.size > 0) {
           const url = URL.createObjectURL(blob);
-          updateExportUI(`Export ready (${(blob.size/1024).toFixed(1)} KB • ${ext.toUpperCase()})`, 100, url, fname);
-          resolve({ ok: true, size: blob.size, url, fileName: fname, mime: mime || 'video/webm' });
+          updateExportUI(`Export ready (${(blob.size/1024).toFixed(1)} KB • ${segDurSec.toFixed(1)}s • ${ext.toUpperCase()})`, 100, url, fname);
+          resolve({ ok: true, size: blob.size, durationSec: segDurSec, url, fileName: fname, mime: mime || 'video/webm' });
         } else {
-          updateExportUI('Export produced empty blob (retry with shorter clip)', 0, '', '');
+          showErr('Export produced 0 bytes — codec may be unsupported on this device.');
           resolve({ ok: false, size: 0, error: 'Empty blob' });
         }
       };
     });
 
-    // Draw initial frame before starting recorder so captureStream emits frame 0 immediately
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, width, height);
-    if (vid && vid.readyState >= 2 && vid.videoWidth > 0) {
-      try { ctx.drawImage(vid, 0, 0, width, height); } catch (_) {}
-    }
     const t0 = performance.now();
-    rec.start(200);
-    await new Promise(r => {
+    let rafId = null;
+    let stopped = false;
+    let gotAnyFrame = false;
+
+    const stopNow = () => {
+      if (stopped) return;
+      stopped = true;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      try { if (rec.state === 'recording') { try { rec.requestData(); } catch (_) {} rec.stop(); } } catch (_) {}
+    };
+
+    rec.start(250);
+
+    await new Promise(resolve => {
       const iv = setInterval(() => {
-        if (_expCancelled) { clearInterval(iv); try { rec.requestData(); } catch (_) {} try { rec.stop(); } catch (_) {} return r(); }
-        const el = performance.now() - t0;
-        const p = Math.min(1, el / durMs);
-        updateExportUI(`Exporting ${width}×${height} (${Math.round(p * 100)}%)...`, 10 + p * 85, '', '');
-        let drewVid = false;
-        if (vid && vid.readyState >= 2 && vid.videoWidth > 0) {
-          try {
-            ctx.drawImage(vid, 0, 0, width, height);
-            drewVid = true;
-          } catch (_) { /* CORS tainted fallback */ }
-        }
-        if (!drewVid) {
-          const gr = ctx.createLinearGradient(0, 0, width, height);
-          gr.addColorStop(0, '#0f172a');
-          gr.addColorStop(0.5, '#312e81');
-          gr.addColorStop(1, '#0e7490');
-          ctx.fillStyle = gr;
-          ctx.fillRect(0, 0, width, height);
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(Math.round(width * p * 0.8), height - 18, Math.round(width * 0.2), 10);
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 42px sans-serif';
-          ctx.fillText('AuraOS v7.5.0 Export • @Gillroka', 48, height / 2);
-        }
-        if (el >= durMs) {
+        if (_expCancelled || stopped) { clearInterval(iv); stopNow(); return resolve(); }
+        if (drawRealFrame()) gotAnyFrame = true;
+        const vidElapsed = Math.max(0, (expVid.currentTime || startSec) - startSec);
+        const wallElapsed = (performance.now() - t0) / 1000;
+        const progress = Math.min(1, Math.max(vidElapsed, wallElapsed * 0.92) / segDurSec);
+        const eta = Math.max(0, segDurSec - vidElapsed);
+        updateExportUI(`Exporting ${width}×${height} (${Math.round(progress * 100)}%) • ETA ~${eta.toFixed(1)}s`, 8 + progress * 88, '', '');
+        if (!gotAnyFrame && wallElapsed > 4.5) {
           clearInterval(iv);
-          try { rec.stop(); } catch (_) {}
-          r();
+          _expCancelled = true;
+          stopNow();
+          showErr('Could not decode real video frames on this browser/device.');
+          return resolve();
         }
-      }, 42);
+        if ((expVid.currentTime >= endSec - 0.04) || expVid.ended || wallElapsed >= segDurSec + 1.2) {
+          clearInterval(iv);
+          stopNow();
+          return resolve();
+        }
+      }, 33);
+      const pump = () => {
+        if (stopped || _expCancelled) return;
+        if (drawRealFrame()) gotAnyFrame = true;
+        rafId = requestAnimationFrame(pump);
+      };
+      rafId = requestAnimationFrame(pump);
     });
+
     return done;
   };
 
@@ -34578,17 +34716,19 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     }
     // Check 3: export real segment blob if not already provided
     if (!blob && typeof window.vsSafeExport === 'function') {
-      const durMs = Math.max(1500, Math.min(8000, (Number(opts.dur) || 3) * 1000));
+      const startSec = Math.max(0, Number(opts.startSec) || 0);
+      const durSec = Math.max(1, Math.min(59, Number(opts.dur) || 15));
+      const endSec = opts.endSec != null ? Number(opts.endSec) : (startSec + durSec);
       setMonitorState('EXPORTING', {
         pillText: `EXPORTING ${window.vsShortsQuality === '1080p' ? '1080p' : '4K'}…`,
         cls: 'active',
         title: titleText || 'Exporting Short slice',
-        bytes: 'Preparing video blob…',
+        bytes: `Encoding real ${durSec.toFixed(0)}s clip…`,
         pct: 12,
         showLoginBtn: false
       });
       try {
-        const exp = await window.vsSafeExport({ durationMs: Math.min(2500, durMs) });
+        const exp = await window.vsSafeExport({ startSec, endSec, vertical: true, width: 1080, height: 1920 });
         if (!exp || !exp.ok || !exp.url) throw new Error((exp && exp.error) || 'Export failed');
         const fetched = await fetch(exp.url);
         blob = await fetched.blob();
@@ -34740,7 +34880,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       window.vsStartUploadMonitor(t);
     });
     m.querySelector('#vs-spm-dl').addEventListener('click', () => {
-      if (window.vsSafeExport) window.vsSafeExport({ durationMs: 1200, width: 720, height: 1280 });
+      if (window.vsSafeExport) window.vsSafeExport({ startSec: Number(m.dataset.startSec) || 0, endSec: (Number(m.dataset.startSec) || 0) + Math.min(59, Number(m.dataset.durSec) || 15), vertical: true, width: 1080, height: 1920 });
     });
     return m;
   }
@@ -34748,7 +34888,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   window.vsOpenShortPreview = function (info) {
     info = info || {};
     const m = ensurePreviewModal();
-    m.querySelector('#vs-spm-title').textContent = info.title || 'AuraOS Short Preview #Shorts';
+    m.dataset.startSec = String(Math.max(0, Number(info.startSec) || 0)); m.dataset.durSec = String(Math.min(59, Math.max(1, Number(info.dur) || 30))); m.querySelector('#vs-spm-title').textContent = info.title || 'AuraOS Short Preview #Shorts';
     m.querySelector('#vs-spm-meta').textContent = `Duration: ${info.dur || 30}s • Rating: ★ ${info.rating || '9.0'} • ${qualityLabel()}`;
     m.querySelector('#vs-spm-res').textContent = qualityLabel();
     const vid = m.querySelector('#vs-sp-video');
@@ -35133,7 +35273,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const z = Math.max(1.0, Math.min(2.0, st.zoom || 1.0));
     ctx.fillStyle = '#050814';
     ctx.fillRect(0, 0, width, height);
-    if (st.reframe === 'fit') {
+    const _rf = (height > width && (!st.reframe || st.reframe === 'fit')) ? 'center' : st.reframe;
+    if (_rf === 'fit') {
       const scale = Math.min(width / vw, height / vh) * z;
       const dw = vw * scale, dh = vh * scale;
       ctx.drawImage(vid, (width - dw) / 2, (height - dh) / 2, dw, dh);
@@ -35141,8 +35282,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       const scale = Math.max(width / vw, height / vh) * z;
       const dw = vw * scale, dh = vh * scale;
       let dx = (width - dw) / 2;
-      if (st.reframe === 'left') dx = 0;
-      else if (st.reframe === 'right') dx = width - dw;
+      if (_rf === 'left') dx = 0;
+      else if (_rf === 'right') dx = width - dw;
       const dy = (height - dh) / 2;
       ctx.drawImage(vid, dx, dy, dw, dh);
     }
@@ -35172,12 +35313,15 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   window.vsSafeExport = async function (opts) {
     opts = opts || {};
     const st = window.vsV76State;
-    const isShort = st.preset === 'gaming_short_9_16_4k' || opts.vertical;
-    const width = Number(opts.width) || (isShort ? 720 : 1280);
-    const height = Number(opts.height) || (isShort ? 1280 : 720);
-    const durMs = Math.max(1500, Math.min(12000, Number(opts.durationMs) || 1800));
-    const estMbps = isShort ? 3.2 : 4.5;
-    const estBytes = Math.round((durMs / 1000) * (estMbps * 1000000 / 8));
+    const isShort = !!opts.vertical || st.preset === 'gaming_short_9_16_4k';
+    const width = Number(opts.width) || (isShort ? 1080 : 1280);
+    const height = Number(opts.height) || (isShort ? 1920 : 720);
+    const _segSec = (opts.endSec != null && opts.startSec != null && Number(opts.endSec) > Number(opts.startSec))
+      ? (Number(opts.endSec) - Number(opts.startSec))
+      : Math.max(1, (Number(opts.durationMs) || 6000) / 1000);
+    const durMs = _segSec * 1000;
+    const estMbps = isShort ? 3.5 : 4.5;
+    const estBytes = Math.round(_segSec * (estMbps * 1000000 / 8));
     const estMb = (estBytes / 1048576).toFixed(2);
     const t0 = performance.now();
     const bannerLbl = document.querySelector('.vs-export-label, #vs-export-status-label');
@@ -35191,7 +35335,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       }
     }, 220);
     try {
-      const res = await origSafeExport({ ...opts, width, height, durationMs: durMs });
+      const res = await origSafeExport({ ...opts, width, height });
       clearInterval(tick);
       const etaEl = document.getElementById('vs-v76-exp-eta');
       if (etaEl && res && res.ok) {
