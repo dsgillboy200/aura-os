@@ -7376,6 +7376,344 @@
     background: #fff;
     color: #0f172a;
   }
+
+/* === AuraOS v7.6.0 Video Studio Pro Creator Bar === */
+#vs-v76-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 7px 9px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,.28);
+  background: rgba(15,23,42,.55);
+  font-size: 11px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body.light-mode #vs-v76-bar,
+[data-theme="light"] #vs-v76-bar {
+  background: rgba(241,245,249,.92);
+  border-color: rgba(15,23,42,.15);
+  color: #0f172a;
+}
+.vs-v76-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.vs-v76-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .78;
+  margin-right: 2px;
+}
+.vs-v76-chip {
+  border: 1px solid rgba(148,163,184,.34);
+  background: rgba(30,41,59,.72);
+  color: #e2e8f0;
+  border-radius: 99px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 26px;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+body.light-mode .vs-v76-chip,
+[data-theme="light"] .vs-v76-chip {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15,23,42,.18);
+}
+.vs-v76-chip.active {
+  background: linear-gradient(135deg, #4f46e5, #0284c7);
+  border-color: rgba(56,189,248,.65);
+  color: #fff;
+}
+.vs-v76-range {
+  width: 78px !important;
+  max-width: 96px !important;
+  flex: 0 0 78px !important;
+  display: inline-block !important;
+  vertical-align: middle;
+  accent-color: #38bdf8;
+  margin: 0 !important;
+}
+.vs-v76-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  opacity: .85;
+  min-width: 30px;
+}
+@media (max-width: 520px) {
+  #vs-v76-bar { padding: 6px 7px; gap: 5px; }
+  .vs-v76-chip { padding: 4px 7px; font-size: 10px; }
+  .vs-v76-range { width: 58px; }
+}
+.vs-toolbar, .vs-segs, .vs-tabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+/* === AuraOS v7.6.1 Batch Upload Queue === */
+#vs-batch-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148,163,184,.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+.vs-bp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.vs-bp-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(148,163,184,.22);
+  overflow: hidden;
+}
+.vs-bp-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee, #10b981);
+  transition: width 180ms linear;
+}
+.vs-bp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.vs-bp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148,163,184,.22);
+  background: rgba(30,41,59,.62);
+  font-size: 10.5px;
+}
+html[data-theme="light"] .vs-bp-row {
+  background: rgba(241,245,249,.95);
+  color: #0f172a;
+}
+.vs-bp-pill {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vs-bp-pill.q { background: rgba(100,116,139,.35); color: #cbd5e1; }
+.vs-bp-pill.exp { background: rgba(245,158,11,.25); color: #fcd34d; }
+.vs-bp-pill.up { background: rgba(56,189,248,.25); color: #7dd3fc; }
+.vs-bp-pill.ok { background: rgba(16,185,129,.25); color: #6ee7b7; }
+.vs-bp-pill.err { background: rgba(239,68,68,.25); color: #fca5a5; }
+
+#vs-v76-bar input[type="range"],
+#vs-v76-bar input[type="range"].vs-v76-range {
+  width: 78px !important;
+  min-width: 68px !important;
+  max-width: 90px !important;
+  flex: 0 0 78px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 0 2px !important;
+}
+#vs-v76-bar .vs-v76-grp {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+
+@keyframes vsAuraPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+#vs-upload-monitor {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.78)) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(99, 102, 241, 0.38) !important;
+  border-radius: 14px !important;
+  padding: 12px 13px !important;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="light"] #vs-upload-monitor {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.92)) !important;
+  border-color: rgba(79, 70, 229, 0.25) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+#vs-batch-panel {
+  gap: 8px !important;
+  margin-top: 8px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+.vs-bp-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.vs-bp-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.vs-bp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+.vs-bp-dot.run {
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+  animation: vsAuraPulse 1.3s ease-in-out infinite;
+}
+.vs-bp-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vs-bp-stat {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.vs-bp-stat.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+.vs-bp-stat.err { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
+html[data-theme="light"] .vs-bp-stat { background: rgba(255,255,255,0.9); color: #0f172a; border-color: rgba(15,23,42,0.14); }
+html[data-theme="light"] .vs-bp-stat.ok { background: rgba(16,185,129,0.12); color: #047857; }
+html[data-theme="light"] .vs-bp-stat.err { background: rgba(239,68,68,0.12); color: #b91c1c; }
+.vs-bp-bar {
+  height: 8px !important;
+  background: rgba(148, 163, 184, 0.18) !important;
+  box-shadow: inset 0 1px 2px rgba(2, 6, 23, 0.35);
+}
+.vs-bp-fill {
+  background: linear-gradient(90deg, #6366f1, #22d3ee 55%, #10b981) !important;
+  transition: width 0.25s ease !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+.vs-bp-row {
+  border-radius: 10px !important;
+  padding: 7px 9px !important;
+  background: rgba(15, 23, 42, 0.62) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+.vs-bp-row:hover { border-color: rgba(99, 102, 241, 0.45) !important; }
+html[data-theme="light"] .vs-bp-row {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+.vs-bp-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+.vs-bp-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+.vs-bp-tag.star { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+html[data-theme="light"] .vs-bp-tag { background: rgba(15,23,42,0.07); color: #334155; }
+html[data-theme="light"] .vs-bp-tag.star { background: rgba(234,179,8,0.16); color: #a16207; }
+.vs-bp-pill {
+  padding: 2.5px 8px !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.vs-bp-pill.ok { box-shadow: 0 0 10px rgba(16,185,129,0.28); border-color: rgba(52,211,153,0.45); }
+.vs-bp-pill.up { box-shadow: 0 0 10px rgba(56,189,248,0.28); border-color: rgba(56,189,248,0.45); }
+.vs-bp-pill.exp { border-color: rgba(251,191,36,0.45); }
+.vs-bp-pill.err { border-color: rgba(248,113,113,0.45); }
+.vs-bp-watch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 8px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(79,70,229,0.35);
+}
+#vs-bp-cancel, #vs-bp-retry {
+  border-radius: 99px !important;
+  padding: 4px 11px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
+
+/* v7.6.3 overflow & spacing fix */
+#vs-batch-panel, .vs-bp-head, .vs-bp-pills { overflow: visible !important; }
+.vs-bp-head { row-gap: 6px !important; column-gap: 8px !important; padding: 2px 0 !important; }
+.vs-bp-pills { gap: 5px !important; }
+#vs-bp-resume {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 158, 11, 0.14); }
+
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -7661,7 +7999,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.2</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.3</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7931,11 +8269,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.2)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.3)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.3 — Real Global Glass UI, WebM VP8/Opus Fix &amp; Auto-Retry Queue</strong> (1) Fixed frozen frame-1 Shorts on YouTube by switching ALL devices to rock-solid <strong><code>video/webm;codecs=vp8,opus → vp9,opus → webm</code></strong> (instead of Android fMP4) + steady <code>requestAnimationFrame</code> 30fps loop; (2) added automatic <strong>2-retry upload backoff (3s / 6s)</strong> reusing exported Blob on network/5xx errors + persistent queue metadata in <code>localStorage</code> (<code>auraBatchQueue_v763</code>) with <code>online</code> / <code>visibilitychange</code> resume bar; (3) moved premium frosted-glass <code>#vs-batch-panel</code> &amp; <code>#vs-v76-bar</code> CSS into the real global <code>&lt;head&gt;</code> stylesheet and removed duplicate rating stars.</div>
   <div class="wn-item"><strong>v7.6.2 — Smooth Real-Time Export, Encoder Cooldown &amp; Auto-Retry</strong> (1) Fixed slow/laggy mobile Shorts by preferring hardware-friendly codecs (<code>avc1/mp4 → h264 → vp8 → vp9</code> on touch/mobile), removing double frame-pump conflicts in favor of single <code>requestVideoFrameCallback</code>/<code>rAF</code> synced to <code>playbackRate = 1.0</code>, and skipping redundant redraws; (2) eliminated random <code>Failed — Empty blob</code> during batch upload via full track/video teardown, <strong>850ms encoder cooldown</strong> between Shorts, and automatic 1-time <strong>6 Mbps safe codec retry</strong>; (3) compacted <code>#vs-v76-bar</code> sliders inline on Fold &amp; Phone.</div>
   <div class="wn-item"><strong>v7.6.1 — Sequential Batch Shorts Uploader &amp; HD 12 Mbps Quality Fix</strong> (1) Added real <strong>Sequential Batch Shorts Uploader</strong> (<code>window.vsStartBatchUpload</code>) uploading ALL rating-selected Shorts one-by-one with live counter (<code>Uploading X / N Shorts</code>, <code>Done / Failed / Left</code>), scrollable per-Short status queue (<code>Queued</code> / <code>Exporting</code> / <code>Uploading %</code> / <code>UNLISTED ✓</code> + <code>Watch ↗</code>), <code>Cancel Batch</code>, and <code>Retry Failed</code>; (2) fixed blurry upload quality with explicit <strong>12 Mbps HD</strong> default bitrate (<code>8 / 12 / 18 Mbps</code> selector + <code>192 kbps</code> audio + fallback), high-quality canvas smoothing, steady <code>30 fps</code>, and <code>rec.start(500)</code>.</div>
   <div class="wn-item"><strong>v7.6.0 — Video Studio Pro Creator Upgrade &amp; Bug Audit</strong> (1) Added <strong>One-Tap 9:16 Smart Reframe</strong> (<code>Fit / Fill / Left / Center / Right</code> + <code>Zoom 100%–200%</code>) for clean vertical Shorts preview &amp; export; (2) added <strong>Quick Pro Presets</strong> (<code>Gaming Short 9:16 4K</code>, <code>YouTube 16:9 4K</code>, <code>Highlight Reel</code>); (3) added smooth <strong>Audio Fade In / Out</strong> (<code>0–3s</code>) synced directly to live <code>&lt;video&gt;</code> playback + real <strong>Export ETA &amp; Estimated File Size</strong> in <code>window.vsSafeExport()</code>; (4) fixed <code>Trim In / Out</code>, <code>Split</code> undo snapshot, and mute/gain sync with non-overflowing responsive controls on DeX, Fold &amp; Phone.</div>
@@ -9747,322 +10086,6 @@
       const w = window.open('', '_blank', 'width=760,height=640');
       if (!w) { toast('Popup blocked — allow popups for PDF print', 'warn'); return; }
       w.document.write(`<html><head><title>AuraOS Note</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:720px;margin:auto;}pre,code{background:#f3f4f6;padding:2px 5px;border-radius:4px;}blockquote{border-left:3px solid #6366f1;margin:8px 0;padding-left:12px;color:#555;}
-/* === AuraOS v7.6.0 Video Studio Pro Creator Bar === */
-#vs-v76-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  padding: 7px 9px;
-  margin: 6px 0;
-  border-radius: 10px;
-  border: 1px solid rgba(148,163,184,.28);
-  background: rgba(15,23,42,.55);
-  font-size: 11px;
-  box-sizing: border-box;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-body.light-mode #vs-v76-bar,
-[data-theme="light"] #vs-v76-bar {
-  background: rgba(241,245,249,.92);
-  border-color: rgba(15,23,42,.15);
-  color: #0f172a;
-}
-.vs-v76-grp {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-}
-.vs-v76-lbl {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  opacity: .78;
-  margin-right: 2px;
-}
-.vs-v76-chip {
-  border: 1px solid rgba(148,163,184,.34);
-  background: rgba(30,41,59,.72);
-  color: #e2e8f0;
-  border-radius: 99px;
-  padding: 4px 9px;
-  font-size: 10.5px;
-  font-weight: 700;
-  cursor: pointer;
-  min-height: 26px;
-  touch-action: manipulation;
-  white-space: nowrap;
-}
-body.light-mode .vs-v76-chip,
-[data-theme="light"] .vs-v76-chip {
-  background: #ffffff;
-  color: #0f172a;
-  border-color: rgba(15,23,42,.18);
-}
-.vs-v76-chip.active {
-  background: linear-gradient(135deg, #4f46e5, #0284c7);
-  border-color: rgba(56,189,248,.65);
-  color: #fff;
-}
-.vs-v76-range {
-  width: 78px !important;
-  max-width: 96px !important;
-  flex: 0 0 78px !important;
-  display: inline-block !important;
-  vertical-align: middle;
-  accent-color: #38bdf8;
-  margin: 0 !important;
-}
-.vs-v76-meta {
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  opacity: .85;
-  min-width: 30px;
-}
-@media (max-width: 520px) {
-  #vs-v76-bar { padding: 6px 7px; gap: 5px; }
-  .vs-v76-chip { padding: 4px 7px; font-size: 10px; }
-  .vs-v76-range { width: 58px; }
-}
-.vs-toolbar, .vs-segs, .vs-tabs {
-  max-width: 100%;
-  flex-wrap: wrap;
-}
-
-/* === AuraOS v7.6.1 Batch Upload Queue === */
-#vs-batch-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(148,163,184,.25);
-  width: 100%;
-  box-sizing: border-box;
-}
-.vs-bp-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.vs-bp-bar {
-  width: 100%;
-  height: 7px;
-  border-radius: 99px;
-  background: rgba(148,163,184,.22);
-  overflow: hidden;
-}
-.vs-bp-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #6366f1, #22d3ee, #10b981);
-  transition: width 180ms linear;
-}
-.vs-bp-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-height: 220px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-.vs-bp-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  border: 1px solid rgba(148,163,184,.22);
-  background: rgba(30,41,59,.62);
-  font-size: 10.5px;
-}
-html[data-theme="light"] .vs-bp-row {
-  background: rgba(241,245,249,.95);
-  color: #0f172a;
-}
-.vs-bp-pill {
-  padding: 2px 7px;
-  border-radius: 99px;
-  font-size: 9.5px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.vs-bp-pill.q { background: rgba(100,116,139,.35); color: #cbd5e1; }
-.vs-bp-pill.exp { background: rgba(245,158,11,.25); color: #fcd34d; }
-.vs-bp-pill.up { background: rgba(56,189,248,.25); color: #7dd3fc; }
-.vs-bp-pill.ok { background: rgba(16,185,129,.25); color: #6ee7b7; }
-.vs-bp-pill.err { background: rgba(239,68,68,.25); color: #fca5a5; }
-
-#vs-v76-bar input[type="range"],
-#vs-v76-bar input[type="range"].vs-v76-range {
-  width: 78px !important;
-  min-width: 68px !important;
-  max-width: 90px !important;
-  flex: 0 0 78px !important;
-  display: inline-block !important;
-  vertical-align: middle !important;
-  margin: 0 2px !important;
-}
-#vs-v76-bar .vs-v76-grp {
-  display: inline-flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 5px !important;
-  width: auto !important;
-  flex: 0 1 auto !important;
-}
-
-@keyframes vsAuraPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.55; }
-}
-#vs-upload-monitor {
-  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.78)) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(99, 102, 241, 0.38) !important;
-  border-radius: 14px !important;
-  padding: 12px 13px !important;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-html[data-theme="light"] #vs-upload-monitor {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.92)) !important;
-  border-color: rgba(79, 70, 229, 0.25) !important;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-}
-#vs-batch-panel {
-  gap: 8px !important;
-  margin-top: 8px !important;
-  padding-top: 10px !important;
-  border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
-}
-.vs-bp-head {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-.vs-bp-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
-.vs-bp-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  background: #38bdf8;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-}
-.vs-bp-dot.run {
-  background: #34d399;
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
-  animation: vsAuraPulse 1.3s ease-in-out infinite;
-}
-.vs-bp-pills {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.vs-bp-stat {
-  font-size: 9.5px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #e2e8f0;
-  white-space: nowrap;
-}
-.vs-bp-stat.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
-.vs-bp-stat.err { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
-html[data-theme="light"] .vs-bp-stat { background: rgba(255,255,255,0.9); color: #0f172a; border-color: rgba(15,23,42,0.14); }
-html[data-theme="light"] .vs-bp-stat.ok { background: rgba(16,185,129,0.12); color: #047857; }
-html[data-theme="light"] .vs-bp-stat.err { background: rgba(239,68,68,0.12); color: #b91c1c; }
-.vs-bp-bar {
-  height: 8px !important;
-  background: rgba(148, 163, 184, 0.18) !important;
-  box-shadow: inset 0 1px 2px rgba(2, 6, 23, 0.35);
-}
-.vs-bp-fill {
-  background: linear-gradient(90deg, #6366f1, #22d3ee 55%, #10b981) !important;
-  transition: width 0.25s ease !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
-}
-.vs-bp-row {
-  border-radius: 10px !important;
-  padding: 7px 9px !important;
-  background: rgba(15, 23, 42, 0.62) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  transition: border-color 0.2s ease, transform 0.2s ease !important;
-}
-.vs-bp-row:hover { border-color: rgba(99, 102, 241, 0.45) !important; }
-html[data-theme="light"] .vs-bp-row {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(15, 23, 42, 0.10) !important;
-}
-.vs-bp-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 4px;
-}
-.vs-bp-tag {
-  font-size: 9px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
-}
-.vs-bp-tag.star { background: rgba(250, 204, 21, 0.16); color: #fde047; }
-html[data-theme="light"] .vs-bp-tag { background: rgba(15,23,42,0.07); color: #334155; }
-html[data-theme="light"] .vs-bp-tag.star { background: rgba(234,179,8,0.16); color: #a16207; }
-.vs-bp-pill {
-  padding: 2.5px 8px !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  border: 1px solid transparent;
-}
-.vs-bp-pill.ok { box-shadow: 0 0 10px rgba(16,185,129,0.28); border-color: rgba(52,211,153,0.45); }
-.vs-bp-pill.up { box-shadow: 0 0 10px rgba(56,189,248,0.28); border-color: rgba(56,189,248,0.45); }
-.vs-bp-pill.exp { border-color: rgba(251,191,36,0.45); }
-.vs-bp-pill.err { border-color: rgba(248,113,113,0.45); }
-.vs-bp-watch {
-  display: inline-flex;
-  align-items: center;
-  padding: 2.5px 8px;
-  border-radius: 99px;
-  font-size: 9.5px;
-  font-weight: 800;
-  color: #e0f2fe;
-  background: linear-gradient(135deg, #0284c7, #4f46e5);
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(79,70,229,0.35);
-}
-#vs-bp-cancel, #vs-bp-retry {
-  border-radius: 99px !important;
-  padding: 4px 11px !important;
-  font-size: 10.5px !important;
-  font-weight: 700 !important;
-}
 </style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
@@ -26621,7 +26644,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.2';
+    window.AURA_VERSION = '7.6.3';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -34044,25 +34067,16 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     'video/webm',
     'video/mp4'
   ];
-  const MOBILE_MIME_ORDER = [
-    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4',
-    'video/webm;codecs=h264,opus',
+  // YouTube-safe WebM order on ALL devices (avoids broken Android fMP4 PTS/freeze on frame 1)
+  const YT_SAFE_MIME_ORDER = [
     'video/webm;codecs=vp8,opus',
     'video/webm;codecs=vp9,opus',
-    'video/webm'
+    'video/webm',
+    'video/mp4'
   ];
   function pickSupportedMime(forceSafe) {
     if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-    if (forceSafe) {
-      for (const m of ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']) {
-        try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_) {}
-      }
-      return '';
-    }
-    const isTouchOrNarrow = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
-    const order = isTouchOrNarrow ? MOBILE_MIME_ORDER : MIME_ORDER;
-    for (const m of order) {
+    for (const m of YT_SAFE_MIME_ORDER) {
       try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_) {}
     }
     return '';
@@ -34336,11 +34350,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
           stopNow();
           return resolve();
         }
-        if (typeof expVid.requestVideoFrameCallback === 'function') {
-          expVid.requestVideoFrameCallback(() => checkStep());
-        } else {
-          _rafIdClean = requestAnimationFrame(checkStep);
-        }
+        _rafIdClean = requestAnimationFrame(checkStep);
       };
       const safetyIv = setInterval(() => {
         if (stopped || _expCancelled) { clearInterval(safetyIv); return; }
@@ -35776,6 +35786,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
           </span>
         </div>
         <div class="vs-bp-bar"><div id="vs-bp-fill" class="vs-bp-fill"></div></div>
+        <div id="vs-bp-resume"></div>
         <div id="vs-bp-list" class="vs-bp-list"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn sm danger" id="vs-bp-cancel" style="display:none;">Cancel Batch</button>
@@ -35795,6 +35806,45 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       });
     }
     return bp;
+  }
+
+
+  const BQ_KEY = 'auraBatchQueue_v763';
+  function saveQueueMeta() {
+    try {
+      const meta = _batchItems.map(it => ({
+        id: it.id, title: it.title, startSec: it.startSec, endSec: it.endSec,
+        dur: it.dur, rating: it.rating, status: it.status, videoId: it.videoId || '',
+        err: it.err || '', videoName: window.vsLastLoadedVideoName || ''
+      }));
+      localStorage.setItem(BQ_KEY, JSON.stringify(meta));
+    } catch (_) {}
+  }
+  function loadPendingQueueMeta() {
+    try {
+      const raw = localStorage.getItem(BQ_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function showResumeBar() {
+    const bp = ensureBatchPanel();
+    if (!bp) return;
+    const rb = bp.querySelector('#vs-bp-resume');
+    if (!rb) return;
+    const saved = loadPendingQueueMeta();
+    const pending = saved.filter(x => x.status !== 'done');
+    if (!_batchRunning && pending.length > 0) {
+      rb.style.display = 'flex';
+      rb.innerHTML = `<span>Pending Queue: ${pending.length} Short(s) left/failed (keep tab open — browser stops JS if closed)</span><button type="button" class="btn sm primary" id="vs-bp-resume-btn">↻ Resume</button>`;
+      rb.querySelector('#vs-bp-resume-btn').addEventListener('click', () => {
+        rb.style.display = 'none';
+        window.vsStartBatchUpload(pending);
+      });
+    } else {
+      rb.style.display = 'none';
+    }
   }
 
   function renderBatchUI(activeIdx) {
@@ -35847,6 +35897,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     }
     bp.querySelector('#vs-bp-cancel').style.display = _batchRunning ? 'inline-flex' : 'none';
     bp.querySelector('#vs-bp-retry').style.display = (!_batchRunning && failCount > 0) ? 'inline-flex' : 'none';
+    saveQueueMeta();
   }
 
   function collectSelectedShorts() {
@@ -35859,7 +35910,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       const dur = Math.min(59, Math.max(1, Number(c.dataset.dur) || 30));
       const rating = Number(c.dataset.rating) || 9.0;
       const lines = (c.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
-      const rawTitle = lines[1] || `AuraOS Short #${idx + 1}`;
+      const rawTitle = (lines[1] || `AuraOS Short #${idx + 1}`).replace(/^★\s*\d+(?:\.\d+)?\s*/i, '').trim() || `AuraOS Short #${idx + 1}`;
       const title = /#shorts\b/i.test(rawTitle) ? rawTitle : `${rawTitle} #Shorts`;
       return { id: c.dataset.s50Id || (idx + 1), startSec, endSec: startSec + dur, dur, rating, title };
     });
@@ -35959,22 +36010,45 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       it.pct = 5;
       renderBatchUI(i);
 
-      try {
-        const vidId = await uploadOneResumable(it, accessToken, blob, pct => {
-          it.pct = pct;
+      const backoffs = window._vsMockBackoffs || [3000, 6000];
+      let uploaded = false;
+      for (let attempt = 0; attempt <= 2; attempt++) {
+        if (_batchCancel) break;
+        try {
+          if (attempt > 0) {
+            it.status = 'uploading';
+            it.err = `Retry ${attempt}/2…`;
+            renderBatchUI(i);
+            await new Promise(r => setTimeout(r, backoffs[attempt - 1] || 3000));
+          }
+          const vidId = await uploadOneResumable(it, accessToken, blob, pct => {
+            it.pct = pct;
+            renderBatchUI(i);
+          });
+          it.status = 'done';
+          it.pct = 100;
+          it.err = '';
+          it.videoId = vidId || '';
           renderBatchUI(i);
-        });
-        it.status = 'done';
-        it.pct = 100;
-        it.videoId = vidId || '';
-        renderBatchUI(i);
-      } catch (err) {
-        it.status = 'failed';
-        it.err = err.status === 401 ? 'Token expired (401) — reconnect YouTube'
-               : err.status === 403 ? 'Quota exceeded / unverified (403)'
-               : String(err.message || err);
-        renderBatchUI(i);
-        if (err.status === 401 || err.status === 403) break;
+          uploaded = true;
+          break;
+        } catch (err) {
+          const msg = err.status === 401 ? 'Token expired (401) — reconnect YouTube'
+                    : err.status === 403 ? 'Quota exceeded / unverified (403)'
+                    : String(err.message || err);
+          const fatal = (err.status === 401 || err.status === 403);
+          const retryable = !fatal && attempt < 2 && (/network|fetch|50\d|timeout|xhr/i.test(msg) || !err.status);
+          if (retryable) {
+            it.err = `${msg} (Retry ${attempt + 1}/2…)`;
+            renderBatchUI(i);
+            continue;
+          }
+          it.status = 'failed';
+          it.err = msg;
+          renderBatchUI(i);
+          if (fatal) { _batchCancel = true; break; }
+          break;
+        }
       }
       // 850ms encoder cooldown between consecutive Shorts so mobile hardware encoder releases cleanly
       if (i < _batchItems.length - 1 && !_batchCancel) {
@@ -36011,7 +36085,9 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     if (_bTimer) return;
     _bTimer = setTimeout(() => { _bTimer = null; wireBatchBtn(); }, 180);
   }).observe(document.body, { childList: true, subtree: true });
-  setTimeout(wireBatchBtn, 450);
+  window.addEventListener('online', showResumeBar);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) showResumeBar(); });
+  setTimeout(() => { wireBatchBtn(); showResumeBar(); }, 450);
 })();
 </script>
 </body>
