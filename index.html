@@ -14571,8 +14571,110 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       finalizeRecorderNow();
     }
 
+    async function exportWithAudio() {
+      state.exporting = true; state.exportCancelled = false; state.exportStage = 'offline';
+      videoEl.pause(); musicEl.pause(); state.playing = false;
+      exportBanner.classList.add('open'); exportFill.style.width = '0%';
+      exportLabel.textContent = 'Audio tyaar ho reha...';
+      let venc, aenc;
+      try {
+        if (!window.WebMMuxer) await new Promise((ok, no) => {
+          const sc = document.createElement('script');
+          sc.src = 'https://cdn.jsdelivr.net/npm/webm-muxer@5.0.3/build/webm-muxer.min.js';
+          sc.onload = ok; sc.onerror = () => no(new Error('muxer load failed'));
+          document.head.appendChild(sc);
+        });
+        const fps = state.exportFps || 30, speed = state.speed || 1, SR = 48000;
+        let segs = state.segments.filter(g => g.enabled && g.end > g.start);
+        if (!segs.length) segs = [{ start: state.trimStart || 0, end: state.trimEnd || videoEl.duration }];
+        const total = segs.reduce((n, g) => n + (g.end - g.start) / speed, 0);
+        let [w, h] = getExportDims();
+        const k = Math.min(1, 1920 / Math.max(w, h));
+        w = Math.round(w * k / 2) * 2; h = Math.round(h * k / 2) * 2;
+
+        // Audio: offline mix
+        const oac = new OfflineAudioContext(2, Math.ceil(total * SR), SR);
+        const load = async url => oac.decodeAudioData(await (await fetch(url)).arrayBuffer());
+        const play = (buf, vol, when, off, dur, rate, loop) => {
+          const n = oac.createBufferSource(), g = oac.createGain();
+          n.buffer = buf; n.playbackRate.value = rate; n.loop = loop; g.gain.value = vol;
+          n.connect(g).connect(oac.destination);
+          n.start(when, off); n.stop(when + dur);
+        };
+        if (!state.muted) {
+          try {
+            const buf = await load(videoEl.currentSrc || videoEl.src);
+            let at = 0;
+            for (const g of segs) { const d = (g.end - g.start) / speed; play(buf, state.vol ?? 1, at, g.start, d, speed, false); at += d; }
+          } catch (e) { toast('Video di audio decode nahi hoyi', 'warn'); }
+        }
+        if (state.musicUrl) play(await load(state.musicUrl), state.musicVol ?? 0.5, 0, 0, total, 1, true);
+        const mix = await oac.startRendering();
+
+        const target = new WebMMuxer.ArrayBufferTarget();
+        const muxer = new WebMMuxer.Muxer({ target,
+          video: { codec: 'V_VP8', width: w, height: h, frameRate: fps },
+          audio: { codec: 'A_OPUS', numberOfChannels: 2, sampleRate: SR } });
+        let err = null;
+        const fail = e => { err = e; };
+        venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: fail });
+        venc.configure({ codec: 'vp8', width: w, height: h, framerate: fps, bitrate: getExportBitrate() });
+        aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: fail });
+        aenc.configure({ codec: 'opus', sampleRate: SR, numberOfChannels: 2, bitrate: 128000 });
+        for (let i = 0; i < mix.length; i += 4800) {
+          const n = Math.min(4800, mix.length - i), data = new Float32Array(n * 2);
+          data.set(mix.getChannelData(0).subarray(i, i + n), 0);
+          data.set(mix.getChannelData(1).subarray(i, i + n), n);
+          const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / SR * 1e6), data });
+          aenc.encode(ad); ad.close();
+        }
+
+        // Video: frame by frame
+        canvas.width = w; canvas.height = h;
+        const frames = Math.round(total * fps);
+        const seek = t => new Promise(ok => {
+          if (Math.abs(videoEl.currentTime - t) < 0.001) return ok();
+          const done = () => { clearTimeout(to); videoEl.removeEventListener('seeked', done); ok(); };
+          const to = setTimeout(done, 3000);
+          videoEl.addEventListener('seeked', done); videoEl.currentTime = t;
+        });
+        for (let i = 0; i < frames; i++) {
+          if (state.exportCancelled || !state.exporting) return;
+          if (err) throw err;
+          let t = i / fps * speed, j = 0;
+          while (j < segs.length - 1 && t >= segs[j].end - segs[j].start) { t -= segs[j].end - segs[j].start; j++; }
+          await seek(segs[j].start + t);
+          renderFrame();
+          const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+          venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
+          while (venc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
+          if (i % 10 === 0) { const p = Math.round(i / frames * 100); exportFill.style.width = p + '%'; exportLabel.textContent = `Export ${p}% (screen on rakho)`; }
+        }
+        await venc.flush(); await aenc.flush();
+        if (err) throw err;
+        muxer.finalize();
+        const blob = new Blob([target.buffer], { type: 'video/webm' });
+        const name = `${(state.videoName || 'aura-short').replace(/\.[^.]+$/, '')}-${h}p-${fps}fps.webm`;
+        window.__auraLastExportBlob = blob; window.__auraLastExportName = name;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        toast('Audio samet export ho gaya!', 'success');
+      } catch (e) {
+        toast('Export error: ' + (e.message || e), 'error');
+      } finally {
+        [venc, aenc].forEach(x => { if (x && x.state !== 'closed') x.close(); });
+        state.exporting = false; state.exportStage = 'idle';
+        exportBanner.classList.remove('open'); applyCanvasSize();
+      }
+    }
+
     function startExport() {
       if (!state.hasVideo) { toast('Import a video before exporting', 'warn'); return; }
+      if (window.VideoEncoder && window.AudioEncoder && window.OfflineAudioContext
+          && !state.introEnabled && !(state.outroDur > 0) && state.clipQueue.filter(c => c.enabled).length < 2 && !state.voUrl) {
+        exportWithAudio(); return;
+      }
       if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
         toast('MediaRecorder export is not supported in this browser', 'error');
         return;
