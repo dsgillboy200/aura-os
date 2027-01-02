@@ -7661,7 +7661,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.1</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.2</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7931,11 +7931,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.1)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.2)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.2 — Smooth Real-Time Export, Encoder Cooldown &amp; Auto-Retry</strong> (1) Fixed slow/laggy mobile Shorts by preferring hardware-friendly codecs (<code>avc1/mp4 → h264 → vp8 → vp9</code> on touch/mobile), removing double frame-pump conflicts in favor of single <code>requestVideoFrameCallback</code>/<code>rAF</code> synced to <code>playbackRate = 1.0</code>, and skipping redundant redraws; (2) eliminated random <code>Failed — Empty blob</code> during batch upload via full track/video teardown, <strong>850ms encoder cooldown</strong> between Shorts, and automatic 1-time <strong>6 Mbps safe codec retry</strong>; (3) compacted <code>#vs-v76-bar</code> sliders inline on Fold &amp; Phone.</div>
   <div class="wn-item"><strong>v7.6.1 — Sequential Batch Shorts Uploader &amp; HD 12 Mbps Quality Fix</strong> (1) Added real <strong>Sequential Batch Shorts Uploader</strong> (<code>window.vsStartBatchUpload</code>) uploading ALL rating-selected Shorts one-by-one with live counter (<code>Uploading X / N Shorts</code>, <code>Done / Failed / Left</code>), scrollable per-Short status queue (<code>Queued</code> / <code>Exporting</code> / <code>Uploading %</code> / <code>UNLISTED ✓</code> + <code>Watch ↗</code>), <code>Cancel Batch</code>, and <code>Retry Failed</code>; (2) fixed blurry upload quality with explicit <strong>12 Mbps HD</strong> default bitrate (<code>8 / 12 / 18 Mbps</code> selector + <code>192 kbps</code> audio + fallback), high-quality canvas smoothing, steady <code>30 fps</code>, and <code>rec.start(500)</code>.</div>
   <div class="wn-item"><strong>v7.6.0 — Video Studio Pro Creator Upgrade &amp; Bug Audit</strong> (1) Added <strong>One-Tap 9:16 Smart Reframe</strong> (<code>Fit / Fill / Left / Center / Right</code> + <code>Zoom 100%–200%</code>) for clean vertical Shorts preview &amp; export; (2) added <strong>Quick Pro Presets</strong> (<code>Gaming Short 9:16 4K</code>, <code>YouTube 16:9 4K</code>, <code>Highlight Reel</code>); (3) added smooth <strong>Audio Fade In / Out</strong> (<code>0–3s</code>) synced directly to live <code>&lt;video&gt;</code> playback + real <strong>Export ETA &amp; Estimated File Size</strong> in <code>window.vsSafeExport()</code>; (4) fixed <code>Trim In / Out</code>, <code>Split</code> undo snapshot, and mute/gain sync with non-overflowing responsive controls on DeX, Fold &amp; Phone.</div>
   <div class="wn-item"><strong>v7.5.3 — Real Resumable Upload &amp; Live Video Shorts Preview Fix (2027-01-01):</strong> Fixed both live bugs caught on GitHub Pages: (1) removed all fake <code>12.4 MB</code> upload placeholders — <code>window.vsStartUploadMonitor</code> now runs a real 4-step pipeline (check YouTube OAuth token → check loaded video → export real segment Blob → real YouTube Data API v3 resumable <code>POST</code> + XHR <code>PUT</code> with exact <code>blob.size</code> progress &amp; clear plain-language <code>401</code>/<code>403</code>/network errors + Retry/Login/Download); (2) upgraded <strong>Shorts Preview Modal (<code>#vs-sp-video</code>)</strong> to play the real loaded gameplay video directly seeked to <code>startSec–endSec</code> with loop &amp; timestamp label (hiding the waveform canvas completely whenever a real video or exported Blob is available), plus clean multi-line title wrapping.</div>
@@ -9902,6 +9903,166 @@ html[data-theme="light"] .vs-bp-row {
 .vs-bp-pill.up { background: rgba(56,189,248,.25); color: #7dd3fc; }
 .vs-bp-pill.ok { background: rgba(16,185,129,.25); color: #6ee7b7; }
 .vs-bp-pill.err { background: rgba(239,68,68,.25); color: #fca5a5; }
+
+#vs-v76-bar input[type="range"],
+#vs-v76-bar input[type="range"].vs-v76-range {
+  width: 78px !important;
+  min-width: 68px !important;
+  max-width: 90px !important;
+  flex: 0 0 78px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 0 2px !important;
+}
+#vs-v76-bar .vs-v76-grp {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+
+@keyframes vsAuraPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+#vs-upload-monitor {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.78)) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(99, 102, 241, 0.38) !important;
+  border-radius: 14px !important;
+  padding: 12px 13px !important;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="light"] #vs-upload-monitor {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.92)) !important;
+  border-color: rgba(79, 70, 229, 0.25) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+#vs-batch-panel {
+  gap: 8px !important;
+  margin-top: 8px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+.vs-bp-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.vs-bp-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.vs-bp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+.vs-bp-dot.run {
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+  animation: vsAuraPulse 1.3s ease-in-out infinite;
+}
+.vs-bp-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.vs-bp-stat {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.vs-bp-stat.ok { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+.vs-bp-stat.err { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
+html[data-theme="light"] .vs-bp-stat { background: rgba(255,255,255,0.9); color: #0f172a; border-color: rgba(15,23,42,0.14); }
+html[data-theme="light"] .vs-bp-stat.ok { background: rgba(16,185,129,0.12); color: #047857; }
+html[data-theme="light"] .vs-bp-stat.err { background: rgba(239,68,68,0.12); color: #b91c1c; }
+.vs-bp-bar {
+  height: 8px !important;
+  background: rgba(148, 163, 184, 0.18) !important;
+  box-shadow: inset 0 1px 2px rgba(2, 6, 23, 0.35);
+}
+.vs-bp-fill {
+  background: linear-gradient(90deg, #6366f1, #22d3ee 55%, #10b981) !important;
+  transition: width 0.25s ease !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+.vs-bp-row {
+  border-radius: 10px !important;
+  padding: 7px 9px !important;
+  background: rgba(15, 23, 42, 0.62) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+.vs-bp-row:hover { border-color: rgba(99, 102, 241, 0.45) !important; }
+html[data-theme="light"] .vs-bp-row {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+.vs-bp-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+.vs-bp-tag {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+.vs-bp-tag.star { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+html[data-theme="light"] .vs-bp-tag { background: rgba(15,23,42,0.07); color: #334155; }
+html[data-theme="light"] .vs-bp-tag.star { background: rgba(234,179,8,0.16); color: #a16207; }
+.vs-bp-pill {
+  padding: 2.5px 8px !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.vs-bp-pill.ok { box-shadow: 0 0 10px rgba(16,185,129,0.28); border-color: rgba(52,211,153,0.45); }
+.vs-bp-pill.up { box-shadow: 0 0 10px rgba(56,189,248,0.28); border-color: rgba(56,189,248,0.45); }
+.vs-bp-pill.exp { border-color: rgba(251,191,36,0.45); }
+.vs-bp-pill.err { border-color: rgba(248,113,113,0.45); }
+.vs-bp-watch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 8px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(79,70,229,0.35);
+}
+#vs-bp-cancel, #vs-bp-retry {
+  border-radius: 99px !important;
+  padding: 4px 11px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
 </style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
@@ -26460,7 +26621,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.1';
+    window.AURA_VERSION = '7.6.2';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -33883,9 +34044,25 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     'video/webm',
     'video/mp4'
   ];
-  function pickSupportedMime() {
+  const MOBILE_MIME_ORDER = [
+    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4',
+    'video/webm;codecs=h264,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm;codecs=vp9,opus',
+    'video/webm'
+  ];
+  function pickSupportedMime(forceSafe) {
     if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-    for (const m of MIME_ORDER) {
+    if (forceSafe) {
+      for (const m of ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']) {
+        try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_) {}
+      }
+      return '';
+    }
+    const isTouchOrNarrow = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
+    const order = isTouchOrNarrow ? MOBILE_MIME_ORDER : MIME_ORDER;
+    for (const m of order) {
       try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_) {}
     }
     return '';
@@ -33948,8 +34125,14 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     expVid.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;';
     document.body.appendChild(expVid);
 
+    let _activeStream = null;
+    let _activeVidStream = null;
+    let _rafIdClean = null;
     const cleanupVid = () => {
-      try { expVid.pause(); } catch (_) {}
+      try { if (_rafIdClean) { cancelAnimationFrame(_rafIdClean); _rafIdClean = null; } } catch (_) {}
+      try { if (_activeStream) { _activeStream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); _activeStream = null; } } catch (_) {}
+      try { if (_activeVidStream) { _activeVidStream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} }); _activeVidStream = null; } } catch (_) {}
+      try { expVid.pause(); expVid.srcObject = null; } catch (_) {}
       try { expVid.removeAttribute('src'); expVid.load(); } catch (_) {}
       try { if (expVid.parentNode) expVid.parentNode.removeChild(expVid); } catch (_) {}
     };
@@ -34025,6 +34208,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       }
     };
 
+    expVid.playbackRate = 1.0;
     // Start playback (fallback to muted if mobile browser blocks unmuted autoplay)
     try {
       await expVid.play();
@@ -34048,6 +34232,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     let stream;
     try {
       stream = cv.captureStream(fps);
+      _activeStream = stream;
     } catch (e) {
       cleanupVid();
       showErr('captureStream unavailable: ' + e.message);
@@ -34057,12 +34242,13 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     // Optional real audio track capture (safe try/catch fallback to video-only)
     try {
       const vidStream = expVid.captureStream ? expVid.captureStream() : (expVid.mozCaptureStream ? expVid.mozCaptureStream() : null);
+      _activeVidStream = vidStream;
       if (vidStream) {
         vidStream.getAudioTracks().forEach(tr => { try { stream.addTrack(tr); } catch (_) {} });
       }
     } catch (_) { /* audio capture unsupported or blocked — proceed with real video track */ }
 
-    const mime = pickSupportedMime();
+    const mime = pickSupportedMime(!!opts._isRetry);
     const targetBps = Math.max(6000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || 12) * 1000000));
     const bpsTiers = [targetBps, 8000000, 6000000];
     const chunks = [];
@@ -34110,50 +34296,73 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     });
 
     const t0 = performance.now();
-    let rafId = null;
     let stopped = false;
     let gotAnyFrame = false;
+    let lastDrawnT = -1;
+    let lastUiT = 0;
 
     const stopNow = () => {
       if (stopped) return;
       stopped = true;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (_rafIdClean) { cancelAnimationFrame(_rafIdClean); _rafIdClean = null; }
       try { if (rec.state === 'recording') { try { rec.requestData(); } catch (_) {} rec.stop(); } } catch (_) {}
     };
 
-    rec.start(250);
+    rec.start(500);
 
     await new Promise(resolve => {
-      const iv = setInterval(() => {
-        if (_expCancelled || stopped) { clearInterval(iv); stopNow(); return resolve(); }
-        if (drawRealFrame()) gotAnyFrame = true;
-        const vidElapsed = Math.max(0, (expVid.currentTime || startSec) - startSec);
-        const wallElapsed = (performance.now() - t0) / 1000;
-        const progress = Math.min(1, Math.max(vidElapsed, wallElapsed * 0.92) / segDurSec);
-        const eta = Math.max(0, segDurSec - vidElapsed);
-        updateExportUI(`Exporting ${width}×${height} (${Math.round(progress * 100)}%) • ETA ~${eta.toFixed(1)}s`, 8 + progress * 88, '', '');
+      const checkStep = () => {
+        if (_expCancelled || stopped) { stopNow(); return resolve(); }
+        const curT = expVid.currentTime || startSec;
+        if (curT !== lastDrawnT) {
+          if (drawRealFrame()) { gotAnyFrame = true; lastDrawnT = curT; }
+        }
+        const now = performance.now();
+        const wallElapsed = (now - t0) / 1000;
+        const vidElapsed = Math.max(0, curT - startSec);
+        if (now - lastUiT >= 150) {
+          lastUiT = now;
+          const progress = Math.min(1, Math.max(vidElapsed, wallElapsed * 0.92) / segDurSec);
+          const eta = Math.max(0, segDurSec - vidElapsed);
+          updateExportUI(`Exporting ${width}×${height} (${Math.round(progress * 100)}%) • ETA ~${eta.toFixed(1)}s`, 8 + progress * 88, '', '');
+        }
         if (!gotAnyFrame && wallElapsed > 4.5) {
-          clearInterval(iv);
           _expCancelled = true;
           stopNow();
           showErr('Could not decode real video frames on this browser/device.');
           return resolve();
         }
-        if ((expVid.currentTime >= endSec - 0.04) || expVid.ended || wallElapsed >= segDurSec + 1.2) {
-          clearInterval(iv);
+        if ((curT >= endSec - 0.04) || expVid.ended || wallElapsed >= segDurSec + 1.2) {
           stopNow();
           return resolve();
         }
-      }, 33);
-      const pump = () => {
-        if (stopped || _expCancelled) return;
-        if (drawRealFrame()) gotAnyFrame = true;
-        rafId = requestAnimationFrame(pump);
+        if (typeof expVid.requestVideoFrameCallback === 'function') {
+          expVid.requestVideoFrameCallback(() => checkStep());
+        } else {
+          _rafIdClean = requestAnimationFrame(checkStep);
+        }
       };
-      rafId = requestAnimationFrame(pump);
+      const safetyIv = setInterval(() => {
+        if (stopped || _expCancelled) { clearInterval(safetyIv); return; }
+        const wallElapsed = (performance.now() - t0) / 1000;
+        if ((expVid.currentTime >= endSec - 0.04) || expVid.ended || wallElapsed >= segDurSec + 1.2) {
+          clearInterval(safetyIv);
+          stopNow();
+          resolve();
+        }
+      }, 250);
+      checkStep();
     });
 
-    return done;
+    const out = await done;
+    // Automatic 1-time safe codec retry (6 Mbps) after 850ms cooldown if encoder returned 0 bytes
+    if ((!out || !out.ok || !out.size) && !opts._isRetry && !_expCancelled) {
+      updateExportUI('Retrying export with safe codec (6 Mbps)…', 15, '', '');
+      await new Promise(r => setTimeout(r, 850));
+      return window.vsSafeExport({ ...opts, _isRetry: true, bitrateMbps: 6 });
+    }
+    return out;
+
   };
 
   /* --- C. TWO-WAY OVERLAY REMOVAL, × KILL BUTTONS & CLEAR ALL OVERLAYS --- */
@@ -35436,39 +35645,40 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     if (!anchor || !anchor.parentNode) return;
     const st = window.vsV76State;
     const bar = document.createElement('div');
-    bar.id = 'vs-v76-bar';
+    bar.id = 'vs-v76-bar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 9px;margin:6px 0;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.55);font-size:11px;box-sizing:border-box;max-width:100%;';
     bar.innerHTML = `
-      <div class="vs-v76-grp" aria-label="Quick Pro Presets">
+      <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Quick Pro Presets">
         <span class="vs-v76-lbl">Preset</span>
         <button type="button" class="vs-v76-chip ${st.preset==='gaming_short_9_16_4k'?'active':''}" data-preset="gaming_short_9_16_4k">Gaming Short 9:16 4K</button>
         <button type="button" class="vs-v76-chip ${st.preset==='youtube_16_9_4k'?'active':''}" data-preset="youtube_16_9_4k">YouTube 16:9 4K</button>
         <button type="button" class="vs-v76-chip ${st.preset==='highlight_reel'?'active':''}" data-preset="highlight_reel">Highlight Reel</button>
       </div>
-      <div class="vs-v76-grp" aria-label="Smart Reframe 9:16">
+      <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Smart Reframe 9:16">
         <span class="vs-v76-lbl">Reframe</span>
         <button type="button" class="vs-v76-chip ${st.reframe==='fit'?'active':''}" data-rf="fit">Fit</button>
         <button type="button" class="vs-v76-chip ${st.reframe==='fill'?'active':''}" data-rf="fill">Fill</button>
         <button type="button" class="vs-v76-chip ${st.reframe==='left'?'active':''}" data-rf="left">Left</button>
         <button type="button" class="vs-v76-chip ${st.reframe==='center'?'active':''}" data-rf="center">Center</button>
         <button type="button" class="vs-v76-chip ${st.reframe==='right'?'active':''}" data-rf="right">Right</button>
-        <input id="vs-v76-zoom" class="vs-v76-range" type="range" min="1" max="2" step="0.05" value="${st.zoom}" title="Reframe Zoom" />
+        <input id="vs-v76-zoom" class="vs-v76-range" style="width:78px!important;max-width:90px!important;flex:0 0 78px!important;display:inline-block!important;" type="range" min="1" max="2" step="0.05" value="${st.zoom}" title="Reframe Zoom" />
         <span id="vs-v76-zoom-val" class="vs-v76-meta">${Math.round(st.zoom*100)}%</span>
       </div>
-      <div class="vs-v76-grp" aria-label="Audio Fade">
+      <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Audio Fade">
         <span class="vs-v76-lbl">Fade In</span>
-        <input id="vs-v76-fadein" class="vs-v76-range" type="range" min="0" max="3" step="0.1" value="${st.fadeIn}" />
+        <input id="vs-v76-fadein" class="vs-v76-range" style="width:78px!important;max-width:90px!important;flex:0 0 78px!important;display:inline-block!important;" type="range" min="0" max="3" step="0.1" value="${st.fadeIn}" />
         <span id="vs-v76-fadein-val" class="vs-v76-meta">${st.fadeIn.toFixed(1)}s</span>
         <span class="vs-v76-lbl">Out</span>
-        <input id="vs-v76-fadeout" class="vs-v76-range" type="range" min="0" max="3" step="0.1" value="${st.fadeOut}" />
+        <input id="vs-v76-fadeout" class="vs-v76-range" style="width:78px!important;max-width:90px!important;flex:0 0 78px!important;display:inline-block!important;" type="range" min="0" max="3" step="0.1" value="${st.fadeOut}" />
         <span id="vs-v76-fadeout-val" class="vs-v76-meta">${st.fadeOut.toFixed(1)}s</span>
       </div>
-      <div class="vs-v76-grp" aria-label="Export Bitrate">
+      <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Export Bitrate">
         <span class="vs-v76-lbl">Quality</span>
         <select id="vs-v76-bitrate" class="vs-v76-chip" style="padding:3px 6px;">
           <option value="8">8 Mbps</option>
           <option value="12" selected>12 Mbps HD</option>
           <option value="18">18 Mbps Ultra</option>
         </select>
+        <span style="font-size:9.5px;opacity:.7;white-space:nowrap;">Phone: 8–12 Mbps smoother</span>
       </div>
       <span id="vs-v76-exp-eta" class="vs-v76-meta" style="margin-left:auto;"></span>
     `;
@@ -35557,8 +35767,13 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       bp.id = 'vs-batch-panel';
       bp.innerHTML = `
         <div class="vs-bp-head">
-          <span id="vs-bp-counter">Batch Ready • 0 Shorts</span>
-          <span id="vs-bp-stats" style="opacity:.82;font-size:10px;">Done: 0 • Failed: 0 • Left: 0</span>
+          <span class="vs-bp-live"><span id="vs-bp-dot" class="vs-bp-dot"></span><span id="vs-bp-counter">Batch Ready • 0 Shorts</span></span>
+          <span id="vs-bp-stats" class="vs-bp-pills">
+            <span class="vs-bp-stat">Total: 0</span>
+            <span class="vs-bp-stat ok">Uploaded: 0</span>
+            <span class="vs-bp-stat err">Failed: 0</span>
+            <span class="vs-bp-stat">Left: 0</span>
+          </span>
         </div>
         <div class="vs-bp-bar"><div id="vs-bp-fill" class="vs-bp-fill"></div></div>
         <div id="vs-bp-list" class="vs-bp-list"></div>
@@ -35597,8 +35812,10 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         ? `Uploading ${Math.min(total, activeIdx + 1)} / ${total} Shorts`
         : `Batch Finished: ${doneCount} / ${total} Uploaded`;
     }
+    const dot = bp.querySelector('#vs-bp-dot');
+    if (dot) dot.classList.toggle('run', _batchRunning);
     const stats = bp.querySelector('#vs-bp-stats');
-    if (stats) stats.textContent = `Done: ${doneCount} • Failed: ${failCount} • Left: ${leftCount}`;
+    if (stats) stats.innerHTML = `<span class="vs-bp-stat">Total: ${total}</span><span class="vs-bp-stat ok">Uploaded: ${doneCount}</span><span class="vs-bp-stat err">Failed: ${failCount}</span><span class="vs-bp-stat">Left: ${leftCount}</span>`;
     const fill = bp.querySelector('#vs-bp-fill');
     if (fill) fill.style.width = pct + '%';
 
@@ -35610,15 +35827,16 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         else if (it.status === 'uploading') { cls = 'up'; label = `Uploading ${it.pct || 0}%`; }
         else if (it.status === 'done') { cls = 'ok'; label = 'UNLISTED ✓'; }
         else if (it.status === 'failed') { cls = 'err'; label = `Failed`; }
-        const watchLink = it.videoId ? `<a href="https://youtu.be/${it.videoId}" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;">Watch ↗</a>` : '';
-        const errTxt = it.err ? `<div style="width:100%;font-size:9.5px;color:#fca5a5;">${it.err}</div>` : '';
+        const safeTitle = String(it.title || '').replace(/"/g, '&quot;');
+        const watchLink = it.videoId ? `<a class="vs-bp-watch" href="https://youtu.be/${it.videoId}" target="_blank" rel="noopener">Watch ↗</a>` : '';
+        const errTxt = it.err ? `<div style="width:100%;font-size:9.5px;color:#fca5a5;padding-top:2px;">⚠ ${it.err}</div>` : '';
         return `
           <div class="vs-bp-row" data-bp-idx="${i}">
-            <div style="flex:1;min-width:140px;line-height:1.25;">
+            <div style="flex:1;min-width:130px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;" title="${safeTitle}">
               <strong>#${i + 1}</strong> ${it.title}
-              <span style="opacity:.7;font-size:9.5px;"> • ${it.dur}s • ★ ${Number(it.rating || 9).toFixed(1)}</span>
+              <span class="vs-bp-meta"><span class="vs-bp-tag">${it.dur}s</span><span class="vs-bp-tag star">★ ${Number(it.rating || 9).toFixed(1)}</span></span>
             </div>
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
               <span class="vs-bp-pill ${cls}">${label}</span>
               ${watchLink}
             </div>
@@ -35757,6 +35975,10 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
                : String(err.message || err);
         renderBatchUI(i);
         if (err.status === 401 || err.status === 403) break;
+      }
+      // 850ms encoder cooldown between consecutive Shorts so mobile hardware encoder releases cleanly
+      if (i < _batchItems.length - 1 && !_batchCancel) {
+        await new Promise(r => setTimeout(r, 850));
       }
     }
 
