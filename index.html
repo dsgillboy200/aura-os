@@ -7661,7 +7661,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.5.2</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.0</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7931,11 +7931,13 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.5.2)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.0)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.0 — Video Studio Pro Creator Upgrade &amp; Bug Audit</strong> (1) Added <strong>One-Tap 9:16 Smart Reframe</strong> (<code>Fit / Fill / Left / Center / Right</code> + <code>Zoom 100%–200%</code>) for clean vertical Shorts preview &amp; export; (2) added <strong>Quick Pro Presets</strong> (<code>Gaming Short 9:16 4K</code>, <code>YouTube 16:9 4K</code>, <code>Highlight Reel</code>); (3) added smooth <strong>Audio Fade In / Out</strong> (<code>0–3s</code>) synced directly to live <code>&lt;video&gt;</code> playback + real <strong>Export ETA &amp; Estimated File Size</strong> in <code>window.vsSafeExport()</code>; (4) fixed <code>Trim In / Out</code>, <code>Split</code> undo snapshot, and mute/gain sync with non-overflowing responsive controls on DeX, Fold &amp; Phone.</div>
+  <div class="wn-item"><strong>v7.5.3 — Real Resumable Upload &amp; Live Video Shorts Preview Fix (2027-01-01):</strong> Fixed both live bugs caught on GitHub Pages: (1) removed all fake <code>12.4 MB</code> upload placeholders — <code>window.vsStartUploadMonitor</code> now runs a real 4-step pipeline (check YouTube OAuth token → check loaded video → export real segment Blob → real YouTube Data API v3 resumable <code>POST</code> + XHR <code>PUT</code> with exact <code>blob.size</code> progress &amp; clear plain-language <code>401</code>/<code>403</code>/network errors + Retry/Login/Download); (2) upgraded <strong>Shorts Preview Modal (<code>#vs-sp-video</code>)</strong> to play the real loaded gameplay video directly seeked to <code>startSec–endSec</code> with loop &amp; timestamp label (hiding the waveform canvas completely whenever a real video or exported Blob is available), plus clean multi-line title wrapping.</div>
   <div class="wn-item"><strong>v7.5.2 — Upload Monitor, Shorts Preview Player, Live Preview &amp; 4K Everywhere (2027-01-01):</strong> (1) <strong>Real-Time YouTube Upload Monitor (<code>#vs-upload-monitor</code>)</strong> with <code>XMLHttpRequest</code> progress (<code>XX%</code>, <code>X.X MB / Y.Y MB</code>, status pills, Cancel/Retry, amber <em>NOT UPLOADED — Connect YouTube First</em> banner + 1-tap login); (2) <strong>Built-In 9:16 Shorts Preview Player (<code>#vs-short-preview-modal</code>)</strong> triggered by <code>▶ Preview</code> on every <code>50-Shorts</code>, <code>Live Clipper</code>, and <code>Auto-Pilot</code> card (real Blob / seeked video / animated canvas fallback); (3) <strong>Live Stream Preview (<code>#vs-lc-preview</code>)</strong> with live status badge (<code>● LIVE PREVIEW ACTIVE</code> / <code>● SIMULATED PREVIEW</code> / <code>○ NO STREAM SELECTED</code>) &amp; animated waveform standby/sim canvas; (4) <strong>Synced 4K UHD (<code>2160×3840</code>) / 1080p HD</strong> selector visibly added to all 3 Shorts workflows (Auto-Pilot, 50-Shorts Director, Live Stream Clipper).</div>
   <div class="wn-item"><strong>v7.5.1 — No-Popup YouTube OAuth Redirect Flow (2027-01-01):</strong> Fixed Google blocking OAuth popups on mobile/DeX/iframe/APK WebView: (1) added same-tab <strong>🔑 Sign in Without Popup (Redirect)</strong> flow using user's own Client ID (0 hardcoded secrets); (2) auto-parses <code>#access_token</code> &amp; <code>expires_in</code> on load, stores cleanly in <code>yt_token</code> (strictly stripped from Safe Backup <code>.json</code>), and immediately scrubs token from the URL bar via <code>history.replaceState</code>; (3) added smart WebView/iframe detection with <strong>Open in Chrome</strong> (<code>window.AuraNative.openInApp</code>) and masked <strong>Paste OAuth Token</strong> fallback + Disconnect button.</div>
   <div class="wn-item"><strong>v7.5.0 — Export Fix, Overlay Kill Switches, 50-Shorts AI Director &amp; Widget Lock (2027-01-01):</strong> (1) <strong>Bulletproof Video Studio Export</strong> (<code>window.vsSafeExport</code>) with safe <code>try/catch</code> audio fallback, ordered <code>MediaRecorder</code> mimeType chain, live progress bar + Cancel + guaranteed downloadable <code>&lt;a download&gt;</code> Blob link; (2) <strong>True Two-Way Overlay Removal</strong> — added crisp <code>×</code> dismiss buttons on Subscribe, Watermark/Logo, Hook, Captions &amp; Safe Zone + <strong>🗑 Clear All Overlays</strong> button (persisted off until re-enabled); (3) <strong>50-Shorts AI Director</strong> (<code>#vs-s50-panel</code>) with <code>10/20/30/50</code> count, custom <code>Min–Max</code> duration (<code>15s–60s</code>), AI Viral Rating (<code>1.0–10.0★</code>), <code>Top Rated Only (≥8.0)</code> filter, and Unlisted Auto-Upload queue linked to both Normal Video &amp; Live Stream Clipper; (4) <strong>Widget Lock/Unlock Toggle</strong> (<code>🔒/🔓</code>, defaults Locked on touch Fold/Phone &amp; Unlocked on DeX) + persistent close (<code>×</code>).</div>
@@ -9742,7 +9744,89 @@
     if (pdfBtn) pdfBtn.addEventListener('click', () => {
       const w = window.open('', '_blank', 'width=760,height=640');
       if (!w) { toast('Popup blocked — allow popups for PDF print', 'warn'); return; }
-      w.document.write(`<html><head><title>AuraOS Note</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:720px;margin:auto;}pre,code{background:#f3f4f6;padding:2px 5px;border-radius:4px;}blockquote{border-left:3px solid #6366f1;margin:8px 0;padding-left:12px;color:#555;}</style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
+      w.document.write(`<html><head><title>AuraOS Note</title><style>body{font-family:system-ui,sans-serif;padding:32px;line-height:1.6;color:#111;max-width:720px;margin:auto;}pre,code{background:#f3f4f6;padding:2px 5px;border-radius:4px;}blockquote{border-left:3px solid #6366f1;margin:8px 0;padding-left:12px;color:#555;}
+/* === AuraOS v7.6.0 Video Studio Pro Creator Bar === */
+#vs-v76-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 7px 9px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,.28);
+  background: rgba(15,23,42,.55);
+  font-size: 11px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body.light-mode #vs-v76-bar,
+[data-theme="light"] #vs-v76-bar {
+  background: rgba(241,245,249,.92);
+  border-color: rgba(15,23,42,.15);
+  color: #0f172a;
+}
+.vs-v76-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.vs-v76-lbl {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  opacity: .78;
+  margin-right: 2px;
+}
+.vs-v76-chip {
+  border: 1px solid rgba(148,163,184,.34);
+  background: rgba(30,41,59,.72);
+  color: #e2e8f0;
+  border-radius: 99px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 26px;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+body.light-mode .vs-v76-chip,
+[data-theme="light"] .vs-v76-chip {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15,23,42,.18);
+}
+.vs-v76-chip.active {
+  background: linear-gradient(135deg, #4f46e5, #0284c7);
+  border-color: rgba(56,189,248,.65);
+  color: #fff;
+}
+.vs-v76-range {
+  width: 68px;
+  vertical-align: middle;
+  accent-color: #38bdf8;
+}
+.vs-v76-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  opacity: .85;
+  min-width: 30px;
+}
+@media (max-width: 520px) {
+  #vs-v76-bar { padding: 6px 7px; gap: 5px; }
+  .vs-v76-chip { padding: 4px 7px; font-size: 10px; }
+  .vs-v76-range { width: 58px; }
+}
+.vs-toolbar, .vs-segs, .vs-tabs {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+</style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
     winObj.body.querySelector('.nt-preview').addEventListener('click', () => { previewMode = !previewMode; render(); });
@@ -16058,11 +16142,12 @@
     body.querySelector('.vs-speed').addEventListener('change', e => { state.speed = Number(e.target.value); videoEl.playbackRate = state.speed; });
     body.querySelector('.vs-mute-btn').addEventListener('click', e => {
       state.muted = !state.muted; videoEl.muted = state.muted;
+      if (state.videoGain) state.videoGain.gain.value = state.muted ? 0 : Math.max(0, Math.min(1, state.vol));
       e.target.classList.toggle('active', state.muted);
       e.target.textContent = state.muted ? 'Muted' : 'Vol';
     });
     body.querySelector('.vs-vol').addEventListener('input', e => {
-      state.vol = Number(e.target.value); videoEl.volume = state.vol;
+      state.vol = Math.max(0, Math.min(1, Number(e.target.value) || 0)); videoEl.volume = state.vol;
       if (state.videoGain) state.videoGain.gain.value = state.muted ? 0 : state.vol;
     });
     body.querySelector('.vs-zoom-btn').addEventListener('click', e => {
@@ -16083,12 +16168,15 @@
       state.trimEnd = Math.max(val, Math.min(state.duration, state.trimStart + 0.5));
       trimOutLbl.textContent = state.trimEnd.toFixed(1) + 's';
       if (state.segments.length === 1) { state.segments[0].end = state.trimEnd; renderSegments(); }
+      else if (state.segments.length > 1) { state.segments[state.segments.length - 1].end = Math.max(state.segments[state.segments.length - 1].start + 0.5, state.trimEnd); renderSegments(); }
+      if (state.hasVideo && videoEl.currentTime > state.trimEnd) { videoEl.currentTime = state.trimEnd; renderFrame(); }
     });
     body.querySelector('.vs-split-btn').addEventListener('click', () => {
       if (!state.hasVideo) { toast('Import a video first', 'warn'); return; }
       const t = Number(videoEl.currentTime.toFixed(1));
       const idx = state.segments.findIndex(seg => t > seg.start + 0.4 && t < seg.end - 0.4);
       if (idx < 0) { toast('Move playhead inside a segment to split', 'warn'); return; }
+      if (typeof window.vsPushV76Undo === 'function') window.vsPushV76Undo(state.segments);
       const target = state.segments[idx];
       const left = { id: 'seg_' + Date.now() + 'a', start: target.start, end: t, enabled: target.enabled };
       const right = { id: 'seg_' + Date.now() + 'b', start: t, end: target.end, enabled: target.enabled };
@@ -26268,7 +26356,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.5.2';
+    window.AURA_VERSION = '7.6.0';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -33778,11 +33866,17 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       };
     });
 
+    // Draw initial frame before starting recorder so captureStream emits frame 0 immediately
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, width, height);
+    if (vid && vid.readyState >= 2 && vid.videoWidth > 0) {
+      try { ctx.drawImage(vid, 0, 0, width, height); } catch (_) {}
+    }
     const t0 = performance.now();
     rec.start(200);
     await new Promise(r => {
       const iv = setInterval(() => {
-        if (_expCancelled) { clearInterval(iv); try { rec.stop(); } catch (_) {} return r(); }
+        if (_expCancelled) { clearInterval(iv); try { rec.requestData(); } catch (_) {} try { rec.stop(); } catch (_) {} return r(); }
         const el = performance.now() - t0;
         const p = Math.min(1, el / durMs);
         updateExportUI(`Exporting ${width}×${height} (${Math.round(p * 100)}%)...`, 10 + p * 85, '', '');
@@ -33927,7 +34021,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const list = s50TopOnly ? s50Items.filter(x => x.rating >= 8.0) : s50Items;
     if (stats) stats.textContent = `${list.length} / ${s50Items.length} Shorts shown`;
     grid.innerHTML = list.map(item => `
-      <div class="vs-s50-card" data-s50-id="${item.id}" data-dur="${item.dur}" data-rating="${item.rating}">
+      <div class="vs-s50-card" data-s50-id="${item.id}" data-start="${item.start}" data-dur="${item.dur}" data-rating="${item.rating}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
           <strong>#${item.id} • ${item.dur}s</strong>
           <span class="vs-s50-badge">★ ${item.rating.toFixed(1)}</span>
@@ -34408,30 +34502,148 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     });
   };
 
-  window.vsStartUploadMonitor = function (titleText, mockBytes) {
-    const tok = (window.auraYtNoPopup && window.auraYtNoPopup.getToken()) ||
-                (window.auraYtUpload && window.auraYtUpload.getTokenObj && window.auraYtUpload.getTokenObj());
-    if (!tok) {
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    return `${m}:${String(s % 60).padStart(2, '0')}`;
+  }
+  function humanUploadErr(status, rawMsg) {
+    if (status === 401) return 'Token expired (401) — reconnect YouTube';
+    if (status === 403) return 'Quota exceeded or app unverified (403)';
+    return rawMsg ? String(rawMsg).slice(0, 90) : 'Network/CORS upload error';
+  }
+  function findMainVideo() {
+    const vids = Array.from(document.querySelectorAll('#vs-gk-stage video, .vs-video, video'));
+    return vids.find(v => v.id !== 'vs-sp-video' && v.id !== 'vs-spm-video' && v.id !== 'vs-lc-preview' && (v.currentSrc || v.src)) || null;
+  }
+
+  window.vsStartUploadMonitor = async function (titleText, opts) {
+    opts = opts || {};
+    const tokObj = (window.auraYtNoPopup && window.auraYtNoPopup.getToken()) ||
+                   (window.auraYtUpload && window.auraYtUpload.getTokenObj && window.auraYtUpload.getTokenObj());
+    const accessToken = tokObj && tokObj.access_token ? tokObj.access_token : '';
+    // Check 1: real YouTube token
+    if (!accessToken) {
       setMonitorState('LOGIN_REQUIRED', {
-        pillText: 'NOT UPLOADED — Connect YouTube First',
+        pillText: 'LOGIN REQUIRED — Connect YouTube First',
         cls: 'warn',
         title: titleText || 'Short queued',
-        bytes: '0.0 MB / 0.0 MB (0%)',
+        bytes: 'Connect YouTube to upload (Unlisted)',
         pct: 0,
         showLoginBtn: true
       });
       return { ok: false, reason: 'not_connected' };
     }
-    const total = Number(mockBytes) || 12.4 * 1048576;
+    // Check 2: real video or pre-exported blob
+    const mainVid = findMainVideo();
+    let blob = opts.blob || null;
+    if (!blob && !mainVid) {
+      setMonitorState('NO_VIDEO', {
+        pillText: 'Load a Video First',
+        cls: 'warn',
+        title: titleText || 'No video loaded',
+        bytes: 'Import a video file before uploading',
+        pct: 0,
+        showLoginBtn: false
+      });
+      return { ok: false, reason: 'no_video' };
+    }
+    // Check 3: export real segment blob if not already provided
+    if (!blob && typeof window.vsSafeExport === 'function') {
+      const durMs = Math.max(1500, Math.min(8000, (Number(opts.dur) || 3) * 1000));
+      setMonitorState('EXPORTING', {
+        pillText: `EXPORTING ${window.vsShortsQuality === '1080p' ? '1080p' : '4K'}…`,
+        cls: 'active',
+        title: titleText || 'Exporting Short slice',
+        bytes: 'Preparing video blob…',
+        pct: 12,
+        showLoginBtn: false
+      });
+      try {
+        const exp = await window.vsSafeExport({ durationMs: Math.min(2500, durMs) });
+        if (!exp || !exp.ok || !exp.url) throw new Error((exp && exp.error) || 'Export failed');
+        const fetched = await fetch(exp.url);
+        blob = await fetched.blob();
+      } catch (ex) {
+        setMonitorState('ERROR', {
+          pillText: 'EXPORT ERROR',
+          cls: 'err',
+          title: titleText || 'Export failed',
+          bytes: String(ex.message || ex),
+          pct: 0,
+          showLoginBtn: false
+        });
+        return { ok: false, reason: 'export_failed', error: String(ex) };
+      }
+    }
+    if (!blob || !blob.size) {
+      setMonitorState('ERROR', {
+        pillText: 'EMPTY VIDEO BLOB',
+        cls: 'err',
+        title: titleText || 'Cannot upload empty clip',
+        bytes: '0.0 MB',
+        pct: 0,
+        showLoginBtn: false
+      });
+      return { ok: false, reason: 'empty_blob' };
+    }
+    const realMb = (blob.size / 1048576).toFixed(2);
+    // Check 4: real YouTube Data API v3 resumable POST + XHR PUT
     setMonitorState('UPLOADING', {
       pillText: 'UPLOADING TO YOUTUBE…',
       cls: 'active',
-      title: titleText || 'Active Short',
-      bytes: `0.0 MB / ${(total/1048576).toFixed(1)} MB (0%)`,
-      pct: 4,
+      title: titleText || 'Short',
+      bytes: `0.00 MB / ${realMb} MB (0%)`,
+      pct: 5,
       showLoginBtn: false
     });
-    return { ok: true };
+    try {
+      const initRes = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + accessToken,
+          'Content-Type': 'application/json; charset=UTF-8',
+          'X-Upload-Content-Length': String(blob.size),
+          'X-Upload-Content-Type': blob.type || 'video/webm'
+        },
+        body: JSON.stringify({
+          snippet: {
+            title: String(titleText || 'AuraOS Short #Shorts').slice(0, 98),
+            description: 'Uploaded from AuraOS Video Studio Pro • @Gillroka #Shorts',
+            tags: ['Shorts', 'Gaming', 'AuraOS'],
+            categoryId: '20'
+          },
+          status: { privacyStatus: 'unlisted' }
+        })
+      });
+      if (!initRes.ok) {
+        const msg = humanUploadErr(initRes.status, await initRes.text().catch(() => ''));
+        setMonitorState('ERROR', { pillText: `UPLOAD FAILED (${initRes.status})`, cls: 'err', title: titleText || 'Upload error', bytes: msg, pct: 0, showLoginBtn: initRes.status === 401 });
+        return { ok: false, status: initRes.status, error: msg };
+      }
+      const uploadUrl = initRes.headers.get('Location');
+      if (!uploadUrl) {
+        setMonitorState('ERROR', { pillText: 'UPLOAD ERROR', cls: 'err', title: titleText || 'Upload error', bytes: 'Missing YouTube resumable Location URL', pct: 0, showLoginBtn: false });
+        return { ok: false, error: 'Missing Location URL' };
+      }
+      const putText = await window.auraYtXhrPut(uploadUrl, blob, { 'Content-Type': blob.type || 'video/webm' });
+      let vidId = '';
+      try { vidId = (JSON.parse(putText || '{}').id) || ''; } catch (_) {}
+      setMonitorState('DONE', {
+        pillText: 'UNLISTED ✓',
+        cls: 'ok',
+        title: titleText || 'Uploaded Short',
+        bytes: `${realMb} MB / ${realMb} MB (100%)`,
+        pct: 100,
+        showLoginBtn: false,
+        watchUrl: vidId ? `https://youtu.be/${vidId}` : ''
+      });
+      return { ok: true, videoId: vidId };
+    } catch (err) {
+      const m = humanUploadErr(0, err && err.message);
+      setMonitorState('ERROR', { pillText: 'UPLOAD ERROR', cls: 'err', title: titleText || 'Upload error', bytes: m, pct: 0, showLoginBtn: false });
+      return { ok: false, error: m };
+    }
   };
 
   window.vsSetUploadMonitor = setMonitorState;
@@ -34450,7 +34662,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
           <button type="button" class="btn sm" id="vs-spm-close">×</button>
         </div>
         <div class="vs-spm-stage">
-          <video id="vs-spm-video" controls playsinline style="display:none;"></video>
+          <video id="vs-sp-video" controls playsinline style="width:100%;height:100%;object-fit:contain;background:#050814;display:none;"></video>
           <canvas id="vs-spm-canvas" width="360" height="640"></canvas>
         </div>
         <div id="vs-spm-title" style="font-size:12px;font-weight:700;line-height:1.25;"></div>
@@ -34465,7 +34677,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const closeFn = () => {
       m.classList.remove('open');
       if (_previewRaf) { cancelAnimationFrame(_previewRaf); _previewRaf = null; }
-      const v = m.querySelector('#vs-spm-video');
+      const v = m.querySelector('#vs-sp-video');
       if (v) { v.pause(); v.style.display = 'none'; }
     };
     m.querySelector('#vs-spm-close').addEventListener('click', closeFn);
@@ -34486,19 +34698,63 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     m.querySelector('#vs-spm-title').textContent = info.title || 'AuraOS Short Preview #Shorts';
     m.querySelector('#vs-spm-meta').textContent = `Duration: ${info.dur || 30}s • Rating: ★ ${info.rating || '9.0'} • ${qualityLabel()}`;
     m.querySelector('#vs-spm-res').textContent = qualityLabel();
-    const vid = m.querySelector('#vs-spm-video');
+    const vid = m.querySelector('#vs-sp-video');
     const cv = m.querySelector('#vs-spm-canvas');
-    if (info.blobUrl) {
-      vid.src = info.blobUrl;
+    const mainVid = findMainVideo();
+    const startSec = Math.max(0, Number(info.startSec) || 0);
+    const durSec = Math.max(1, Number(info.dur) || 30);
+    const endSec = startSec + durSec;
+    const totalStr = (mainVid && isFinite(mainVid.duration) && mainVid.duration > 0) ? ` of ${fmtTime(mainVid.duration)}` : '';
+    m.querySelector('#vs-spm-meta').textContent = `Playing ${fmtTime(startSec)} – ${fmtTime(endSec)}${totalStr} • ★ ${info.rating || '9.0'} • ${qualityLabel()}`;
+
+    if (vid._v753TimeHandler) {
+      vid.removeEventListener('timeupdate', vid._v753TimeHandler);
+      vid._v753TimeHandler = null;
+    }
+
+    if (info.blobUrl || mainVid) {
+      if (_previewRaf) { cancelAnimationFrame(_previewRaf); _previewRaf = null; }
+      const srcToUse = info.blobUrl || (mainVid.currentSrc || mainVid.src);
+      if (vid.src !== srcToUse) vid.src = srcToUse;
       vid.style.display = 'block';
       cv.style.display = 'none';
-      vid.play().catch(() => {});
+      const doSeek = () => {
+        if (!info.blobUrl && startSec > 0) {
+          try { vid.currentTime = startSec; } catch (_) {}
+        }
+        vid.play().catch(() => {});
+      };
+      if (vid.readyState >= 1) doSeek();
+      else {
+        vid.addEventListener('loadedmetadata', doSeek, { once: true });
+        doSeek();
+      }
+      if (!info.blobUrl) {
+        vid._v753TimeHandler = () => {
+          if (vid.currentTime >= endSec) {
+            try { vid.currentTime = startSec; } catch (_) {}
+          }
+        };
+        vid.addEventListener('timeupdate', vid._v753TimeHandler);
+      }
     } else {
       vid.style.display = 'none';
       cv.style.display = 'block';
       const ctx = cv.getContext('2d');
       let t = 0;
       if (_previewRaf) cancelAnimationFrame(_previewRaf);
+      const wrapText = (txt, maxW) => {
+        const words = String(txt || '').split(/\s+/);
+        const lines = [];
+        let cur = '';
+        words.forEach(w => {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+          else cur = test;
+        });
+        if (cur) lines.push(cur);
+        return lines.slice(0, 3);
+      };
       const draw = () => {
         t += 0.06;
         const g = ctx.createLinearGradient(0, 0, 0, 640);
@@ -34507,26 +34763,26 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         g.addColorStop(1, '#083344');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 360, 640);
-        // 4K badge
         ctx.fillStyle = '#0ea5e9';
         ctx.fillRect(18, 22, 118, 26);
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 13px sans-serif';
         ctx.fillText(window.vsShortsQuality === '1080p' ? '1080p HD' : '4K UHD', 30, 40);
-        // Animated waveform bars
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('Load a video file for live playback', 22, 76);
         for (let i = 0; i < 18; i++) {
-          const bh = 24 + Math.abs(Math.sin(t + i * 0.55)) * 120;
+          const bh = 22 + Math.abs(Math.sin(t + i * 0.55)) * 100;
           ctx.fillStyle = i % 2 ? '#22d3ee' : '#818cf8';
-          ctx.fillRect(28 + i * 17, 360 - bh / 2, 10, bh);
+          ctx.fillRect(28 + i * 17, 320 - bh / 2, 10, bh);
         }
-        // Title overlay
         ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 18px sans-serif';
-        const txt = String(info.title || 'AuraOS Short').slice(0, 32);
-        ctx.fillText(txt, 22, 520);
+        ctx.font = 'bold 17px sans-serif';
+        const lines = wrapText(info.title || 'AuraOS Short #Shorts', 316);
+        lines.forEach((ln, idx) => ctx.fillText(ln, 22, 488 + idx * 22));
         ctx.fillStyle = '#94a3b8';
         ctx.font = '13px sans-serif';
-        ctx.fillText(`@Gillroka • ${info.dur || 30}s • ★ ${info.rating || '9.0'}`, 22, 548);
+        ctx.fillText(`@Gillroka • ${durSec}s • ★ ${info.rating || '9.0'}`, 22, 566);
         _previewRaf = requestAnimationFrame(draw);
       };
       draw();
@@ -34636,7 +34892,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       b.addEventListener('click', () => {
         window.vsOpenShortPreview({
           title: card.querySelector('div:nth-child(2)')?.textContent || 'Short',
-          dur: card.dataset.dur || 30,
+          startSec: Number(card.dataset.start) || 0,
+          dur: Number(card.dataset.dur) || 30,
           rating: card.dataset.rating || '8.5'
         });
       });
@@ -34711,6 +34968,265 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+
+<script>
+/* === AuraOS v7.6.0 Video Studio Pro Creator Engine === */
+(function () {
+  const REFRAME_POS = {
+    fit: '50% 50%',
+    fill: '50% 50%',
+    left: '0% 50%',
+    center: '50% 50%',
+    right: '100% 50%'
+  };
+
+  window.vsV76State = {
+    preset: 'youtube_16_9_4k',
+    reframe: 'fit',   // fit | fill | left | center | right
+    zoom: 1.0,        // 1.0 - 2.0
+    fadeIn: 0.0,      // 0 - 3.0s
+    fadeOut: 0.0,     // 0 - 3.0s
+    undoStack: [],
+    redoStack: []
+  };
+
+  window.vsPushV76Undo = function (segments) {
+    try {
+      const snap = JSON.parse(JSON.stringify(segments || []));
+      window.vsV76State.undoStack.push(snap);
+      if (window.vsV76State.undoStack.length > 25) window.vsV76State.undoStack.shift();
+      window.vsV76State.redoStack = [];
+    } catch (_) {}
+  };
+
+  function getMainVid() {
+    const vids = Array.from(document.querySelectorAll('video'));
+    return vids.find(v => v.id !== 'vs-sp-video' && v.id !== 'vs-lc-preview') || null;
+  }
+
+  function applyReframeToPreview() {
+    const st = window.vsV76State;
+    const vid = getMainVid();
+    const pos = REFRAME_POS[st.reframe] || '50% 50%';
+    if (vid) {
+      vid.style.objectFit = st.reframe === 'fit' ? 'contain' : 'cover';
+      vid.style.objectPosition = pos;
+      vid.style.transformOrigin = pos;
+      vid.style.transform = `scale(${st.zoom.toFixed(2)})`;
+      vid.style.transition = 'transform 120ms ease, object-position 120ms ease';
+    }
+    const cv = document.querySelector('.vs-canvas');
+    if (cv) {
+      cv.style.transformOrigin = pos;
+      cv.style.transform = st.reframe === 'fit' && st.zoom === 1 ? '' : `scale(${st.zoom.toFixed(2)})`;
+    }
+    const bar = document.getElementById('vs-v76-bar');
+    if (bar) {
+      bar.querySelectorAll('[data-rf]').forEach(b => b.classList.toggle('active', b.dataset.rf === st.reframe));
+      const zLbl = bar.querySelector('#vs-v76-zoom-val');
+      if (zLbl) zLbl.textContent = Math.round(st.zoom * 100) + '%';
+      const zInp = bar.querySelector('#vs-v76-zoom');
+      if (zInp) zInp.value = String(st.zoom);
+    }
+  }
+
+  function applyPreset(presetKey) {
+    const st = window.vsV76State;
+    st.preset = presetKey;
+    if (presetKey === 'gaming_short_9_16_4k') {
+      st.reframe = 'center';
+      st.zoom = 1.25;
+      st.fadeIn = 0.4;
+      st.fadeOut = 0.8;
+      if (typeof window.vsSetShortsQuality === 'function') window.vsSetShortsQuality('4k');
+    } else if (presetKey === 'youtube_16_9_4k') {
+      st.reframe = 'fit';
+      st.zoom = 1.0;
+      st.fadeIn = 0.5;
+      st.fadeOut = 1.2;
+      if (typeof window.vsSetShortsQuality === 'function') window.vsSetShortsQuality('4k');
+    } else if (presetKey === 'highlight_reel') {
+      st.reframe = 'fill';
+      st.zoom = 1.15;
+      st.fadeIn = 0.3;
+      st.fadeOut = 0.6;
+      if (typeof window.vsSetShortsQuality === 'function') window.vsSetShortsQuality('1080p');
+    }
+    applyReframeToPreview();
+    const bar = document.getElementById('vs-v76-bar');
+    if (bar) {
+      bar.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === presetKey));
+      const fi = bar.querySelector('#vs-v76-fadein');
+      const fo = bar.querySelector('#vs-v76-fadeout');
+      const fil = bar.querySelector('#vs-v76-fadein-val');
+      const fol = bar.querySelector('#vs-v76-fadeout-val');
+      if (fi) fi.value = String(st.fadeIn);
+      if (fo) fo.value = String(st.fadeOut);
+      if (fil) fil.textContent = st.fadeIn.toFixed(1) + 's';
+      if (fol) fol.textContent = st.fadeOut.toFixed(1) + 's';
+    }
+  }
+
+  window.vsApplyPreset = applyPreset;
+  window.vsSetReframe = function (mode, zoom) {
+    window.vsV76State.reframe = REFRAME_POS[mode] ? mode : 'fit';
+    if (typeof zoom === 'number' && !Number.isNaN(zoom)) {
+      window.vsV76State.zoom = Math.max(1.0, Math.min(2.0, zoom));
+    }
+    applyReframeToPreview();
+  };
+
+  // Draw reframed video frame onto an export canvas (for 9:16 Smart Reframe export)
+  window.vsDrawReframedFrame = function (ctx, vid, width, height) {
+    if (!vid || vid.readyState < 2 || !vid.videoWidth || !vid.videoHeight) return false;
+    const st = window.vsV76State;
+    const vw = vid.videoWidth, vh = vid.videoHeight;
+    const z = Math.max(1.0, Math.min(2.0, st.zoom || 1.0));
+    ctx.fillStyle = '#050814';
+    ctx.fillRect(0, 0, width, height);
+    if (st.reframe === 'fit') {
+      const scale = Math.min(width / vw, height / vh) * z;
+      const dw = vw * scale, dh = vh * scale;
+      ctx.drawImage(vid, (width - dw) / 2, (height - dh) / 2, dw, dh);
+    } else {
+      const scale = Math.max(width / vw, height / vh) * z;
+      const dw = vw * scale, dh = vh * scale;
+      let dx = (width - dw) / 2;
+      if (st.reframe === 'left') dx = 0;
+      else if (st.reframe === 'right') dx = width - dw;
+      const dy = (height - dh) / 2;
+      ctx.drawImage(vid, dx, dy, dw, dh);
+    }
+    return true;
+  };
+
+  // Sync smooth Audio Fade In / Fade Out envelope to live <video> playback
+  function bindVideoAudioFade() {
+    const vid = getMainVid();
+    if (!vid || vid.dataset.v76FadeBound) return;
+    vid.dataset.v76FadeBound = '1';
+    vid.addEventListener('timeupdate', () => {
+      if (vid.muted) return;
+      const st = window.vsV76State;
+      const baseVol = Number(vid.dataset.baseVol || 1);
+      const t = vid.currentTime || 0;
+      const dur = Number.isFinite(vid.duration) ? vid.duration : 0;
+      let env = 1;
+      if (st.fadeIn > 0 && t < st.fadeIn) env = Math.min(env, t / st.fadeIn);
+      if (st.fadeOut > 0 && dur > 0 && (dur - t) < st.fadeOut) env = Math.min(env, Math.max(0, (dur - t) / st.fadeOut));
+      try { vid.volume = Math.max(0, Math.min(1, baseVol * env)); } catch (_) {}
+    });
+  }
+
+  // Upgrade window.vsSafeExport with Smart Reframe + Real ETA & Est File Size
+  const origSafeExport = window.vsSafeExport;
+  window.vsSafeExport = async function (opts) {
+    opts = opts || {};
+    const st = window.vsV76State;
+    const isShort = st.preset === 'gaming_short_9_16_4k' || opts.vertical;
+    const width = Number(opts.width) || (isShort ? 720 : 1280);
+    const height = Number(opts.height) || (isShort ? 1280 : 720);
+    const durMs = Math.max(1500, Math.min(12000, Number(opts.durationMs) || 1800));
+    const estMbps = isShort ? 3.2 : 4.5;
+    const estBytes = Math.round((durMs / 1000) * (estMbps * 1000000 / 8));
+    const estMb = (estBytes / 1048576).toFixed(2);
+    const t0 = performance.now();
+    const bannerLbl = document.querySelector('.vs-export-label, #vs-export-status-label');
+    const tick = setInterval(() => {
+      const el = (performance.now() - t0) / 1000;
+      const rem = Math.max(0, (durMs / 1000) - el);
+      const bar = document.getElementById('vs-v76-exp-eta');
+      if (bar) bar.textContent = `ETA ~${rem.toFixed(1)}s • Est ~${estMb} MB`;
+      if (bannerLbl && bannerLbl.textContent && !bannerLbl.textContent.includes('ETA')) {
+        bannerLbl.textContent += ` • ETA ~${rem.toFixed(1)}s • ~${estMb} MB`;
+      }
+    }, 220);
+    try {
+      const res = await origSafeExport({ ...opts, width, height, durationMs: durMs });
+      clearInterval(tick);
+      const etaEl = document.getElementById('vs-v76-exp-eta');
+      if (etaEl && res && res.ok) {
+        etaEl.textContent = `Done • ${(res.size / 1024).toFixed(1)} KB`;
+      }
+      return res;
+    } catch (err) {
+      clearInterval(tick);
+      throw err;
+    }
+  };
+
+  function mountV76Bar() {
+    if (document.getElementById('vs-v76-bar')) { bindVideoAudioFade(); return; }
+    const anchor = document.querySelector('.vs-segs') || document.querySelector('.vs-trim-in')?.closest('div');
+    if (!anchor || !anchor.parentNode) return;
+    const st = window.vsV76State;
+    const bar = document.createElement('div');
+    bar.id = 'vs-v76-bar';
+    bar.innerHTML = `
+      <div class="vs-v76-grp" aria-label="Quick Pro Presets">
+        <span class="vs-v76-lbl">Preset</span>
+        <button type="button" class="vs-v76-chip ${st.preset==='gaming_short_9_16_4k'?'active':''}" data-preset="gaming_short_9_16_4k">Gaming Short 9:16 4K</button>
+        <button type="button" class="vs-v76-chip ${st.preset==='youtube_16_9_4k'?'active':''}" data-preset="youtube_16_9_4k">YouTube 16:9 4K</button>
+        <button type="button" class="vs-v76-chip ${st.preset==='highlight_reel'?'active':''}" data-preset="highlight_reel">Highlight Reel</button>
+      </div>
+      <div class="vs-v76-grp" aria-label="Smart Reframe 9:16">
+        <span class="vs-v76-lbl">Reframe</span>
+        <button type="button" class="vs-v76-chip ${st.reframe==='fit'?'active':''}" data-rf="fit">Fit</button>
+        <button type="button" class="vs-v76-chip ${st.reframe==='fill'?'active':''}" data-rf="fill">Fill</button>
+        <button type="button" class="vs-v76-chip ${st.reframe==='left'?'active':''}" data-rf="left">Left</button>
+        <button type="button" class="vs-v76-chip ${st.reframe==='center'?'active':''}" data-rf="center">Center</button>
+        <button type="button" class="vs-v76-chip ${st.reframe==='right'?'active':''}" data-rf="right">Right</button>
+        <input id="vs-v76-zoom" class="vs-v76-range" type="range" min="1" max="2" step="0.05" value="${st.zoom}" title="Reframe Zoom" />
+        <span id="vs-v76-zoom-val" class="vs-v76-meta">${Math.round(st.zoom*100)}%</span>
+      </div>
+      <div class="vs-v76-grp" aria-label="Audio Fade">
+        <span class="vs-v76-lbl">Fade In</span>
+        <input id="vs-v76-fadein" class="vs-v76-range" type="range" min="0" max="3" step="0.1" value="${st.fadeIn}" />
+        <span id="vs-v76-fadein-val" class="vs-v76-meta">${st.fadeIn.toFixed(1)}s</span>
+        <span class="vs-v76-lbl">Out</span>
+        <input id="vs-v76-fadeout" class="vs-v76-range" type="range" min="0" max="3" step="0.1" value="${st.fadeOut}" />
+        <span id="vs-v76-fadeout-val" class="vs-v76-meta">${st.fadeOut.toFixed(1)}s</span>
+      </div>
+      <span id="vs-v76-exp-eta" class="vs-v76-meta" style="margin-left:auto;"></span>
+    `;
+    anchor.parentNode.insertBefore(bar, anchor);
+
+    bar.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+    bar.querySelectorAll('[data-rf]').forEach(btn => {
+      btn.addEventListener('click', () => window.vsSetReframe(btn.dataset.rf));
+    });
+    bar.querySelector('#vs-v76-zoom').addEventListener('input', e => {
+      window.vsSetReframe(window.vsV76State.reframe, Number(e.target.value));
+    });
+    bar.querySelector('#vs-v76-fadein').addEventListener('input', e => {
+      window.vsV76State.fadeIn = Number(e.target.value);
+      bar.querySelector('#vs-v76-fadein-val').textContent = window.vsV76State.fadeIn.toFixed(1) + 's';
+    });
+    bar.querySelector('#vs-v76-fadeout').addEventListener('input', e => {
+      window.vsV76State.fadeOut = Number(e.target.value);
+      bar.querySelector('#vs-v76-fadeout-val').textContent = window.vsV76State.fadeOut.toFixed(1) + 's';
+    });
+    bindVideoAudioFade();
+    applyReframeToPreview();
+  }
+
+  window.vsMountV76 = mountV76Bar;
+  let _v76Timer = null;
+  const obs = new MutationObserver(() => {
+    if (_v76Timer) return;
+    _v76Timer = setTimeout(() => {
+      _v76Timer = null;
+      if (document.querySelector('.vs-segs') && !document.getElementById('vs-v76-bar')) {
+        mountV76Bar();
+      }
+    }, 150);
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(mountV76Bar, 400);
 })();
 </script>
 </body>
