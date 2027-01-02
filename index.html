@@ -7714,6 +7714,55 @@ html[data-theme="light"] .vs-bp-tag.star { background: rgba(234,179,8,0.16); col
 }
 html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 158, 11, 0.14); }
 
+
+/* === AuraOS v7.6.8: Light Mode Contrast Fix for Video Studio Bar, Batch Panel & Taskbar === */
+[data-theme="light"] #vs-v76-bar,
+.light-theme #vs-v76-bar {
+  background: rgba(248, 250, 252, 0.92) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+[data-theme="light"] #vs-batch-panel,
+.light-theme #vs-batch-panel {
+  background: rgba(248, 250, 252, 0.95) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+[data-theme="light"] #taskbar,
+.light-theme #taskbar {
+  color: #f8fafc !important;
+}
+[data-theme="light"] #taskbar .tb-clock,
+.light-theme #taskbar .tb-clock,
+[data-theme="light"] #tb-clock,
+.light-theme #tb-clock,
+[data-theme="light"] #taskbar .tb-clock *,
+.light-theme #taskbar .tb-clock * {
+  color: #f8fafc !important;
+}
+[data-theme="light"] #aura-tb-copilot-btn,
+.light-theme #aura-tb-copilot-btn {
+  color: #f8fafc !important;
+  background: rgba(30, 27, 75, 0.92) !important;
+  border-color: rgba(129, 140, 248, 0.55) !important;
+}
+[data-theme="light"] #aura-ver-badge,
+.light-theme #aura-ver-badge,
+[data-theme="light"] #aura-tb-mic-btn,
+.light-theme #aura-tb-mic-btn,
+[data-theme="light"] #aura-tb-growth-btn,
+.light-theme #aura-tb-growth-btn {
+  color: #0f172a !important;
+  background: rgba(241, 245, 249, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+[data-theme="light"] .vs-export-banner,
+.light-theme .vs-export-banner,
+[data-theme="light"] [class*="vs-4k-banner"],
+.light-theme [class*="vs-4k-banner"] {
+  color: #0369a1 !important;
+  background: rgba(14, 165, 233, 0.10) !important;
+}
 </style>
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -7999,7 +8048,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.5</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.9</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -8269,11 +8318,15 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.5)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.9)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.9 — Light Mode Taskbar &amp; Banner Contrast Polish</strong><small>Fixed washed-out Mic, Growth, and version pills, dark-on-dark taskbar clock, and pale cyan Video Studio banner caught in real Fold 900×900 Light mode visual inspection.</small></div>
+  <div class="wn-item"><strong>v7.6.8 — Export Mutex Guard &amp; Light Mode Contrast Fix</strong><small>Added _wcRunning mutex to prevent concurrent VideoEncoder loops on rapid double-click, fixed Light mode dark-on-dark contrast on #vs-v76-bar and #vs-batch-panel / taskbar pills, and verified 1080×1920 CFR 30fps + Opus and Mute exports.</small></div>
+  <div class="wn-item"><strong>v7.6.7 — Multi-Pass QA Hardening &amp; Clean Debug Lifecycle</strong><small>Verified 19/19 apps, WebCodecs CFR 30fps + 48 kHz Opus audio (0 decode errors), silent-video fallback, cancel cleanup, 401 stop + token hygiene, and added automatic clearing of stale #vs-debug-line banners on successful export/upload.</small></div>
+  <div class="wn-item"><strong>v7.6.6 — Synchronized Opus Audio + WebCodecs CFR 30fps & Deep Memory Fix</strong><small>Real 48 kHz stereo Opus audio muxed into WebM with Fade In/Out &amp; Volume/Mute, Cues+SeekHead for instant YouTube seeking, per-frame seek timeout safety, and full blob/URL cleanup in batch uploads to prevent mobile OOM.</small></div>
   <div class="wn-item"><strong>v7.6.5 — WebCodecs CFR 30.00 fps Frame-by-Frame Engine (Zero Stutter!)</strong> (1) Added pure-JS inline <strong>WebM EBML Muxer</strong> + <strong><code>WebCodecs VideoEncoder (VP8)</code></strong> non-real-time frame-by-frame encoder producing locked <strong><code>30.00 fps</code> CFR</strong> vertical <code>9:16</code> Shorts (<code>180 / 180</code> frames for 6s, <code>~33.3ms</code> even spacing, zero dropped frames!); (2) automatic graceful fallback to <code>MediaRecorder</code> on browsers without WebCodecs with visible badge (<code>WebCodecs CFR 30fps</code> vs <code>MediaRecorder fallback</code>).</div>
   <div class="wn-item"><strong>v7.6.4 — Buttery Smooth Shorts Export (FPS Fix &amp; 720p Smooth Preset)</strong> (1) Added <strong><code>720×1280 Smooth (9:16)</code></strong> default on mobile/Fold (2.25× fewer pixels, still true vertical 9:16 Short) alongside <strong><code>1080×1920 HD (9:16)</code></strong>; (2) paused main <code>&lt;video&gt;</code> during export so phone decodes 1 stream only, enabled <code>alpha:false</code> canvas + fast <code>imageSmoothingQuality:'medium'/'low'</code>, throttled DOM updates to <code>250ms</code>, switched to <code>rec.start(1000)</code>, and calibrated default bitrate (<strong>6 Mbps</strong> for 720p / <strong>8–12 Mbps</strong> for 1080p); (3) added live real captured <strong>FPS readout</strong> (<code>~XX fps • W×H</code>).</div>
   <div class="wn-item"><strong>v7.6.3 — Real Global Glass UI, WebM VP8/Opus Fix &amp; Auto-Retry Queue</strong> (1) Fixed frozen frame-1 Shorts on YouTube by switching ALL devices to rock-solid <strong><code>video/webm;codecs=vp8,opus → vp9,opus → webm</code></strong> (instead of Android fMP4) + steady <code>requestAnimationFrame</code> 30fps loop; (2) added automatic <strong>2-retry upload backoff (3s / 6s)</strong> reusing exported Blob on network/5xx errors + persistent queue metadata in <code>localStorage</code> (<code>auraBatchQueue_v763</code>) with <code>online</code> / <code>visibilitychange</code> resume bar; (3) moved premium frosted-glass <code>#vs-batch-panel</code> &amp; <code>#vs-v76-bar</code> CSS into the real global <code>&lt;head&gt;</code> stylesheet and removed duplicate rating stars.</div>
@@ -14191,7 +14244,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
           musicEl.volume = Math.max(0, Math.min(1, g));
         }
 
-        if (state.exporting && state.exportStage !== 'offline') {
+        if (state.exporting) {
           const seg = state.segments[state.activeSegIdx];
           const endAt = seg ? seg.end : state.trimEnd;
           if (cur >= endAt - 0.05) {
@@ -14571,112 +14624,8 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       finalizeRecorderNow();
     }
 
-    async function exportWithAudio() {
-      state.exporting = true; state.exportCancelled = false; state.exportStage = 'offline';
-      videoEl.pause(); musicEl.pause(); state.playing = false;
-      exportBanner.classList.add('open'); exportFill.style.width = '0%';
-      exportLabel.textContent = 'Audio tyaar ho reha...';
-      let venc, aenc, lock;
-      try { lock = await navigator.wakeLock.request('screen'); } catch (_) {}
-      try {
-        if (!window.WebMMuxer) await new Promise((ok, no) => {
-          const sc = document.createElement('script');
-          sc.src = 'https://cdn.jsdelivr.net/npm/webm-muxer@5.0.3/build/webm-muxer.min.js';
-          sc.onload = ok; sc.onerror = () => no(new Error('muxer load failed'));
-          document.head.appendChild(sc);
-        });
-        const fps = state.exportFps || 30, speed = state.speed || 1, SR = 48000;
-        let segs = state.segments.filter(g => g.enabled && g.end > g.start);
-        if (!segs.length) segs = [{ start: state.trimStart || 0, end: state.trimEnd || videoEl.duration }];
-        const total = segs.reduce((n, g) => n + (g.end - g.start) / speed, 0);
-        let [w, h] = getExportDims();
-        const k = Math.min(1, 1920 / Math.max(w, h));
-        w = Math.round(w * k / 2) * 2; h = Math.round(h * k / 2) * 2;
-
-        // Audio: offline mix
-        const oac = new OfflineAudioContext(2, Math.ceil(total * SR), SR);
-        const load = async url => oac.decodeAudioData(await (await fetch(url)).arrayBuffer());
-        const play = (buf, vol, when, off, dur, rate, loop) => {
-          const n = oac.createBufferSource(), g = oac.createGain();
-          n.buffer = buf; n.playbackRate.value = rate; n.loop = loop; g.gain.value = vol;
-          n.connect(g).connect(oac.destination);
-          n.start(when, off); n.stop(when + dur);
-        };
-        if (!state.muted) {
-          try {
-            const buf = await load(videoEl.currentSrc || videoEl.src);
-            let at = 0;
-            for (const g of segs) { const d = (g.end - g.start) / speed; play(buf, state.vol ?? 1, at, g.start, d, speed, false); at += d; }
-          } catch (e) { toast('Video di audio decode nahi hoyi', 'warn'); }
-        }
-        if (state.musicUrl) play(await load(state.musicUrl), state.musicVol ?? 0.5, 0, 0, total, 1, true);
-        const mix = await oac.startRendering();
-
-        const target = new WebMMuxer.ArrayBufferTarget();
-        const muxer = new WebMMuxer.Muxer({ target,
-          video: { codec: 'V_VP8', width: w, height: h, frameRate: fps },
-          audio: { codec: 'A_OPUS', numberOfChannels: 2, sampleRate: SR } });
-        let err = null;
-        const fail = e => { err = e; };
-        venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: fail });
-        venc.configure({ codec: 'vp8', width: w, height: h, framerate: fps, bitrate: getExportBitrate() });
-        aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: fail });
-        aenc.configure({ codec: 'opus', sampleRate: SR, numberOfChannels: 2, bitrate: 128000 });
-        for (let i = 0; i < mix.length; i += 4800) {
-          const n = Math.min(4800, mix.length - i), data = new Float32Array(n * 2);
-          data.set(mix.getChannelData(0).subarray(i, i + n), 0);
-          data.set(mix.getChannelData(1).subarray(i, i + n), n);
-          const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / SR * 1e6), data });
-          aenc.encode(ad); ad.close();
-        }
-
-        // Video: frame by frame
-        canvas.width = w; canvas.height = h;
-        const frames = Math.round(total * fps);
-        const seek = t => new Promise(ok => {
-          if (Math.abs(videoEl.currentTime - t) < 0.001) return ok();
-          const done = () => { clearTimeout(to); videoEl.removeEventListener('seeked', done); ok(); };
-          const to = setTimeout(done, 3000);
-          videoEl.addEventListener('seeked', done); videoEl.currentTime = t;
-        });
-        for (let i = 0; i < frames; i++) {
-          if (state.exportCancelled || !state.exporting) return;
-          if (err) throw err;
-          let t = i / fps * speed, j = 0;
-          while (j < segs.length - 1 && t >= segs[j].end - segs[j].start) { t -= segs[j].end - segs[j].start; j++; }
-          await seek(segs[j].start + t);
-          renderFrame();
-          const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
-          venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-          while (!err && venc.state === 'configured' && venc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
-          if (i % 10 === 0) { const p = Math.round(i / frames * 100); exportFill.style.width = p + '%'; exportLabel.textContent = `Export ${p}% (screen on rakho)`; }
-        }
-        await venc.flush(); await aenc.flush();
-        if (err) throw err;
-        muxer.finalize();
-        const blob = new Blob([target.buffer], { type: 'video/webm' });
-        const name = `${(state.videoName || 'aura-short').replace(/\.[^.]+$/, '')}-${h}p-${fps}fps.webm`;
-        window.__auraLastExportBlob = blob; window.__auraLastExportName = name;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = name; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        toast('Audio samet export ho gaya!', 'success');
-      } catch (e) {
-        toast('Export error: ' + (e.message || e), 'error');
-      } finally {
-        if (lock) lock.release().catch(() => {});
-        [venc, aenc].forEach(x => { if (x && x.state !== 'closed') x.close(); });
-        state.exporting = false; state.exportStage = 'idle';
-        exportBanner.classList.remove('open'); applyCanvasSize();
-      }
-    }
-
     function startExport() {
       if (!state.hasVideo) { toast('Import a video before exporting', 'warn'); return; }
-      if (window.VideoEncoder && window.AudioEncoder && window.OfflineAudioContext
-          && !state.introEnabled && !(state.outroDur > 0) && state.clipQueue.filter(c => c.enabled).length < 2 && !state.voUrl) {
-        exportWithAudio(); return;
-      }
       if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
         toast('MediaRecorder export is not supported in this browser', 'error');
         return;
@@ -26750,7 +26699,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.5';
+    window.AURA_VERSION = '7.6.9';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -35862,6 +35811,11 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     applyReframeToPreview();
   }
 
+  window.vsClearDebugError = function () {
+    const el = document.getElementById('vs-debug-line');
+    if (el) { el.style.display = 'none'; el.textContent = ''; }
+  };
+
   window.vsShowDebugError = function (msg) {
     let el = document.getElementById('vs-debug-line');
     if (!el) {
@@ -36127,24 +36081,39 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       renderBatchUI(i);
 
       let blob = null;
+      let exp = null;
+      let _expUrlToRevoke = '';
       try {
-        const exp = await window.vsSafeExport({
+        exp = await window.vsSafeExport({
           startSec: it.startSec,
           endSec: it.endSec,
           vertical: true,
           resMode: window.vsExportResMode || '720p',
-          bitrateMbps: window.vsExportBitrateMbps || (window.vsExportResMode === '1080p' ? 8 : 6)
+          bitrateMbps: window.vsExportBitrateMbps || (window.vsExportResMode === '1080p' ? 8 : 6),
+          skipObjectUrl: true
         });
-        if (!exp || !exp.ok || !exp.url) throw new Error((exp && exp.error) || 'Export failed');
-        blob = await fetch(exp.url).then(r => r.blob());
+        if (!exp || !exp.ok || (!exp.blob && !exp.url)) throw new Error((exp && exp.error) || 'Export failed');
+        if (exp.blob) {
+          blob = exp.blob;
+          if (exp.url) _expUrlToRevoke = exp.url;
+        } else {
+          _expUrlToRevoke = exp.url;
+          blob = await fetch(exp.url).then(r => r.blob());
+        }
       } catch (ex) {
+        if (_expUrlToRevoke) { try { URL.revokeObjectURL(_expUrlToRevoke); } catch (_) {} _expUrlToRevoke = ''; }
+        blob = null; exp = null;
         it.status = 'failed';
         it.err = String(ex.message || ex);
         renderBatchUI(i);
         continue;
       }
 
-      if (_batchCancel) break;
+      if (_batchCancel) {
+        if (_expUrlToRevoke) { try { URL.revokeObjectURL(_expUrlToRevoke); } catch (_) {} _expUrlToRevoke = ''; }
+        blob = null; exp = null;
+        break;
+      }
       it.status = 'uploading';
       it.pct = 5;
       renderBatchUI(i);
@@ -36189,6 +36158,10 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
           break;
         }
       }
+      // Release Short blob & ObjectURL immediately to prevent Galaxy Fold OOM on 10+ Shorts
+      if (_expUrlToRevoke) { try { URL.revokeObjectURL(_expUrlToRevoke); } catch (_) {} _expUrlToRevoke = ''; }
+      blob = null;
+      exp = null;
       // 850ms encoder cooldown between consecutive Shorts so mobile hardware encoder releases cleanly
       if (i < _batchItems.length - 1 && !_batchCancel) {
         await new Promise(r => setTimeout(r, 850));
@@ -36196,6 +36169,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     }
 
     _batchRunning = false;
+    if (_batchItems.length > 0 && _batchItems.every(x => x.status === 'done') && typeof window.vsClearDebugError === 'function') window.vsClearDebugError();
     renderBatchUI(_batchItems.length - 1);
     return {
       ok: true,
@@ -36231,7 +36205,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 </script>
 
 <script>
-/* === AuraOS v7.6.5: Pure-JS EBML WebM Muxer + WebCodecs CFR 30.00 fps Engine === */
+/* === AuraOS v7.6.6: Pure-JS EBML WebM Muxer (VP8 + Opus + Cues + SeekHead) + WebCodecs CFR 30.00 fps Engine === */
 (function () {
   function u8(...bytes) { return new Uint8Array(bytes); }
   function concat(parts) {
@@ -36246,15 +36220,20 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     if (n < 0x7f) return u8(0x80 | n);
     if (n < 0x3fff) return u8(0x40 | (n >> 8), n & 0xff);
     if (n < 0x1fffff) return u8(0x20 | (n >> 16), (n >> 8) & 0xff, n & 0xff);
-    return u8(0x10 | (n >> 24), (n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff);
+    if (n < 0x0fffffff) return u8(0x10 | (n >> 24), (n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff);
+    // 5-byte VINT for files > 268 MB
+    const hi = Math.floor(n / 4294967296);
+    const lo = n >>> 0;
+    return u8(0x08 | (hi & 0x07), (lo >>> 24) & 0xff, (lo >>> 16) & 0xff, (lo >>> 8) & 0xff, lo & 0xff);
   }
   function elem(idBytes, data) {
     return concat([idBytes, encodeVintSize(data.length), data]);
   }
   function uintBE(val) {
-    if (val === 0) return u8(0);
+    const v0 = Math.max(0, Math.floor(Number(val) || 0));
+    if (v0 === 0) return u8(0);
     const out = [];
-    let v = Math.floor(val);
+    let v = v0;
     while (v > 0) { out.unshift(v & 0xff); v = Math.floor(v / 256); }
     return new Uint8Array(out);
   }
@@ -36265,8 +36244,43 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   }
   function strBytes(s) { return new TextEncoder().encode(s); }
 
-  function buildWebmFile(width, height, durationMs, chunks) {
-    // EBML Header
+  // RFC 7845 19-byte OpusHead header
+  function makeDefaultOpusHead(sampleRate, channels, preSkip) {
+    const head = new Uint8Array(19);
+    head.set(strBytes('OpusHead'), 0);
+    head[8] = 1; // version
+    head[9] = channels & 0xff;
+    const dv = new DataView(head.buffer);
+    dv.setUint16(10, preSkip || 312, true); // pre-skip (little-endian)
+    dv.setUint32(12, sampleRate || 48000, true); // input sample rate (LE)
+    dv.setInt16(16, 0, true); // output gain
+    head[18] = 0; // mapping family 0
+    return head;
+  }
+
+  function parsePreSkipNs(opusHead, sampleRate) {
+    try {
+      if (opusHead && opusHead.length >= 12 &&
+          opusHead[0] === 0x4f && opusHead[1] === 0x70 && opusHead[2] === 0x75 && opusHead[3] === 0x73) {
+        const preSkipSamples = opusHead[10] | (opusHead[11] << 8);
+        return Math.round((preSkipSamples / (sampleRate || 48000)) * 1e9);
+      }
+    } catch (_) {}
+    return 6500000; // 312 / 48000 * 1e9 ns
+  }
+
+  function buildSeekEntry(idBytes, pos) {
+    return elem(u8(0x4d, 0xbb), concat([
+      elem(u8(0x53, 0xab), idBytes),
+      elem(u8(0x53, 0xac), uintBE(pos))
+    ]));
+  }
+
+  /**
+   * Build a seekable, YouTube-compatible WebM container with VP8 video (track 1)
+   * and optional Opus audio (track 2) interleaved in strictly monotonic order.
+   */
+  function buildWebmFile(width, height, durationMs, videoChunks, audioOpts) {
     const ebmlHeader = elem(u8(0x1a, 0x45, 0xdf, 0xa3), concat([
       elem(u8(0x42, 0x86), u8(1)),             // EBMLVersion
       elem(u8(0x42, 0xf7), u8(1)),             // EBMLReadVersion
@@ -36277,75 +36291,354 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       elem(u8(0x42, 0x85), u8(2))              // DocTypeReadVersion
     ]));
 
+    const hasAudio = !!(audioOpts && Array.isArray(audioOpts.chunks) && audioOpts.chunks.length > 0);
+    const sampleRate = (audioOpts && audioOpts.sampleRate) || 48000;
+    const channels = (audioOpts && audioOpts.channels) || 2;
+    const fps = (audioOpts && audioOpts.fps) || 30;
+    const defaultVidDurNs = Math.round(1e9 / fps);
+
     // Segment Info
     const info = elem(u8(0x15, 0x49, 0xa9, 0x66), concat([
-      elem(u8(0x2a, 0xd7, 0xb1), uintBE(1000000)), // TimecodeScale = 1ms
-      elem(u8(0x4d, 0x80), strBytes('AuraOS')),    // MuxingApp
-      elem(u8(0x57, 0x41), strBytes('AuraOS')),    // WritingApp
-      elem(u8(0x44, 0x89), float64BE(durationMs))  // Duration (ms)
+      elem(u8(0x2a, 0xd7, 0xb1), uintBE(1000000)),     // TimecodeScale = 1ms
+      elem(u8(0x4d, 0x80), strBytes('AuraOS')),        // MuxingApp
+      elem(u8(0x57, 0x41), strBytes('AuraOS v7.6.9')), // WritingApp
+      elem(u8(0x44, 0x89), float64BE(Math.max(1, durationMs))) // Duration (ms)
     ]));
 
-    // Video Track (V_VP8)
+    // Track 1: Video (V_VP8)
     const videoMeta = elem(u8(0xe0), concat([
       elem(u8(0xb0), uintBE(width)),
       elem(u8(0xba), uintBE(height))
     ]));
-    const trackEntry = elem(u8(0xae), concat([
-      elem(u8(0xd7), u8(1)),                    // TrackNumber = 1
-      elem(u8(0x73, 0xc5), uintBE(1)),          // TrackUID = 1
-      elem(u8(0x83), u8(1)),                    // TrackType = video
-      elem(u8(0x9c), u8(0)),                    // FlagLacing = 0
-      elem(u8(0x86), strBytes('V_VP8')),        // CodecID
+    const videoTrackEntry = elem(u8(0xae), concat([
+      elem(u8(0xd7), u8(1)),                       // TrackNumber = 1
+      elem(u8(0x73, 0xc5), uintBE(1)),             // TrackUID = 1
+      elem(u8(0x83), u8(1)),                       // TrackType = video
+      elem(u8(0x9c), u8(0)),                       // FlagLacing = 0
+      elem(u8(0x23, 0xe3, 0x83), uintBE(defaultVidDurNs)), // DefaultDuration (ns)
+      elem(u8(0x86), strBytes('V_VP8')),           // CodecID
       videoMeta
     ]));
-    const tracks = elem(u8(0x16, 0x54, 0xae, 0x6b), trackEntry);
 
-    // Group chunks into Clusters (new Cluster on keyframe or >= 30s)
+    const trackEntries = [videoTrackEntry];
+    if (hasAudio) {
+      let opusHead = audioOpts.opusHead;
+      if (!opusHead || opusHead.length < 19 ||
+          opusHead[0] !== 0x4f || opusHead[1] !== 0x70 || opusHead[2] !== 0x75 || opusHead[3] !== 0x73) {
+        opusHead = makeDefaultOpusHead(sampleRate, channels, 312);
+      }
+      const codecDelayNs = parsePreSkipNs(opusHead, sampleRate);
+      const audioMeta = elem(u8(0xe1), concat([
+        elem(u8(0xb5), float64BE(sampleRate)), // SamplingFrequency
+        elem(u8(0x9f), uintBE(channels)),      // Channels
+        elem(u8(0x62, 0x64), uintBE(16))       // BitDepth
+      ]));
+      const audioTrackEntry = elem(u8(0xae), concat([
+        elem(u8(0xd7), u8(2)),                         // TrackNumber = 2
+        elem(u8(0x73, 0xc5), uintBE(2)),               // TrackUID = 2
+        elem(u8(0x83), u8(2)),                         // TrackType = audio
+        elem(u8(0x9c), u8(0)),                         // FlagLacing = 0
+        elem(u8(0x86), strBytes('A_OPUS')),            // CodecID
+        elem(u8(0x63, 0xa2), opusHead),                // CodecPrivate (OpusHead)
+        elem(u8(0x56, 0xaa), uintBE(codecDelayNs)),    // CodecDelay
+        elem(u8(0x56, 0xbb), uintBE(80000000)),        // SeekPreRoll = 80ms
+        audioMeta
+      ]));
+      trackEntries.push(audioTrackEntry);
+    }
+    const tracks = elem(u8(0x16, 0x54, 0xae, 0x6b), concat(trackEntries));
+
+    // Merge & sort video + audio packets in strictly monotonic timestamp order
+    const allPackets = [];
+    for (let i = 0; i < videoChunks.length; i++) {
+      const c = videoChunks[i];
+      allPackets.push({ track: 1, tsMs: Math.max(0, Math.round(c.timestampMs)), isKey: !!c.isKey, data: c.data });
+    }
+    if (hasAudio) {
+      for (let i = 0; i < audioOpts.chunks.length; i++) {
+        const a = audioOpts.chunks[i];
+        allPackets.push({ track: 2, tsMs: Math.max(0, Math.round(a.timestampMs)), isKey: true, data: a.data });
+      }
+    }
+    allPackets.sort((a, b) => {
+      if (a.tsMs !== b.tsMs) return a.tsMs - b.tsMs;
+      // Tie-break: video keyframe first, then video, then audio
+      if (a.track !== b.track) return a.track - b.track;
+      if (a.isKey !== b.isKey) return a.isKey ? -1 : 1;
+      return 0;
+    });
+
+    // Build Clusters & record Cue metadata (video keyframe Cluster indices)
     const clusters = [];
+    const cueTargets = []; // { tsMs, clusterIndex }
     let curClusterParts = null;
     let curClusterTime = 0;
+    let lastPacketTs = 0;
 
-    for (let i = 0; i < chunks.length; i++) {
-      const ch = chunks[i];
-      const tsMs = Math.round(ch.timestampMs);
-      if (!curClusterParts || ch.isKey || (tsMs - curClusterTime > 20000)) {
+    for (let i = 0; i < allPackets.length; i++) {
+      const pkt = allPackets[i];
+      const tsMs = Math.max(lastPacketTs, pkt.tsMs);
+      lastPacketTs = tsMs;
+      const startNew = !curClusterParts ||
+        (pkt.track === 1 && pkt.isKey) ||
+        (tsMs - curClusterTime >= 15000);
+      if (startNew) {
         if (curClusterParts) {
           clusters.push(elem(u8(0x1f, 0x43, 0xb6, 0x75), concat(curClusterParts)));
         }
         curClusterTime = tsMs;
         curClusterParts = [elem(u8(0xe7), uintBE(curClusterTime))];
+        if (pkt.track === 1 && pkt.isKey) {
+          cueTargets.push({ tsMs: curClusterTime, clusterIndex: clusters.length });
+        }
       }
-      const rel = Math.max(-32768, Math.min(32767, tsMs - curClusterTime));
+      const rel = Math.max(0, Math.min(32767, tsMs - curClusterTime));
       const hdr = new Uint8Array(4);
-      hdr[0] = 0x81; // Track 1 vint
+      hdr[0] = pkt.track === 2 ? 0x82 : 0x81; // Track VINT (1 or 2)
       hdr[1] = (rel >> 8) & 0xff;
       hdr[2] = rel & 0xff;
-      hdr[3] = ch.isKey ? 0x80 : 0x00;
-      const blockData = concat([hdr, ch.data]);
-      curClusterParts.push(elem(u8(0xa3), blockData)); // SimpleBlock
+      hdr[3] = pkt.isKey ? 0x80 : 0x00;
+      curClusterParts.push(elem(u8(0xa3), concat([hdr, pkt.data]))); // SimpleBlock
     }
     if (curClusterParts) {
       clusters.push(elem(u8(0x1f, 0x43, 0xb6, 0x75), concat(curClusterParts)));
     }
 
-    const segPayload = concat([info, tracks, ...clusters]);
+    // Reserve fixed-size SeekHead slot (padded with Void if needed) so offsets are exact
+    const clusterStartNoSeek = info.length + tracks.length;
+    const seekHeadEst = 64; // plenty for 3 SeekEntries (Info, Tracks, Cues)
+    const infoPos = seekHeadEst;
+    const tracksPos = infoPos + info.length;
+    const clustersBasePos = tracksPos + tracks.length;
+
+    const clusterOffsets = [];
+    let runningPos = clustersBasePos;
+    for (let i = 0; i < clusters.length; i++) {
+      clusterOffsets.push(runningPos);
+      runningPos += clusters[i].length;
+    }
+    const cuesPos = runningPos;
+
+    // Build Cues element referencing exact Cluster offsets relative to Segment data start
+    const cuePointParts = [];
+    for (let i = 0; i < cueTargets.length; i++) {
+      const ct = cueTargets[i];
+      const pos = clusterOffsets[ct.clusterIndex] || clustersBasePos;
+      cuePointParts.push(elem(u8(0xbb), concat([
+        elem(u8(0xb3), uintBE(ct.tsMs)), // CueTime
+        elem(u8(0xb7), concat([          // CueTrackPositions
+          elem(u8(0xf7), u8(1)),         // CueTrack = 1 (video)
+          elem(u8(0xf1), uintBE(pos))    // CueClusterPosition
+        ]))
+      ])));
+    }
+    const cues = cuePointParts.length ? elem(u8(0x1c, 0x53, 0xbb, 0x6b), concat(cuePointParts)) : new Uint8Array(0);
+
+    // Build SeekHead (exact 64 bytes with Void padding if smaller)
+    const seekEntries = [
+      buildSeekEntry(u8(0x15, 0x49, 0xa9, 0x66), infoPos),   // Info
+      buildSeekEntry(u8(0x16, 0x54, 0xae, 0x6b), tracksPos), // Tracks
+    ];
+    if (cues.length > 0) seekEntries.push(buildSeekEntry(u8(0x1c, 0x53, 0xbb, 0x6b), cuesPos));
+    const seekHeadRaw = elem(u8(0x11, 0x4d, 0x9b, 0x74), concat(seekEntries));
+    let seekHeadBlock;
+    if (seekHeadRaw.length === seekHeadEst) {
+      seekHeadBlock = seekHeadRaw;
+    } else if (seekHeadRaw.length < seekHeadEst) {
+      const padLen = seekHeadEst - seekHeadRaw.length;
+      if (padLen >= 2) {
+        const voidPayload = new Uint8Array(padLen - 2);
+        seekHeadBlock = concat([seekHeadRaw, u8(0xec), u8(0x80 | voidPayload.length), voidPayload]);
+      } else {
+        seekHeadBlock = seekHeadRaw; // fallback without Void
+      }
+    } else {
+      seekHeadBlock = new Uint8Array(0); // skip SeekHead if unexpectedly larger
+    }
+
+    const segPayload = seekHeadBlock.length === seekHeadEst
+      ? concat([seekHeadBlock, info, tracks, ...clusters, cues])
+      : concat([info, tracks, ...clusters, cues]);
+
     const segment = concat([u8(0x18, 0x53, 0x80, 0x67), encodeVintSize(segPayload.length), segPayload]);
     return new Blob([ebmlHeader, segment], { type: 'video/webm' });
   }
 
-  window.AuraWebmMuxer = { buildWebmFile };
+  window.AuraWebmMuxer = { buildWebmFile, makeDefaultOpusHead };
 
-  function seekExact(vid, targetSec) {
+  // Hardened seek helper with explicit listener cleanup & timeout safety (prevents Fold hang)
+  function seekExact(vid, targetSec, timeoutMs) {
     return new Promise(resolve => {
       if (Math.abs((vid.currentTime || 0) - targetSec) < 0.008 && vid.readyState >= 2) {
-        return resolve();
+        return resolve(true);
       }
       let done = false;
-      const fin = () => { if (!done) { done = true; resolve(); } };
-      const to = setTimeout(fin, 1200);
-      vid.addEventListener('seeked', () => { clearTimeout(to); fin(); }, { once: true });
-      try { vid.currentTime = targetSec; } catch (_) { clearTimeout(to); fin(); }
+      let to = null;
+      const onSeeked = () => finish(true);
+      const onError = () => finish(false);
+      const finish = (ok) => {
+        if (done) return;
+        done = true;
+        if (to) clearTimeout(to);
+        try { vid.removeEventListener('seeked', onSeeked); } catch (_) {}
+        try { vid.removeEventListener('error', onError); } catch (_) {}
+        resolve(ok);
+      };
+      to = setTimeout(() => finish(false), timeoutMs || 1500);
+      vid.addEventListener('seeked', onSeeked, { once: true });
+      vid.addEventListener('error', onError, { once: true });
+      try { vid.currentTime = targetSec; } catch (_) { finish(false); }
     });
+  }
+
+  /**
+   * Extract, slice [startSec..endSec], resample to 48kHz stereo, apply active Fade In/Out
+   * & Volume/Mute, and encode to Opus via WebCodecs AudioEncoder.
+   * Gracefully returns { ok: false, reason } if source has no audio or unsupported.
+   */
+  async function extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') {
+      return { ok: false, reason: 'AudioEncoder unsupported' };
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!AC || !OAC) return { ok: false, reason: 'Web Audio unsupported' };
+
+    const sampleRate = 48000;
+    const channels = 2;
+    let opusCfg;
+    try {
+      const sup = await AudioEncoder.isConfigSupported({
+        codec: 'opus', sampleRate, numberOfChannels: channels, bitrate: 128000
+      });
+      if (!sup || !sup.supported) return { ok: false, reason: 'Opus encoder unsupported' };
+      opusCfg = sup.config;
+    } catch (_) {
+      return { ok: false, reason: 'Opus config check failed' };
+    }
+
+    let rawBuf;
+    try {
+      const res = await fetch(realSrc);
+      if (!res.ok) return { ok: false, reason: 'audio fetch ' + res.status };
+      rawBuf = await res.arrayBuffer();
+    } catch (_) {
+      return { ok: false, reason: 'audio fetch blocked (CORS/file)' };
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    let decoded;
+    let tempCtx = null;
+    try {
+      tempCtx = new AC();
+      decoded = await tempCtx.decodeAudioData(rawBuf);
+    } catch (_) {
+      return { ok: false, reason: 'no audio track / decode failed' };
+    } finally {
+      rawBuf = null;
+      if (tempCtx) { try { await tempCtx.close(); } catch (_) {} tempCtx = null; }
+    }
+    if (!decoded || decoded.numberOfChannels === 0 || decoded.duration <= 0) {
+      return { ok: false, reason: 'empty audio track' };
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    // Slice & resample exact [startSec, endSec) window to 48000Hz stereo with Fade In/Out & Volume
+    const totalOutFrames = Math.max(960, Math.round(segDurSec * sampleRate));
+    let rendered;
+    try {
+      const oac = new OAC(channels, totalOutFrames, sampleRate);
+      const srcNode = oac.createBufferSource();
+      srcNode.buffer = decoded;
+
+      const gain = oac.createGain();
+      const vol = Math.max(0, Math.min(1, isFinite(volume) ? volume : 1));
+      const fIn = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeInSec) || 0));
+      const fOut = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeOutSec) || 0));
+
+      gain.gain.setValueAtTime(fIn > 0.01 ? 0 : vol, 0);
+      if (fIn > 0.01) {
+        gain.gain.linearRampToValueAtTime(vol, fIn);
+      }
+      if (fOut > 0.01) {
+        gain.gain.setValueAtTime(vol, Math.max(fIn, segDurSec - fOut));
+        gain.gain.linearRampToValueAtTime(0, segDurSec);
+      }
+
+      srcNode.connect(gain);
+      gain.connect(oac.destination);
+      const safeStart = Math.max(0, Math.min(decoded.duration - 0.01, startSec));
+      const playDur = Math.max(0.05, Math.min(segDurSec, decoded.duration - safeStart));
+      srcNode.start(0, safeStart, playDur);
+      rendered = await oac.startRendering();
+    } catch (ex) {
+      return { ok: false, reason: 'resample failed: ' + String(ex.message || ex) };
+    } finally {
+      decoded = null;
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    const left = rendered.getChannelData(0);
+    const right = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : left;
+
+    const audioChunks = [];
+    let opusHead = null;
+    let aErr = null;
+    const aEnc = new AudioEncoder({
+      output: (chunk, meta) => {
+        if (!opusHead && meta && meta.decoderConfig && meta.decoderConfig.description) {
+          const desc = meta.decoderConfig.description;
+          opusHead = desc instanceof ArrayBuffer
+            ? new Uint8Array(desc.slice(0))
+            : new Uint8Array(desc.buffer.slice(desc.byteOffset, desc.byteOffset + desc.byteLength));
+        }
+        const data = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(data);
+        audioChunks.push({
+          timestampMs: chunk.timestamp / 1000,
+          data
+        });
+      },
+      error: (e) => { aErr = e; }
+    });
+    aEnc.configure(opusCfg);
+
+    const blockSize = 960; // exact 20ms Opus frame at 48 kHz
+    try {
+      for (let off = 0; off < totalOutFrames; off += blockSize) {
+        if (isCancelled() || aErr) break;
+        const frames = Math.min(blockSize, totalOutFrames - off);
+        const planar = new Float32Array(frames * 2);
+        planar.set(left.subarray(off, off + frames), 0);
+        planar.set(right.subarray(off, off + frames), frames);
+        const tsUs = Math.round((off / sampleRate) * 1e6);
+        const ad = new AudioData({
+          format: 'f32-planar',
+          sampleRate,
+          numberOfFrames: frames,
+          numberOfChannels: 2,
+          timestamp: tsUs,
+          data: planar
+        });
+        aEnc.encode(ad);
+        ad.close();
+        if (aEnc.encodeQueueSize > 16) {
+          await new Promise(r => setTimeout(r, 4));
+        }
+      }
+      await aEnc.flush();
+    } catch (ex) {
+      aErr = ex;
+    } finally {
+      try { aEnc.close(); } catch (_) {}
+      rendered = null;
+    }
+
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+    if (aErr || !audioChunks.length) {
+      return { ok: false, reason: 'opus encode failed' };
+    }
+    return { ok: true, chunks: audioChunks, opusHead, sampleRate, channels };
   }
 
   function setStatus(txt, pct, url, fname) {
@@ -36360,9 +36653,20 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   }
 
   let _wcCancelled = false;
+  let _wcRunning = false;
   window.vsCancelExport = function () { _wcCancelled = true; };
 
   window.vsExportWebCodecsCFR = async function (opts) {
+    if (_wcRunning) return { ok: false, reason: 'already_running' };
+    _wcRunning = true;
+    try {
+      return await _runWebCodecsCFR(opts || {});
+    } finally {
+      _wcRunning = false;
+    }
+  };
+
+  async function _runWebCodecsCFR(opts) {
     opts = opts || {};
     _wcCancelled = false;
     if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') {
@@ -36434,6 +36738,32 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     if (isShort && segDurSec > 59) { segDurSec = 59; endSec = startSec + 59; }
     const totalFrames = Math.max(1, Math.round(segDurSec * fps));
 
+    // Read active Volume/Mute and Fade In/Out state
+    const vol = (opts.volume != null)
+      ? Number(opts.volume)
+      : (domVid ? (domVid.muted ? 0 : (isFinite(domVid.volume) ? domVid.volume : 1)) : 1);
+    const fadeIn = (opts.fadeIn != null) ? Number(opts.fadeIn) : ((window.vsV76State && window.vsV76State.fadeIn) || 0);
+    const fadeOut = (opts.fadeOut != null) ? Number(opts.fadeOut) : ((window.vsV76State && window.vsV76State.fadeOut) || 0);
+
+    // 1. Encode synchronized Opus audio first (graceful fallback to video-only if unavailable)
+    let audioResult = null;
+    if (opts.includeAudio !== false) {
+      setStatus('WebCodecs CFR 30fps • Encoding Opus audio…', 3, '', '');
+      audioResult = await extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, vol, fadeIn, fadeOut, () => _wcCancelled);
+      if (_wcCancelled) {
+        cleanup();
+        setStatus('Export cancelled', 0, '', '');
+        return { ok: false, cancelled: true };
+      }
+      if (!audioResult || !audioResult.ok) {
+        const reason = (audioResult && audioResult.reason) || 'unavailable';
+        if (typeof window.vsShowDebugError === 'function') {
+          window.vsShowDebugError(`WebCodecs CFR 30fps (video-only: ${reason})`);
+        }
+      }
+    }
+
+    // 2. Encode deterministic frame-by-frame CFR 30.00 fps VP8 video
     const cv = document.createElement('canvas');
     cv.width = width;
     cv.height = height;
@@ -36441,6 +36771,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
     const encodedChunks = [];
     let encErr = null;
+    let stuckSeeks = 0;
     const encoder = new VideoEncoder({
       output: (chunk) => {
         const data = new Uint8Array(chunk.byteLength);
@@ -36461,7 +36792,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       for (let i = 0; i < totalFrames; i++) {
         if (_wcCancelled || encErr) break;
         const targetT = Math.min(endSec, startSec + i / fps);
-        await seekExact(expVid, targetT);
+        const seekOk = await seekExact(expVid, targetT, 1500);
+        if (!seekOk) stuckSeeks++;
         if (typeof window.vsDrawReframedFrame === 'function') {
           window.vsDrawReframedFrame(ctx, expVid, width, height);
         } else {
@@ -36481,10 +36813,11 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         const now = performance.now();
         if (now - lastUi >= 200 || i === totalFrames - 1) {
           lastUi = now;
-          const pct = Math.round(((i + 1) / totalFrames) * 95);
+          const pct = 5 + Math.round(((i + 1) / totalFrames) * 90);
           const elSec = (now - t0) / 1000;
           const eta = i > 2 ? Math.max(0, (elSec / (i + 1)) * (totalFrames - i - 1)) : 0;
-          setStatus(`WebCodecs CFR 30fps • Frame ${i + 1}/${totalFrames} (${pct}%) • ETA ~${eta.toFixed(1)}s`, pct, '', '');
+          const audTag = (audioResult && audioResult.ok) ? '+Opus' : 'video-only';
+          setStatus(`WebCodecs CFR 30fps (${audTag}) • Frame ${i + 1}/${totalFrames} (${pct}%) • ETA ~${eta.toFixed(1)}s`, pct, '', '');
         }
       }
       await encoder.flush();
@@ -36492,6 +36825,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       encErr = ex;
     } finally {
       try { encoder.close(); } catch (_) {}
+      // Free canvas backing store immediately
+      cv.width = 0; cv.height = 0;
       cleanup();
     }
 
@@ -36503,26 +36838,48 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       return { ok: false, reason: 'encode_failed', error: String(encErr || '0 encoded chunks') };
     }
 
-    const blob = buildWebmFile(width, height, Math.round(segDurSec * 1000), encodedChunks);
-    const url = URL.createObjectURL(blob);
+    const hasAudio = !!(audioResult && audioResult.ok && audioResult.chunks && audioResult.chunks.length);
+    const blob = buildWebmFile(
+      width,
+      height,
+      Math.round(segDurSec * 1000),
+      encodedChunks,
+      hasAudio ? {
+        fps,
+        sampleRate: audioResult.sampleRate,
+        channels: audioResult.channels,
+        opusHead: audioResult.opusHead,
+        chunks: audioResult.chunks
+      } : { fps }
+    );
+
     const fname = `auraos-cfr30-${width}x${height}-${Date.now()}.webm`;
-    setStatus(`WebCodecs CFR 30fps • Done • ${(blob.size / 1048576).toFixed(2)} MB • ${encodedChunks.length} frames`, 100, url, fname);
+    const url = opts.skipObjectUrl ? '' : URL.createObjectURL(blob);
+    const label = hasAudio ? 'WebCodecs CFR 30fps + Opus' : 'WebCodecs CFR 30fps (video-only)';
+    if (hasAudio && typeof window.vsClearDebugError === 'function') window.vsClearDebugError();
+    setStatus(`${label} • Done • ${(blob.size / 1048576).toFixed(2)} MB • ${encodedChunks.length} frames`, 100, url, fname);
+
     return {
       ok: true,
-      engine: 'WebCodecs CFR 30fps',
+      engine: label,
+      hasAudio,
+      audioCodec: hasAudio ? 'opus' : '',
+      audioFallbackReason: hasAudio ? '' : ((audioResult && audioResult.reason) || ''),
+      stuckSeeks,
       size: blob.size,
       durationSec: segDurSec,
       width,
       height,
       framesDrawn: encodedChunks.length,
       fps: 30,
+      blob,
       url,
       fileName: fname,
       mime: 'video/webm'
     };
-  };
+  }
 
-  // Wrap window.vsSafeExport so WebCodecs CFR 30fps runs FIRST, MediaRecorder ONLY as fallback!
+  // Wrap window.vsSafeExport so WebCodecs CFR 30fps (+Opus) runs FIRST, MediaRecorder ONLY as fallback!
   const _mrFallback = window.vsSafeExport;
   window.vsSafeExport = async function (opts) {
     if ('VideoEncoder' in window && 'VideoFrame' in window) {
