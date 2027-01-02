@@ -8048,7 +8048,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.7.1</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.7.2</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -8318,11 +8318,12 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.7.1)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.7.2)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.7.2 — Streaming Segment Audio Capture (&gt;250 MB / 11.8 GB MP4)</strong><small>Captures real 48 kHz stereo Opus audio directly from the requested video segment for huge &gt;250 MB files (0 arrayBuffer / 0 fetch(blob:) RAM spike), with neutral info badge, silent capture sink, Fade In/Out &amp; Volume, and clean mid-stream Cancel.</small></div>
   <div class="wn-item"><strong>v7.7.1 — Top Toolbar WebCodecs CFR + True 4K UHD Unlocked</strong><small>Unified top toolbar startExport() onto inline zero-CDN WebCodecs CFR 30fps + 960-sample (20ms) Opus engine (MediaRecorder fallback only), unlocked true 4K UHD (2160×3840 / 3840×2160) with no 1920 cap, and preserved all v7.7.0 File.arrayBuffer() + 250 MB guard + mutex fixes.</small></div>
   <div class="wn-item"><strong>v7.7.0 — Direct File.arrayBuffer() Opus Audio &amp; Exact Progress %</strong><small>Reads picked File directly via File.arrayBuffer() (no fetch(blob:) failure on Fold), adds 250 MB mobile RAM safety guard, reports real err.name/message instead of generic CORS/file text, and fixes Frame X/Y (%) rounding.</small></div>
   <div class="wn-item"><strong>v7.6.9 — Light Mode Taskbar &amp; Banner Contrast Polish</strong><small>Fixed washed-out Mic, Growth, and version pills, dark-on-dark taskbar clock, and pale cyan Video Studio banner caught in real Fold 900×900 Light mode visual inspection.</small></div>
@@ -26720,7 +26721,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.7.1';
+    window.AURA_VERSION = '7.7.2';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -35835,7 +35836,32 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   window.vsClearDebugError = function () {
     const el = document.getElementById('vs-debug-line');
-    if (el) { el.style.display = 'none'; el.textContent = ''; }
+    if (el) { el.style.display = 'none'; el.textContent = ''; el.dataset.level = ''; el.style.background = ''; el.style.borderColor = ''; el.style.color = ''; }
+  };
+
+  window.vsShowInfoLine = function (msg) {
+    let el = document.getElementById('vs-debug-line');
+    if (!el) {
+      const host = document.getElementById('vs-v76-bar') || (document.querySelector('.vs-export-banner') && document.querySelector('.vs-export-banner').parentNode);
+      if (!host) return;
+      el = document.createElement('div');
+      el.id = 'vs-debug-line';
+      host.appendChild(el);
+    }
+    el.dataset.level = 'info';
+    el.style.display = 'flex';
+    el.style.alignItems = 'center';
+    el.style.justifyContent = 'space-between';
+    el.style.gap = '8px';
+    el.style.marginTop = '6px';
+    el.style.padding = '6px 10px';
+    el.style.borderRadius = '8px';
+    el.style.fontSize = '11px';
+    el.style.fontWeight = '600';
+    el.style.background = 'rgba(14, 165, 233, 0.14)';
+    el.style.border = '1px solid rgba(56, 189, 248, 0.45)';
+    el.style.color = document.documentElement.getAttribute('data-theme') === 'light' ? '#0369a1' : '#7dd3fc';
+    el.innerHTML = `<span>ℹ ${String(msg).replace(/</g, '&lt;')}</span><button type="button" style="background:none;border:none;color:inherit;cursor:pointer;font-size:13px;" onclick="window.vsClearDebugError()">×</button>`;
   };
 
   window.vsShowDebugError = function (msg) {
@@ -36323,7 +36349,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const info = elem(u8(0x15, 0x49, 0xa9, 0x66), concat([
       elem(u8(0x2a, 0xd7, 0xb1), uintBE(1000000)),     // TimecodeScale = 1ms
       elem(u8(0x4d, 0x80), strBytes('AuraOS')),        // MuxingApp
-      elem(u8(0x57, 0x41), strBytes('AuraOS v7.7.1')), // WritingApp
+      elem(u8(0x57, 0x41), strBytes('AuraOS v7.7.2')), // WritingApp
       elem(u8(0x44, 0x89), float64BE(Math.max(1, durationMs))) // Duration (ms)
     ]));
 
@@ -36528,107 +36554,9 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
    * & Volume/Mute, and encode to Opus via WebCodecs AudioEncoder.
    * Gracefully returns { ok: false, reason } if source has no audio or unsupported.
    */
-  async function extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, srcFile) {
-    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') {
-      return { ok: false, reason: 'AudioEncoder unsupported' };
-    }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!AC || !OAC) return { ok: false, reason: 'Web Audio unsupported' };
-
+  async function encodeStereoPcmToOpus(left, right, totalOutFrames, opusCfg, isCancelled) {
     const sampleRate = 48000;
     const channels = 2;
-    let opusCfg;
-    try {
-      const sup = await AudioEncoder.isConfigSupported({
-        codec: 'opus', sampleRate, numberOfChannels: channels, bitrate: 128000
-      });
-      if (!sup || !sup.supported) return { ok: false, reason: 'Opus encoder unsupported' };
-      opusCfg = sup.config;
-    } catch (_) {
-      return { ok: false, reason: 'Opus config check failed' };
-    }
-
-    let rawBuf;
-    const MAX_AUDIO_BYTES = 250 * 1024 * 1024; // 250 MB safety cap for mobile RAM
-    const activeFile = srcFile || (window.vsLastLoadedFile && (!realSrc || realSrc === window.vsLastLoadedVideoUrl) ? window.vsLastLoadedFile : null);
-    if (activeFile && typeof activeFile.arrayBuffer === 'function') {
-      if (activeFile.size > MAX_AUDIO_BYTES) {
-        const mb = Math.round(activeFile.size / 1048576);
-        return { ok: false, reason: `source file > 250 MB (${mb} MB — too large for mobile RAM audio decode)` };
-      }
-      try {
-        rawBuf = await activeFile.arrayBuffer();
-      } catch (err) {
-        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
-        return { ok: false, reason: 'File.arrayBuffer failed: ' + msg };
-      }
-    } else {
-      try {
-        const res = await fetch(realSrc);
-        if (!res.ok) return { ok: false, reason: 'audio fetch HTTP ' + res.status };
-        rawBuf = await res.arrayBuffer();
-      } catch (err) {
-        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
-        return { ok: false, reason: 'audio fetch failed: ' + msg };
-      }
-    }
-    if (isCancelled()) return { ok: false, reason: 'cancelled' };
-
-    let decoded;
-    let tempCtx = null;
-    try {
-      tempCtx = new AC();
-      decoded = await tempCtx.decodeAudioData(rawBuf);
-    } catch (_) {
-      return { ok: false, reason: 'no audio track / decode failed' };
-    } finally {
-      rawBuf = null;
-      if (tempCtx) { try { await tempCtx.close(); } catch (_) {} tempCtx = null; }
-    }
-    if (!decoded || decoded.numberOfChannels === 0 || decoded.duration <= 0) {
-      return { ok: false, reason: 'empty audio track' };
-    }
-    if (isCancelled()) return { ok: false, reason: 'cancelled' };
-
-    // Slice & resample exact [startSec, endSec) window to 48000Hz stereo with Fade In/Out & Volume
-    const totalOutFrames = Math.max(960, Math.round(segDurSec * sampleRate));
-    let rendered;
-    try {
-      const oac = new OAC(channels, totalOutFrames, sampleRate);
-      const srcNode = oac.createBufferSource();
-      srcNode.buffer = decoded;
-
-      const gain = oac.createGain();
-      const vol = Math.max(0, Math.min(1, isFinite(volume) ? volume : 1));
-      const fIn = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeInSec) || 0));
-      const fOut = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeOutSec) || 0));
-
-      gain.gain.setValueAtTime(fIn > 0.01 ? 0 : vol, 0);
-      if (fIn > 0.01) {
-        gain.gain.linearRampToValueAtTime(vol, fIn);
-      }
-      if (fOut > 0.01) {
-        gain.gain.setValueAtTime(vol, Math.max(fIn, segDurSec - fOut));
-        gain.gain.linearRampToValueAtTime(0, segDurSec);
-      }
-
-      srcNode.connect(gain);
-      gain.connect(oac.destination);
-      const safeStart = Math.max(0, Math.min(decoded.duration - 0.01, startSec));
-      const playDur = Math.max(0.05, Math.min(segDurSec, decoded.duration - safeStart));
-      srcNode.start(0, safeStart, playDur);
-      rendered = await oac.startRendering();
-    } catch (ex) {
-      return { ok: false, reason: 'resample failed: ' + String(ex.message || ex) };
-    } finally {
-      decoded = null;
-    }
-    if (isCancelled()) return { ok: false, reason: 'cancelled' };
-
-    const left = rendered.getChannelData(0);
-    const right = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : left;
-
     const audioChunks = [];
     let opusHead = null;
     let aErr = null;
@@ -36642,16 +36570,13 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         }
         const data = new Uint8Array(chunk.byteLength);
         chunk.copyTo(data);
-        audioChunks.push({
-          timestampMs: chunk.timestamp / 1000,
-          data
-        });
+        audioChunks.push({ timestampMs: chunk.timestamp / 1000, data });
       },
       error: (e) => { aErr = e; }
     });
     aEnc.configure(opusCfg);
 
-    const blockSize = 960; // exact 20ms Opus frame at 48 kHz
+    const blockSize = 960; // native 20ms Opus frame at 48 kHz
     try {
       for (let off = 0; off < totalOutFrames; off += blockSize) {
         if (isCancelled() || aErr) break;
@@ -36679,14 +36604,310 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       aErr = ex;
     } finally {
       try { aEnc.close(); } catch (_) {}
-      rendered = null;
     }
 
     if (isCancelled()) return { ok: false, reason: 'cancelled' };
     if (aErr || !audioChunks.length) {
-      return { ok: false, reason: 'opus encode failed' };
+      return { ok: false, reason: 'opus encode failed: ' + String(aErr || '0 chunks') };
     }
     return { ok: true, chunks: audioChunks, opusHead, sampleRate, channels };
+  }
+
+  /**
+   * Lightweight Streaming Segment Audio Capture for huge (> 250 MB / 11.8 GB) MP4 files.
+   * Captures ONLY startSec..endSec directly from <video> at 1x via AudioContext + ScriptProcessorNode
+   * routed to a silent gain=0 sink (no speaker blare, zero file.arrayBuffer(), zero fetch(blob:)).
+   */
+  async function streamCaptureAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, labelNote) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') {
+      return { ok: false, reason: 'AudioEncoder unsupported' };
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return { ok: false, reason: 'Web Audio unsupported' };
+
+    const targetRate = 48000;
+    let opusCfg;
+    try {
+      const sup = await AudioEncoder.isConfigSupported({
+        codec: 'opus', sampleRate: targetRate, numberOfChannels: 2, bitrate: 128000
+      });
+      if (!sup || !sup.supported) return { ok: false, reason: 'Opus encoder unsupported' };
+      opusCfg = sup.config;
+    } catch (err) {
+      return { ok: false, reason: 'Opus config failed: ' + String((err && err.name ? err.name + ': ' : '') + (err && err.message || err)) };
+    }
+
+    let aVid = null;
+    let ac = null;
+    let srcNode = null;
+    let proc = null;
+    let muteSink = null;
+    const leftChunks = [];
+    const rightChunks = [];
+    let collectedFrames = 0;
+
+    const cleanupStream = () => {
+      try { if (proc) { proc.onaudioprocess = null; proc.disconnect(); } } catch (_) {}
+      try { if (muteSink) muteSink.disconnect(); } catch (_) {}
+      try { if (srcNode) srcNode.disconnect(); } catch (_) {}
+      try { if (ac) ac.close().catch(() => {}); } catch (_) {}
+      try {
+        if (aVid) {
+          aVid.pause();
+          aVid.removeAttribute('src');
+          aVid.load();
+          if (aVid.parentNode) aVid.parentNode.removeChild(aVid);
+        }
+      } catch (_) {}
+    };
+
+    try {
+      aVid = document.createElement('video');
+      aVid.muted = false; // must be unmuted for Web Audio PCM tap; muted downstream via gain=0 sink!
+      aVid.volume = 1.0;
+      aVid.playsInline = true;
+      aVid.preload = 'auto';
+      if (/^https?:/i.test(realSrc)) aVid.crossOrigin = 'anonymous';
+      aVid.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;';
+      document.body.appendChild(aVid);
+
+      await new Promise((resolve, reject) => {
+        const to = setTimeout(() => reject(new Error('Audio stream metadata timeout')), 12000);
+        aVid.onloadedmetadata = () => { clearTimeout(to); resolve(); };
+        aVid.onerror = () => { clearTimeout(to); reject(new Error('Audio stream video load error')); };
+        aVid.src = realSrc;
+        aVid.load();
+        if (aVid.readyState >= 1) { clearTimeout(to); resolve(); }
+      });
+
+      if (isCancelled()) { cleanupStream(); return { ok: false, reason: 'cancelled' }; }
+
+      try { ac = new AC({ sampleRate: targetRate }); } catch (_) { ac = new AC(); }
+      if (ac.state === 'suspended') { try { await ac.resume(); } catch (_) {} }
+      const inRate = ac.sampleRate || targetRate;
+      const maxInFrames = Math.max(2048, Math.round(segDurSec * inRate));
+
+      // Safe per-element source node reuse guard
+      if (!aVid.__auraAudioNode) {
+        aVid.__auraAudioNode = ac.createMediaElementSource(aVid);
+      }
+      srcNode = aVid.__auraAudioNode;
+
+      proc = ac.createScriptProcessor(2048, 2, 2);
+      muteSink = ac.createGain();
+      muteSink.gain.value = 0; // silent sink prevents speaker blare during background capture!
+
+      let capturing = false;
+      proc.onaudioprocess = (ev) => {
+        if (!capturing || isCancelled()) return;
+        const inL = ev.inputBuffer.getChannelData(0);
+        const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+        const rem = maxInFrames - collectedFrames;
+        if (rem <= 0) return;
+        const take = Math.min(inL.length, rem);
+        const copyL = new Float32Array(take);
+        const copyR = new Float32Array(take);
+        copyL.set(inL.subarray(0, take));
+        copyR.set(inR.subarray(0, take));
+        leftChunks.push(copyL);
+        rightChunks.push(copyR);
+        collectedFrames += take;
+      };
+
+      srcNode.connect(proc);
+      proc.connect(muteSink);
+      muteSink.connect(ac.destination);
+
+      await seekExact(aVid, startSec, 3000);
+      capturing = true;
+      await aVid.play();
+
+      const tCap0 = performance.now();
+      const maxWallMs = (segDurSec + 8) * 1000;
+      let lastUi = 0;
+      while (!isCancelled() && collectedFrames < maxInFrames && (aVid.currentTime || 0) < endSec - 0.02 && !aVid.ended) {
+        if (performance.now() - tCap0 > maxWallMs) break;
+        const now = performance.now();
+        if (now - lastUi >= 200) {
+          lastUi = now;
+          const doneSec = Math.min(segDurSec, collectedFrames / inRate);
+          setStatus(`Streaming audio • ${doneSec.toFixed(1)}s / ${segDurSec.toFixed(1)}s`, Math.min(20, Math.round((doneSec / segDurSec) * 18)), '', '');
+        }
+        await new Promise(r => setTimeout(r, 40));
+      }
+      capturing = false;
+      try { aVid.pause(); } catch (_) {}
+
+      if (isCancelled()) {
+        leftChunks.length = 0; rightChunks.length = 0;
+        cleanupStream();
+        return { ok: false, reason: 'cancelled' };
+      }
+      if (collectedFrames < 960) {
+        cleanupStream();
+        return { ok: false, reason: 'streaming audio captured 0 samples' };
+      }
+
+      // Flatten captured PCM & linearly resample to exact 48000 Hz stereo if needed
+      const totalOutFrames = Math.max(960, Math.round(segDurSec * targetRate));
+      const flatL = new Float32Array(collectedFrames);
+      const flatR = new Float32Array(collectedFrames);
+      let wOff = 0;
+      for (let i = 0; i < leftChunks.length; i++) {
+        flatL.set(leftChunks[i], wOff);
+        flatR.set(rightChunks[i], wOff);
+        wOff += leftChunks[i].length;
+      }
+      leftChunks.length = 0; rightChunks.length = 0;
+
+      const outL = new Float32Array(totalOutFrames);
+      const outR = new Float32Array(totalOutFrames);
+      const vol = Math.max(0, Math.min(1, isFinite(volume) ? volume : 1));
+      const fIn = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeInSec) || 0));
+      const fOut = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeOutSec) || 0));
+      const ratio = inRate / targetRate;
+
+      for (let i = 0; i < totalOutFrames; i++) {
+        const srcPos = i * ratio;
+        const idx = Math.floor(srcPos);
+        let sL = 0, sR = 0;
+        if (idx < collectedFrames) {
+          const frac = srcPos - idx;
+          const nxt = Math.min(collectedFrames - 1, idx + 1);
+          sL = flatL[idx] + (flatL[nxt] - flatL[idx]) * frac;
+          sR = flatR[idx] + (flatR[nxt] - flatR[idx]) * frac;
+        }
+        const tSec = i / targetRate;
+        let g = vol;
+        if (fIn > 0.01 && tSec < fIn) g *= (tSec / fIn);
+        else if (fOut > 0.01 && tSec > segDurSec - fOut) g *= Math.max(0, (segDurSec - tSec) / fOut);
+        outL[i] = sL * g;
+        outR[i] = sR * g;
+      }
+
+      cleanupStream();
+      const encRes = await encodeStereoPcmToOpus(outL, outR, totalOutFrames, opusCfg, isCancelled);
+      if (encRes && encRes.ok) {
+        encRes.method = 'streaming';
+        encRes.note = labelNote || 'streaming audio OK';
+      }
+      return encRes;
+    } catch (err) {
+      cleanupStream();
+      const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
+      return { ok: false, reason: 'streaming audio failed: ' + msg };
+    }
+  }
+  window.vsStreamCaptureAndEncodeOpus = streamCaptureAndEncodeOpus;
+
+  async function extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, srcFile, forceStream) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') {
+      return { ok: false, reason: 'AudioEncoder unsupported' };
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!AC || !OAC) return { ok: false, reason: 'Web Audio unsupported' };
+
+    const sampleRate = 48000;
+    const channels = 2;
+    let opusCfg;
+    try {
+      const sup = await AudioEncoder.isConfigSupported({
+        codec: 'opus', sampleRate, numberOfChannels: channels, bitrate: 128000
+      });
+      if (!sup || !sup.supported) return { ok: false, reason: 'Opus encoder unsupported' };
+      opusCfg = sup.config;
+    } catch (_) {
+      return { ok: false, reason: 'Opus config check failed' };
+    }
+
+    const MAX_AUDIO_BYTES = 250 * 1024 * 1024; // 250 MB fast-path threshold
+    const activeFile = srcFile || (window.vsLastLoadedFile && (!realSrc || realSrc === window.vsLastLoadedVideoUrl) ? window.vsLastLoadedFile : null);
+
+    // HUGE FILE (> 250 MB) or forced streaming mode: use segment-only streaming audio capture (0 arrayBuffer / 0 fetch(blob:))!
+    if (forceStream || (activeFile && activeFile.size > MAX_AUDIO_BYTES)) {
+      const gbStr = activeFile ? (activeFile.size / (1024 * 1024 * 1024)).toFixed(1) + ' GB' : 'large file';
+      const note = `Large file (${gbStr}): streaming audio OK`;
+      return await streamCaptureAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, note);
+    }
+
+    // Fast path (<= 250 MB): direct File.arrayBuffer() -> decodeAudioData() -> OfflineAudioContext
+    let rawBuf;
+    if (activeFile && typeof activeFile.arrayBuffer === 'function') {
+      try {
+        rawBuf = await activeFile.arrayBuffer();
+      } catch (err) {
+        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
+        return await streamCaptureAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, 'streaming audio OK (fallback after ' + msg + ')');
+      }
+    } else {
+      try {
+        const res = await fetch(realSrc);
+        if (!res.ok) return { ok: false, reason: 'audio fetch HTTP ' + res.status };
+        rawBuf = await res.arrayBuffer();
+      } catch (err) {
+        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
+        return { ok: false, reason: 'audio fetch failed: ' + msg };
+      }
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    let decoded;
+    let tempCtx = null;
+    try {
+      tempCtx = new AC();
+      decoded = await tempCtx.decodeAudioData(rawBuf);
+    } catch (_) {
+      rawBuf = null;
+      if (tempCtx) { try { await tempCtx.close(); } catch (_) {} tempCtx = null; }
+      // Try streaming segment capture as automatic fallback before giving up!
+      const sRes = await streamCaptureAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, 'streaming audio OK');
+      if (sRes && sRes.ok) return sRes;
+      return { ok: false, reason: 'no audio track / decode failed' };
+    } finally {
+      rawBuf = null;
+      if (tempCtx) { try { await tempCtx.close(); } catch (_) {} tempCtx = null; }
+    }
+    if (!decoded || decoded.numberOfChannels === 0 || decoded.duration <= 0) {
+      return { ok: false, reason: 'empty audio track' };
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    const totalOutFrames = Math.max(960, Math.round(segDurSec * sampleRate));
+    let rendered;
+    try {
+      const oac = new OAC(channels, totalOutFrames, sampleRate);
+      const srcNode = oac.createBufferSource();
+      srcNode.buffer = decoded;
+      const gain = oac.createGain();
+      const vol = Math.max(0, Math.min(1, isFinite(volume) ? volume : 1));
+      const fIn = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeInSec) || 0));
+      const fOut = Math.max(0, Math.min(segDurSec * 0.5, Number(fadeOutSec) || 0));
+      gain.gain.setValueAtTime(fIn > 0.01 ? 0 : vol, 0);
+      if (fIn > 0.01) gain.gain.linearRampToValueAtTime(vol, fIn);
+      if (fOut > 0.01) {
+        gain.gain.setValueAtTime(vol, Math.max(fIn, segDurSec - fOut));
+        gain.gain.linearRampToValueAtTime(0, segDurSec);
+      }
+      srcNode.connect(gain);
+      gain.connect(oac.destination);
+      const safeStart = Math.max(0, Math.min(decoded.duration - 0.01, startSec));
+      const playDur = Math.max(0.05, Math.min(segDurSec, decoded.duration - safeStart));
+      srcNode.start(0, safeStart, playDur);
+      rendered = await oac.startRendering();
+    } catch (ex) {
+      return { ok: false, reason: 'resample failed: ' + String(ex.message || ex) };
+    } finally {
+      decoded = null;
+    }
+    if (isCancelled()) return { ok: false, reason: 'cancelled' };
+
+    const left = rendered.getChannelData(0);
+    const right = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : left;
+    const out = await encodeStereoPcmToOpus(left, right, totalOutFrames, opusCfg, isCancelled);
+    rendered = null;
+    if (out && out.ok) out.method = 'file_arraybuffer';
+    return out;
   }
 
   function setStatus(txt, pct, url, fname) {
@@ -36800,13 +37021,17 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     if (opts.includeAudio !== false) {
       setStatus('WebCodecs CFR 30fps • Encoding Opus audio…', 3, '', '');
       const _audioFile = opts.file || (window.vsLastLoadedFile && realSrc === window.vsLastLoadedVideoUrl ? window.vsLastLoadedFile : null);
-      audioResult = await extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, vol, fadeIn, fadeOut, () => _wcCancelled, _audioFile);
+      audioResult = await extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, vol, fadeIn, fadeOut, () => _wcCancelled, _audioFile, !!opts.forceStreamAudio);
       if (_wcCancelled) {
         cleanup();
         setStatus('Export cancelled', 0, '', '');
         return { ok: false, cancelled: true };
       }
-      if (!audioResult || !audioResult.ok) {
+      if (audioResult && audioResult.ok && audioResult.method === 'streaming') {
+        if (typeof window.vsShowInfoLine === 'function') {
+          window.vsShowInfoLine(audioResult.note || 'Large file: streaming audio OK');
+        }
+      } else if (!audioResult || !audioResult.ok) {
         const reason = (audioResult && audioResult.reason) || 'unavailable';
         if (typeof window.vsShowDebugError === 'function') {
           window.vsShowDebugError(`WebCodecs CFR 30fps (video-only: ${reason})`);
@@ -36907,7 +37132,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const fname = `auraos-cfr30-${width}x${height}-${Date.now()}.webm`;
     const url = opts.skipObjectUrl ? '' : URL.createObjectURL(blob);
     const label = hasAudio ? 'WebCodecs CFR 30fps + Opus' : 'WebCodecs CFR 30fps (video-only)';
-    if (hasAudio && typeof window.vsClearDebugError === 'function') window.vsClearDebugError();
+    if (hasAudio && (!audioResult || audioResult.method !== 'streaming') && typeof window.vsClearDebugError === 'function') window.vsClearDebugError();
     setStatus(`${label} • Done • ${(blob.size / 1048576).toFixed(2)} MB • ${encodedChunks.length} frames`, 100, url, fname);
 
     return {
