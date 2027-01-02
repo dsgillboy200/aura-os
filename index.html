@@ -14191,7 +14191,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
           musicEl.volume = Math.max(0, Math.min(1, g));
         }
 
-        if (state.exporting) {
+        if (state.exporting && state.exportStage !== 'offline') {
           const seg = state.segments[state.activeSegIdx];
           const endAt = seg ? seg.end : state.trimEnd;
           if (cur >= endAt - 0.05) {
@@ -14576,7 +14576,8 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       videoEl.pause(); musicEl.pause(); state.playing = false;
       exportBanner.classList.add('open'); exportFill.style.width = '0%';
       exportLabel.textContent = 'Audio tyaar ho reha...';
-      let venc, aenc;
+      let venc, aenc, lock;
+      try { lock = await navigator.wakeLock.request('screen'); } catch (_) {}
       try {
         if (!window.WebMMuxer) await new Promise((ok, no) => {
           const sc = document.createElement('script');
@@ -14647,7 +14648,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
           renderFrame();
           const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
           venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-          while (venc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
+          while (!err && venc.state === 'configured' && venc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
           if (i % 10 === 0) { const p = Math.round(i / frames * 100); exportFill.style.width = p + '%'; exportLabel.textContent = `Export ${p}% (screen on rakho)`; }
         }
         await venc.flush(); await aenc.flush();
@@ -14663,6 +14664,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       } catch (e) {
         toast('Export error: ' + (e.message || e), 'error');
       } finally {
+        if (lock) lock.release().catch(() => {});
         [venc, aenc].forEach(x => { if (x && x.state !== 'closed') x.close(); });
         state.exporting = false; state.exportStage = 'idle';
         exportBanner.classList.remove('open'); applyCanvasSize();
