@@ -7999,7 +7999,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.3</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.4</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -8269,11 +8269,12 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.3)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.4)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.4 — Buttery Smooth Shorts Export (FPS Fix &amp; 720p Smooth Preset)</strong> (1) Added <strong><code>720×1280 Smooth (9:16)</code></strong> default on mobile/Fold (2.25× fewer pixels, still true vertical 9:16 Short) alongside <strong><code>1080×1920 HD (9:16)</code></strong>; (2) paused main <code>&lt;video&gt;</code> during export so phone decodes 1 stream only, enabled <code>alpha:false</code> canvas + fast <code>imageSmoothingQuality:'medium'/'low'</code>, throttled DOM updates to <code>250ms</code>, switched to <code>rec.start(1000)</code>, and calibrated default bitrate (<strong>6 Mbps</strong> for 720p / <strong>8–12 Mbps</strong> for 1080p); (3) added live real captured <strong>FPS readout</strong> (<code>~XX fps • W×H</code>).</div>
   <div class="wn-item"><strong>v7.6.3 — Real Global Glass UI, WebM VP8/Opus Fix &amp; Auto-Retry Queue</strong> (1) Fixed frozen frame-1 Shorts on YouTube by switching ALL devices to rock-solid <strong><code>video/webm;codecs=vp8,opus → vp9,opus → webm</code></strong> (instead of Android fMP4) + steady <code>requestAnimationFrame</code> 30fps loop; (2) added automatic <strong>2-retry upload backoff (3s / 6s)</strong> reusing exported Blob on network/5xx errors + persistent queue metadata in <code>localStorage</code> (<code>auraBatchQueue_v763</code>) with <code>online</code> / <code>visibilitychange</code> resume bar; (3) moved premium frosted-glass <code>#vs-batch-panel</code> &amp; <code>#vs-v76-bar</code> CSS into the real global <code>&lt;head&gt;</code> stylesheet and removed duplicate rating stars.</div>
   <div class="wn-item"><strong>v7.6.2 — Smooth Real-Time Export, Encoder Cooldown &amp; Auto-Retry</strong> (1) Fixed slow/laggy mobile Shorts by preferring hardware-friendly codecs (<code>avc1/mp4 → h264 → vp8 → vp9</code> on touch/mobile), removing double frame-pump conflicts in favor of single <code>requestVideoFrameCallback</code>/<code>rAF</code> synced to <code>playbackRate = 1.0</code>, and skipping redundant redraws; (2) eliminated random <code>Failed — Empty blob</code> during batch upload via full track/video teardown, <strong>850ms encoder cooldown</strong> between Shorts, and automatic 1-time <strong>6 Mbps safe codec retry</strong>; (3) compacted <code>#vs-v76-bar</code> sliders inline on Fold &amp; Phone.</div>
   <div class="wn-item"><strong>v7.6.1 — Sequential Batch Shorts Uploader &amp; HD 12 Mbps Quality Fix</strong> (1) Added real <strong>Sequential Batch Shorts Uploader</strong> (<code>window.vsStartBatchUpload</code>) uploading ALL rating-selected Shorts one-by-one with live counter (<code>Uploading X / N Shorts</code>, <code>Done / Failed / Left</code>), scrollable per-Short status queue (<code>Queued</code> / <code>Exporting</code> / <code>Uploading %</code> / <code>UNLISTED ✓</code> + <code>Watch ↗</code>), <code>Cancel Batch</code>, and <code>Retry Failed</code>; (2) fixed blurry upload quality with explicit <strong>12 Mbps HD</strong> default bitrate (<code>8 / 12 / 18 Mbps</code> selector + <code>192 kbps</code> audio + fallback), high-quality canvas smoothing, steady <code>30 fps</code>, and <code>rec.start(500)</code>.</div>
@@ -14657,7 +14658,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       state.exporting = true;
       exportFill.style.width = '0%';
       exportBanner.classList.add('open');
-      rec.start(500);
+      rec.start(1000);
 
       const beginMain = () => {
         if (!state.exporting) return;
@@ -26644,7 +26645,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.3';
+    window.AURA_VERSION = '7.6.4';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -34149,6 +34150,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       try { expVid.pause(); expVid.srcObject = null; } catch (_) {}
       try { expVid.removeAttribute('src'); expVid.load(); } catch (_) {}
       try { if (expVid.parentNode) expVid.parentNode.removeChild(expVid); } catch (_) {}
+      _pausedMains.forEach(mv => { try { mv.play().catch(() => {}); } catch (_) {} });
     };
 
     try {
@@ -34197,15 +34199,22 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       }
     });
 
+    const isMobDev = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
     const isShort = !!opts.vertical || (window.vsV76State && window.vsV76State.preset === 'gaming_short_9_16_4k');
-    const width = Number(opts.width) || (isShort ? 1080 : (expVid.videoWidth ? Math.min(1280, expVid.videoWidth) : 1280));
-    const height = Number(opts.height) || (isShort ? 1920 : (expVid.videoHeight ? Math.min(720, expVid.videoHeight) : 720));
+    const resMode = opts.resMode || window.vsExportResMode || (isMobDev ? '720p' : '1080p');
+    const shortW = (resMode === '1080p') ? 1080 : 720;
+    const shortH = (resMode === '1080p') ? 1920 : 1280;
+    const width = Number(opts.width) || (isShort ? shortW : (expVid.videoWidth ? Math.min(1280, expVid.videoWidth) : 1280));
+    const height = Number(opts.height) || (isShort ? shortH : (expVid.videoHeight ? Math.min(720, expVid.videoHeight) : 720));
     const fps = Number(opts.fps) || 30;
 
+    // Pause main preview <video> while exporting so device decodes only 1 stream
+    const _pausedMains = [];
+    allVids.forEach(mv => { try { if (!mv.paused) { _pausedMains.push(mv); mv.pause(); } } catch (_) {} });
     const cv = document.createElement('canvas');
     cv.width = width;
     cv.height = height;
-    const ctx = cv.getContext('2d');
+    const ctx = cv.getContext('2d', { alpha: false, desynchronized: true }) || cv.getContext('2d');
 
     const drawRealFrame = () => {
       if (expVid.readyState < 2 || !expVid.videoWidth) return false;
@@ -34263,7 +34272,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     } catch (_) { /* audio capture unsupported or blocked — proceed with real video track */ }
 
     const mime = pickSupportedMime(!!opts._isRetry);
-    const targetBps = Math.max(6000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || 12) * 1000000));
+    const defMbps = (height <= 1280 && isShort) ? 6 : (isMobDev ? 8 : 12);
+    const targetBps = Math.max(4000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || defMbps) * 1000000));
     const bpsTiers = [targetBps, 8000000, 6000000];
     const chunks = [];
     let rec = null;
@@ -34300,8 +34310,9 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         const fname = 'auraos-real-export-' + Date.now() + '.' + ext;
         if (blob.size > 0) {
           const url = URL.createObjectURL(blob);
-          updateExportUI(`Export ready (${(blob.size/1024).toFixed(1)} KB • ${segDurSec.toFixed(1)}s • ${ext.toUpperCase()})`, 100, url, fname);
-          resolve({ ok: true, size: blob.size, durationSec: segDurSec, url, fileName: fname, mime: mime || 'video/webm' });
+          const _avgFps = Math.round(framesDrawn / Math.max(0.2, segDurSec));
+          updateExportUI(`Done • ${(blob.size/1048576).toFixed(2)} MB • ~${_avgFps} fps • ${width}×${height} (${ext.toUpperCase()})`, 100, url, fname);
+          resolve({ ok: true, size: blob.size, durationSec: segDurSec, width, height, framesDrawn, fps: Math.round(framesDrawn / Math.max(0.2, segDurSec)), url, fileName: fname, mime: mime || 'video/webm' });
         } else {
           showErr('Export produced 0 bytes — codec may be unsupported on this device.');
           resolve({ ok: false, size: 0, error: 'Empty blob' });
@@ -34312,6 +34323,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const t0 = performance.now();
     let stopped = false;
     let gotAnyFrame = false;
+    let framesDrawn = 0;
     let lastDrawnT = -1;
     let lastUiT = 0;
 
@@ -34329,16 +34341,17 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         if (_expCancelled || stopped) { stopNow(); return resolve(); }
         const curT = expVid.currentTime || startSec;
         if (curT !== lastDrawnT) {
-          if (drawRealFrame()) { gotAnyFrame = true; lastDrawnT = curT; }
+          if (drawRealFrame()) { gotAnyFrame = true; framesDrawn++; lastDrawnT = curT; }
         }
         const now = performance.now();
         const wallElapsed = (now - t0) / 1000;
         const vidElapsed = Math.max(0, curT - startSec);
-        if (now - lastUiT >= 150) {
+        if (now - lastUiT >= 250) {
           lastUiT = now;
+          const liveFps = wallElapsed > 0.2 ? Math.round(framesDrawn / wallElapsed) : 30;
           const progress = Math.min(1, Math.max(vidElapsed, wallElapsed * 0.92) / segDurSec);
           const eta = Math.max(0, segDurSec - vidElapsed);
-          updateExportUI(`Exporting ${width}×${height} (${Math.round(progress * 100)}%) • ETA ~${eta.toFixed(1)}s`, 8 + progress * 88, '', '');
+          updateExportUI(`Exporting ${width}×${height} • ~${liveFps} fps (${Math.round(progress * 100)}%) • ETA ~${eta.toFixed(1)}s`, 8 + progress * 88, '', '');
         }
         if (!gotAnyFrame && wallElapsed > 4.5) {
           _expCancelled = true;
@@ -35573,7 +35586,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     ctx.fillStyle = '#050814';
     ctx.fillRect(0, 0, width, height);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = ((navigator.maxTouchPoints > 0) || window.innerWidth <= 960) ? 'low' : 'medium';
     const _rf = (height > width && (!st.reframe || st.reframe === 'fit')) ? 'center' : st.reframe;
     if (_rf === 'fit') {
       const scale = Math.min(width / vw, height / vh) * z;
@@ -35614,9 +35627,11 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   window.vsSafeExport = async function (opts) {
     opts = opts || {};
     const st = window.vsV76State;
+    const isMobW = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
+    const rMode = opts.resMode || window.vsExportResMode || (isMobW ? '720p' : '1080p');
     const isShort = !!opts.vertical || st.preset === 'gaming_short_9_16_4k';
-    const width = Number(opts.width) || (isShort ? 1080 : 1280);
-    const height = Number(opts.height) || (isShort ? 1920 : 720);
+    const width = Number(opts.width) || (isShort ? (rMode === '1080p' ? 1080 : 720) : 1280);
+    const height = Number(opts.height) || (isShort ? (rMode === '1080p' ? 1920 : 1280) : 720);
     const _segSec = (opts.endSec != null && opts.startSec != null && Number(opts.endSec) > Number(opts.startSec))
       ? (Number(opts.endSec) - Number(opts.startSec))
       : Math.max(1, (Number(opts.durationMs) || 6000) / 1000);
@@ -35681,11 +35696,19 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         <input id="vs-v76-fadeout" class="vs-v76-range" style="width:78px!important;max-width:90px!important;flex:0 0 78px!important;display:inline-block!important;" type="range" min="0" max="3" step="0.1" value="${st.fadeOut}" />
         <span id="vs-v76-fadeout-val" class="vs-v76-meta">${st.fadeOut.toFixed(1)}s</span>
       </div>
+      <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Short Resolution">
+        <span class="vs-v76-lbl">Res</span>
+        <select id="vs-v76-res" class="vs-v76-chip" style="padding:3px 6px;">
+          <option value="720p">720×1280 Smooth (9:16)</option>
+          <option value="1080p">1080×1920 HD (9:16)</option>
+        </select>
+      </div>
       <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Export Bitrate">
         <span class="vs-v76-lbl">Quality</span>
         <select id="vs-v76-bitrate" class="vs-v76-chip" style="padding:3px 6px;">
+          <option value="6">6 Mbps Smooth</option>
           <option value="8">8 Mbps</option>
-          <option value="12" selected>12 Mbps HD</option>
+          <option value="12">12 Mbps HD</option>
           <option value="18">18 Mbps Ultra</option>
         </select>
         <span style="font-size:9.5px;opacity:.7;white-space:nowrap;">Phone: 8–12 Mbps smoother</span>
@@ -35711,9 +35734,21 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       window.vsV76State.fadeOut = Number(e.target.value);
       bar.querySelector('#vs-v76-fadeout-val').textContent = window.vsV76State.fadeOut.toFixed(1) + 's';
     });
+    const isMobUi = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
+    const resSel = bar.querySelector('#vs-v76-res');
+    if (resSel) {
+      resSel.value = isMobUi ? '720p' : '1080p';
+      window.vsExportResMode = resSel.value;
+      resSel.addEventListener('change', e => {
+        window.vsExportResMode = e.target.value;
+        const bs = bar.querySelector('#vs-v76-bitrate');
+        if (bs && e.target.value === '720p' && Number(bs.value) > 8) { bs.value = '6'; window.vsExportBitrateMbps = 6; }
+      });
+    }
     const brSel = bar.querySelector('#vs-v76-bitrate');
     if (brSel) {
-      window.vsExportBitrateMbps = Number(brSel.value) || 12;
+      brSel.value = isMobUi ? '6' : '12';
+      window.vsExportBitrateMbps = Number(brSel.value) || 6;
       brSel.addEventListener('change', e => {
         window.vsExportBitrateMbps = Number(e.target.value) || 12;
       });
@@ -35992,9 +36027,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
           startSec: it.startSec,
           endSec: it.endSec,
           vertical: true,
-          width: 1080,
-          height: 1920,
-          bitrateMbps: window.vsExportBitrateMbps || 12
+          resMode: window.vsExportResMode || '720p',
+          bitrateMbps: window.vsExportBitrateMbps || (window.vsExportResMode === '1080p' ? 8 : 6)
         });
         if (!exp || !exp.ok || !exp.url) throw new Error((exp && exp.error) || 'Export failed');
         blob = await fetch(exp.url).then(r => r.blob());
