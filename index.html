@@ -8048,7 +8048,7 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.9</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.7.1</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -8318,11 +8318,13 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.9)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.7.1)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.7.1 — Top Toolbar WebCodecs CFR + True 4K UHD Unlocked</strong><small>Unified top toolbar startExport() onto inline zero-CDN WebCodecs CFR 30fps + 960-sample (20ms) Opus engine (MediaRecorder fallback only), unlocked true 4K UHD (2160×3840 / 3840×2160) with no 1920 cap, and preserved all v7.7.0 File.arrayBuffer() + 250 MB guard + mutex fixes.</small></div>
+  <div class="wn-item"><strong>v7.7.0 — Direct File.arrayBuffer() Opus Audio &amp; Exact Progress %</strong><small>Reads picked File directly via File.arrayBuffer() (no fetch(blob:) failure on Fold), adds 250 MB mobile RAM safety guard, reports real err.name/message instead of generic CORS/file text, and fixes Frame X/Y (%) rounding.</small></div>
   <div class="wn-item"><strong>v7.6.9 — Light Mode Taskbar &amp; Banner Contrast Polish</strong><small>Fixed washed-out Mic, Growth, and version pills, dark-on-dark taskbar clock, and pale cyan Video Studio banner caught in real Fold 900×900 Light mode visual inspection.</small></div>
   <div class="wn-item"><strong>v7.6.8 — Export Mutex Guard &amp; Light Mode Contrast Fix</strong><small>Added _wcRunning mutex to prevent concurrent VideoEncoder loops on rapid double-click, fixed Light mode dark-on-dark contrast on #vs-v76-bar and #vs-batch-panel / taskbar pills, and verified 1080×1920 CFR 30fps + Opus and Mute exports.</small></div>
   <div class="wn-item"><strong>v7.6.7 — Multi-Pass QA Hardening &amp; Clean Debug Lifecycle</strong><small>Verified 19/19 apps, WebCodecs CFR 30fps + 48 kHz Opus audio (0 decode errors), silent-video fallback, cancel cleanup, 401 stop + token hygiene, and added automatic clearing of stale #vs-debug-line banners on successful export/upload.</small></div>
@@ -14074,9 +14076,10 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
         const url = URL.createObjectURL(f);
         const item = { id: 'cl_' + Date.now() + '_' + i, url, name: f.name, duration: 0, trimStart: 0, trimEnd: 0, enabled: true };
         state.clipQueue.push(item);
-        if (i === 0 && wasEmpty) {
+        if (i === 0 && (wasEmpty || !window.vsLastLoadedFile)) {
           window.vsLastLoadedVideoUrl = url;
           window.vsLastLoadedVideoName = f.name;
+          window.vsLastLoadedFile = f;
           const dbgEl = document.getElementById('vs-debug-line');
           if (dbgEl) dbgEl.style.display = 'none';
         }
@@ -14624,21 +14627,39 @@ html[data-theme="light"] #vs-bp-resume { color: #92400e; background: rgba(245, 1
       finalizeRecorderNow();
     }
 
+    window.vsTopToolbarExport = startExport;
     function startExport() {
       if (!state.hasVideo) { toast('Import a video before exporting', 'warn'); return; }
-      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-        toast('MediaRecorder export is not supported in this browser', 'error');
-        return;
-      }
       const [ew, eh] = getExportDims();
       const bps = getExportBitrate();
       const fps = state.exportFps || 30;
+      // Primary: Unified inline zero-CDN WebCodecs CFR 30fps + 960-sample (20ms) Opus pipeline (true 4K UHD, no 1920 cap)
+      if (typeof window.vsSafeExport === 'function' && 'VideoEncoder' in window && 'VideoFrame' in window) {
+        const isVert = eh > ew;
+        const rMode = window.vsExportResMode || (Math.max(ew, eh) >= 3840 ? '4k' : (Math.max(ew, eh) >= 1920 ? '1080p' : '720p'));
+        const p = window.vsSafeExport({
+          width: ew,
+          height: eh,
+          vertical: isVert,
+          resMode: rMode,
+          bitrateMbps: Math.max(4, Math.round(bps / 1000000)),
+          startSec: Number(state.trimStart) || 0,
+          endSec: (Number(state.trimEnd) > Number(state.trimStart || 0)) ? Number(state.trimEnd) : undefined,
+          volume: (() => { const _ve = (typeof vid !== 'undefined' && vid) ? vid : document.querySelector('video'); return _ve ? (_ve.muted ? 0 : (isFinite(_ve.volume) ? _ve.volume : 1)) : 1; })(),
+          fadeIn: (window.vsV76State && window.vsV76State.fadeIn) || 0,
+          fadeOut: (window.vsV76State && window.vsV76State.fadeOut) || 0
+        });
+        window._vsLastTopToolbarExportPromise = p;
+        return p;
+      }
+      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+        toast('Export is not supported in this browser', 'error');
+        return;
+      }
       const fmt = detectBestExportFormat();
-
-      // Safe mobile cap: very large 4K canvases often freeze MediaRecorder on Android Chrome/WebView
-      const isMob = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '') || window.innerWidth <= 920;
-      const safeEw = (isMob && ew > 1920) ? Math.round(ew * (1920 / ew)) : ew;
-      const safeEh = (isMob && ew > 1920) ? Math.round(eh * (1920 / ew)) : eh;
+      // No artificial 1920px cap: honor requested dimensions directly
+      const safeEw = ew;
+      const safeEh = eh;
       canvas.width = safeEw;
       canvas.height = safeEh;
       renderFrame();
@@ -26699,7 +26720,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.9';
+    window.AURA_VERSION = '7.7.1';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -35755,6 +35776,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         <select id="vs-v76-res" class="vs-v76-chip" style="padding:3px 6px;">
           <option value="720p">720×1280 Smooth (9:16)</option>
           <option value="1080p">1080×1920 HD (9:16)</option>
+          <option value="4k">4K UHD (2160×3840 / 3840×2160)</option>
         </select>
       </div>
       <div class="vs-v76-grp" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;width:auto;" aria-label="Export Bitrate">
@@ -36301,7 +36323,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const info = elem(u8(0x15, 0x49, 0xa9, 0x66), concat([
       elem(u8(0x2a, 0xd7, 0xb1), uintBE(1000000)),     // TimecodeScale = 1ms
       elem(u8(0x4d, 0x80), strBytes('AuraOS')),        // MuxingApp
-      elem(u8(0x57, 0x41), strBytes('AuraOS v7.6.9')), // WritingApp
+      elem(u8(0x57, 0x41), strBytes('AuraOS v7.7.1')), // WritingApp
       elem(u8(0x44, 0x89), float64BE(Math.max(1, durationMs))) // Duration (ms)
     ]));
 
@@ -36465,6 +36487,16 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   }
 
   window.AuraWebmMuxer = { buildWebmFile, makeDefaultOpusHead };
+  window.vsResolveExportDims = function (resMode, vertical) {
+    const m = String(resMode || '720p').toLowerCase();
+    if (m === '4k' || m === '2160p' || m === 'uhd') {
+      return vertical ? { width: 2160, height: 3840 } : { width: 3840, height: 2160 };
+    }
+    if (m === '1080p' || m === 'fhd') {
+      return vertical ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
+    }
+    return vertical ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
+  };
 
   // Hardened seek helper with explicit listener cleanup & timeout safety (prevents Fold hang)
   function seekExact(vid, targetSec, timeoutMs) {
@@ -36496,7 +36528,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
    * & Volume/Mute, and encode to Opus via WebCodecs AudioEncoder.
    * Gracefully returns { ok: false, reason } if source has no audio or unsupported.
    */
-  async function extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled) {
+  async function extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, volume, fadeInSec, fadeOutSec, isCancelled, srcFile) {
     if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') {
       return { ok: false, reason: 'AudioEncoder unsupported' };
     }
@@ -36518,12 +36550,28 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     }
 
     let rawBuf;
-    try {
-      const res = await fetch(realSrc);
-      if (!res.ok) return { ok: false, reason: 'audio fetch ' + res.status };
-      rawBuf = await res.arrayBuffer();
-    } catch (_) {
-      return { ok: false, reason: 'audio fetch blocked (CORS/file)' };
+    const MAX_AUDIO_BYTES = 250 * 1024 * 1024; // 250 MB safety cap for mobile RAM
+    const activeFile = srcFile || (window.vsLastLoadedFile && (!realSrc || realSrc === window.vsLastLoadedVideoUrl) ? window.vsLastLoadedFile : null);
+    if (activeFile && typeof activeFile.arrayBuffer === 'function') {
+      if (activeFile.size > MAX_AUDIO_BYTES) {
+        const mb = Math.round(activeFile.size / 1048576);
+        return { ok: false, reason: `source file > 250 MB (${mb} MB — too large for mobile RAM audio decode)` };
+      }
+      try {
+        rawBuf = await activeFile.arrayBuffer();
+      } catch (err) {
+        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
+        return { ok: false, reason: 'File.arrayBuffer failed: ' + msg };
+      }
+    } else {
+      try {
+        const res = await fetch(realSrc);
+        if (!res.ok) return { ok: false, reason: 'audio fetch HTTP ' + res.status };
+        rawBuf = await res.arrayBuffer();
+      } catch (err) {
+        const msg = (err && err.name ? err.name + ': ' : '') + String(err && err.message ? err.message : err);
+        return { ok: false, reason: 'audio fetch failed: ' + msg };
+      }
     }
     if (isCancelled()) return { ok: false, reason: 'cancelled' };
 
@@ -36680,11 +36728,13 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
     const isMob = (navigator.maxTouchPoints > 0) || window.innerWidth <= 960;
     const isShort = !!opts.vertical || (window.vsV76State && window.vsV76State.preset === 'gaming_short_9_16_4k');
-    const rMode = opts.resMode || window.vsExportResMode || (isMob ? '720p' : '1080p');
-    const width = Number(opts.width) || (isShort ? (rMode === '1080p' ? 1080 : 720) : 1280);
-    const height = Number(opts.height) || (isShort ? (rMode === '1080p' ? 1920 : 1280) : 720);
+    const rMode = String(opts.resMode || window.vsExportResMode || (isMob ? '720p' : '1080p')).toLowerCase();
+    const resolved = window.vsResolveExportDims(rMode, isShort);
+    const width = Number(opts.width) || resolved.width;
+    const height = Number(opts.height) || resolved.height;
     const fps = 30;
-    const bitrate = Math.max(4000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || (height <= 1280 ? 6 : 8)) * 1000000));
+    const defMbps = (rMode === '4k' || Math.max(width, height) >= 3840) ? 18 : (height <= 1280 ? 6 : 12);
+    const bitrate = Math.max(4000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || defMbps) * 1000000));
 
     let cfg;
     try {
@@ -36749,7 +36799,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     let audioResult = null;
     if (opts.includeAudio !== false) {
       setStatus('WebCodecs CFR 30fps • Encoding Opus audio…', 3, '', '');
-      audioResult = await extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, vol, fadeIn, fadeOut, () => _wcCancelled);
+      const _audioFile = opts.file || (window.vsLastLoadedFile && realSrc === window.vsLastLoadedVideoUrl ? window.vsLastLoadedFile : null);
+      audioResult = await extractAndEncodeOpus(realSrc, startSec, endSec, segDurSec, vol, fadeIn, fadeOut, () => _wcCancelled, _audioFile);
       if (_wcCancelled) {
         cleanup();
         setStatus('Export cancelled', 0, '', '');
@@ -36813,7 +36864,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         const now = performance.now();
         if (now - lastUi >= 200 || i === totalFrames - 1) {
           lastUi = now;
-          const pct = 5 + Math.round(((i + 1) / totalFrames) * 90);
+          const pct = Math.round(((i + 1) / totalFrames) * 100);
           const elSec = (now - t0) / 1000;
           const eta = i > 2 ? Math.max(0, (elSec / (i + 1)) * (totalFrames - i - 1)) : 0;
           const audTag = (audioResult && audioResult.ok) ? '+Opus' : 'video-only';
