@@ -7661,7 +7661,7 @@
     <button id="tb-notif-btn" type="button" title="Notification Center" aria-label="Notifications">🔔<span id="tb-notif-badge">0</span></button>
     <button id="tb-fs-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">⛶</button>
     <button id="tb-settings-btn" class="tb-btn" type="button" title="Taskbar Settings (or right-click bar)" aria-label="Taskbar Settings" style="min-width:26px;padding:0 5px;font-size:14px;opacity:0.78;">⋯</button>
-    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.0</button>
+    <button type="button" id="aura-ver-badge" title="View AuraOS What's New & Version">v7.6.1</button>
     <div class="tb-clock" id="tb-clock" title="System Clock">
       <div class="time" id="clock-time">--:--</div>
       <div class="date" id="clock-date">---</div>
@@ -7931,11 +7931,12 @@
   <button type="button" data-dctx="reset-widgets">↺ Reset Widget Layout</button>
   <button type="button" data-dctx="new-note">📝 New Quick Note</button>
   <button type="button" data-dctx="shortcuts">⌨️ Shortcut Cheat-Sheet</button>
-  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.0)</button>
+  <button type="button" data-dctx="whatsnew">✨ What's New (v7.6.1)</button>
   <button type="button" data-dctx="update">🔄 Check for Updates</button>
 </div>
 
 <div id="aura-whatsnew-modal" class="aura-info-modal" role="dialog" aria-modal="true" aria-label="What's New in AuraOS">
+  <div class="wn-item"><strong>v7.6.1 — Sequential Batch Shorts Uploader &amp; HD 12 Mbps Quality Fix</strong> (1) Added real <strong>Sequential Batch Shorts Uploader</strong> (<code>window.vsStartBatchUpload</code>) uploading ALL rating-selected Shorts one-by-one with live counter (<code>Uploading X / N Shorts</code>, <code>Done / Failed / Left</code>), scrollable per-Short status queue (<code>Queued</code> / <code>Exporting</code> / <code>Uploading %</code> / <code>UNLISTED ✓</code> + <code>Watch ↗</code>), <code>Cancel Batch</code>, and <code>Retry Failed</code>; (2) fixed blurry upload quality with explicit <strong>12 Mbps HD</strong> default bitrate (<code>8 / 12 / 18 Mbps</code> selector + <code>192 kbps</code> audio + fallback), high-quality canvas smoothing, steady <code>30 fps</code>, and <code>rec.start(500)</code>.</div>
   <div class="wn-item"><strong>v7.6.0 — Video Studio Pro Creator Upgrade &amp; Bug Audit</strong> (1) Added <strong>One-Tap 9:16 Smart Reframe</strong> (<code>Fit / Fill / Left / Center / Right</code> + <code>Zoom 100%–200%</code>) for clean vertical Shorts preview &amp; export; (2) added <strong>Quick Pro Presets</strong> (<code>Gaming Short 9:16 4K</code>, <code>YouTube 16:9 4K</code>, <code>Highlight Reel</code>); (3) added smooth <strong>Audio Fade In / Out</strong> (<code>0–3s</code>) synced directly to live <code>&lt;video&gt;</code> playback + real <strong>Export ETA &amp; Estimated File Size</strong> in <code>window.vsSafeExport()</code>; (4) fixed <code>Trim In / Out</code>, <code>Split</code> undo snapshot, and mute/gain sync with non-overflowing responsive controls on DeX, Fold &amp; Phone.</div>
   <div class="wn-item"><strong>v7.5.3 — Real Resumable Upload &amp; Live Video Shorts Preview Fix (2027-01-01):</strong> Fixed both live bugs caught on GitHub Pages: (1) removed all fake <code>12.4 MB</code> upload placeholders — <code>window.vsStartUploadMonitor</code> now runs a real 4-step pipeline (check YouTube OAuth token → check loaded video → export real segment Blob → real YouTube Data API v3 resumable <code>POST</code> + XHR <code>PUT</code> with exact <code>blob.size</code> progress &amp; clear plain-language <code>401</code>/<code>403</code>/network errors + Retry/Login/Download); (2) upgraded <strong>Shorts Preview Modal (<code>#vs-sp-video</code>)</strong> to play the real loaded gameplay video directly seeked to <code>startSec–endSec</code> with loop &amp; timestamp label (hiding the waveform canvas completely whenever a real video or exported Blob is available), plus clean multi-line title wrapping.</div>
   <div class="wn-item"><strong>v7.5.2 — Upload Monitor, Shorts Preview Player, Live Preview &amp; 4K Everywhere (2027-01-01):</strong> (1) <strong>Real-Time YouTube Upload Monitor (<code>#vs-upload-monitor</code>)</strong> with <code>XMLHttpRequest</code> progress (<code>XX%</code>, <code>X.X MB / Y.Y MB</code>, status pills, Cancel/Retry, amber <em>NOT UPLOADED — Connect YouTube First</em> banner + 1-tap login); (2) <strong>Built-In 9:16 Shorts Preview Player (<code>#vs-short-preview-modal</code>)</strong> triggered by <code>▶ Preview</code> on every <code>50-Shorts</code>, <code>Live Clipper</code>, and <code>Auto-Pilot</code> card (real Blob / seeked video / animated canvas fallback); (3) <strong>Live Stream Preview (<code>#vs-lc-preview</code>)</strong> with live status badge (<code>● LIVE PREVIEW ACTIVE</code> / <code>● SIMULATED PREVIEW</code> / <code>○ NO STREAM SELECTED</code>) &amp; animated waveform standby/sim canvas; (4) <strong>Synced 4K UHD (<code>2160×3840</code>) / 1080p HD</strong> selector visibly added to all 3 Shorts workflows (Auto-Pilot, 50-Shorts Director, Live Stream Clipper).</div>
@@ -9830,6 +9831,77 @@ body.light-mode .vs-v76-chip,
   max-width: 100%;
   flex-wrap: wrap;
 }
+
+/* === AuraOS v7.6.1 Batch Upload Queue === */
+#vs-batch-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148,163,184,.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+.vs-bp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.vs-bp-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(148,163,184,.22);
+  overflow: hidden;
+}
+.vs-bp-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee, #10b981);
+  transition: width 180ms linear;
+}
+.vs-bp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.vs-bp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148,163,184,.22);
+  background: rgba(30,41,59,.62);
+  font-size: 10.5px;
+}
+html[data-theme="light"] .vs-bp-row {
+  background: rgba(241,245,249,.95);
+  color: #0f172a;
+}
+.vs-bp-pill {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vs-bp-pill.q { background: rgba(100,116,139,.35); color: #cbd5e1; }
+.vs-bp-pill.exp { background: rgba(245,158,11,.25); color: #fcd34d; }
+.vs-bp-pill.up { background: rgba(56,189,248,.25); color: #7dd3fc; }
+.vs-bp-pill.ok { background: rgba(16,185,129,.25); color: #6ee7b7; }
+.vs-bp-pill.err { background: rgba(239,68,68,.25); color: #fca5a5; }
 </style></head><body>${renderMd(ta.value)}<script>window.onload=()=>window.print();<\/script></body></html>`);
       w.document.close();
     });
@@ -14401,7 +14473,7 @@ body.light-mode .vs-v76-chip,
       state.exporting = true;
       exportFill.style.width = '0%';
       exportBanner.classList.add('open');
-      rec.start(250);
+      rec.start(500);
 
       const beginMain = () => {
         if (!state.exporting) return;
@@ -26388,7 +26460,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
 
   /* ===== AURAOS v4.8.0: VERSION SYSTEM, DRAGGABLE ICONS, MARQUEE & PRO PC SHORTCUTS ===== */
   (() => {
-    window.AURA_VERSION = '7.6.0';
+    window.AURA_VERSION = '7.6.1';
     window.AURA_BUILD_DATE = '2026-12-30';
     const LAST_VER_KEY = 'auraos_last_seen_version';
     const ICON_POS_KEY = 'auraos_icon_positions';
@@ -33991,11 +34063,19 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     } catch (_) { /* audio capture unsupported or blocked — proceed with real video track */ }
 
     const mime = pickSupportedMime();
+    const targetBps = Math.max(6000000, Math.round((Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || 12) * 1000000));
+    const bpsTiers = [targetBps, 8000000, 6000000];
     const chunks = [];
-    let rec;
-    try {
-      rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: isShort ? 3500000 : 4500000 }) : new MediaRecorder(stream);
-    } catch (_) {
+    let rec = null;
+    for (const bps of bpsTiers) {
+      if (rec) break;
+      try {
+        const recOpts = { videoBitsPerSecond: bps, audioBitsPerSecond: 192000 };
+        if (mime) recOpts.mimeType = mime;
+        rec = new MediaRecorder(stream, recOpts);
+      } catch (_) {}
+    }
+    if (!rec) {
       try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
       catch (__) { rec = new MediaRecorder(stream); }
     }
@@ -35273,6 +35353,8 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
     const z = Math.max(1.0, Math.min(2.0, st.zoom || 1.0));
     ctx.fillStyle = '#050814';
     ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     const _rf = (height > width && (!st.reframe || st.reframe === 'fit')) ? 'center' : st.reframe;
     if (_rf === 'fit') {
       const scale = Math.min(width / vw, height / vh) * z;
@@ -35320,7 +35402,7 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       ? (Number(opts.endSec) - Number(opts.startSec))
       : Math.max(1, (Number(opts.durationMs) || 6000) / 1000);
     const durMs = _segSec * 1000;
-    const estMbps = isShort ? 3.5 : 4.5;
+    const estMbps = Number(opts.bitrateMbps) || Number(window.vsExportBitrateMbps) || 12;
     const estBytes = Math.round(_segSec * (estMbps * 1000000 / 8));
     const estMb = (estBytes / 1048576).toFixed(2);
     const t0 = performance.now();
@@ -35380,6 +35462,14 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
         <input id="vs-v76-fadeout" class="vs-v76-range" type="range" min="0" max="3" step="0.1" value="${st.fadeOut}" />
         <span id="vs-v76-fadeout-val" class="vs-v76-meta">${st.fadeOut.toFixed(1)}s</span>
       </div>
+      <div class="vs-v76-grp" aria-label="Export Bitrate">
+        <span class="vs-v76-lbl">Quality</span>
+        <select id="vs-v76-bitrate" class="vs-v76-chip" style="padding:3px 6px;">
+          <option value="8">8 Mbps</option>
+          <option value="12" selected>12 Mbps HD</option>
+          <option value="18">18 Mbps Ultra</option>
+        </select>
+      </div>
       <span id="vs-v76-exp-eta" class="vs-v76-meta" style="margin-left:auto;"></span>
     `;
     anchor.parentNode.insertBefore(bar, anchor);
@@ -35401,6 +35491,13 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
       window.vsV76State.fadeOut = Number(e.target.value);
       bar.querySelector('#vs-v76-fadeout-val').textContent = window.vsV76State.fadeOut.toFixed(1) + 's';
     });
+    const brSel = bar.querySelector('#vs-v76-bitrate');
+    if (brSel) {
+      window.vsExportBitrateMbps = Number(brSel.value) || 12;
+      brSel.addEventListener('change', e => {
+        window.vsExportBitrateMbps = Number(e.target.value) || 12;
+      });
+    }
     bindVideoAudioFade();
     applyReframeToPreview();
   }
@@ -35440,6 +35537,259 @@ Tap below to copy & open Gemini.google.com or add your key in Gemini Helper.`, t
   });
   obs.observe(document.body, { childList: true, subtree: true });
   setTimeout(mountV76Bar, 400);
+})();
+</script>
+
+<script>
+/* === AuraOS v7.6.1 Sequential Batch Shorts Uploader === */
+(function () {
+  window.vsExportBitrateMbps = window.vsExportBitrateMbps || 12;
+  let _batchCancel = false;
+  let _batchRunning = false;
+  let _batchItems = [];
+
+  function ensureBatchPanel() {
+    let mon = document.getElementById('vs-upload-monitor');
+    if (!mon) return null;
+    let bp = document.getElementById('vs-batch-panel');
+    if (!bp) {
+      bp = document.createElement('div');
+      bp.id = 'vs-batch-panel';
+      bp.innerHTML = `
+        <div class="vs-bp-head">
+          <span id="vs-bp-counter">Batch Ready • 0 Shorts</span>
+          <span id="vs-bp-stats" style="opacity:.82;font-size:10px;">Done: 0 • Failed: 0 • Left: 0</span>
+        </div>
+        <div class="vs-bp-bar"><div id="vs-bp-fill" class="vs-bp-fill"></div></div>
+        <div id="vs-bp-list" class="vs-bp-list"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn sm danger" id="vs-bp-cancel" style="display:none;">Cancel Batch</button>
+          <button type="button" class="btn sm" id="vs-bp-retry" style="display:none;">↻ Retry Failed</button>
+        </div>
+      `;
+      mon.appendChild(bp);
+      bp.querySelector('#vs-bp-cancel').addEventListener('click', () => {
+        _batchCancel = true;
+        if (typeof window.vsCancelExport === 'function') window.vsCancelExport();
+        const cnt = bp.querySelector('#vs-bp-counter');
+        if (cnt) cnt.textContent += ' (Cancelling…)';
+      });
+      bp.querySelector('#vs-bp-retry').addEventListener('click', () => {
+        const failed = _batchItems.filter(x => x.status === 'failed');
+        if (failed.length) window.vsStartBatchUpload(failed);
+      });
+    }
+    return bp;
+  }
+
+  function renderBatchUI(activeIdx) {
+    const bp = ensureBatchPanel();
+    if (!bp) return;
+    const total = _batchItems.length;
+    const doneCount = _batchItems.filter(x => x.status === 'done').length;
+    const failCount = _batchItems.filter(x => x.status === 'failed').length;
+    const leftCount = Math.max(0, total - doneCount - failCount);
+    const pct = total ? Math.round(((doneCount + failCount) / total) * 100) : 0;
+
+    const cnt = bp.querySelector('#vs-bp-counter');
+    if (cnt) {
+      cnt.textContent = _batchRunning
+        ? `Uploading ${Math.min(total, activeIdx + 1)} / ${total} Shorts`
+        : `Batch Finished: ${doneCount} / ${total} Uploaded`;
+    }
+    const stats = bp.querySelector('#vs-bp-stats');
+    if (stats) stats.textContent = `Done: ${doneCount} • Failed: ${failCount} • Left: ${leftCount}`;
+    const fill = bp.querySelector('#vs-bp-fill');
+    if (fill) fill.style.width = pct + '%';
+
+    const listEl = bp.querySelector('#vs-bp-list');
+    if (listEl) {
+      listEl.innerHTML = _batchItems.map((it, i) => {
+        let cls = 'q', label = 'Queued';
+        if (it.status === 'exporting') { cls = 'exp'; label = 'Exporting 9:16…'; }
+        else if (it.status === 'uploading') { cls = 'up'; label = `Uploading ${it.pct || 0}%`; }
+        else if (it.status === 'done') { cls = 'ok'; label = 'UNLISTED ✓'; }
+        else if (it.status === 'failed') { cls = 'err'; label = `Failed`; }
+        const watchLink = it.videoId ? `<a href="https://youtu.be/${it.videoId}" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;">Watch ↗</a>` : '';
+        const errTxt = it.err ? `<div style="width:100%;font-size:9.5px;color:#fca5a5;">${it.err}</div>` : '';
+        return `
+          <div class="vs-bp-row" data-bp-idx="${i}">
+            <div style="flex:1;min-width:140px;line-height:1.25;">
+              <strong>#${i + 1}</strong> ${it.title}
+              <span style="opacity:.7;font-size:9.5px;"> • ${it.dur}s • ★ ${Number(it.rating || 9).toFixed(1)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="vs-bp-pill ${cls}">${label}</span>
+              ${watchLink}
+            </div>
+            ${errTxt}
+          </div>
+        `;
+      }).join('');
+    }
+    bp.querySelector('#vs-bp-cancel').style.display = _batchRunning ? 'inline-flex' : 'none';
+    bp.querySelector('#vs-bp-retry').style.display = (!_batchRunning && failCount > 0) ? 'inline-flex' : 'none';
+  }
+
+  function collectSelectedShorts() {
+    const cards = Array.from(document.querySelectorAll('#vs-s50-grid .vs-s50-card'));
+    if (!cards.length) return [];
+    const checked = cards.filter(c => c.querySelector('.vs-s50-chk:checked'));
+    const useCards = checked.length ? checked : cards;
+    return useCards.map((c, idx) => {
+      const startSec = Math.max(0, Number(c.dataset.start) || 0);
+      const dur = Math.min(59, Math.max(1, Number(c.dataset.dur) || 30));
+      const rating = Number(c.dataset.rating) || 9.0;
+      const lines = (c.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const rawTitle = lines[1] || `AuraOS Short #${idx + 1}`;
+      const title = /#shorts\b/i.test(rawTitle) ? rawTitle : `${rawTitle} #Shorts`;
+      return { id: c.dataset.s50Id || (idx + 1), startSec, endSec: startSec + dur, dur, rating, title };
+    });
+  }
+
+  async function uploadOneResumable(item, tok, blob, onProgress) {
+    const mime = blob.type || 'video/webm';
+    const title = String(item.title || 'AuraOS Short #Shorts').slice(0, 100);
+    const description = `${item.title}\nRating: ★ ${Number(item.rating || 9).toFixed(1)}\nUploaded via AuraOS v7.6.1 Video Studio Pro\n#Shorts`;
+    const initRes = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${tok}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Length': String(blob.size),
+        'X-Upload-Content-Type': mime
+      },
+      body: JSON.stringify({
+        snippet: { title, description, tags: ['Shorts', 'Gaming', 'AuraOS'], categoryId: '20' },
+        status: { privacyStatus: 'unlisted', selfDeclaredMadeForKids: false }
+      })
+    });
+    if (!initRes.ok) {
+      const err = new Error(`HTTP ${initRes.status}`);
+      err.status = initRes.status;
+      throw err;
+    }
+    const uploadUrl = initRes.headers.get('Location') || initRes.headers.get('location');
+    if (!uploadUrl) throw new Error('Missing YouTube upload Location header');
+
+    if (typeof window.auraYtXhrPut === 'function') {
+      const data = await window.auraYtXhrPut(uploadUrl, blob, mime, (loaded, total) => {
+        if (onProgress && total > 0) onProgress(Math.round((loaded / total) * 100));
+      });
+      return (data && data.id) ? data.id : '';
+    }
+    const putRes = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': mime }, body: blob });
+    if (!putRes.ok) {
+      const err = new Error(`PUT HTTP ${putRes.status}`);
+      err.status = putRes.status;
+      throw err;
+    }
+    const json = await putRes.json();
+    return json && json.id ? json.id : '';
+  }
+
+  window.vsStartBatchUpload = async function (customItems) {
+    if (_batchRunning) return { ok: false, reason: 'already_running' };
+    const tokObj = (window.auraYtNoPopup && window.auraYtNoPopup.getToken && window.auraYtNoPopup.getToken()) ||
+                   (window.auraYtUpload && window.auraYtUpload.getTokenObj && window.auraYtUpload.getTokenObj());
+    const accessToken = tokObj && tokObj.access_token ? tokObj.access_token : '';
+    if (!accessToken) {
+      if (typeof window.vsShowDebugError === 'function') window.vsShowDebugError('Connect YouTube OAuth first before Batch Uploading Shorts.');
+      if (typeof window.vsStartUploadMonitor === 'function') window.vsStartUploadMonitor('Batch Shorts #Shorts', { dur: 15 });
+      return { ok: false, reason: 'not_connected' };
+    }
+
+    const items = (Array.isArray(customItems) && customItems.length) ? customItems : collectSelectedShorts();
+    if (!items.length) {
+      if (typeof window.vsShowDebugError === 'function') window.vsShowDebugError('Generate Shorts first ("Build Shorts") before batch uploading.');
+      return { ok: false, reason: 'empty_queue' };
+    }
+
+    _batchCancel = false;
+    _batchRunning = true;
+    _batchItems = items.map(it => ({ ...it, status: 'queued', pct: 0, videoId: '', err: '' }));
+    renderBatchUI(0);
+
+    for (let i = 0; i < _batchItems.length; i++) {
+      if (_batchCancel) break;
+      const it = _batchItems[i];
+      it.status = 'exporting';
+      it.err = '';
+      renderBatchUI(i);
+
+      let blob = null;
+      try {
+        const exp = await window.vsSafeExport({
+          startSec: it.startSec,
+          endSec: it.endSec,
+          vertical: true,
+          width: 1080,
+          height: 1920,
+          bitrateMbps: window.vsExportBitrateMbps || 12
+        });
+        if (!exp || !exp.ok || !exp.url) throw new Error((exp && exp.error) || 'Export failed');
+        blob = await fetch(exp.url).then(r => r.blob());
+      } catch (ex) {
+        it.status = 'failed';
+        it.err = String(ex.message || ex);
+        renderBatchUI(i);
+        continue;
+      }
+
+      if (_batchCancel) break;
+      it.status = 'uploading';
+      it.pct = 5;
+      renderBatchUI(i);
+
+      try {
+        const vidId = await uploadOneResumable(it, accessToken, blob, pct => {
+          it.pct = pct;
+          renderBatchUI(i);
+        });
+        it.status = 'done';
+        it.pct = 100;
+        it.videoId = vidId || '';
+        renderBatchUI(i);
+      } catch (err) {
+        it.status = 'failed';
+        it.err = err.status === 401 ? 'Token expired (401) — reconnect YouTube'
+               : err.status === 403 ? 'Quota exceeded / unverified (403)'
+               : String(err.message || err);
+        renderBatchUI(i);
+        if (err.status === 401 || err.status === 403) break;
+      }
+    }
+
+    _batchRunning = false;
+    renderBatchUI(_batchItems.length - 1);
+    return {
+      ok: true,
+      total: _batchItems.length,
+      done: _batchItems.filter(x => x.status === 'done').length,
+      failed: _batchItems.filter(x => x.status === 'failed').length,
+      items: _batchItems
+    };
+  };
+
+  // Re-wire #vs-s50-upload-btn cleanly to trigger real sequential batch upload
+  function wireBatchBtn() {
+    const btn = document.getElementById('vs-s50-upload-btn');
+    if (btn && !btn.dataset.v761Wired) {
+      btn.dataset.v761Wired = '1';
+      btn.addEventListener('click', ev => {
+        ev.stopImmediatePropagation();
+        window.vsStartBatchUpload();
+      }, true);
+    }
+    ensureBatchPanel();
+  }
+
+  let _bTimer = null;
+  new MutationObserver(() => {
+    if (_bTimer) return;
+    _bTimer = setTimeout(() => { _bTimer = null; wireBatchBtn(); }, 180);
+  }).observe(document.body, { childList: true, subtree: true });
+  setTimeout(wireBatchBtn, 450);
 })();
 </script>
 </body>
